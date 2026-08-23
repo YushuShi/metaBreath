@@ -1,0 +1,202 @@
+# MetaBreath
+
+MetaBreath is a respiratory-system-cancer nutrition evidence platform. It
+searches and screens epidemiologic evidence for nutritional exposures, performs
+random-effects meta-analysis on eligible studies, and serves the saved results
+through a multilingual Flask application.
+
+This repository starts with a clean respiratory-system-cancer evidence store.
+Saved results outside that disease scope are intentionally not included.
+
+## Respiratory-system cancer scope
+
+The authoritative disease catalog is
+[`respiratory_cancers_lifetime_incidence_aliases.csv`](respiratory_cancers_lifetime_incidence_aliases.csv).
+Canonical names and aliases are matched without regard to case or punctuation;
+unknown or ambiguous names are rejected rather than assigned another disease's
+baseline risk.
+
+| Canonical disease | Accepted aliases | Lifetime incidence |
+| --- | --- | ---: |
+| Lung and bronchus cancer | lung cancer; bronchus cancer; bronchial cancer; bronchogenic carcinoma; pulmonary cancer; pulmonary carcinoma; malignant lung tumor; malignant lung tumour | 5.20% |
+| Non-small cell lung cancer | NSCLC; non-small-cell lung cancer; non-small cell lung carcinoma; non-small-cell lung carcinoma; non-small cell carcinoma of the lung; non-small-cell carcinoma of the lung | 4.20% |
+| Lung adenocarcinoma | pulmonary adenocarcinoma; adenocarcinoma of the lung; lung adenocarcinoma; bronchogenic adenocarcinoma; bronchioloalveolar carcinoma; bronchoalveolar carcinoma | 2.40% |
+| Lung squamous cell carcinoma | pulmonary squamous cell carcinoma; squamous cell carcinoma of the lung; squamous carcinoma of the lung; lung squamous carcinoma; epidermoid carcinoma of the lung | 1.20% |
+| Large cell carcinoma of the lung | pulmonary large cell carcinoma; lung large cell carcinoma; large-cell carcinoma of the lung; large-cell lung carcinoma; undifferentiated large cell carcinoma of the lung | 0.07% |
+| Small cell lung cancer | SCLC; small-cell lung cancer; small cell lung carcinoma; small-cell lung carcinoma; small cell carcinoma of the lung; oat cell carcinoma; oat-cell carcinoma | 0.71% |
+| Laryngeal cancer | larynx cancer; cancer of the larynx; laryngeal carcinoma; carcinoma of the larynx; voice box cancer; malignant laryngeal tumor; malignant laryngeal tumour | 0.30% |
+| Nasal cavity and paranasal sinus cancer | nasal cavity cancer; paranasal sinus cancer; sinonasal cancer; sinonasal carcinoma; nasal cancer; cancer of the nasal cavity; cancer of the paranasal sinuses; malignant sinonasal tumor; malignant sinonasal tumour | 0.03% |
+| Tracheal cancer | trachea cancer; cancer of the trachea; tracheal carcinoma; carcinoma of the trachea; windpipe cancer; malignant tracheal tumor; malignant tracheal tumour | 0.01% |
+| Pleural mesothelioma | malignant pleural mesothelioma; pleural malignant mesothelioma; mesothelioma of the pleura; pleural mesothelioma cancer; malignant pleural tumor; malignant pleural tumour | 0.04% |
+
+- Adjusted and unadjusted OR, RR, HR, and IRR labels are normalized to their
+  base measure. RR estimates remain RR; OR, HR, and IRR estimates are converted
+  to RR with the lifetime incidence of the matched disease row above.
+- The interface uses a pearl/light-gray theme.
+- The public app is cache-only. New evidence reaches the web platform only
+  through the audited monthly workflow.
+
+## Evidence screening
+
+Each monthly PubMed candidate packet is currently screened by the ChatGPT
+primary track:
+
+| Track | Role | First screen | Detailed screen | Conditional full text |
+| --- | --- | --- | --- | --- |
+| ChatGPT | Primary/canonical | `gpt-5.6-luna` (lenient) | `gpt-5.6-sol` | `gpt-5.6-luna` |
+| DeepSeek | Validation pending Cornell V4 access | — | — | — |
+
+Luna applies a sensitive first pass to title, abstract, and MeSH: uncertain
+records pass to Sol rather than being prematurely excluded. Sol repeats the
+title/abstract/MeSH review, performs quantitative extraction and JBI appraisal,
+and records gender plus smoking status when available. Smoking status is
+normalized to `past smoker`, `never smoker`, or `current smoker`; missing or
+unsupported gender and smoking fields are `NA`. Distinct estimates by gender or
+smoking status become separate study records. Distinct dietary-intake
+quantifications or comparisons also become separate records, while non-dietary
+measurements are not split solely by quantification. All such records remain
+visible and exportable, but only the canonical primary estimate from each study
+context is selected for automated pooling by default; reviewers can explicitly
+select a different record.
+
+For ratio effects, deterministic post-processing imputes a missing 95% CI from
+an effect and an exact, invertible two-sided p-value (not a reported inequality), or a missing two-sided p-value from
+an effect and coherent 95% CI, using Wald's method on the log scale. Reported
+values are never overwritten. After that imputation, Luna reads usable PMC
+text, or an explicitly authorized run-local copy for a non-PMC article, when
+the study still lacks key evidence or Sol assigns a Fair JBI grade. Local text
+is never fetched from a publisher URL: the run manifest must bind the PMID and
+context to a confined UTF-8 file, provenance URL, and documented access basis.
+See [the monthly evidence workflow](docs/monthly-evidence-workflow.md#authorized-run-local-full-text)
+for the strict manifest format.
+
+Excluded records retain their PMID and a one-sentence reason. Included fields
+retain original-article sources and supporting excerpts when a match is
+available. Written quantities, exact totals inferred from separately reported
+groups, and range dashes are handled explicitly. If an excerpt cannot be
+matched to an extracted key value, the extracted value remains authoritative
+and the excerpt may temporarily be `NA`. ChatGPT is canonical for saved web
+results. DeepSeek never writes evidence to the web cache. Until Cornell enables
+DeepSeek V4 Flash/Pro, no DeepSeek client is constructed and each run records
+validation as pending rather than claiming agreement or producing a fabricated
+discrepancy comparison.
+
+The repository-root `cost.txt` has one summary row for every configured
+exposure, including zero-candidate exposures. Each row reports Luna and Sol
+input, cached-input, output, reasoning, and total tokens; separate Luna and Sol
+estimated costs; and the combined cost. It updates after every retained API
+response. Token counts come from gateway response metadata, while dollar
+amounts use public list prices and may differ from Cornell billing.
+
+In addition to the bounded monthly job, the pipeline supports a resumable
+historical backfill with `--all-history-through YYYY-MM-DD`. Historical packets
+record no lower publication-date limit and are kept in a separate
+`all_history_through_YYYY-MM-DD` directory, so they cannot overwrite monthly
+artifacts.
+
+The exposure catalog includes Tomato, Pepper (Capsicum), Ketogenic diet, and the
+following added synonym groups. The machine-readable catalog is
+`data/synonyms_cache.json`.
+
+| Exposure | Accepted aliases |
+| --- | --- |
+| Sesame | sesame seed; sesame seeds; Sesamum indicum; Sesamum indicum L.; Sesamum orientale; gingelly; beniseed |
+| Fo-ti | Fo ti; He Shou Wu; He-Shou-Wu; Heshouwu; Ho Shou Wu; Chinese fleeceflower; Chinese fleeceflower root; fleeceflower root; fleece-flower root; tuber fleeceflower; Polygoni Multiflori Radix; Polygonum multiflorum; Polygonum multiflorum Thunb.; Fallopia multiflora; Reynoutria multiflora; Pleuropterus multiflorus |
+| Oleic acid | cis-oleic acid; cis-9-octadecenoic acid; (9Z)-octadec-9-enoic acid; (Z)-octadec-9-enoic acid; oleinic acid; 18:1 n-9; C18:1 n-9 |
+| Omega-9 fatty acids | Omega 9; omega-9; omega 9 fatty acid; omega 9 fatty acids; omega-9 fatty acid; omega-9 fatty acids; omega-9 monounsaturated fatty acid(s); omega-9 MUFA(s); n-9 fatty acid(s); n-9 MUFA(s); ω-9 fatty acid(s) |
+| Avocado | avocados; avocado fruit; avocado pear; alligator pear; Persea americana; Persea americana Mill.; Persea gratissima; aguacate; palta |
+
+## Cross-exposure summary
+
+The header's **Summary** link opens `/summary`, between the language selector
+and About. It presents protective and harmful forest plots across nutritional
+exposure categories, dietary-intake-only versions, and heterogeneity
+diagnostics. Downloadable MetaFemina-style workbooks and the PDF figures are
+stored in `Plot/` and can be rebuilt from the saved cache with:
+
+```bash
+python scripts/build_summary_plots.py
+```
+
+The scheduled monthly workflow runs this command after applying new evidence,
+so the summary page and workbooks stay synchronized with `Cached_results/`.
+
+See [MONTHLY_UPDATE.md](MONTHLY_UPDATE.md) and
+[docs/monthly-evidence-workflow.md](docs/monthly-evidence-workflow.md) for the
+pipeline contract and generated artifacts.
+
+## Local setup
+
+Requires Python 3.12 or newer.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+Open `http://127.0.0.1:5000`.
+
+The app reads saved analyses from `Cached_results/`. An empty directory is an
+expected initial state; the monthly pipeline bootstraps respiratory-system
+cancer cache files after it accepts eligible evidence.
+
+## Configuration
+
+For local PubMed discovery and monthly screening, keep the following entries in
+the ignored `mykey.env` file. `python-dotenv` reads this file directly; do not
+shell-source it.
+
+```text
+NCBI_API_KEY=
+NCBI_EMAIL=
+Cornell_API_Key =
+API_Base_URI =
+```
+
+The ChatGPT track uses the Cornell LiteLLM gateway credential and base URI.
+GitHub Actions uses the normalized secret names `NCBI_API_KEY`, `NCBI_EMAIL`,
+`CORNELL_API_KEY`, and `CORNELL_API_BASE_URL`.
+
+Crowdsourced review reports require a stable `REPORTER_ID_SECRET` and durable
+`VERIFICATIONS_FILE`. SMTP settings are optional locally and required if review
+thresholds or workflow failures should email maintainers:
+
+```text
+REPORTER_ID_SECRET=
+VERIFICATIONS_FILE=/path/to/verifications.json
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USE_TLS=true
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM=
+```
+
+`render.yaml` declares a persistent Render disk for review state. Before
+scaling to multiple web instances, move that state to a shared transactional
+store.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+## Repository layout
+
+```text
+app.py                         Flask web application
+meta_analysis.py               statistical pooling and diagnostic plots
+effect_measure.py              disease-specific OR/HR/IRR-to-RR conversion
+scripts/dual_screening.py      independent model-track implementation
+scripts/monthly_evidence_update.py
+                                monthly discovery, screening, audit, and apply
+scripts/build_summary_plots.py  cross-exposure workbooks and summary figures
+Cached_results/                generated respiratory-system cancer evidence caches
+Plot/                          summary workbooks, PDFs, and UI manifest
+data/                          curated synonyms and review-state seed
+static/ and templates/         multilingual web interface
+tests/                         unit and regression tests
+```
