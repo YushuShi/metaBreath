@@ -301,7 +301,7 @@ class StageSealContractTests(unittest.TestCase):
             runtime, _ = chatgpt_runtime([])
             with self.assertRaisesRegex(
                 screening.ScreeningValidationError,
-                "p_value_relation.*source evidence",
+                "results are not canonical",
             ):
                 screening.validate_second_stage_packet(
                     candidates, first, second, runtime

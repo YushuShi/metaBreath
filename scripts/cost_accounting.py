@@ -89,27 +89,45 @@ def estimated_cost_usd(usage: dict[str, Any], model: Any = None) -> float:
 
 
 def _additional_exposure_names(repo_root: Path) -> list[str]:
-    raw = load_json(repo_root / "data" / "additionalExposure.json", {})
-    if isinstance(raw, dict) and isinstance(raw.get("exposures"), (list, dict)):
-        raw = raw["exposures"]
-    names: list[str] = []
-    if isinstance(raw, dict):
-        reserved = {"version", "schema_version", "description", "hierarchy", "edges"}
-        names.extend(str(name).strip() for name in raw if str(name) not in reserved)
-    elif isinstance(raw, list):
-        for value in raw:
-            if isinstance(value, str):
-                names.append(value.strip())
-            elif isinstance(value, dict):
-                names.append(
-                    str(
-                        value.get("exposure")
-                        or value.get("name")
-                        or value.get("canonical_name")
-                        or ""
-                    ).strip()
+    names: dict[str, tuple[str, Path]] = {}
+    reserved = {"version", "schema_version", "description", "hierarchy", "edges"}
+    for path in (
+        repo_root / "data" / "additionalExposure.json",
+        repo_root / "data" / "additionalExposureV2.json",
+    ):
+        raw = load_json(path, {})
+        if isinstance(raw, dict) and isinstance(raw.get("exposures"), (list, dict)):
+            raw = raw["exposures"]
+        candidates: list[str] = []
+        if isinstance(raw, dict):
+            candidates.extend(
+                str(name).strip() for name in raw if str(name) not in reserved
+            )
+        elif isinstance(raw, list):
+            for value in raw:
+                if isinstance(value, str):
+                    candidates.append(value.strip())
+                elif isinstance(value, dict):
+                    candidates.append(
+                        str(
+                            value.get("exposure")
+                            or value.get("name")
+                            or value.get("canonical_name")
+                            or ""
+                        ).strip()
+                    )
+        for name in candidates:
+            if not name:
+                continue
+            key = name.casefold()
+            if key in names:
+                prior_name, prior_path = names[key]
+                raise ValueError(
+                    "Additional exposure catalogs duplicate canonical exposure "
+                    f"{name!r}: {prior_path} ({prior_name!r}) and {path}"
                 )
-    return [name for name in names if name]
+            names[key] = (name, path)
+    return [name for name, _ in names.values()]
 
 
 def run_exposure_scope(output_dir: Path) -> str:

@@ -871,6 +871,35 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIsNone(normalized["p_value"])
         self.assertIsNone(normalized["p_value_method"])
 
+    def test_inequality_bounded_p_value_is_safely_normalized_to_missing(self):
+        raw = extraction()
+        raw["p_value"] = 0.05
+        raw["p_value_relation"] = None
+        raw["evidence"]["p_value"] = evidence_entry(
+            "The reported target result was P < 0.05."
+        )
+
+        normalized = screening._normalise_extraction(raw)
+
+        self.assertNotEqual(normalized["p_value"], 0.05)
+        self.assertIsNone(normalized["p_value_relation"])
+        self.assertIsNone(normalized["evidence"]["p_value"])
+        self.assertEqual(normalized["p_value_method"], screening.WALD_P_VALUE_METHOD)
+        self.assertNotIn("p_value", screening.missing_key_fields(normalized))
+
+        raw_field_bound = extraction()
+        raw_field_bound["p_value"] = "<0.05"
+        raw_field_bound["evidence"]["p_value"] = evidence_entry(
+            "The exact table entry was P = 0.05."
+        )
+        normalized_field_bound = screening._normalise_extraction(raw_field_bound)
+        self.assertNotEqual(normalized_field_bound["p_value"], 0.05)
+        self.assertIsNone(normalized_field_bound["p_value_relation"])
+        self.assertIsNone(normalized_field_bound["evidence"]["p_value"])
+        self.assertEqual(
+            normalized_field_bound["p_value_method"], screening.WALD_P_VALUE_METHOD
+        )
+
     def test_full_text_gate_recomputes_exact_pmcid_condition(self):
         moderate = screening._strict_jbi(jbi_answers(yes=6))
         complete = screening._normalise_extraction(extraction())
@@ -895,7 +924,7 @@ class DualScreeningTests(unittest.TestCase):
             screening.full_text_gate({**item, "eligibility": "EXCLUDE"})
         )
 
-    def test_gate_eligible_pmc_retrieval_failure_blocks_luna_stage(self):
+    def test_gate_eligible_pmc_retrieval_failure_is_retryable_without_model_call(self):
         item = {
             "context_id": "123|Tomato|Lung and bronchus cancer",
             "pmid": "123",
@@ -918,7 +947,7 @@ class DualScreeningTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             with self.assertRaisesRegex(
-                screening.ScreeningValidationError, "must receive Luna"
+                screening.UnresolvedScreeningProblems, "completed 0/1 contexts"
             ):
                 screening.run_full_text_track(
                     output,
@@ -929,7 +958,223 @@ class DualScreeningTests(unittest.TestCase):
             audit = json.loads(
                 (output / "chatgpt_full_text_retrieval_failures.json").read_text()
             )
+            source_problems = json.loads(
+                (output / "chatgpt_full_text_source_problems.json").read_text()
+            )
+            progress = json.loads(
+                (output / "chatgpt_full_text_review_progress.json").read_text()
+            )
         self.assertEqual(audit["failures"][0]["source_key"], "PMC123")
+        self.assertEqual(source_problems["ready_context_count"], 0)
+        self.assertEqual(source_problems["source_unresolved_context_count"], 1)
+        self.assertEqual(source_problems["scientific_decisions_for_source_unresolved"], 0)
+        self.assertEqual(source_problems["model_calls_for_source_unresolved"], 0)
+        self.assertTrue(source_problems["problems"][0]["retryable"])
+        self.assertIsNone(source_problems["problems"][0]["scientific_decision"])
+        self.assertIsNone(source_problems["problems"][0]["exclusion_code"])
+        self.assertEqual(progress["results_by_context"], {})
+
+    def test_partial_r3_exactly_partitions_sources_and_preserves_r2_smoking(self):
+        _candidates, _expected, ready_cid, ready = full_text_context()
+        ready["pmcid"] = "PMC123"
+        unresolved = copy.deepcopy(ready)
+        unresolved_cid = "456|Tomato|Lung and bronchus cancer"
+        unresolved.update(
+            {
+                "context_id": unresolved_cid,
+                "pmid": "456",
+                "pmcid": "PMC456",
+                "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/456/",
+                "title": "Second eligible context",
+            }
+        )
+        second_packet = {
+            "model": screening.CHATGPT_SECOND_MODEL,
+            "input_digest": "a" * 64,
+            "packet_digest": "b" * 64,
+            "results_digest": "c" * 64,
+            "results": [ready, unresolved],
+        }
+        before_r2_digest = screening.digest_json(second_packet)
+        recovered = full_text_extraction()
+        recovered["p_value"] = "<0.05"
+        recovered["evidence"]["p_value"] = evidence_entry(
+            "The target estimate was reported with P < 0.05.",
+            source="full_text",
+            url="https://pmc.ncbi.nlm.nih.gov/articles/PMC123/",
+        )
+        excerpts = " ".join(
+            value["excerpt"]
+            for value in recovered["evidence"].values()
+            if isinstance(value, dict)
+        )
+        payload = {
+            "results": [
+                {
+                    "context_id": ready_cid,
+                    "status": "INCLUDE",
+                    "reaffirms_r2_estimate": True,
+                    "r2_estimate_identity_digest": screening.estimate_identity_digest(
+                        ready["extraction"]
+                    ),
+                    "exclusion_code": None,
+                    "reason": "The full text confirms the eligible cohort estimate.",
+                    "extraction": recovered,
+                    "jbi": jbi_answers(yes=6),
+                }
+            ]
+        }
+        fake_api = FakeResponses([payload])
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=fake_api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            xml_safe_excerpts = (
+                excerpts.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+            )
+            sources = verified_pmc_sources(
+                output, extra_text=xml_safe_excerpts
+            )
+            sources["PMC456"] = {
+                "status": "fetch_failed",
+                "text": "",
+                "error": "ValueError: matched JATS article must have exactly one direct body",
+                "source_type": "pmc",
+                "source_identifier": "PMC456",
+                "pmid": "456",
+                "context_id": "",
+                "provenance_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/",
+                "authorized_access_basis": "",
+                "text_file": "full_text/PMC456.txt",
+                "raw_xml_file": "full_text/PMC456.xml",
+                "receipt_file": "full_text/PMC456.receipt.json",
+                "receipt": {},
+            }
+            with self.assertRaisesRegex(
+                screening.UnresolvedScreeningProblems, "completed 1/2 contexts"
+            ):
+                screening.run_full_text_track(
+                    output, second_packet, sources, runtime
+                )
+            progress = json.loads(
+                (output / "chatgpt_full_text_review_progress.json").read_text()
+            )
+            source_problems = json.loads(
+                (output / "chatgpt_full_text_source_problems.json").read_text()
+            )
+            validated = screening.validate_full_text_packet_lineage(
+                second_packet,
+                progress,
+                "chatgpt",
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                sources=sources,
+                progress=True,
+            )
+
+        self.assertEqual(before_r2_digest, screening.digest_json(second_packet))
+        self.assertEqual(len(fake_api.calls), 1)
+        self.assertEqual(progress["usage"]["calls"], 1)
+        self.assertEqual(set(validated), {ready_cid})
+        self.assertEqual(source_problems["ready_context_ids"], [ready_cid])
+        self.assertEqual(
+            source_problems["source_unresolved_context_ids"], [unresolved_cid]
+        )
+        self.assertEqual(source_problems["ready_context_count"], 1)
+        self.assertEqual(source_problems["source_unresolved_context_count"], 1)
+        self.assertEqual(source_problems["problems"][0]["r3_model_calls"], 0)
+        self.assertTrue(source_problems["problems"][0]["retryable"])
+        merged = validated[ready_cid]["extraction"]
+        self.assertNotEqual(merged["p_value"], 0.05)
+        self.assertIsNone(merged["p_value_relation"])
+        self.assertNotIn("<", merged["evidence"]["p_value"]["excerpt"])
+        self.assertEqual(merged["evidence"]["p_value"]["source"], "abstract")
+        self.assertEqual(
+            validated[ready_cid]["r3_model_result"]["extraction"]["p_value"],
+            "<0.05",
+        )
+        self.assertEqual(
+            merged["smoking_status"], ready["extraction"]["smoking_status"]
+        )
+        self.assertEqual(
+            merged["smoking_status_source_stage"],
+            ready["extraction"]["smoking_status_source_stage"],
+        )
+        self.assertEqual(
+            merged["smoking_status_source_identity_digest"],
+            ready["extraction"]["smoking_status_source_identity_digest"],
+        )
+
+    def test_bounded_p_checkpoint_migration_audit_is_narrow_and_idempotent(self):
+        bounded_raw = {
+            "r3_model_result": {
+                "extraction": {
+                    "p_value": "<0.05",
+                    "evidence": {"p_value": {"excerpt": "P < 0.05"}},
+                }
+            }
+        }
+        exact_raw = {
+            "r3_model_result": {
+                "extraction": {
+                    "p_value": 0.03,
+                    "evidence": {"p_value": {"excerpt": "P = 0.03"}},
+                }
+            }
+        }
+        self.assertTrue(
+            screening._raw_r3_has_inequality_bounded_p_value(bounded_raw)
+        )
+        self.assertFalse(
+            screening._raw_r3_has_inequality_bounded_p_value(exact_raw)
+        )
+
+        raw_response = copy.deepcopy(bounded_raw["r3_model_result"])
+        usage = screening.empty_usage(screening.CHATGPT_FULL_TEXT_MODEL)
+        raw_digest = screening.digest_json(raw_response)
+        usage_digest = screening.digest_json(usage)
+        migration = {
+            "context_id": "123|Tomato|Lung and bronchus cancer",
+            "raw_r3_model_result_digest": raw_digest,
+            "prior_normalized_result_digest": "a" * 64,
+            "reconstructed_result_digest": "b" * 64,
+            "raw_r3_model_result_preserved": True,
+            "additional_model_call_required": False,
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            screening._record_full_text_normalization_migrations(
+                output,
+                "chatgpt",
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                [migration],
+            )
+            path = output / "chatgpt_full_text_normalization_migrations.json"
+            first_bytes = path.read_bytes()
+            screening._record_full_text_normalization_migrations(
+                output,
+                "chatgpt",
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                [migration],
+            )
+            second_bytes = path.read_bytes()
+            audit = json.loads(second_bytes)
+
+        self.assertEqual(first_bytes, second_bytes)
+        self.assertEqual(audit["migrations"], [{
+            **migration,
+            "first_recorded_at": audit["migrations"][0]["first_recorded_at"],
+            "last_verified_at": audit["migrations"][0]["last_verified_at"],
+        }])
+        self.assertEqual(screening.digest_json(raw_response), raw_digest)
+        self.assertEqual(screening.digest_json(usage), usage_digest)
 
     def test_wald_ci_is_not_inverted_from_a_p_value_inequality(self):
         for reported_p in (
@@ -959,10 +1204,11 @@ class DualScreeningTests(unittest.TestCase):
         raw["evidence"]["confidence_interval"] = None
         raw["evidence"]["p_value"] = None
 
-        with self.assertRaisesRegex(
-            screening.ScreeningValidationError, "field-specific source evidence"
-        ):
-            screening._normalise_extraction(raw)
+        normalized = screening._normalise_extraction(raw)
+        self.assertIsNone(normalized["p_value"])
+        self.assertIsNone(normalized["p_value_relation"])
+        self.assertIsNone(normalized["ci_lower"])
+        self.assertIsNone(normalized["ci_upper"])
 
     def test_manual_full_text_adjudications_are_conservative_and_validated(self):
         context_id = "123|Tomato|Lung and bronchus cancer"
@@ -1555,9 +1801,13 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIsNone(result["extraction"])
         self.assertIsNone(result["jbi"])
 
-    def test_p_trend_strings_are_normalized_without_losing_the_comparator(self):
+    def test_p_trend_strings_never_retain_an_inequality_as_an_exact_p(self):
         for raw_value, expected_value, expected_relation in (
-            ("Ptrend < .001", 0.001, "<"),
+            (
+                "Ptrend < .001",
+                0.013781937533280069,
+                None,
+            ),
             ("p-trend=0.05", 0.05, None),
             ("P trend = 0.02", 0.02, None),
             ("0.03 (trend)", 0.03, None),
@@ -1573,6 +1823,12 @@ class DualScreeningTests(unittest.TestCase):
                 self.assertEqual(
                     normalized["p_value_relation"], expected_relation
                 )
+                if "<" in raw_value:
+                    self.assertIsNone(normalized["evidence"]["p_value"])
+                    self.assertEqual(
+                        normalized["p_value_method"],
+                        screening.WALD_P_VALUE_METHOD,
+                    )
 
     def test_unsupported_target_effect_is_conservatively_excluded(self):
         candidates = candidate()
@@ -3775,6 +4031,7 @@ class DualScreeningTests(unittest.TestCase):
             exposures = root / "exposures.json"
             synonyms = root / "synonyms_cache.json"
             additional = root / "additionalExposure.json"
+            additional_v2 = root / "additionalExposureV2.json"
             exposures.write_text(json.dumps(["Coffee"]), encoding="utf-8")
             synonyms.write_text(
                 json.dumps({"Coffee": {"core": ["coffee intake"]}}),
@@ -3800,19 +4057,38 @@ class DualScreeningTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
+            additional_v2.write_text(
+                json.dumps(
+                    {
+                        "DASH diet": {
+                            "core": ["DASH diet", "DASH eating plan"],
+                            "guarded": [],
+                            "kind": "atomic",
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
             with patch.object(monthly, "EXPOSURES_FILE", exposures), patch.object(
                 monthly, "SYNONYMS_FILE", synonyms
-            ), patch.object(monthly, "ADDITIONAL_EXPOSURES_FILE", additional):
+            ), patch.object(
+                monthly, "ADDITIONAL_EXPOSURES_FILE", additional
+            ), patch.object(
+                monthly, "ADDITIONAL_EXPOSURES_V2_FILE", additional_v2
+            ):
                 current = monthly.exposure_terms("current")
                 added = monthly.exposure_terms("additional")
                 combined = monthly.exposure_terms("all")
 
         self.assertEqual(set(current), {"Coffee"})
-        self.assertEqual(set(added), {"Methoxatin", "NAD+"})
+        self.assertEqual(set(added), {"Methoxatin", "NAD+", "DASH diet"})
         self.assertIn("PQQ", added["Methoxatin"])
         self.assertNotIn("NAD+", added["NAD+"])
         self.assertIn("NAD+ supplement", added["NAD+"])
-        self.assertEqual(set(combined), {"Coffee", "Methoxatin", "NAD+"})
+        self.assertEqual(
+            set(combined), {"Coffee", "Methoxatin", "NAD+", "DASH diet"}
+        )
+        self.assertIn("DASH eating plan", added["DASH diet"])
 
         production = monthly.exposure_terms("additional")
         self.assertIn("DHA", production["Docosahexaenoic acid"])
@@ -3820,6 +4096,22 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIn("protein intake", production["Dietary protein intake"])
         self.assertNotIn("NAD+", production["NAD+"])
         self.assertNotIn("NAD", production["NAD+"])
+        self.assertIn("DASH eating plan", production["DASH diet"])
+
+    def test_additional_catalog_collision_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            first = root / "additionalExposure.json"
+            second = root / "additionalExposureV2.json"
+            first.write_text(json.dumps({"DASH diet": {}}), encoding="utf-8")
+            second.write_text(json.dumps({"dash DIET": {}}), encoding="utf-8")
+            with patch.object(
+                monthly, "ADDITIONAL_EXPOSURES_FILE", first
+            ), patch.object(
+                monthly, "ADDITIONAL_EXPOSURES_V2_FILE", second
+            ):
+                with self.assertRaisesRegex(ValueError, "duplicate canonical"):
+                    monthly.additional_exposure_entries()
 
     def test_mead_acid_override_and_redundant_parent_context_audit(self):
         self.assertEqual(

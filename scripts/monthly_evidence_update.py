@@ -43,6 +43,7 @@ CACHE_DIR = REPO_ROOT / "Cached_results"
 EXPOSURES_FILE = REPO_ROOT / "static" / "exposures.json"
 SYNONYMS_FILE = DATA_DIR / "synonyms_cache.json"
 ADDITIONAL_EXPOSURES_FILE = DATA_DIR / "additionalExposure.json"
+ADDITIONAL_EXPOSURES_V2_FILE = DATA_DIR / "additionalExposureV2.json"
 EXPOSURE_HIERARCHY_FILE = DATA_DIR / "exposure_hierarchy.json"
 EXPOSURE_REVISION_FILE = DATA_DIR / "exposure_revision_manifest.json"
 PUBMED_ESEARCH_UID_LIMIT = 10_000
@@ -394,8 +395,21 @@ def _additional_exposure_entries(raw: Any) -> dict[str, Any]:
 
 
 def additional_exposure_entries() -> dict[str, Any]:
-    """Load the optional, independently approved additional-exposure catalog."""
-    return _additional_exposure_entries(load_json(ADDITIONAL_EXPOSURES_FILE, {}))
+    """Load the collision-checked V1 + V2 additional-exposure union."""
+    result: dict[str, Any] = {}
+    canonical_by_key: dict[str, tuple[str, Path]] = {}
+    for path in (ADDITIONAL_EXPOSURES_FILE, ADDITIONAL_EXPOSURES_V2_FILE):
+        for name, entry in _additional_exposure_entries(load_json(path, {})).items():
+            key = name.casefold()
+            if key in canonical_by_key:
+                prior_name, prior_path = canonical_by_key[key]
+                raise ValueError(
+                    "Additional exposure catalogs duplicate canonical exposure "
+                    f"{name!r}: {prior_path} ({prior_name!r}) and {path}"
+                )
+            canonical_by_key[key] = (name, path)
+            result[name] = entry
+    return result
 
 
 def _catalog_terms(exposure: str, entry: Any) -> list[str]:
@@ -5574,16 +5588,16 @@ def parse_args() -> argparse.Namespace:
         choices=("current", "additional", "all"),
         default="current",
         help=(
-            "choose static/synonyms exposures, data/additionalExposure.json, "
-            "or the deduplicated union"
+            "choose static/synonyms exposures, the collision-checked "
+            "additionalExposure.json + additionalExposureV2.json union, or all"
         ),
     )
     parser.add_argument(
         "--revision-aware",
         action="store_true",
         help=(
-            "search alias-expanded/new current exposures plus every additional "
-            "exposure; narrowed sources remain included-record review only"
+            "search alias-expanded/new current exposures plus every V1/V2 "
+            "additional exposure; narrowed sources remain included-record review only"
         ),
     )
     parser.add_argument(

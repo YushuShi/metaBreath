@@ -150,6 +150,7 @@ WALD_CONFIDENCE_INTERVAL_METHOD = (
 )
 WALD_P_VALUE_METHOD = "two-sided Wald test from effect and 95% CI on the log scale"
 FULL_TEXT_MANUAL_ADJUDICATIONS_FILENAME = "full_text_manual_adjudications.json"
+FULL_TEXT_SOURCE_PROBLEMS_SUFFIX = "full_text_source_problems.json"
 RECLASSIFICATION_ROLE_INSTRUCTIONS = """
 When a context supplies reclassification_roles, those roles and its
 classification_instruction are binding. Judge the source and every approved
@@ -2895,10 +2896,16 @@ def _normalise_extraction(
         )
     p_excerpt = one_line((evidence.get("p_value") or {}).get("excerpt"))
     evidence_relation = _p_value_relation(p_excerpt)
-    if evidence_relation != relation:
-        raise ScreeningValidationError(
-            "p_value_relation does not match its field-specific source evidence"
-        )
+    if evidence_relation is not None or relation is not None:
+        # An inequality bounds rather than identifies the target p value.  The
+        # screening prompt already forbids treating it as exact; normalize a
+        # model's numeric placeholder to missing instead of spending retries or
+        # manufacturing precision.  The untouched raw R3 response retains the
+        # cited bound for audit.
+        extraction["p_value"] = None
+        extraction["p_value_relation"] = None
+        evidence["p_value"] = None
+        relation = None
     # Field-specific evidence is retained when available, but it is no longer
     # a prerequisite for retaining an extracted value.  Null evidence renders
     # as an empty excerpt in downstream audit/UI helpers.
@@ -4567,6 +4574,205 @@ def unavailable_full_text_record(
     }
 
 
+def _complete_pmc_manifest_entry(entry: dict[str, Any]) -> bool:
+    """Return whether a manifest row is a replayable direct-body PMC receipt."""
+    return bool(
+        entry.get("status") == "full_text"
+        and entry.get("source_type") == "pmc"
+        and entry.get("receipt_sha256")
+        and entry.get("nested_articles_excluded") is True
+        and entry.get("direct_main_article_body") is True
+    )
+
+
+def _r2_context_audit_snapshot(context: dict[str, Any]) -> dict[str, Any]:
+    """Bind an unresolved source row to its exact R2 science and demographics."""
+    extraction = context.get("extraction") or {}
+    smoking_bindings = [
+        {
+            "smoking_status": record.get("smoking_status"),
+            "smoking_status_source_stage": record.get(
+                "smoking_status_source_stage"
+            ),
+            "smoking_status_source_identity_digest": record.get(
+                "smoking_status_source_identity_digest"
+            ),
+        }
+        for record in extraction_records(extraction)
+    ]
+    return {
+        "context_id": one_line(context.get("context_id")),
+        "r2_context_digest": digest_json(context),
+        "r2_extraction_digest": digest_json(extraction),
+        "r2_jbi_digest": digest_json(context.get("jbi")),
+        "r2_smoking_bindings": smoking_bindings,
+    }
+
+
+def _raw_r3_has_inequality_bounded_p_value(result: dict[str, Any]) -> bool:
+    """Identify the one conservative checkpoint migration authorized in R3."""
+    raw = result.get("r3_model_result") or {}
+    for record in extraction_records(raw.get("extraction")):
+        evidence = record.get("evidence") or {}
+        excerpt = one_line((evidence.get("p_value") or {}).get("excerpt"))
+        if _p_value_relation(record.get("p_value")) or _p_value_relation(excerpt):
+            return True
+    return False
+
+
+def _record_full_text_normalization_migrations(
+    output_dir: Path,
+    track: str,
+    model: str,
+    migrations: list[dict[str, Any]],
+) -> None:
+    """Retain old/new hashes when a bounded-p checkpoint is reconstructed."""
+    if not migrations:
+        return
+    path = output_dir / f"{track}_full_text_normalization_migrations.json"
+    existing = load_json(path, {})
+    prior = {
+        one_line(item.get("context_id")): item
+        for item in (existing.get("migrations") or [])
+        if isinstance(item, dict) and one_line(item.get("context_id"))
+    }
+    changed = False
+    for migration in migrations:
+        context_id = one_line(migration.get("context_id"))
+        previous = prior.get(context_id) or {}
+        candidate = {
+            **migration,
+            "first_recorded_at": previous.get("first_recorded_at") or utc_now(),
+            "last_verified_at": previous.get("last_verified_at") or utc_now(),
+        }
+        if previous and all(previous.get(key) == value for key, value in migration.items()):
+            continue
+        prior[context_id] = candidate
+        changed = True
+    if existing and not changed:
+        return
+    save_json(
+        path,
+        {
+            "schema_version": 1,
+            "updated_at": utc_now(),
+            "track": track,
+            "stage": "full_text",
+            "model": model,
+            "normalization": "inequality_bounded_target_p_to_missing_then_wald_if_supported",
+            "scientific_rationale": (
+                "An inequality bounds but does not identify an exact target p value. "
+                "The numeric placeholder is discarded; a p value is reconstructed "
+                "only when a valid 95% target-effect CI supports the pre-specified "
+                "two-sided Wald calculation."
+            ),
+            "migrations": [prior[key] for key in sorted(prior)],
+        },
+    )
+
+
+def _write_full_text_source_problems(
+    output_dir: Path,
+    second_packet: dict[str, Any],
+    runtime: TrackRuntime,
+    contexts: dict[str, dict[str, Any]],
+    source_manifest: dict[str, dict[str, Any]],
+) -> tuple[set[str], set[str]]:
+    """Ledger source-unresolved R3 contexts without assigning a decision.
+
+    A PMCID can be genuine while its EFetch JATS record contains no direct
+    article body.  That is a retryable source-format problem, not an exclusion.
+    Ready contexts may continue to Luna in a sealed partial checkpoint; these
+    rows remain absent from model results and therefore incur zero model cost.
+    """
+    by_source: dict[str, list[dict[str, Any]]] = {}
+    for context in contexts.values():
+        source_key = full_text_source_key(context, {})
+        by_source.setdefault(source_key, []).append(context)
+
+    ready_context_ids: set[str] = set()
+    unresolved_context_ids: set[str] = set()
+    problems: list[dict[str, Any]] = []
+    for source_key, source_contexts in sorted(by_source.items()):
+        entry = source_manifest.get(source_key) or {}
+        context_ids = sorted(
+            one_line(context.get("context_id")) for context in source_contexts
+        )
+        if _complete_pmc_manifest_entry(entry):
+            ready_context_ids.update(context_ids)
+            continue
+        unresolved_context_ids.update(context_ids)
+        error = one_line(entry.get("error"))
+        problem_type = (
+            "pmc_jats_missing_direct_body"
+            if "exactly one direct body" in error
+            else "pmc_source_unavailable_or_invalid"
+        )
+        problems.append(
+            {
+                "source_key": source_key,
+                "pmid": one_line(source_contexts[0].get("pmid")),
+                "context_ids": context_ids,
+                "source_status": one_line(entry.get("status")) or "unavailable",
+                "problem_type": problem_type,
+                "reason": error or "Verified complete PMC article text was not retrieved.",
+                "retryable": True,
+                "later_retry_strategy": (
+                    "Use an audited official PMC HTML or PDF fallback only after "
+                    "that source contract is implemented and validated."
+                ),
+                "scientific_decision": None,
+                "exclusion_code": None,
+                "r3_model_calls": 0,
+                "r2_context_snapshots": [
+                    _r2_context_audit_snapshot(context)
+                    for context in sorted(
+                        source_contexts,
+                        key=lambda item: one_line(item.get("context_id")),
+                    )
+                ],
+            }
+        )
+
+    second_path = output_dir / f"{runtime.name}_second_screen.json"
+    second_file_sha256 = (
+        hashlib.sha256(second_path.read_bytes()).hexdigest()
+        if second_path.is_file()
+        else None
+    )
+    packet = {
+        "schema_version": 1,
+        "updated_at": utc_now(),
+        "track": runtime.name,
+        "stage": "full_text",
+        "model": runtime.full_text_model,
+        "status": "source_unresolved" if problems else "resolved",
+        "source_second_model": second_packet.get("model"),
+        "source_second_input_digest": second_packet.get("input_digest"),
+        "source_second_packet_digest": second_packet.get("packet_digest"),
+        "source_second_results_digest": second_packet.get("results_digest"),
+        "source_second_file_sha256": second_file_sha256,
+        "expected_context_count": len(contexts),
+        "ready_context_count": len(ready_context_ids),
+        "source_unresolved_context_count": len(unresolved_context_ids),
+        "ready_context_ids": sorted(ready_context_ids),
+        "source_unresolved_context_ids": sorted(unresolved_context_ids),
+        "ready_context_ids_digest": digest_strings(ready_context_ids),
+        "source_unresolved_context_ids_digest": digest_strings(
+            unresolved_context_ids
+        ),
+        "scientific_decisions_for_source_unresolved": 0,
+        "exclusions_for_source_unresolved": 0,
+        "model_calls_for_source_unresolved": 0,
+        "problems": problems,
+    }
+    save_json(
+        output_dir / f"{runtime.name}_{FULL_TEXT_SOURCE_PROBLEMS_SUFFIX}",
+        packet,
+    )
+    return ready_context_ids, unresolved_context_ids
+
+
 def load_full_text_manual_sources(
     output_dir: Path,
     contexts: dict[str, dict[str, Any]],
@@ -4833,13 +5039,7 @@ def run_full_text_track(
             "reason": entry.get("error") or "Verified full PMC article text was not retrieved.",
         }
         for source_key, entry in source_manifest.items()
-        if (
-            entry.get("status") != "full_text"
-            or entry.get("source_type") != "pmc"
-            or not entry.get("receipt_sha256")
-            or entry.get("nested_articles_excluded") is not True
-            or entry.get("direct_main_article_body") is not True
-        )
+        if not _complete_pmc_manifest_entry(entry)
     ]
     if retrieval_failures:
         save_json(
@@ -4851,11 +5051,15 @@ def run_full_text_track(
                 "failures": retrieval_failures,
             },
         )
-        raise ScreeningValidationError(
-            "Every PMCID-gated context must receive Luna review of verified full "
-            "PMC content; retrieval failed for "
-            + ", ".join(item["source_key"] for item in retrieval_failures)
+    _ready_context_ids, source_unresolved_context_ids = (
+        _write_full_text_source_problems(
+            output_dir,
+            second_packet,
+            runtime,
+            contexts,
+            source_manifest,
         )
+    )
     manual_adjudications = (
         load_full_text_manual_adjudications(output_dir, contexts) if contexts else {}
     )
@@ -4937,9 +5141,11 @@ def run_full_text_track(
         source_key = full_text_source_key(context, sources)
         source = sources.get(source_key, {"status": "no_pmcid"})
         if source.get("status") != "full_text":
-            raise ScreeningValidationError(
-                f"Verified full PMC article text is unavailable for {source_key}"
-            )
+            if cid not in source_unresolved_context_ids:
+                raise ScreeningValidationError(
+                    f"Verified full PMC article text is unavailable for {source_key}"
+                )
+            continue
         by_source_key.setdefault(source_key, []).append(context)
 
     work_units = sorted(by_source_key.items())
@@ -5054,6 +5260,19 @@ def run_full_text_track(
         deferred_by_key,
         persist_progress,
     )
+
+    if source_unresolved_context_ids:
+        # Persist a sealed partial checkpoint containing only contexts that
+        # actually received Luna review.  Source-unresolved contexts remain in
+        # their separate retry ledger with no decision and no model cost.
+        persist_progress()
+        raise UnresolvedScreeningProblems(
+            f"{runtime.name} full_text completed {len(progress)}/{len(contexts)} "
+            "contexts; verified full PMC content remains unavailable for "
+            f"{len(source_unresolved_context_ids)} context(s) across "
+            f"{len(retrieval_failures)} source(s). Rerun the same stage after an "
+            "audited official-source fallback is available."
+        )
 
     progress = apply_full_text_manual_adjudications(
         progress, manual_adjudications
@@ -5355,28 +5574,47 @@ def validate_full_text_packet_lineage(
         for item in expected_contexts.values()
     }
     current_manifest = full_text_source_manifest(active_sources, source_keys)
-    if full_text_packet.get("source_manifest") != current_manifest:
+    saved_manifest = full_text_packet.get("source_manifest")
+    if not isinstance(saved_manifest, dict):
+        raise ScreeningValidationError(
+            f"{track} full-text packet lacks a source manifest"
+        )
+    if not progress and saved_manifest != current_manifest:
         raise ScreeningValidationError(
             f"{track} full-text source manifest is not the exact current receipt set"
         )
-    for source_key, entry in current_manifest.items():
-        if (
-            entry.get("status") != "full_text"
-            or entry.get("source_type") != "pmc"
-            or not entry.get("receipt_sha256")
-            or entry.get("nested_articles_excluded") is not True
-            or entry.get("direct_main_article_body") is not True
-        ):
+    if progress:
+        # A source-unresolved checkpoint may be resumed after one of its failed
+        # PMCs acquires a usable official source.  Completed-source receipts are
+        # immutable and must still match exactly; only an unresolved manifest
+        # row may evolve between retries.
+        if set(saved_manifest) != set(current_manifest):
             raise ScreeningValidationError(
-                f"{track} full-text source {source_key!r} is not a complete PMC receipt"
+                f"{track} full-text progress source keys changed"
             )
+        for source_key, saved_entry in saved_manifest.items():
+            if (
+                _complete_pmc_manifest_entry(saved_entry)
+                and saved_entry != current_manifest[source_key]
+            ):
+                raise ScreeningValidationError(
+                    f"{track} full-text completed source {source_key!r} changed"
+                )
+    for source_key, entry in saved_manifest.items():
+        if _complete_pmc_manifest_entry(entry):
+            continue
+        if progress:
+            continue
+        raise ScreeningValidationError(
+            f"{track} full-text source {source_key!r} is not a complete PMC receipt"
+        )
     adjudications: dict[str, dict[str, Any]] = {}
     if output_dir is not None and expected_contexts:
         adjudications = load_full_text_manual_adjudications(
             output_dir, expected_contexts
         )
     expected_input = full_text_input_digest(
-        second_packet, expected_model, current_manifest, adjudications
+        second_packet, expected_model, saved_manifest, adjudications
     )
     if full_text_packet.get("input_digest") != expected_input:
         raise ScreeningValidationError(
@@ -5398,6 +5636,24 @@ def validate_full_text_packet_lineage(
     validate_packet_disease_scope(
         {"results": results}, stage=f"{track} full-text"
     )
+
+    if progress:
+        reviewed_source_keys = {
+            full_text_source_key(
+                expected_contexts[one_line(item.get("context_id"))], active_sources
+            )
+            for item in results
+        }
+        incomplete_reviewed = sorted(
+            source_key
+            for source_key in reviewed_source_keys
+            if not _complete_pmc_manifest_entry(saved_manifest.get(source_key) or {})
+        )
+        if incomplete_reviewed:
+            raise ScreeningValidationError(
+                f"{track} full-text progress contains model results for unresolved "
+                f"source(s): {incomplete_reviewed}"
+            )
 
     reconstructed: dict[str, dict[str, Any]] = {}
     for saved in results:
@@ -5440,12 +5696,36 @@ def validate_full_text_packet_lineage(
         reconstructed = apply_full_text_manual_adjudications(
             reconstructed, adjudications
         )
+    normalization_migrations: list[dict[str, Any]] = []
     for saved in results:
         cid = one_line(saved.get("context_id"))
         if saved != reconstructed[cid]:
+            if progress and _raw_r3_has_inequality_bounded_p_value(saved):
+                normalization_migrations.append(
+                    {
+                        "context_id": cid,
+                        "raw_r3_model_result_digest": digest_json(
+                            saved.get("r3_model_result")
+                        ),
+                        "prior_normalized_result_digest": digest_json(saved),
+                        "reconstructed_result_digest": digest_json(
+                            reconstructed[cid]
+                        ),
+                        "raw_r3_model_result_preserved": True,
+                        "additional_model_call_required": False,
+                    }
+                )
+                continue
             raise ScreeningValidationError(
                 f"{track} full-text result {cid} is not deterministic R3 reconstruction"
             )
+    if normalization_migrations and output_dir is not None:
+        _record_full_text_normalization_migrations(
+            output_dir,
+            track,
+            expected_model,
+            normalization_migrations,
+        )
 
     if not progress:
         if full_text_packet.get("contexts") != len(expected_contexts):
@@ -5465,7 +5745,7 @@ def validate_full_text_packet_lineage(
             raise ScreeningValidationError(
                 f"{track} full-text manual adjudication count is invalid"
             )
-    return {item["context_id"]: item for item in results}
+    return reconstructed
 def validate_track_lineage(
     candidates: dict[str, Any],
     first_packet: dict[str, Any],

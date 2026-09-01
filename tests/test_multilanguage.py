@@ -56,6 +56,7 @@ class MultiLanguagePageTests(unittest.TestCase):
     def test_translation_catalog_is_complete_and_preserves_scientific_tokens(self):
         catalog = json.loads((ROOT / 'static' / 'i18n-translations.json').read_text())
         self.assertGreaterEqual(len(catalog), 200)
+        self.assertEqual(list(catalog), sorted(catalog))
 
         for source, translations in catalog.items():
             self.assertEqual(set(translations), {'zh-CN', 'zh-TW', 'nl', 'ko'}, source)
@@ -74,6 +75,8 @@ class MultiLanguagePageTests(unittest.TestCase):
         exposures = json.loads((ROOT / 'static' / 'exposures.json').read_text())
 
         self.assertEqual(len(exposures), 236)
+        self.assertNotIn('Diet pills', exposures)
+        self.assertNotIn('Diet pills', catalog)
         self.assertFalse([exposure for exposure in exposures if exposure not in catalog])
         self.assertEqual(catalog['Nutritional Exposure']['zh-CN'], '营养因子')
         self.assertEqual(catalog['Nutritional Exposure']['zh-TW'], '營養因子')
@@ -105,6 +108,23 @@ class MultiLanguagePageTests(unittest.TestCase):
             'Pleural mesothelioma',
         }
         self.assertFalse(expected_disease_options - catalog.keys())
+
+    def test_additional_v2_exposures_have_native_translations(self):
+        catalog = json.loads((ROOT / 'static' / 'i18n-translations.json').read_text())
+        additional_v2 = json.loads(
+            (ROOT / 'data' / 'additionalExposureV2.json').read_text()
+        )
+
+        self.assertEqual(len(additional_v2), 29)
+        self.assertNotIn('Diet pills', additional_v2)
+        self.assertFalse([name for name in additional_v2 if name not in catalog])
+        for name in additional_v2:
+            self.assertEqual(
+                set(catalog[name]),
+                {'zh-CN', 'zh-TW', 'nl', 'ko'},
+                name,
+            )
+            self.assertTrue(all(value.strip() for value in catalog[name].values()), name)
 
     def test_localized_exposure_display_keeps_canonical_analysis_value(self):
         script = (ROOT / 'static' / 'script.js').read_text()

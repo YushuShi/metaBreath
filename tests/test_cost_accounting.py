@@ -9,6 +9,12 @@ from scripts import dual_screening
 
 
 class CostAccountingTests(unittest.TestCase):
+    def test_additional_cost_scope_includes_v2_catalog(self):
+        root = Path(__file__).resolve().parents[1]
+        exposures = cost_accounting._additional_exposure_names(root)
+        self.assertEqual(len(exposures), 215)
+        self.assertIn("DASH diet", exposures)
+
     def test_fresh_cost_ledger_is_explicitly_not_started(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
