@@ -1,6 +1,10 @@
 from flask import Flask, render_template, request, jsonify, send_from_directory
 from contextlib import contextmanager
 import meta_analysis
+from scripts.ui_exposure_catalog import (
+    build_ui_exposure_catalog,
+    build_ui_synonym_catalog,
+)
 from effect_measure import disease_incidence_catalog
 import os
 import pandas as pd
@@ -64,6 +68,10 @@ except Exception as e:
 
 CACHE_DIR = os.path.join(BASE_DIR, 'Cached_results')
 DATA_DIR = os.path.join(BASE_DIR, 'data')
+CURRENT_EXPOSURES_FILE = os.path.join(STATIC_DIR, 'exposures.json')
+SYNONYMS_FILE = os.path.join(DATA_DIR, 'synonyms_cache.json')
+ADDITIONAL_EXPOSURES_FILE = os.path.join(DATA_DIR, 'additionalExposure.json')
+EXPOSURE_HIERARCHY_FILE = os.path.join(DATA_DIR, 'exposure_hierarchy.json')
 PLOT_DIR = os.path.join(BASE_DIR, 'Plot')
 SUMMARY_MANIFEST_FILE = os.path.join(PLOT_DIR, 'summary_manifest.json')
 BUNDLED_VERIFICATIONS_FILE = os.path.join(DATA_DIR, 'verifications.json')
@@ -1270,10 +1278,27 @@ def get_config():
         "last_updated": last_updated,
     })
 
+@app.route('/api/exposures')
+def get_ui_exposures():
+    """Return the collision-deduped current/additional UI catalog."""
+    return jsonify(
+        build_ui_exposure_catalog(
+            CURRENT_EXPOSURES_FILE,
+            ADDITIONAL_EXPOSURES_FILE,
+            EXPOSURE_HIERARCHY_FILE,
+        )
+    )
+
+
 @app.route('/api/synonyms')
 def get_synonyms():
-    """Return the synonyms cache so the frontend can show synonym hints in the search dropdown."""
-    synonyms = load_json(os.path.join(DATA_DIR, 'synonyms_cache.json'), {})
+    """Return bounded UI aliases without merging colliding vocabularies."""
+    synonyms = build_ui_synonym_catalog(
+        SYNONYMS_FILE,
+        CURRENT_EXPOSURES_FILE,
+        ADDITIONAL_EXPOSURES_FILE,
+        EXPOSURE_HIERARCHY_FILE,
+    )
     return jsonify(synonyms)
 
 @app.route('/static/<path:filename>')

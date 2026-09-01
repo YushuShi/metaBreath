@@ -15,6 +15,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 from scripts import dual_screening as screening  # noqa: E402
+from scripts import monthly_evidence_update as monthly  # noqa: E402
 
 
 # Follow the screening implementation's release contract instead of duplicating a
@@ -87,22 +88,20 @@ def _require_count(packet: dict[str, Any], key: str, expected: int, label: str) 
 
 
 def _validate_usage(packet: dict[str, Any], model: str, label: str) -> None:
-    usage = packet.get("usage")
-    _require(isinstance(usage, dict), f"{label}.usage must be an object")
-    _require(usage.get("model") == model, f"{label}.usage.model must be {model}")
-    for key in ("calls", "input_tokens", "output_tokens", "reasoning_tokens"):
-        value = usage.get(key)
-        _require(
-            isinstance(value, int) and not isinstance(value, bool) and value >= 0,
-            f"{label}.usage.{key} must be a non-negative integer",
-        )
+    try:
+        screening.validate_usage_semantics(packet.get("usage"), model)
+    except screening.ScreeningValidationError as exc:
+        raise ArtifactValidationError(f"{label}.usage is invalid: {exc}") from exc
 
 
 def _validate_stage_header(
     packet: dict[str, Any], track: str, stage: str, label: str
 ) -> str:
     model = EXPECTED_MODELS[track][stage]
-    _require(packet.get("schema_version") == 2, f"{label}.schema_version must be 2")
+    _require(
+        packet.get("schema_version") == screening.SCREENING_PACKET_SCHEMA_VERSION,
+        f"{label}.schema_version must be {screening.SCREENING_PACKET_SCHEMA_VERSION}",
+    )
     _require(packet.get("track") == track, f"{label}.track must be {track}")
     _require(packet.get("model") == model, f"{label}.model must be {model}")
     _require(
@@ -193,7 +192,7 @@ def _validate_full_text(
     expected = {
         context_id
         for context_id, row in second_rows.items()
-        if row.get("eligibility") == "INCLUDE" and row.get("needs_full_text")
+        if screening.full_text_gate(row)
     }
     rows = _results(packet, label)
     _require_contexts(rows, expected, label)
@@ -213,6 +212,7 @@ def _validate_lineage(
     second_packet: dict[str, Any],
     full_text_packet: dict[str, Any],
     track: str,
+    output_dir: Path,
 ) -> dict[str, Any]:
     """Delegate the content-bound chain validation to the screening contract."""
     try:
@@ -223,6 +223,7 @@ def _validate_lineage(
             full_text_packet,
             track,
             EXPECTED_MODELS[track],
+            output_dir=output_dir,
         )
     except screening.ScreeningValidationError as exc:
         raise ArtifactValidationError(str(exc)) from exc
@@ -238,6 +239,10 @@ def _validate_final(
 ) -> dict[str, dict[str, Any]]:
     label = f"{track}_final_screening"
     _require(packet.get("schema_version") == 2, f"{label}.schema_version must be 2")
+    try:
+        monthly.validate_final_packet_seal(packet)
+    except RuntimeError as exc:
+        raise ArtifactValidationError(f"{label} seal is invalid: {exc}") from exc
     _require(packet.get("track") == track, f"{label}.track must be {track}")
     _require(
         "publication_date_start" in packet,
@@ -372,7 +377,9 @@ def validate_run(
         second_rows = _validate_second(second, candidates, first, first_rows, track)
         full_text = _load_object(update_dir / f"{track}_full_text_review.json")
         _validate_full_text(full_text, second_rows, track)
-        lineage = _validate_lineage(candidates, first, second, full_text, track)
+        lineage = _validate_lineage(
+            candidates, first, second, full_text, track, update_dir
+        )
         final = _load_object(update_dir / f"{track}_final_screening.json")
         final_rows[track] = _validate_final(
             final, expected, track, start, end, lineage
@@ -393,7 +400,7 @@ def validate_run(
     _require(second_alias == packets["chatgpt_second"], "second_screen alias is not ChatGPT")
 
     pmc_status = _load_object(update_dir / "pmc_source_status.json")
-    _require(pmc_status.get("schema_version") == 1, "pmc_source_status.schema_version must be 1")
+    _require(pmc_status.get("schema_version") == 2, "pmc_source_status.schema_version must be 2")
     _require(
         isinstance(pmc_status.get("ncbi_requests"), int)
         and not isinstance(pmc_status.get("ncbi_requests"), bool)
@@ -435,17 +442,16 @@ def validate_run(
 
     canonical = _load_object(update_dir / "final_screening.json")
     _require(canonical.get("canonical_track") == "chatgpt", "final_screening must be ChatGPT-canonical")
-    canonical_without_marker = dict(canonical)
-    canonical_without_marker.pop("canonical_track", None)
     _require(
-        canonical_without_marker.pop("validation_status", None)
-        == screening.DEEPSEEK_VALIDATION_STATUS,
+        canonical.get("validation_status") == screening.DEEPSEEK_VALIDATION_STATUS,
         "final_screening must record pending DeepSeek validation",
     )
-    _require(
-        canonical_without_marker == packets["chatgpt_final"],
-        "final_screening differs from the ChatGPT final packet",
-    )
+    try:
+        monthly.validate_final_screening(update_dir)
+    except (RuntimeError, screening.ScreeningValidationError) as exc:
+        raise ArtifactValidationError(
+            f"final_screening deterministic reconstruction failed: {exc}"
+        ) from exc
 
     exclusions = _load_object(update_dir / "exclusions.json")
     _require(exclusions.get("canonical_track") == "chatgpt", "exclusions must be ChatGPT-canonical")
@@ -497,6 +503,34 @@ def validate_run(
     _require(isinstance(subtype_review.get("records"), list), "exposure_subtype_review.records must be an array")
     applied = _load_object(update_dir / "applied_changes.json")
     _require(isinstance(applied.get("changes"), list), "applied_changes.changes must be an array")
+    transaction = _load_object(update_dir / "application_transaction.json")
+    _require(
+        transaction.get("schema_version") == 1,
+        "application_transaction.schema_version must be 1",
+    )
+    _require(
+        bool(str(transaction.get("committed_at") or "").strip()),
+        "application_transaction must record committed_at",
+    )
+    _require(
+        transaction.get("source_final_packet_digest") == canonical.get("packet_digest"),
+        "application_transaction is not bound to the canonical final packet",
+    )
+    _require(
+        transaction.get("transaction_rule")
+        == monthly.screened_apply_transaction_rule(candidates),
+        "application_transaction has an invalid transaction rule",
+    )
+    expected_targets = [
+        str(path)
+        for path in monthly.screened_apply_transaction_targets(
+            update_dir, candidates, canonical
+        )
+    ]
+    _require(
+        transaction.get("targets") == expected_targets,
+        "application_transaction target set is stale or incomplete",
+    )
 
     for filename in REQUIRED_REPORTS:
         path = report_dir / filename

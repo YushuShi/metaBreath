@@ -341,7 +341,14 @@ def get_results_interpretation(disease, exposure, outcome, n_studies, pooled_es,
     return capitalize_sentences(interpretation)
 
 
-def generate_baujat_plot(df, disease, exposure, outcome="Incidence", exclude_meta=False):
+def generate_baujat_plot(
+    df,
+    disease,
+    exposure,
+    outcome="Incidence",
+    exclude_meta=False,
+    plot_root=None,
+):
     """
     Generates a Baujat plot to identify studies contributing to heterogeneity and influence.
     X: Contribution to Q (heterogeneity)
@@ -390,13 +397,15 @@ def generate_baujat_plot(df, disease, exposure, outcome="Incidence", exclude_met
     safe_outcome = re.sub(r'[^a-zA-Z0-9]+', '_', outcome.lower()).strip('_')
     safe_meta = "primary" if exclude_meta else "all"
     # Create exposure subfolder
-    exposure_dir = os.path.join("static", safe_exposure)
+    plot_root = os.fspath(plot_root or os.path.join(BASE_DIR, "static"))
+    exposure_dir = os.path.join(plot_root, safe_exposure)
     os.makedirs(exposure_dir, exist_ok=True)
 
-    path = os.path.join(exposure_dir, f"baujat_{safe_disease}_{safe_outcome}_{safe_meta}.png")
+    filename = f"baujat_{safe_disease}_{safe_outcome}_{safe_meta}.png"
+    path = os.path.join(exposure_dir, filename)
     plt.savefig(path, bbox_inches='tight')
     plt.close()
-    return path
+    return f"static/{safe_exposure}/{filename}"
 
 
 def perform_meta_analysis(
@@ -408,6 +417,7 @@ def perform_meta_analysis(
     df_all=None,
     screening_stats=None,
     generate_plots=True,
+    plot_root=None,
 ):
     """
     Performs random-effects meta-analysis on the provided DataFrame.
@@ -444,6 +454,7 @@ def perform_meta_analysis(
     if df_clean.empty:
         return {"error": "No studies with eligible RR, IRR, OR, or HR measurements were available for meta-analysis."}
 
+    plot_root = os.fspath(plot_root or os.path.join(BASE_DIR, "static"))
     safe_disease = re.sub(r'[^a-zA-Z0-9]+', '_', disease.lower()).strip('_')
     safe_exposure = re.sub(r'[^a-zA-Z0-9]+', '_', exposure.lower()).strip('_')
     safe_outcome = re.sub(r'[^a-zA-Z0-9]+', '_', outcome.lower()).strip('_')
@@ -682,7 +693,14 @@ def perform_meta_analysis(
                 baujat_url = None
                 if generate_plots:
                     try:
-                        baujat_path = generate_baujat_plot(analysis_df, disease, exposure, outcome=outcome, exclude_meta=exclude_meta)
+                        baujat_path = generate_baujat_plot(
+                            analysis_df,
+                            disease,
+                            exposure,
+                            outcome=outcome,
+                            exclude_meta=exclude_meta,
+                            plot_root=plot_root,
+                        )
                         if baujat_path:
                             baujat_url = f"{baujat_path}?t=" + str(np.random.randint(0,10000))
                     except Exception as e:
@@ -792,7 +810,7 @@ def perform_meta_analysis(
 
                 if generate_plots:
                     # Create exposure subfolder
-                    exposure_dir = os.path.join("static", safe_exposure)
+                    exposure_dir = os.path.join(plot_root, safe_exposure)
                     os.makedirs(exposure_dir, exist_ok=True)
 
                     # Generate unique filename using pre-defined safe strings
@@ -841,7 +859,7 @@ def perform_meta_analysis(
                 if generate_plots:
                     # Generate unique filename for funnel plot using pre-defined safe strings
                     funnel_filename = f"funnel_{safe_disease}_{safe_outcome}_{safe_meta}.png"
-                    exposure_dir = os.path.join("static", safe_exposure)
+                    exposure_dir = os.path.join(plot_root, safe_exposure)
                     os.makedirs(exposure_dir, exist_ok=True)
 
                     funnel_path = os.path.join(exposure_dir, funnel_filename)

@@ -213,7 +213,10 @@ python scripts/monthly_evidence_update.py \
 
 Continue with `report`, `full-text`, `finalize`, `apply`, and `cost-report`.
 Historical mode rejects `--force`; repeating a stage resumes only from
-digest-bound checkpoints.
+digest-bound checkpoints. Discovery atomically checkpoints every completed
+exposure–cancer ESearch in `discovery_progress.json`. Reuse requires the exact
+cutoff, selected catalog and vocabulary digest, cancer/outcome queries, search
+protocol, and PMID/request audit; altered or malformed query entries are rerun.
 
 `scripts/run_historical_backfill.sh 2026-06-30` performs that same staged,
 resumable sequence and runs the historical artifact validator at the end.

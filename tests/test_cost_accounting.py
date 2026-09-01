@@ -339,6 +339,31 @@ class CostAccountingTests(unittest.TestCase):
             self.assertTrue(all(fields[index] == "0" for index in range(8, 13)))
             self.assertEqual(fields[13:], ["$0.000000", "$0.000000"])
 
+    def test_additional_scope_writes_separate_cost_ledger(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "data" / "monthly_updates" / "additional-run"
+            (root / "static").mkdir(parents=True)
+            output.mkdir(parents=True)
+            (root / "static" / "exposures.json").write_text(
+                json.dumps(["Current exposure"]), encoding="utf-8"
+            )
+            (root / "data" / "additionalExposure.json").write_text(
+                json.dumps({"Additional exposure": {"aliases": ["extra alias"]}}),
+                encoding="utf-8",
+            )
+            (output / "candidates.json").write_text(
+                json.dumps({"exposure_scope": "additional", "articles": []}),
+                encoding="utf-8",
+            )
+
+            path = cost_accounting.write_cost_report(output, root)
+            report = path.read_text(encoding="utf-8")
+
+        self.assertEqual(path.name, "additionalExposureCost.txt")
+        self.assertIn("Additional exposure | no |", report)
+        self.assertNotIn("Current exposure | no |", report)
+
 
 if __name__ == "__main__":
     unittest.main()

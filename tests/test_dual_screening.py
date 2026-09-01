@@ -3,6 +3,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from collections import defaultdict
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -59,15 +60,28 @@ def extraction(*, country="Sweden", cases=132, subtype="whole_food"):
         "total_n": 1000,
         "cases": cases,
         "comparison_type": "Highest versus lowest",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest tomato intake",
+        "reference_group": "lowest tomato intake",
+        "unit": None,
+        "scale": None,
+        "adjusted_model": "multivariable adjusted model",
+        "subgroup": None,
+        "stratum": None,
+        "standard_error": None,
         "design": "Prospective cohort",
         "timing": "Prediagnostic",
         "continent": "Europe",
         "country": country,
         "population": "Swedish adults" if country == "Sweden" else None,
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "highest versus lowest intake",
         "exposure_subtype": subtype,
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": False,
         "evidence": evidence,
+        "additional_records": [],
     }
 
 
@@ -81,9 +95,58 @@ def full_text_extraction(*, cases=132):
     return raw
 
 
+def complete_pmc_jats(*, pmcid="PMC123", pmid="123", extra_text=""):
+    body = (
+        "Main article methods and results describe the eligible cohort estimate. "
+        * 100
+    ) + extra_text
+    nested = "NESTED RESPONSE MUST NOT BE SCREENED. " * 200
+    return (
+        "<pmc-articleset><article><front><article-meta>"
+        f'<article-id pub-id-type="pmc">{pmcid}</article-id>'
+        f'<article-id pub-id-type="pmid">{pmid}</article-id>'
+        "<title-group><article-title>Main article title</article-title></title-group>"
+        "</article-meta></front><body><sec><p>"
+        f"{body}<sub-article><body><p>{nested}</p></body></sub-article>"
+        "</p></sec></body></article></pmc-articleset>"
+    ).encode("utf-8")
+
+
+def verified_pmc_sources(output, *, pmcid="PMC123", pmid="123", extra_text=""):
+    text, receipt = screening.persist_verified_pmc_source(
+        output / "full_text",
+        pmcid=pmcid,
+        pmid=pmid,
+        xml_bytes=complete_pmc_jats(
+            pmcid=pmcid, pmid=pmid, extra_text=extra_text
+        ),
+    )
+    return {
+        pmcid: {
+            "status": "full_text",
+            "text": text,
+            "error": "",
+            "source_type": "pmc",
+            "source_identifier": pmcid,
+            "pmid": pmid,
+            "context_id": "",
+            "provenance_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
+            "authorized_access_basis": "",
+            "text_file": f"full_text/{pmcid}.txt",
+            "raw_xml_file": f"full_text/{pmcid}.xml",
+            "receipt_file": f"full_text/{pmcid}.receipt.json",
+            "receipt": receipt,
+        }
+    }
+
+
 def candidate(title="Tomato intake and lung and bronchus cancer risk"):
     return {
         "schema_version": 1,
+        "esearch_protocol_version": monthly.ESEARCH_PROTOCOL_VERSION,
+        "esearch_audit": [],
+        "redundant_parent_contexts_omitted": 0,
+        "redundant_parent_context_omissions": [],
         "publication_date_start": "2026-07-01",
         "publication_date_end": "2026-07-31",
         "articles": [
@@ -135,7 +198,7 @@ def full_text_context():
             "needs_full_text": True,
             "full_text_eligible": True,
             "extraction": screening._normalise_extraction(extraction()),
-            "jbi": screening._strict_jbi(jbi_answers(yes=6)),
+            "jbi": screening._strict_jbi(jbi_answers(yes=5)),
         }
     )
     return candidates, expected, context_id, base
@@ -179,6 +242,48 @@ def second_exclude_payload(pmid):
             }
         ]
     }
+
+
+def sealed_first_packet(candidates, track="chatgpt"):
+    expected = screening.expected_contexts(candidates)
+    results = screening.validate_first(
+        {
+            "results": [
+                {
+                    "context_id": cid,
+                    "decision": "PASS",
+                    "reason": "The article is potentially relevant.",
+                }
+                for cid in expected
+            ]
+        },
+        expected,
+    )
+    model = (
+        screening.CHATGPT_FIRST_MODEL
+        if track == "chatgpt"
+        else screening.DEEPSEEK_FIRST_MODEL
+    )
+    packet = {
+        "created_at": screening.utc_now(),
+        "track": track,
+        "model": model,
+        "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
+        "input_digest": screening.first_input_digest(candidates, model),
+        "source_candidates": len(candidates.get("articles", [])),
+        "source_contexts": len(expected),
+        "pass": len(results),
+        "fail": 0,
+        "usage": screening.empty_usage(model),
+        "results": results,
+    }
+    return screening.seal_stage_packet(
+        packet,
+        stage="first",
+        model=model,
+        results=results,
+        expected_context_ids=expected,
+    )
 
 
 class FakeResponses:
@@ -240,6 +345,26 @@ def runtimes(gpt_payloads, deepseek_payloads):
 
 
 class DualScreeningTests(unittest.TestCase):
+    def test_one_sentence_accepts_st_john_wort_abbreviation(self):
+        reasons = (
+            "The article evaluates St. John wort rather than the requested exposure.",
+            "The article evaluates St. John's wort rather than the requested exposure.",
+            "The article evaluates St. John’s wort rather than the requested exposure.",
+        )
+        for reason in reasons:
+            with self.subTest(reason=reason):
+                self.assertEqual(screening.one_sentence(reason), reason)
+
+    def test_one_sentence_still_rejects_true_second_sentence_after_st_john_wort(self):
+        reason = (
+            "The article evaluates St. John's wort rather than the requested "
+            "exposure. It is excluded from this context."
+        )
+        with self.assertRaisesRegex(
+            screening.ScreeningValidationError, "multiple sentences"
+        ):
+            screening.one_sentence(reason)
+
     def test_discovery_uses_core_and_explicit_downstream_terms(self):
         exposures = ["Tomato", "Ketogenic diet"]
         synonyms = {
@@ -305,7 +430,7 @@ class DualScreeningTests(unittest.TestCase):
 
         with (
             patch.object(monthly.Entrez, "esearch", return_value=FakeHandle()) as search,
-            patch.object(monthly.Entrez, "read", return_value={"IdList": ["123"]}),
+            patch.object(monthly.Entrez, "read", return_value={"Count": "1", "IdList": ["123"]}),
         ):
             found = monthly.entrez_search("example query", None, "2026-06-30")
 
@@ -325,14 +450,14 @@ class DualScreeningTests(unittest.TestCase):
 
         with (
             patch.object(monthly.Entrez, "esearch", return_value=FakeHandle()) as search,
-            patch.object(monthly.Entrez, "read", return_value={"IdList": []}),
+            patch.object(monthly.Entrez, "read", return_value={"Count": "0", "IdList": []}),
         ):
             monthly.entrez_search("example query", "2026-07-01", "2026-07-31")
 
         self.assertEqual(search.call_args.kwargs["mindate"], "2026/07/01")
         self.assertEqual(search.call_args.kwargs["maxdate"], "2026/07/31")
 
-    def test_esearch_paginates_and_deduplicates_without_silent_truncation(self):
+    def test_esearch_recursively_splits_over_10000_and_audits_every_request(self):
         class FakeHandle:
             def __init__(self, record):
                 self.record = record
@@ -343,25 +468,93 @@ class DualScreeningTests(unittest.TestCase):
             def __exit__(self, *_args):
                 return False
 
-        records = [
-            {"Count": "10001", "IdList": [str(value) for value in range(1, 10001)]},
-            {"Count": "10001", "IdList": ["10000", "10001"]},
-        ]
-        starts = []
+        records = {
+            ("2026/07/01", "2026/07/02", 0): {
+                "Count": "10001",
+                "IdList": [str(value) for value in range(1, 5001)],
+            },
+            ("2026/07/01", "2026/07/01", 0): {
+                "Count": "5000",
+                "IdList": [str(value) for value in range(1, 5001)],
+            },
+            ("2026/07/02", "2026/07/02", 0): {
+                "Count": "5001",
+                "IdList": [str(value) for value in range(5001, 10001)],
+            },
+            ("2026/07/02", "2026/07/02", 5000): {
+                "Count": "5001",
+                "IdList": ["10001"],
+            },
+        }
+        calls = []
 
         def fake_search(**kwargs):
-            starts.append(kwargs["retstart"])
-            return FakeHandle(records[len(starts) - 1])
+            key = (kwargs["mindate"], kwargs["maxdate"], kwargs["retstart"])
+            calls.append(key)
+            return FakeHandle(records[key])
 
         with (
             patch.object(monthly.Entrez, "esearch", side_effect=fake_search),
             patch.object(monthly.Entrez, "read", side_effect=lambda handle: handle.record),
         ):
-            found = monthly.entrez_search("example query", None, "2026-06-30")
+            found, request_count, audit = monthly.entrez_search(
+                "example query", "2026-07-01", "2026-07-02", return_audit=True
+            )
 
-        self.assertEqual(starts, [0, 10000])
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(request_count, 4)
         self.assertEqual(len(found), 10001)
         self.assertEqual(found[-1], "10001")
+        self.assertTrue(audit["recursive_split_required"])
+        leaves = [
+            window for window in audit["recursive_windows"]
+            if not window["split_required"]
+        ]
+        self.assertTrue(leaves)
+        self.assertTrue(all(window["reported_count"] <= 10000 for window in leaves))
+        self.assertTrue(
+            all(window["reported_count"] == window["retrieved_count"] for window in leaves)
+        )
+
+    def test_esearch_rejects_single_day_over_10000(self):
+        class FakeHandle:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        with (
+            patch.object(monthly.Entrez, "esearch", return_value=FakeHandle()),
+            patch.object(
+                monthly.Entrez,
+                "read",
+                return_value={"Count": "10001", "IdList": ["1"]},
+            ),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "single-day limit"):
+                monthly.entrez_search(
+                    "example query", "2026-07-01", "2026-07-01"
+                )
+
+    def test_efetch_rejects_omitted_requested_pmid(self):
+        class FakeHandle:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        with (
+            patch.object(monthly.Entrez, "efetch", return_value=FakeHandle()),
+            patch.object(
+                monthly.Entrez,
+                "read",
+                return_value={"PubmedArticle": [], "PubmedBookArticle": []},
+            ),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "omitted requested PMID"):
+                monthly.entrez_fetch(["123"])
 
     def test_all_history_date_filter_has_only_an_inclusive_upper_bound(self):
         self.assertTrue(monthly.date_overlaps_window("1850", None, "2026-06-30"))
@@ -516,6 +709,51 @@ class DualScreeningTests(unittest.TestCase):
             "https://gateway.example/v1",
         ])
 
+    def test_explicit_screening_credentials_file_is_read_in_place(self):
+        calls = []
+
+        def factory(**kwargs):
+            calls.append(kwargs)
+            return object()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            local_file = root / "mykey.env"
+            shared_file = root / "shared-screening.env"
+            local_file.write_text(
+                'Cornell_API_Key = "wrong-local-key"\n'
+                'API_Base_URI = "https://wrong-local.example/v1"\n',
+                encoding="utf-8",
+            )
+            shared_file.write_text(
+                'Cornell_API_Key = "shared-cornell-secret"\n'
+                'API_Base_URI = "https://gateway.example/v1"\n',
+                encoding="utf-8",
+            )
+            with patch.dict(
+                "os.environ",
+                {"SCREENING_CREDENTIALS_FILE": str(shared_file)},
+                clear=True,
+            ):
+                runtime = screening.configure_runtime("chatgpt", root, factory)
+
+        self.assertEqual(calls[0]["api_key"], "shared-cornell-secret")
+        self.assertEqual(calls[0]["base_url"], "https://gateway.example/v1")
+        self.assertEqual(runtime.first_model, "gpt-5.6-luna")
+        self.assertEqual(runtime.second_model, "gpt-5.6-sol")
+        self.assertEqual(runtime.full_text_model, "gpt-5.6-luna")
+
+    def test_missing_screening_credentials_override_fails_closed(self):
+        with patch.dict(
+            "os.environ",
+            {"SCREENING_CREDENTIALS_FILE": "/missing/shared-screening.env"},
+            clear=True,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "SCREENING_CREDENTIALS_FILE"):
+                screening.configure_runtime(
+                    "chatgpt", Path("/missing"), lambda **_: object()
+                )
+
     def test_full_text_trigger_is_exact_and_moderate_can_pool(self):
         complete = screening._normalise_extraction(extraction())
         moderate = screening._strict_jbi(jbi_answers(yes=6))
@@ -533,11 +771,57 @@ class DualScreeningTests(unittest.TestCase):
         self.assertTrue(screening.needs_full_text(missing_comparison, moderate))
         self.assertFalse(screening.is_poolable(missing_comparison, moderate))
 
+    def test_p_value_domain_is_zero_exclusive_and_one_inclusive(self):
+        complete = screening._normalise_extraction(extraction())
+        one_raw = extraction()
+        one_raw["p_value"] = 1
+        one = screening._normalise_extraction(one_raw)
+        moderate = screening._strict_jbi(jbi_answers(yes=6))
+        self.assertIn(
+            "p_value", screening.invalid_key_fields({**complete, "p_value": 0})
+        )
+        self.assertNotIn(
+            "p_value", screening.invalid_key_fields(one)
+        )
+        self.assertTrue(
+            screening.needs_full_text({**complete, "p_value": None}, moderate)
+        )
+        self.assertFalse(screening.needs_full_text(one, moderate))
+        with self.assertRaisesRegex(
+            screening.ScreeningValidationError, "greater than zero"
+        ):
+            screening._number_or_none(0, "p_value")
+        self.assertEqual(screening._wald_p_value_input(1), 1)
+
+    def test_round_two_smoking_status_is_canonical_or_na(self):
+        self.assertEqual(
+            screening._normalise_extraction(extraction())["smoking_status"], "NA"
+        )
+        for raw_value, expected in (
+            ("never smokers", "never smoker"),
+            ("former smokers", "previous smoker"),
+            ("active smokers", "current smoker"),
+        ):
+            raw = extraction()
+            raw["smoking_status"] = raw_value
+            self.assertEqual(
+                screening._normalise_extraction(raw)["smoking_status"], expected
+            )
+        raw = extraction()
+        raw["smoking_status"] = "occasionally exposed"
+        with self.assertRaisesRegex(
+            screening.ScreeningValidationError, "smoking_status"
+        ):
+            screening._normalise_extraction(raw)
+
     def test_wald_ci_from_p_completes_key_evidence(self):
         raw = extraction()
         raw["ci_lower"] = None
         raw["ci_upper"] = None
         raw["evidence"]["confidence_interval"] = None
+        raw["evidence"]["p_value"] = evidence_entry(
+            "The two-sided p value for the target estimate was 0.03."
+        )
 
         normalized = screening._normalise_extraction(raw)
         moderate = screening._strict_jbi(jbi_answers(yes=6))
@@ -561,6 +845,91 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(
             normalized["p_value_method"], screening.WALD_P_VALUE_METHOD
         )
+
+    def test_trend_p_cannot_supply_a_wald_ci(self):
+        raw = extraction()
+        raw["ci_lower"] = None
+        raw["ci_upper"] = None
+        raw["evidence"]["confidence_interval"] = None
+
+        normalized = screening._normalise_extraction(raw)
+
+        self.assertIsNone(normalized["ci_lower"])
+        self.assertIsNone(normalized["ci_upper"])
+        self.assertIsNone(normalized["ci_method"])
+
+    def test_non_95_percent_ci_cannot_supply_a_wald_p_value(self):
+        raw = extraction()
+        raw["p_value"] = None
+        raw["evidence"]["p_value"] = None
+        raw["evidence"]["confidence_interval"] = evidence_entry(
+            "The 90% confidence interval was 0.70 to 0.96."
+        )
+
+        normalized = screening._normalise_extraction(raw)
+
+        self.assertIsNone(normalized["p_value"])
+        self.assertIsNone(normalized["p_value_method"])
+
+    def test_full_text_gate_recomputes_exact_pmcid_condition(self):
+        moderate = screening._strict_jbi(jbi_answers(yes=6))
+        complete = screening._normalise_extraction(extraction())
+        ambiguous = copy.deepcopy(complete)
+        ambiguous["exposure_subtype"] = "mixed_or_unclear"
+        item = {
+            "eligibility": "INCLUDE",
+            "pmcid": "PMC123",
+            "needs_full_text": False,
+            "extraction": ambiguous,
+            "jbi": moderate,
+        }
+
+        self.assertTrue(screening.full_text_gate(item))
+        self.assertFalse(screening.full_text_gate({**item, "pmcid": ""}))
+        self.assertFalse(
+            screening.full_text_gate(
+                {**item, "extraction": complete, "needs_full_text": True}
+            )
+        )
+        self.assertFalse(
+            screening.full_text_gate({**item, "eligibility": "EXCLUDE"})
+        )
+
+    def test_gate_eligible_pmc_retrieval_failure_blocks_luna_stage(self):
+        item = {
+            "context_id": "123|Tomato|Lung and bronchus cancer",
+            "pmid": "123",
+            "pmcid": "PMC123",
+            "exposure": "Tomato",
+            "cancer": "Lung and bronchus cancer",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "extraction": {
+                **screening._normalise_extraction(extraction()),
+                "exposure_subtype": "mixed_or_unclear",
+            },
+            "jbi": screening._strict_jbi(jbi_answers(yes=6)),
+        }
+        runtime = screening.TrackRuntime(
+            "chatgpt", None, screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL, screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with self.assertRaisesRegex(
+                screening.ScreeningValidationError, "must receive Luna"
+            ):
+                screening.run_full_text_track(
+                    output,
+                    {"model": screening.CHATGPT_SECOND_MODEL, "results": [item]},
+                    {"PMC123": {"status": "fetch_failed", "text": "", "error": "404"}},
+                    runtime,
+                )
+            audit = json.loads(
+                (output / "chatgpt_full_text_retrieval_failures.json").read_text()
+            )
+        self.assertEqual(audit["failures"][0]["source_key"], "PMC123")
 
     def test_wald_ci_is_not_inverted_from_a_p_value_inequality(self):
         for reported_p in (
@@ -590,12 +959,10 @@ class DualScreeningTests(unittest.TestCase):
         raw["evidence"]["confidence_interval"] = None
         raw["evidence"]["p_value"] = None
 
-        normalized = screening._normalise_extraction(raw)
-
-        self.assertEqual(normalized["p_value"], 0.05)
-        self.assertEqual(normalized["p_value_relation"], "<")
-        self.assertIsNone(normalized["ci_lower"])
-        self.assertIsNone(normalized["ci_upper"])
+        with self.assertRaisesRegex(
+            screening.ScreeningValidationError, "field-specific source evidence"
+        ):
+            screening._normalise_extraction(raw)
 
     def test_manual_full_text_adjudications_are_conservative_and_validated(self):
         context_id = "123|Tomato|Lung and bronchus cancer"
@@ -625,7 +992,7 @@ class DualScreeningTests(unittest.TestCase):
             "ELIGIBLE_NOT_POOLABLE",
         )
 
-    def test_manual_adjudication_accepts_authorized_local_source(self):
+    def test_non_pmc_manual_adjudication_does_not_enter_luna_gate(self):
         context_id = "123|Tomato|Lung and bronchus cancer"
         context = {
             "context_id": context_id,
@@ -695,9 +1062,8 @@ class DualScreeningTests(unittest.TestCase):
                 output, second_packet, sources, runtime
             )
 
-        self.assertEqual(result["manual_full_text_adjudications"], 1)
-        self.assertTrue(result["results"][0]["manual_full_text_adjudication"])
-        self.assertEqual(result["results"][0]["full_text_source_type"], "manual_local")
+        self.assertEqual(result["manual_full_text_adjudications"], 0)
+        self.assertEqual(result["results"], [])
 
     def test_unclear_comparison_direction_is_missing_and_triggers_full_text(self):
         unclear = extraction()
@@ -1028,6 +1394,16 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIn("193", evidence["excerpt"])
         self.assertIn("193 + 197 = 390", evidence["location"])
 
+        original_location = evidence["location"]
+        screening._require_numeric_support(
+            "total_n",
+            390,
+            evidence,
+            source_text=source_text,
+            extraction={"cases": 193},
+        )
+        self.assertEqual(evidence["location"], original_location)
+
     def test_written_and_semantically_derived_sample_sizes_are_supported(self):
         for total_n, source_text, expected_components in (
             (60, "Sixty volunteers with HG-PIN were enrolled.", ()),
@@ -1104,7 +1480,7 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(records[0]["gender"], "Male")
         self.assertEqual(records[0]["smoking_status"], "never smoker")
         self.assertEqual(records[1]["gender"], "Female")
-        self.assertEqual(records[1]["smoking_status"], "past smoker")
+        self.assertEqual(records[1]["smoking_status"], "previous smoker")
 
         item = {
             "pmid": "123",
@@ -1124,7 +1500,7 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual({row["Gender"] for row in rows}, {"Male", "Female"})
         self.assertEqual(
             {row["Smoking Status"] for row in rows},
-            {"never smoker", "past smoker"},
+            {"never smoker", "previous smoker"},
         )
         self.assertEqual(len({row["Record ID"] for row in rows}), 2)
         self.assertEqual(
@@ -1189,6 +1565,9 @@ class DualScreeningTests(unittest.TestCase):
             with self.subTest(raw_value=raw_value):
                 raw = extraction()
                 raw["p_value"] = raw_value
+                raw["evidence"]["p_value"] = evidence_entry(
+                    f"The reported result was {raw_value}."
+                )
                 normalized = screening._normalise_extraction(raw)
                 self.assertEqual(normalized["p_value"], expected_value)
                 self.assertEqual(
@@ -1234,6 +1613,7 @@ class DualScreeningTests(unittest.TestCase):
 
     def test_full_text_unsupported_effect_is_eligible_but_never_poolable(self):
         candidates, expected, cid, base = full_text_context()
+        base["jbi"] = screening._strict_jbi(jbi_answers(yes=6))
         self.assertTrue(screening.is_poolable(base["extraction"], base["jbi"]))
         raw = full_text_extraction()
         raw["effect_type"] = "PAF"
@@ -1242,6 +1622,8 @@ class DualScreeningTests(unittest.TestCase):
                 {
                     "context_id": cid,
                     "status": "INCLUDE",
+                    "reaffirms_r2_estimate": False,
+                    "r2_estimate_identity_digest": None,
                     "exclusion_code": None,
                     "reason": "The full text reports a population attributable fraction.",
                     "extraction": raw,
@@ -1300,6 +1682,8 @@ class DualScreeningTests(unittest.TestCase):
                     {
                         "context_id": cid,
                         "status": "INCLUDE",
+                        "reaffirms_r2_estimate": False,
+                        "r2_estimate_identity_digest": None,
                         "exclusion_code": None,
                         "reason": "The full text reports quantitative results.",
                         "extraction": raw,
@@ -1328,6 +1712,8 @@ class DualScreeningTests(unittest.TestCase):
                 {
                     "context_id": cid,
                     "status": "INCLUDE",
+                    "reaffirms_r2_estimate": False,
+                    "r2_estimate_identity_digest": None,
                     "exclusion_code": None,
                     "reason": "The full text reports quantitative results.",
                     "extraction": full_text_extraction(),
@@ -1344,6 +1730,8 @@ class DualScreeningTests(unittest.TestCase):
                 {
                     "context_id": cid,
                     "status": "INCLUDE",
+                    "reaffirms_r2_estimate": False,
+                    "r2_estimate_identity_digest": None,
                     "exclusion_code": None,
                     "reason": "The full text reports quantitative results.",
                     "extraction": wrong_provenance,
@@ -1375,6 +1763,8 @@ class DualScreeningTests(unittest.TestCase):
                 {
                     "context_id": cid,
                     "status": "EXCLUDE",
+                    "reaffirms_r2_estimate": False,
+                    "r2_estimate_identity_digest": None,
                     "exclusion_code": "S2.6",
                     "reason": "The model proposed an opaque exclusion code.",
                     "extraction": None,
@@ -1391,19 +1781,9 @@ class DualScreeningTests(unittest.TestCase):
             screening.CHATGPT_FULL_TEXT_MODEL,
             "responses",
         )
-        sources = {
-            "PMC123": {
-                "status": "full_text",
-                "text": "Full article methods and results. " * 200,
-                "error": "",
-                "source_type": "pmc",
-                "source_identifier": "PMC123",
-                "provenance_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC123/",
-            }
-        }
-
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
+            sources = verified_pmc_sources(output)
             packet = screening.run_full_text_track(
                 output, {"results": [base]}, sources, runtime
             )
@@ -1426,6 +1806,8 @@ class DualScreeningTests(unittest.TestCase):
                     {
                         "context_id": cid,
                         "status": "EXCLUDE",
+                        "reaffirms_r2_estimate": False,
+                        "r2_estimate_identity_digest": None,
                         "exclusion_code": "S2-genetic-interaction",
                         "reason": "The full text reports only a genetic interaction.",
                         "extraction": None,
@@ -1525,7 +1907,7 @@ class DualScreeningTests(unittest.TestCase):
             with patch.object(monthly, "CACHE_DIR", cache):
                 with self.assertRaisesRegex(
                     RuntimeError,
-                    "rerun --stage finalize.*S2-MENDELIAN-RANDOMIZATION",
+                    "Incomplete chatgpt screening packets",
                 ):
                     monthly.apply_to_saved_results(output)
             unchanged = json.loads((output / "final_screening.json").read_text())
@@ -1872,11 +2254,15 @@ class DualScreeningTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             screening.run_first_track(output, first_candidates, runtime)
-            rerun = screening.run_first_track(output, changed_candidates, runtime)
+            before = (output / "chatgpt_first_screen.json").read_bytes()
+            with self.assertRaisesRegex(
+                screening.ScreeningValidationError, "candidates.json"
+            ):
+                screening.run_first_track(output, changed_candidates, runtime)
+            after = (output / "chatgpt_first_screen.json").read_bytes()
 
-        self.assertEqual(len(fake_api.calls), 2)
-        self.assertEqual(rerun["results"][0]["decision"], "FAIL")
-        self.assertIn("input_digest", rerun)
+        self.assertEqual(len(fake_api.calls), 1)
+        self.assertEqual(before, after)
 
     def test_first_screen_defers_gateway_error_continues_then_revisits(self):
         candidates = candidate_with_pmids("123", "124", "125")
@@ -2033,17 +2419,7 @@ class DualScreeningTests(unittest.TestCase):
 
     def test_second_screen_uses_the_same_defer_then_revisit_contract(self):
         candidates = candidate_with_pmids("123", "124", "125")
-        first_packet = {
-            "model": screening.CHATGPT_FIRST_MODEL,
-            "input_digest": "a" * 64,
-            "results": [
-                {
-                    "context_id": f"{pmid}|Tomato|Lung and bronchus cancer",
-                    "decision": "PASS",
-                }
-                for pmid in ("123", "124", "125")
-            ],
-        }
+        first_packet = sealed_first_packet(candidates)
         fake_api = FakeResponses(
             [
                 OSError("Connection error"),
@@ -2083,17 +2459,7 @@ class DualScreeningTests(unittest.TestCase):
 
     def test_smaller_resume_batches_resolve_older_grouped_problem_records(self):
         candidates = candidate_with_pmids("123", "124")
-        first_packet = {
-            "model": screening.CHATGPT_FIRST_MODEL,
-            "input_digest": "a" * 64,
-            "results": [
-                {
-                    "context_id": f"{pmid}|Tomato|Lung and bronchus cancer",
-                    "decision": "PASS",
-                }
-                for pmid in ("123", "124")
-            ],
-        }
+        first_packet = sealed_first_packet(candidates)
         failing_runtime = screening.TrackRuntime(
             "chatgpt",
             SimpleNamespace(
@@ -2359,7 +2725,7 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(sources["PMC123"]["status"], "fetch_failed")
         self.assertIn("OSError", sources["PMC123"]["error"])
 
-    def test_partial_pmc_record_is_persisted_for_digest_stable_resume(self):
+    def test_partial_pmc_record_is_never_persisted_as_complete_source(self):
         packet = {
             "results": [
                 {
@@ -2386,15 +2752,17 @@ class DualScreeningTests(unittest.TestCase):
             second, second_requests = screening.prepare_full_text_sources(
                 output,
                 [packet],
-                lambda _pmcid: self.fail("persisted partial text must be reused"),
+                lambda _pmcid: partial.encode(),
                 lambda raw: raw.decode(),
             )
 
         self.assertEqual(fetch_calls, ["PMC123"])
         self.assertEqual(first_requests, 1)
-        self.assertEqual(second_requests, 0)
-        self.assertEqual(first["PMC123"]["status"], "partial_record")
-        self.assertEqual(second["PMC123"]["text"], partial)
+        self.assertEqual(second_requests, 1)
+        self.assertEqual(first["PMC123"]["status"], "fetch_failed")
+        self.assertEqual(second["PMC123"]["status"], "fetch_failed")
+        self.assertEqual(second["PMC123"]["text"], "")
+        self.assertFalse((output / "full_text" / "PMC123.receipt.json").exists())
 
     def test_authorized_local_full_text_is_confined_and_content_bound(self):
         context_id = "123|Tomato|Lung and bronchus cancer"
@@ -2496,7 +2864,7 @@ class DualScreeningTests(unittest.TestCase):
                     output, [packet], lambda _: b"", lambda raw: raw.decode()
                 )
 
-    def test_luna_can_review_authorized_local_non_pmc_full_text(self):
+    def test_luna_does_not_review_authorized_local_non_pmc_full_text(self):
         context_id = "123|Tomato|Lung and bronchus cancer"
         base_extraction = screening._normalise_extraction(extraction(cases=None))
         context = {
@@ -2558,6 +2926,8 @@ class DualScreeningTests(unittest.TestCase):
                 {
                     "context_id": context_id,
                     "status": "INCLUDE",
+                    "reaffirms_r2_estimate": False,
+                    "r2_estimate_identity_digest": None,
                     "exclusion_code": None,
                     "reason": "The full text supplies the missing case count and adequate methods.",
                     "extraction": recovered,
@@ -2612,11 +2982,9 @@ class DualScreeningTests(unittest.TestCase):
 
         source_key = screening.manual_full_text_source_key(context_id)
         self.assertEqual(requests, 0)
-        self.assertEqual(len(fake_api.calls), 1)
-        self.assertIn(provenance_url, fake_api.calls[0]["input"])
-        self.assertEqual(result["results"][0]["full_text_source_key"], source_key)
-        self.assertEqual(result["results"][0]["full_text_source_type"], "manual_local")
-        self.assertEqual(result["results"][0]["extraction"]["cases"], 140)
+        self.assertEqual(len(fake_api.calls), 0)
+        self.assertIn(source_key, sources)
+        self.assertEqual(result["results"], [])
 
     def test_luna_full_text_can_recover_missing_cases_and_upgrade_fair_jbi(self):
         base_extraction = screening._normalise_extraction(extraction(cases=None))
@@ -2640,20 +3008,9 @@ class DualScreeningTests(unittest.TestCase):
             "extraction": base_extraction,
             "jbi": screening._strict_jbi(jbi_answers(yes=5)),
         }
-        recovered = {
-            field: None
-            for field in screening.EXTRACTION_FIELDS
-            if field not in {"exposure_subtype", "exposure_measurement_type", "needs_inversion"}
-        }
-        recovered.update(
-            {
-                "cases": 140,
-                "exposure_subtype": "mixed_or_unclear",
-                "exposure_measurement_type": "unclear",
-                "needs_inversion": False,
-                "evidence": {field: None for field in screening.EVIDENCE_FIELDS},
-            }
-        )
+        # Cases are estimate-specific, so R3 returns the complete replacement
+        # estimate bundle instead of synthesizing one from a partial overlay.
+        recovered = full_text_extraction(cases=140)
         recovered["evidence"]["cases"] = evidence_entry(
             "A total of 140 incident lung and bronchus cancers were documented.",
             source="full_text",
@@ -2664,6 +3021,8 @@ class DualScreeningTests(unittest.TestCase):
                 {
                     "context_id": context["context_id"],
                     "status": "INCLUDE",
+                    "reaffirms_r2_estimate": False,
+                    "r2_estimate_identity_digest": None,
                     "exclusion_code": None,
                     "reason": "The full text supplies the missing case count and adequate methods.",
                     "extraction": recovered,
@@ -2681,21 +3040,17 @@ class DualScreeningTests(unittest.TestCase):
             "responses",
         )
         second_packet = {"results": [context]}
-        full_text = (
-            "x" * 180001
-            + " A total of 140 incident lung and bronchus cancers were documented."
-        )
-        sources = {
-            "PMC123": {
-                "status": "full_text",
-                "text": full_text,
-                "error": "",
-            }
-        }
         with tempfile.TemporaryDirectory() as temporary, patch.object(
             screening.time, "sleep", return_value=None
         ):
             output = Path(temporary)
+            sources = verified_pmc_sources(
+                output,
+                extra_text=(
+                    " A total of 140 incident lung and bronchus cancers were documented."
+                ),
+            )
+            full_text = sources["PMC123"]["text"]
             result = screening.run_full_text_track(
                 output, second_packet, sources, runtime
             )
@@ -2744,20 +3099,7 @@ class DualScreeningTests(unittest.TestCase):
             "extraction": screening._normalise_extraction(extraction(cases=None)),
             "jbi": screening._strict_jbi(jbi_answers(yes=5)),
         }
-        recovered = {
-            field: None
-            for field in screening.EXTRACTION_FIELDS
-            if field not in {"exposure_subtype", "exposure_measurement_type", "needs_inversion"}
-        }
-        recovered.update(
-            {
-                "cases": 140,
-                "exposure_subtype": "mixed_or_unclear",
-                "exposure_measurement_type": "unclear",
-                "needs_inversion": False,
-                "evidence": {field: None for field in screening.EVIDENCE_FIELDS},
-            }
-        )
+        recovered = full_text_extraction(cases=140)
         recovered["evidence"]["cases"] = evidence_entry(
             "A total of 140 incident lung and bronchus cancers were documented.",
             source="full_text",
@@ -2768,6 +3110,8 @@ class DualScreeningTests(unittest.TestCase):
                 {
                     "context_id": context["context_id"],
                     "status": "INCLUDE",
+                    "reaffirms_r2_estimate": False,
+                    "r2_estimate_identity_digest": None,
                     "exclusion_code": None,
                     "reason": "The full text supplies the missing case count.",
                     "extraction": recovered,
@@ -2776,14 +3120,15 @@ class DualScreeningTests(unittest.TestCase):
             ]
         }
         configured, gpt_api, deepseek_api = runtimes([full_payload], [full_payload])
-        full_text = (
-            "Methods and results. " * 150
-            + "A total of 140 incident lung and bronchus cancers were documented."
-        )
-        self.assertGreaterEqual(len(full_text), 2000)
-        sources = {"PMC123": {"status": "full_text", "text": full_text, "error": ""}}
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "run"
+            sources = verified_pmc_sources(
+                output,
+                extra_text=(
+                    "A total of 140 incident lung and bronchus cancers were documented."
+                ),
+            )
+            second_packets = {}
             for name in screening.TRACK_NAMES:
                 second_packet = {
                     "schema_version": 2,
@@ -2794,7 +3139,7 @@ class DualScreeningTests(unittest.TestCase):
                     "input_digest": ("a" if name == "chatgpt" else "b") * 64,
                     "results": [context],
                 }
-                monthly.save_json(output / f"{name}_second_screen.json", second_packet)
+                second_packets[name] = second_packet
                 screening.run_full_text_track(
                     output,
                     second_packet,
@@ -2805,27 +3150,24 @@ class DualScreeningTests(unittest.TestCase):
                 name: (output / f"{name}_full_text_review.json").read_text()
                 for name in screening.TRACK_NAMES
             }
-            fetch_calls = []
-
-            def outage_fetch(pmcid):
-                fetch_calls.append(pmcid)
-                raise OSError("simulated NCBI outage")
-
-            resumed = monthly.full_text_review(
+            resumed = screening.run_full_text_track(
                 output,
-                runtimes=configured,
-                fetcher=outage_fetch,
-                parser=lambda raw: raw.decode(),
+                second_packets["chatgpt"],
+                sources,
+                configured["chatgpt"],
+            )
+            screening.run_full_text_track(
+                output,
+                second_packets["deepseek"],
+                sources,
+                configured["deepseek"],
             )
             after = {
                 name: (output / f"{name}_full_text_review.json").read_text()
                 for name in screening.TRACK_NAMES
             }
 
-        self.assertEqual(fetch_calls, [])
         self.assertEqual(before, after)
-        self.assertEqual(resumed["reused_tracks"], ["chatgpt", "deepseek"])
-        self.assertEqual(resumed["ncbi_requests"], 0)
         self.assertEqual(resumed["results"][0]["extraction"]["cases"], 140)
         self.assertEqual(len(gpt_api.calls), 1)
         self.assertEqual(len(deepseek_api.calls), 1)
@@ -2867,16 +3209,9 @@ class DualScreeningTests(unittest.TestCase):
                     ],
                 },
             )
-            changes = monthly.apply_to_saved_results(output)
-            review = json.loads((output / "exposure_subtype_review.json").read_text())
-
-        self.assertEqual(changes["changes"], [])
-        self.assertEqual(review["records"][0]["pmid"], "123")
-        self.assertEqual(
-            review["records"][0]["cancer"],
-            "Lung and bronchus cancer",
-        )
-        self.assertIn("not automatically pooled", review["reason"])
+            with self.assertRaisesRegex(RuntimeError, "Incomplete chatgpt"):
+                monthly.apply_to_saved_results(output)
+            self.assertFalse((output / "exposure_subtype_review.json").exists())
 
     def test_pepper_component_subtype_is_quarantined_before_final_artifacts(self):
         predisposed = screening.apply_whole_food_subtype_disposition(
@@ -2957,6 +3292,9 @@ class DualScreeningTests(unittest.TestCase):
                 "effect_size": 2.0,
                 "ci_lower": 1.5,
                 "ci_upper": 2.5,
+                "comparison_direction": "lower_vs_higher",
+                "comparison_group": "lowest tomato intake",
+                "reference_group": "highest tomato intake",
                 "needs_inversion": True,
             }
         )
@@ -2992,7 +3330,8 @@ class DualScreeningTests(unittest.TestCase):
                 "evidence": {},
             },
         )
-        self.assertTrue(merged["needs_inversion"])
+        self.assertFalse(merged["needs_inversion"])
+        self.assertTrue(merged["inversion_applied"])
 
         no_cases = extraction(cases=None)
         no_cases_item = {**item, "extraction": screening._normalise_extraction(no_cases)}
@@ -3040,49 +3379,47 @@ class DualScreeningTests(unittest.TestCase):
         abstract_primary["additional_records"] = [female, mixed]
         abstract_normalized = screening._normalise_extraction(abstract_primary)
 
-        full_effect_evidence = evidence_entry(
-            "The fully adjusted estimate in women was 0.95.",
-            source="full_text",
-            url="https://pmc.ncbi.nlm.nih.gov/articles/PMC123/",
+        female_r3 = full_text_extraction(cases=120)
+        female_r3.update(
+            {
+                "effect_size": 0.95,
+                "ci_lower": 0.85,
+                "ci_upper": 1.05,
+                "gender": "Female",
+                "smoking_status": "current smoker",
+                "exposure_quantification": "per 10 g/day",
+                "comparison_type": "Per 10 g/day",
+            }
         )
-        full_text = {
-            "effect_size": 0.95,
-            "gender": "Female",
-            "smoking_status": "current smoker",
-            "exposure_quantification": "per 10 g/day",
-            "comparison_type": "Per 10 g/day",
-            "exposure_subtype": "mixed_or_unclear",
-            "exposure_measurement_type": "dietary_intake",
-            "needs_inversion": False,
-            "evidence": {"effect_size": full_effect_evidence},
-            "additional_records": [
-                {
-                    "p_value": 0.04,
-                    "gender": "Male",
-                    "smoking_status": "never smoker",
-                    "exposure_quantification": "highest versus lowest quintile",
-                    "comparison_type": "Highest versus lowest",
-                    "exposure_subtype": "whole_food",
-                    "exposure_measurement_type": "dietary_intake",
-                    "evidence": {},
-                },
-                {
-                    "effect_size": 1.30,
-                    "effect_type": "HR",
-                    "ci_lower": 1.10,
-                    "ci_upper": 1.50,
-                    "p_value": None,
-                    "gender": "Male",
-                    "smoking_status": "current smoker",
-                    "exposure_quantification": "per serving/day",
-                    "comparison_type": "Per serving/day",
-                    "exposure_subtype": "whole_food",
-                    "exposure_measurement_type": "dietary_intake",
-                    "needs_inversion": False,
-                    "evidence": {},
-                },
-            ],
-        }
+        male_r3 = full_text_extraction(cases=132)
+        male_r3.update(
+            {
+                "effect_size": 0.86,
+                "ci_lower": 0.74,
+                "ci_upper": 1.00,
+                "p_value": 0.04,
+                "gender": "Male",
+                "smoking_status": "never smoker",
+                "exposure_quantification": "highest versus lowest quintile",
+            }
+        )
+        unmatched_r3 = full_text_extraction(cases=150)
+        unmatched_r3.update(
+            {
+                "effect_size": 1.30,
+                "ci_lower": 1.10,
+                "ci_upper": 1.50,
+                "p_value": None,
+                "gender": "Male",
+                "smoking_status": "current smoker",
+                "exposure_quantification": "per serving/day",
+                "comparison_type": "Per serving/day",
+            }
+        )
+        female_r3["additional_records"] = [male_r3, unmatched_r3]
+        full_text = screening._normalise_extraction(
+            female_r3, required_source="full_text"
+        )
 
         merged = screening._merge_extractions(abstract_normalized, full_text)
         records = screening.extraction_records(merged)
@@ -3091,28 +3428,22 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(
             [(record["gender"], record["smoking_status"]) for record in records],
             [
-                ("Male", "never smoker"),
-                ("Female", "current smoker"),
-                ("Mixed", "past smoker"),
-                ("Male", "current smoker"),
+                ("Male", "NA"),
+                ("Female", "NA"),
+                ("Mixed", "previous smoker"),
+                ("Male", "NA"),
             ],
         )
         self.assertEqual(records[0]["p_value"], 0.04)
-        self.assertIsNotNone(records[0]["ci_lower"])
-        self.assertEqual(records[0]["ci_method"], screening.WALD_CONFIDENCE_INTERVAL_METHOD)
+        self.assertEqual(records[0]["ci_lower"], 0.74)
         self.assertEqual(records[1]["effect_size"], 0.95)
         self.assertEqual(records[1]["exposure_subtype"], "whole_food")
         self.assertEqual(
             records[1]["evidence"]["effect_size"]["source"], "full_text"
         )
-        self.assertEqual(
-            records[1]["evidence"]["sample_size"]["source"], "abstract"
-        )
+        self.assertEqual(records[1]["evidence"]["sample_size"]["source"], "full_text")
         self.assertEqual(records[2]["effect_size"], 1.10)
         self.assertIsNotNone(records[3]["p_value"])
-        self.assertEqual(
-            records[3]["p_value_method"], screening.WALD_P_VALUE_METHOD
-        )
         keys = [screening._record_stratum_key(record) for record in records]
         self.assertEqual(len(keys), len(set(keys)))
 
@@ -3127,34 +3458,30 @@ class DualScreeningTests(unittest.TestCase):
             }
         )
         abstract = screening._normalise_extraction(abstract)
-        full_text = {
-            "effect_size": 0.85,
-            "gender": "Male",
-            "smoking_status": "never smoker",
-            "exposure_quantification": "per serving/day",
-            "comparison_type": "Per serving/day",
-            "exposure_subtype": "whole_food",
-            "exposure_measurement_type": "dietary_intake",
-            "evidence": {},
-            "additional_records": [
-                {
-                    "effect_size": 0.88,
-                    "gender": "Male",
-                    "smoking_status": "never smoker",
-                    "exposure_quantification": "per serving/day",
-                    "comparison_type": "Per serving/day",
-                    "exposure_subtype": "whole_food",
-                    "exposure_measurement_type": "dietary_intake",
-                    "evidence": {},
-                }
-            ],
-        }
+        full_text = full_text_extraction()
+        full_text.update(
+            {
+                "effect_size": 0.85,
+                "gender": "Male",
+                "smoking_status": "never smoker",
+                "exposure_quantification": "per serving/day",
+                "comparison_type": "Per serving/day",
+            }
+        )
+        duplicate = copy.deepcopy(full_text)
+        duplicate["effect_size"] = 0.88
+        full_text["additional_records"] = [duplicate]
 
         with self.assertRaisesRegex(
             screening.ScreeningValidationError,
             "Each additional record must represent a distinct",
         ):
-            screening._merge_extractions(abstract, full_text)
+            screening._merge_extractions(
+                abstract,
+                screening._normalise_extraction(
+                    full_text, required_source="full_text"
+                ),
+            )
 
     def test_full_text_unchanged_measurement_marker_still_aligns_dietary_strata(self):
         abstract = extraction()
@@ -3180,31 +3507,41 @@ class DualScreeningTests(unittest.TestCase):
         )
         abstract["additional_records"] = [per_increment]
         abstract = screening._normalise_extraction(abstract)
-        full_text = {
-            "effect_size": 0.95,
-            "gender": "NA",
-            "smoking_status": "NA",
-            "exposure_quantification": "per 10 g/day",
-            "comparison_type": "Per 10 g/day",
-            "exposure_subtype": "mixed_or_unclear",
-            "exposure_measurement_type": "unclear",
-            "evidence": {},
-            "additional_records": [
-                {
-                    "effect_size": 0.80,
-                    "gender": "NA",
-                    "smoking_status": "NA",
-                    "exposure_quantification": "highest versus lowest quintile",
-                    "comparison_type": "Highest versus lowest",
-                    "exposure_subtype": "mixed_or_unclear",
-                    "exposure_measurement_type": "unclear",
-                    "evidence": {},
-                }
-            ],
-        }
+        full_text = full_text_extraction()
+        full_text.update(
+            {
+                "effect_size": 0.95,
+                "ci_lower": 0.80,
+                "ci_upper": 1.10,
+                "gender": "NA",
+                "smoking_status": "NA",
+                "exposure_quantification": "per 10 g/day",
+                "comparison_type": "Per 10 g/day",
+                "exposure_subtype": "mixed_or_unclear",
+                "exposure_measurement_type": "unclear",
+            }
+        )
+        highest = full_text_extraction()
+        highest.update(
+            {
+                "effect_size": 0.80,
+                "ci_lower": 0.70,
+                "ci_upper": 0.92,
+                "gender": "NA",
+                "smoking_status": "NA",
+                "exposure_quantification": "highest versus lowest quintile",
+                "comparison_type": "Highest versus lowest",
+                "exposure_subtype": "mixed_or_unclear",
+                "exposure_measurement_type": "unclear",
+            }
+        )
+        full_text["additional_records"] = [highest]
+        normalized_r3 = screening._normalise_extraction(
+            full_text, required_source="full_text"
+        )
 
         records = screening.extraction_records(
-            screening._merge_extractions(abstract, full_text)
+            screening._merge_extractions(abstract, normalized_r3)
         )
 
         self.assertEqual(len(records), 2)
@@ -3268,6 +3605,51 @@ class DualScreeningTests(unittest.TestCase):
         script = (monthly.REPO_ROOT / "static" / "script.js").read_text(encoding="utf-8")
         self.assertIn("replace(/[^a-z0-9]/g, '_')", script)
 
+    def test_vitamin_k_child_searches_roll_up_without_replacing_children(self):
+        selected = monthly.filter_exposure_terms(
+            monthly.exposure_terms(),
+            ["Vitamin K1", "Vitamin K2", "Vitamin K3"],
+        )
+        self.assertEqual(list(selected), ["Vitamin K1", "Vitamin K2", "Vitamin K3"])
+        self.assertIn("MK-7", selected["Vitamin K2"])
+        jobs = monthly.build_search_jobs(
+            selected, {"Lung and bronchus cancer": '"lung cancer"[Title/Abstract]'}
+        )
+        self.assertEqual([job[0] for job in jobs], list(selected))
+
+        contexts = defaultdict(set)
+        for exposure in selected:
+            monthly.add_candidate_context(
+                contexts,
+                set(),
+                "123",
+                exposure,
+                "Lung and bronchus cancer",
+                rollup_vitamin_k=True,
+            )
+        self.assertEqual(
+            contexts["123"],
+            {
+                ("Vitamin K", "Lung and bronchus cancer"),
+                ("Vitamin K1", "Lung and bronchus cancer"),
+                ("Vitamin K2", "Lung and bronchus cancer"),
+                ("Vitamin K3", "Lung and bronchus cancer"),
+            },
+        )
+
+        known_parent = {("456", "vitamin_k", "lung_and_bronchus_cancer")}
+        monthly.add_candidate_context(
+            contexts,
+            known_parent,
+            "456",
+            "Vitamin K1",
+            "Lung and bronchus cancer",
+            rollup_vitamin_k=True,
+        )
+        self.assertEqual(
+            contexts["456"], {("Vitamin K1", "Lung and bronchus cancer")}
+        )
+
     def test_production_exposure_vocabulary_is_curated(self):
         exposures = json.loads(monthly.EXPOSURES_FILE.read_text(encoding="utf-8"))
         synonyms = json.loads(monthly.SYNONYMS_FILE.read_text(encoding="utf-8"))
@@ -3275,11 +3657,43 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIn("Pepper (Capsicum)", exposures)
         self.assertIn("Ketogenic diet", exposures)
         self.assertNotIn("Capsicum", exposures)
-        self.assertIn("lycopene", synonyms["Tomato"]["downstream"])
+        self.assertEqual(synonyms["Tomato"]["downstream"], "")
         self.assertIn("Solanum lycopersicum", synonyms["Tomato"]["core"])
         self.assertIn("Capsicum annuum", synonyms["Pepper (Capsicum)"]["core"])
         self.assertNotIn("black pepper", synonyms["Pepper (Capsicum)"]["core"].casefold())
         self.assertIn("modified Atkins diet", synonyms["Ketogenic diet"]["core"])
+        fish_core = {
+            term.strip().casefold()
+            for term in synonyms["Fish oil"]["core"].split(",")
+        }
+        self.assertEqual(
+            fish_core,
+            {
+                "fish oil",
+                "fish oil intake",
+                "fish oil supplement",
+                "fish oil supplementation",
+                "fish-oil",
+                "fish-oil intake",
+                "fish-oil supplement",
+                "fish-oil supplementation",
+            },
+        )
+        for exposure in ("Vitamin K1", "Vitamin K2", "Vitamin K3"):
+            self.assertIn(exposure, exposures)
+            self.assertIn(exposure, synonyms)
+        self.assertIn("phylloquinone", synonyms["Vitamin K1"]["core"])
+        self.assertIn("menaquinone-14", synonyms["Vitamin K2"]["core"])
+        self.assertIn("MK-14", synonyms["Vitamin K2"]["downstream"])
+        self.assertIn("menadione sodium bisulfite", synonyms["Vitamin K3"]["core"])
+        self.assertEqual(
+            synonyms["Vitamin K3"]["search_terms"],
+            ["2-methyl-1,4-naphthoquinone"],
+        )
+        vitamin_k3_terms = monthly.exposure_terms()["Vitamin K3"]
+        self.assertIn("2-methyl-1,4-naphthoquinone", vitamin_k3_terms)
+        self.assertNotIn("2-methyl-1", vitamin_k3_terms)
+        self.assertNotIn("4-naphthoquinone", vitamin_k3_terms)
 
     def test_strict_validation_rejects_duplicate_contexts(self):
         expected = screening.expected_contexts(candidate())
@@ -3346,13 +3760,117 @@ class DualScreeningTests(unittest.TestCase):
             with patch.object(monthly, "CACHE_DIR", cache):
                 with self.assertRaisesRegex(
                     RuntimeError,
-                    "Respiratory disease scope invariant failed",
+                    "Incomplete chatgpt screening packets",
                 ):
                     monthly.apply_to_saved_results(output)
 
             self.assertFalse(cache.exists())
             self.assertFalse((output / "applied_changes.json").exists())
             self.assertFalse((output / "exposure_subtype_review.json").exists())
+
+
+    def test_additional_exposure_catalog_is_independently_scoped(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            exposures = root / "exposures.json"
+            synonyms = root / "synonyms_cache.json"
+            additional = root / "additionalExposure.json"
+            exposures.write_text(json.dumps(["Coffee"]), encoding="utf-8")
+            synonyms.write_text(
+                json.dumps({"Coffee": {"core": ["coffee intake"]}}),
+                encoding="utf-8",
+            )
+            additional.write_text(
+                json.dumps(
+                    {
+                        "exposures": [
+                            {
+                                "name": "Methoxatin",
+                                "aliases": ["PQQ", "pyrroloquinoline quinone"],
+                            },
+                            {
+                                "name": "NAD+",
+                                "aliases": ["NAD+ supplement"],
+                                "guarded": ["NAD+"],
+                                "include_canonical_in_search": False,
+                                "include_guarded_in_search": False,
+                            },
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with patch.object(monthly, "EXPOSURES_FILE", exposures), patch.object(
+                monthly, "SYNONYMS_FILE", synonyms
+            ), patch.object(monthly, "ADDITIONAL_EXPOSURES_FILE", additional):
+                current = monthly.exposure_terms("current")
+                added = monthly.exposure_terms("additional")
+                combined = monthly.exposure_terms("all")
+
+        self.assertEqual(set(current), {"Coffee"})
+        self.assertEqual(set(added), {"Methoxatin", "NAD+"})
+        self.assertIn("PQQ", added["Methoxatin"])
+        self.assertNotIn("NAD+", added["NAD+"])
+        self.assertIn("NAD+ supplement", added["NAD+"])
+        self.assertEqual(set(combined), {"Coffee", "Methoxatin", "NAD+"})
+
+        production = monthly.exposure_terms("additional")
+        self.assertIn("DHA", production["Docosahexaenoic acid"])
+        self.assertIn("EPA", production["Eicosapentaenoic acid"])
+        self.assertIn("protein intake", production["Dietary protein intake"])
+        self.assertNotIn("NAD+", production["NAD+"])
+        self.assertNotIn("NAD", production["NAD+"])
+
+    def test_mead_acid_override_and_redundant_parent_context_audit(self):
+        self.assertEqual(
+            monthly.hierarchy_ancestors("Mead acid"),
+            ["Omega-9 fatty acids", "Polyunsaturated fat (PUFA)"],
+        )
+        contexts = {
+            "1": {
+                ("Mead acid", "Kidney cancer"),
+                ("Omega-9 fatty acids", "Kidney cancer"),
+                ("Polyunsaturated fat (PUFA)", "Kidney cancer"),
+                ("Monounsaturated fat (MUFA)", "Kidney cancer"),
+            },
+            "2": {("Polyunsaturated fat (PUFA)", "Kidney cancer")},
+        }
+        records = monthly.dedupe_parent_search_contexts(contexts)
+        self.assertEqual(len(records), 2)
+        self.assertEqual(
+            contexts["1"],
+            {
+                ("Mead acid", "Kidney cancer"),
+                ("Monounsaturated fat (MUFA)", "Kidney cancer"),
+            },
+        )
+        self.assertEqual(
+            contexts["2"],
+            {("Polyunsaturated fat (PUFA)", "Kidney cancer")},
+        )
+        self.assertTrue(all(record["reason"] for record in records))
+        self.assertTrue(all(record["child_contexts"] for record in records))
+
+    def test_combined_catalog_collision_is_one_current_additional_context(self):
+        combined = monthly.exposure_terms("all")
+        sources = monthly.exposure_catalog_sources("all")
+        for name in ("Oleic acid", "Omega-9 fatty acids"):
+            self.assertEqual(
+                sum(value.casefold() == name.casefold() for value in combined),
+                1,
+            )
+            canonical = next(
+                value for value in combined if value.casefold() == name.casefold()
+            )
+            self.assertEqual(sources[canonical], "current+additional")
+
+    def test_r3_preserves_r2_smoking_status_na(self):
+        abstract = screening._normalise_extraction(extraction())
+        self.assertEqual(abstract["smoking_status"], "NA")
+        full_text = dict(abstract)
+        full_text["smoking_status"] = "current smoker"
+        merged = screening._merge_extraction_record(abstract, full_text)
+        self.assertEqual(merged["smoking_status"], "NA")
 
 
 if __name__ == "__main__":

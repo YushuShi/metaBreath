@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import dual_screening as screening
+from scripts import monthly_evidence_update as monthly
 from scripts import validate_monthly_artifacts as validator
 
 
@@ -42,15 +43,7 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
 
         packets = {}
         for track, models in validator.EXPECTED_MODELS.items():
-            usage = lambda model: {
-                "model": model,
-                "calls": 0,
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "reasoning_tokens": 0,
-            }
             first = {
-                "schema_version": 2,
                 "created_at": "2026-08-01T00:00:00Z",
                 "track": track,
                 "model": models["first"],
@@ -62,11 +55,17 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
                 "source_contexts": 0,
                 "pass": 0,
                 "fail": 0,
-                "usage": usage(models["first"]),
+                "usage": screening.empty_usage(models["first"]),
                 "results": [],
             }
+            screening.seal_stage_packet(
+                first,
+                stage="first",
+                model=models["first"],
+                results=[],
+                expected_context_ids=[],
+            )
             second = {
-                "schema_version": 2,
                 "created_at": "2026-08-01T00:00:00Z",
                 "track": track,
                 "model": models["second"],
@@ -81,12 +80,18 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
                 "exclude": 0,
                 "needs_full_text": 0,
                 "pmcid_full_text_candidates": 0,
-                "usage": usage(models["second"]),
+                "usage": screening.empty_usage(models["second"]),
                 "results": [],
             }
+            screening.seal_stage_packet(
+                second,
+                stage="second",
+                model=models["second"],
+                results=[],
+                expected_context_ids=[],
+            )
             source_manifest = screening.full_text_source_manifest({}, set())
             full_text = {
-                "schema_version": 2,
                 "created_at": "2026-08-01T00:00:00Z",
                 "track": track,
                 "model": models["full_text"],
@@ -97,41 +102,35 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
                 "source_second_model": second["model"],
                 "source_second_input_digest": second["input_digest"],
                 "source_manifest": source_manifest,
+                "manual_adjudications_digest": screening.digest_json({}),
                 "contexts": 0,
                 "status_counts": {},
-                "usage": usage(models["full_text"]),
+                "manual_full_text_adjudications": 0,
+                "usage": screening.empty_usage(models["full_text"]),
                 "results": [],
             }
-            final = {
-                "schema_version": 2,
-                "created_at": "2026-08-01T00:00:00Z",
-                "track": track,
-                "publication_date_start": start,
-                "publication_date_end": end,
-                "protocol_version": validator.EXPECTED_PROTOCOL_VERSION,
-                "screening_models": dict(models),
-                "screening_input_digests": {
-                    "first": first["input_digest"],
-                    "second": second["input_digest"],
-                    "full_text": full_text["input_digest"],
-                },
-                "counts": {},
-                "results": [],
-            }
-            packets[track] = (first, second, full_text, final)
+            screening.seal_stage_packet(
+                full_text,
+                stage="full_text",
+                model=models["full_text"],
+                results=[],
+                expected_context_ids=[],
+            )
+            packets[track] = (first, second, full_text)
             for stage, packet in zip(
-                ("first_screen", "second_screen", "full_text_review", "final_screening"),
+                ("first_screen", "second_screen", "full_text_review"),
                 packets[track],
             ):
                 write_json(update_dir / f"{track}_{stage}.json", packet)
 
-        chatgpt_first, chatgpt_second, chatgpt_full, chatgpt_final = packets["chatgpt"]
+        chatgpt_first, chatgpt_second, chatgpt_full = packets["chatgpt"]
         write_json(update_dir / "first_screen.json", chatgpt_first)
         write_json(update_dir / "second_screen.json", chatgpt_second)
         write_json(update_dir / "pmc_source_status.json", {
-            "schema_version": 1,
+            "schema_version": 2,
             "created_at": "2026-08-01T00:00:00Z",
             "ncbi_requests": 0,
+            "authorized_local_sources": 0,
             "sources": {},
         })
         write_json(update_dir / "full_text_review.json", {
@@ -139,17 +138,18 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
             "ncbi_requests": 0,
             "reused_tracks": [],
         })
-        write_json(update_dir / "final_screening.json", {
-            **chatgpt_final,
-            "canonical_track": "chatgpt",
-            "validation_status": screening.DEEPSEEK_VALIDATION_STATUS,
-        })
-        write_json(update_dir / "exclusions.json", {
-            "schema_version": 2,
-            "canonical_track": "chatgpt",
-            "count": 0,
-            "records": [],
-        })
+        canonical, final_packets = monthly.reconstruct_final_screening(update_dir)
+        for track, packet in final_packets.items():
+            write_json(update_dir / f"{track}_final_screening.json", packet)
+        write_json(update_dir / "final_screening.json", canonical)
+        write_json(
+            update_dir / "hierarchy_memberships.json",
+            monthly.expected_hierarchy_packet(canonical),
+        )
+        write_json(
+            update_dir / "exclusions.json",
+            monthly.expected_exclusion_packet(canonical),
+        )
         write_json(update_dir / "discrepancies.json", {
             "schema_version": 1,
             "canonical_track": "chatgpt",
@@ -163,6 +163,21 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
         })
         write_json(update_dir / "exposure_subtype_review.json", {"records": []})
         write_json(update_dir / "applied_changes.json", {"changes": []})
+        write_json(
+            update_dir / "application_transaction.json",
+            {
+                "schema_version": 1,
+                "committed_at": "2026-08-01T00:00:00Z",
+                "source_final_packet_digest": canonical["packet_digest"],
+                "targets": [
+                    str(path)
+                    for path in monthly._apply_transaction_targets(
+                        update_dir, canonical
+                    )
+                ],
+                "transaction_rule": "validate_then_commit_all_or_rollback_all",
+            },
+        )
         report_dir.mkdir(parents=True, exist_ok=True)
         for filename in validator.REQUIRED_REPORTS:
             (report_dir / filename).write_text("validated report\n", encoding="utf-8")
@@ -266,7 +281,7 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
             packet["source_second_input_digest"] = "0" * 64
             write_json(path, packet)
             with self.assertRaisesRegex(
-                validator.ArtifactValidationError, "second-screen digest"
+                validator.ArtifactValidationError, "stale second-input lineage"
             ):
                 validator.validate_run(updates, reports, "2026-07-01", "2026-07-31")
 
@@ -276,6 +291,7 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
             path = update_dir / "chatgpt_final_screening.json"
             packet = json.loads(path.read_text(encoding="utf-8"))
             packet["screening_models"]["second"] = "substituted-model"
+            monthly.seal_final_packet(packet)
             write_json(path, packet)
             with self.assertRaisesRegex(
                 validator.ArtifactValidationError, "screening_models"
@@ -311,6 +327,20 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
                 validator.ArtifactValidationError, "reused_tracks"
             ):
                 validator.validate_run(updates, reports, "2026-07-01", "2026-07-31")
+
+    def test_validator_rejects_stale_application_transaction_lineage(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            updates, reports, update_dir = self.build_zero_candidate_run(temporary)
+            path = update_dir / "application_transaction.json"
+            transaction = json.loads(path.read_text(encoding="utf-8"))
+            transaction["source_final_packet_digest"] = "0" * 64
+            write_json(path, transaction)
+            with self.assertRaisesRegex(
+                validator.ArtifactValidationError, "canonical final packet"
+            ):
+                validator.validate_run(
+                    updates, reports, "2026-07-01", "2026-07-31"
+                )
 
     def test_validator_rejects_stale_result_counts_and_noncanonical_final(self):
         with tempfile.TemporaryDirectory() as temporary:

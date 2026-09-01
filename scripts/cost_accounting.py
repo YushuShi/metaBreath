@@ -88,12 +88,59 @@ def estimated_cost_usd(usage: dict[str, Any], model: Any = None) -> float:
     ) / 1_000_000
 
 
-def configured_exposures(repo_root: Path) -> list[str]:
+def _additional_exposure_names(repo_root: Path) -> list[str]:
+    raw = load_json(repo_root / "data" / "additionalExposure.json", {})
+    if isinstance(raw, dict) and isinstance(raw.get("exposures"), (list, dict)):
+        raw = raw["exposures"]
+    names: list[str] = []
+    if isinstance(raw, dict):
+        reserved = {"version", "schema_version", "description", "hierarchy", "edges"}
+        names.extend(str(name).strip() for name in raw if str(name) not in reserved)
+    elif isinstance(raw, list):
+        for value in raw:
+            if isinstance(value, str):
+                names.append(value.strip())
+            elif isinstance(value, dict):
+                names.append(
+                    str(
+                        value.get("exposure")
+                        or value.get("name")
+                        or value.get("canonical_name")
+                        or ""
+                    ).strip()
+                )
+    return [name for name in names if name]
+
+
+def run_exposure_scope(output_dir: Path) -> str:
+    scope = str(
+        load_json(output_dir / "candidates.json", {}).get("exposure_scope")
+        or "current"
+    )
+    return scope if scope in {"current", "additional", "all"} else "current"
+
+
+def cost_report_filename(output_dir: Path) -> str:
+    return (
+        "additionalExposureCost.txt"
+        if run_exposure_scope(output_dir) == "additional"
+        else "cost.txt"
+    )
+
+
+def configured_exposures(repo_root: Path, scope: str = "current") -> list[str]:
     values = load_json(repo_root / "static" / "exposures.json", [])
     if not isinstance(values, list):
-        return []
+        values = []
+    current = {str(value).strip() for value in values if str(value).strip()}
+    additional = set(_additional_exposure_names(repo_root))
+    selected = {
+        "current": current,
+        "additional": additional,
+        "all": current | additional,
+    }.get(scope, current)
     return sorted(
-        {str(value).strip() for value in values if str(value).strip()},
+        selected,
         key=str.casefold,
     )
 
@@ -246,12 +293,24 @@ def render_cost_report(
     repo_root: Path,
     *,
     updated_at: str | None = None,
+    exposure_scope: str | None = None,
 ) -> str:
     """Render all configured exposures, including zero-cost/no-candidate rows."""
     candidates = load_json(output_dir / "candidates.json", {})
     candidate_set = set(candidate_exposures(output_dir))
     rows = collect_usage_rows(output_dir)
-    exposures = configured_exposures(repo_root)
+    selected_scope = exposure_scope or run_exposure_scope(output_dir)
+    configured = configured_exposures(repo_root, selected_scope)
+    if selected_scope == "additional":
+        allowed = {name.casefold() for name in configured}
+        candidate_set = {
+            name for name in candidate_set if name.casefold() in allowed
+        }
+        rows = [
+            row for row in rows
+            if str(row.get("exposure") or "").casefold() in allowed
+        ]
+    exposures = configured
     exposures = sorted(
         set(exposures) | candidate_set | {row["exposure"] for row in rows},
         key=str.casefold,
@@ -364,12 +423,21 @@ def write_cost_report(
     output_dir: Path,
     repo_root: Path,
     report_path: Path | None = None,
+    *,
+    exposure_scope: str | None = None,
 ) -> Path:
     """Atomically rewrite a run's cost report and return its path."""
-    path = report_path or repo_root / "cost.txt"
+    path = report_path or repo_root / cost_report_filename(output_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(render_cost_report(output_dir, repo_root), encoding="utf-8")
+    temporary.write_text(
+        render_cost_report(
+            output_dir,
+            repo_root,
+            exposure_scope=exposure_scope,
+        ),
+        encoding="utf-8",
+    )
     temporary.replace(path)
     return path
 
@@ -385,9 +453,13 @@ def find_repo_root(output_dir: Path) -> Path | None:
 
 
 def update_cost_report_for_run(output_dir: Path) -> Path:
-    """Update root ``cost.txt`` in production or a local report in test runs."""
+    """Update the current- or additional-catalog cost ledger for this run."""
     repo_root = find_repo_root(output_dir)
     if repo_root is None:
         # A standalone run still receives a durable report beside its packets.
-        return write_cost_report(output_dir, output_dir, output_dir / "cost.txt")
+        return write_cost_report(
+            output_dir,
+            output_dir,
+            output_dir / cost_report_filename(output_dir),
+        )
     return write_cost_report(output_dir, repo_root)

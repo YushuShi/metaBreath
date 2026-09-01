@@ -73,7 +73,7 @@ class MultiLanguagePageTests(unittest.TestCase):
         catalog = json.loads((ROOT / 'static' / 'i18n-translations.json').read_text())
         exposures = json.loads((ROOT / 'static' / 'exposures.json').read_text())
 
-        self.assertEqual(len(exposures), 233)
+        self.assertEqual(len(exposures), 236)
         self.assertFalse([exposure for exposure in exposures if exposure not in catalog])
         self.assertEqual(catalog['Nutritional Exposure']['zh-CN'], '营养因子')
         self.assertEqual(catalog['Nutritional Exposure']['zh-TW'], '營養因子')

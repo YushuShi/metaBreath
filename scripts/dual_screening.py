@@ -30,6 +30,24 @@ from urllib.parse import urlparse
 from dotenv import load_dotenv
 from openai import OpenAI
 from effect_measure import canonical_disease_name, normalize_effect_type
+from scripts.screening_contract import (
+    ESTIMATE_BUNDLE_FIELDS,
+    ESTIMATE_IDENTITY_FIELDS,
+    SEMANTIC_CONTRACT_VERSION,
+    digest_json,
+    digest_strings,
+    estimate_bundle_digest,
+    estimate_identity_digest,
+    exact_model_results,
+    has_new_r3_estimate,
+    merge_r3_estimate_bundle,
+    normalize_and_apply_inversion,
+    result_units,
+    strict_bool,
+    validate_and_extract_jats,
+    validate_pmc_receipt,
+    validate_result_units,
+)
 
 
 CHATGPT_FIRST_MODEL = "gpt-5.6-luna"
@@ -51,6 +69,7 @@ KEY_EVIDENCE_FIELDS = (
     "effect_type",
     "ci_lower",
     "ci_upper",
+    "p_value",
     "total_n",
     "cases",
     "comparison_type",
@@ -64,6 +83,15 @@ EXTRACTION_FIELDS = (
     "total_n",
     "cases",
     "comparison_type",
+    "comparison_direction",
+    "comparison_group",
+    "reference_group",
+    "unit",
+    "scale",
+    "adjusted_model",
+    "subgroup",
+    "stratum",
+    "standard_error",
     "design",
     "timing",
     "continent",
@@ -112,7 +140,9 @@ EXCLUSION_CODES = frozenset(
     }
 )
 JBI_TOTALS = {"cohort": 11, "case_control": 10, "cross_sectional": 8, "rct": 13}
-SCREENING_PROTOCOL_VERSION = 6
+SCREENING_PROTOCOL_VERSION = 8
+SCREENING_PACKET_SCHEMA_VERSION = 3
+PMC_MINIMUM_BODY_CHARACTERS = 5_000
 WALD_RATIO_EFFECT_TYPES = frozenset({"OR", "RR", "IRR", "HR"})
 WALD_95_Z = NormalDist().inv_cdf(0.975)
 WALD_CONFIDENCE_INTERVAL_METHOD = (
@@ -120,6 +150,14 @@ WALD_CONFIDENCE_INTERVAL_METHOD = (
 )
 WALD_P_VALUE_METHOD = "two-sided Wald test from effect and 95% CI on the log scale"
 FULL_TEXT_MANUAL_ADJUDICATIONS_FILENAME = "full_text_manual_adjudications.json"
+RECLASSIFICATION_ROLE_INSTRUCTIONS = """
+When a context supplies reclassification_roles, those roles and its
+classification_instruction are binding. Judge the source and every approved
+target independently; never infer a direct parent/family exposure from an atomic
+name alone. In particular, DHA/EPA-only wording can support the corresponding
+atomic exposure but is not direct Fish oil or direct Omega-3 evidence. Accepted
+atomic evidence reaches its parent only through the post-screen hierarchy roll-up.
+"""
 FULL_TEXT_MANUAL_SOURCES_FILENAME = "full_text_manual_sources.json"
 FULL_TEXT_MANUAL_DIRECTORY = "full_text_manual"
 FULL_TEXT_MANUAL_ACCESS_BASES = frozenset(
@@ -200,7 +238,7 @@ may be inferred from two adjacent sentences that separately report cases and
 controls. Report country and population only when stated.
 
 Record gender as Male, Female, Mixed, or NA. Normalize smoking status to exactly
-past smoker, never smoker, current smoker, or NA. The primary extraction is the
+never smoker, previous smoker, current smoker, or NA. The primary extraction is the
 first distinct estimate. Put every additional distinct estimate in
 additional_records. Generate separate records whenever an article reports
 different estimates by gender or smoking status. For dietary_intake only, also
@@ -208,14 +246,28 @@ generate separate records for distinct exposure quantifications or comparisons;
 do not split non-dietary measurements solely by quantification. Do not add a
 redundant overall record when only stratified estimates are reported.
 
+For every non-null effect, explicitly report comparison_direction as exactly
+higher_vs_lower, lower_vs_higher, or per_unit_increase, together with distinct
+comparison_group and reference_group labels. Also report unit, scale,
+adjusted_model, subgroup, stratum, and standard_error when stated. Set
+needs_inversion=true only when an explicitly lower_vs_higher ratio must be
+reciprocated to the higher_vs_lower direction; never guess a direction or
+reference group.
+
+Leave a missing CI or p value null; code applies the pre-specified two-sided
+Wald derivation after extraction. Report a p value only when it is the exact
+two-sided p value for the same target effect, comparison, model, outcome, and
+stratum. Do not put a trend, global, interaction, heterogeneity, one-sided, or
+inequality-bounded p value in the target p_value field.
+
 Appraise JBI with cohort q1-q11, case_control q1-q10, cross_sectional q1-q8, or
 rct q1-q13. Use Yes, No, Unclear, or NA; unreported methods are Unclear. Supply
 q1-q13 and mark questions beyond the selected checklist NA.
 
-Full-text escalation is determined in code, not by you: it occurs exactly when
-the computed JBI grade is Fair or a key field (sample size, case count, effect
-type/value, either CI bound, or comparison direction) is missing. Each reason
-must be one sentence.
+Full-text escalation is determined in code after the Wald checkpoint. It occurs
+only for an included context with a PMCID when JBI is Fair, required quantitative
+evidence is missing or invalid, or exposure classification remains ambiguous.
+Each reason must be one sentence.
 """
 
 FULL_TEXT_SYSTEM = (
@@ -223,25 +275,33 @@ FULL_TEXT_SYSTEM = (
     "respiratory-system-cancer systematic review. Return only the requested JSON."
 )
 FULL_TEXT_INSTRUCTIONS = """
-Use ONLY the supplied full text. It is either an NCBI PMC article or an
-authorized run-local copy whose provenance URL and access basis are supplied
-with the context. Re-evaluate each context, recover missing
+Use ONLY the supplied NCBI PMC full text. Re-evaluate each context, recover missing
 sample size/case/effect/CI information, and reperform JBI. Exclude only when the
 full text establishes one of the detailed-screen S2 codes. Mendelian
 randomization and genotype-interaction papers use their explicit exclusion codes.
 
 For every value recovered or revised here, provide a short field-specific
-original-article excerpt, source full_text, the supplied source URL, and a
+original-article excerpt, source full_text, the supplied PMC URL, and a
 section/table/paragraph location. Return null for unchanged abstract values;
 the code merges them from the prior extraction. Retain every distinct estimate
-by gender, normalized smoking status, and dietary-intake quantification using
+by gender and dietary-intake quantification using
 the same primary-plus-additional_records contract as the detailed screen.
+Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status
+in every R3 record. Code restores an R2 value only for an exactly bound Sol
+stratum; R3 must never introduce or revise it.
 Prefer fully adjusted target-context estimates, but do not discard valid strata;
 never invent values. Written numbers, multi-sentence sample totals, range dashes,
 and temporarily unmatched excerpts follow the detailed-screen rules. Supply q1-q13, with
 non-applicable questions marked NA. Each reason must be one sentence. The code
 will determine poolability: complete key evidence plus Moderate or Good JBI is
 poolable; Fair evidence is not.
+
+Each context supplies the exact R2 estimate identity digest. Set
+reaffirms_r2_estimate=true and echo that digest only when every identity member
+in the returned primary estimate is the same normalized estimate. If any effect,
+comparison/reference, unit/scale, model, subgroup/stratum, sample size, or case
+count changes, set it false and return a complete new atomic estimate; missing
+uncertainty is never inherited from R2.
 """
 
 
@@ -295,7 +355,58 @@ def _wald_p_value_input(value: Any) -> float | None:
         if not match:
             return None
         p_value = float(match.group(0))
-    return p_value if math.isfinite(p_value) and 0 < p_value < 1 else None
+    return p_value if math.isfinite(p_value) and 0 < p_value <= 1 else None
+
+
+def _p_value_supports_exact_two_sided(extraction: dict[str, Any]) -> bool:
+    """Reject p values that cannot identify the target coefficient's Wald SE."""
+    if extraction.get("p_value_relation"):
+        return False
+    evidence = ((extraction.get("evidence") or {}).get("p_value") or {})
+    excerpt = one_line(evidence.get("excerpt")).casefold()
+    if any(operator in excerpt for operator in ("<", ">", "≤", "≥")):
+        return False
+    non_target = re.compile(
+        r"\b(?:p\s*(?:for|-)?\s*trend|trend\s+p|interaction|heterogeneity|"
+        r"global\s+(?:test|p)|overall\s+(?:test|p)|one[- ]sided|one[- ]tailed)\b"
+    )
+    return not non_target.search(excerpt)
+
+
+def _ci_supports_two_sided_wald(extraction: dict[str, Any]) -> bool:
+    """Require a conventional, approximately log-symmetric 95% ratio CI."""
+    evidence = ((extraction.get("evidence") or {}).get("confidence_interval") or {})
+    excerpt = one_line(evidence.get("excerpt")).casefold()
+    stated_levels = {
+        float(value)
+        for value in re.findall(
+            r"\b(\d+(?:\.\d+)?)\s*%\s*(?:confidence\s+interval|ci)\b",
+            excerpt,
+        )
+    }
+    if stated_levels and stated_levels != {95.0}:
+        return False
+    if re.search(
+        r"\b(?:profile[- ]likelihood|bootstrap(?:ped)?|credible|bayesian|exact)\b",
+        excerpt,
+    ):
+        return False
+    try:
+        effect = float(extraction.get("effect_size"))
+        lower = float(extraction.get("ci_lower"))
+        upper = float(extraction.get("ci_upper"))
+    except (TypeError, ValueError):
+        return False
+    if not all(math.isfinite(value) and value > 0 for value in (effect, lower, upper)):
+        return False
+    if not lower < upper or not lower <= effect <= upper:
+        return False
+    log_midpoint = (math.log(lower) + math.log(upper)) / 2.0
+    log_half_width = (math.log(upper) - math.log(lower)) / 2.0
+    return abs(math.log(effect) - log_midpoint) <= max(
+        0.15 * log_half_width,
+        0.01,
+    )
 
 
 def wald_ratio_ci_from_effect_p(
@@ -363,16 +474,10 @@ def add_wald_derivations(extraction: dict[str, Any] | None) -> tuple[bool, bool]
     if not isinstance(extraction, dict):
         return False, False
     ci_added = False
-    p_excerpt = one_line(
-        (((extraction.get("evidence") or {}).get("p_value") or {}).get("excerpt"))
-    )
-    p_is_inequality = bool(extraction.get("p_value_relation")) or any(
-        operator in p_excerpt for operator in ("<", ">", "≤", "≥")
-    )
     if (
         extraction.get("ci_lower") is None
         and extraction.get("ci_upper") is None
-        and not p_is_inequality
+        and _p_value_supports_exact_two_sided(extraction)
     ):
         interval = wald_ratio_ci_from_effect_p(
             extraction.get("effect_size"),
@@ -381,11 +486,20 @@ def add_wald_derivations(extraction: dict[str, Any] | None) -> tuple[bool, bool]
         )
         if interval is not None:
             extraction["ci_lower"], extraction["ci_upper"] = interval
+            extraction["standard_error"] = abs(
+                math.log(float(extraction["effect_size"]))
+            ) / NormalDist().inv_cdf(
+                1.0 - float(extraction["p_value"]) / 2.0
+            )
             extraction["ci_method"] = WALD_CONFIDENCE_INTERVAL_METHOD
             extraction["ci_source_p_value"] = extraction.get("p_value")
+            extraction["ci_source_p_value_role"] = "exact_two_sided_target_effect"
             ci_added = True
     p_added = False
-    if extraction.get("p_value") is None:
+    if (
+        extraction.get("p_value") is None
+        and _ci_supports_two_sided_wald(extraction)
+    ):
         p_value = wald_p_value_from_ratio_ci(
             extraction.get("effect_size"),
             extraction.get("ci_lower"),
@@ -394,9 +508,113 @@ def add_wald_derivations(extraction: dict[str, Any] | None) -> tuple[bool, bool]
         )
         if p_value is not None:
             extraction["p_value"] = p_value
+            extraction["standard_error"] = (
+                math.log(float(extraction["ci_upper"]))
+                - math.log(float(extraction["ci_lower"]))
+            ) / (2.0 * WALD_95_Z)
             extraction["p_value_method"] = WALD_P_VALUE_METHOD
+            extraction["p_source_ci_role"] = (
+                "approximately_log_symmetric_95_percent_target_effect"
+            )
             p_added = True
     return ci_added, p_added
+
+
+def validate_wald_derivation_binding(extraction: dict[str, Any]) -> bool:
+    """Require every derived uncertainty value to bind the current estimate."""
+    if not isinstance(extraction, dict):
+        return False
+    try:
+        identity_digest = estimate_identity_digest(extraction)
+    except ValueError:
+        return False
+    if extraction.get("estimate_identity_digest") != identity_digest:
+        return False
+    if extraction.get("estimate_bundle_digest") != estimate_bundle_digest(extraction):
+        return False
+    ci_method = extraction.get("ci_method")
+    ci_binding = extraction.get("ci_wald_source_estimate_identity_digest")
+    if ci_method == WALD_CONFIDENCE_INTERVAL_METHOD:
+        if (
+            ci_binding != identity_digest
+            or extraction.get("ci_source_p_value_role")
+            != "exact_two_sided_target_effect"
+            or extraction.get("p_value_relation") is not None
+        ):
+            return False
+        interval = wald_ratio_ci_from_effect_p(
+            extraction.get("effect_size"),
+            extraction.get("ci_source_p_value"),
+            extraction.get("effect_type"),
+        )
+        if interval is None or any(
+            not math.isclose(float(actual), float(expected), rel_tol=1e-10, abs_tol=1e-12)
+            for actual, expected in zip(
+                (extraction.get("ci_lower"), extraction.get("ci_upper")), interval
+            )
+        ):
+            return False
+        expected_se = abs(math.log(float(extraction["effect_size"]))) / NormalDist().inv_cdf(
+            1.0 - float(extraction["ci_source_p_value"]) / 2.0
+        )
+        if extraction.get("standard_error") is None or not math.isclose(
+            float(extraction["standard_error"]),
+            expected_se,
+            rel_tol=1e-10,
+            abs_tol=1e-12,
+        ):
+            return False
+    elif any(
+        extraction.get(field) is not None
+        for field in (
+            "ci_method",
+            "ci_source_p_value",
+            "ci_source_p_value_role",
+            "ci_wald_source_estimate_identity_digest",
+        )
+    ):
+        return False
+    p_method = extraction.get("p_value_method")
+    p_binding = extraction.get("p_value_wald_source_estimate_identity_digest")
+    if p_method == WALD_P_VALUE_METHOD:
+        if (
+            p_binding != identity_digest
+            or extraction.get("p_source_ci_role")
+            != "approximately_log_symmetric_95_percent_target_effect"
+            or extraction.get("p_value_relation") is not None
+        ):
+            return False
+        expected_p = wald_p_value_from_ratio_ci(
+            extraction.get("effect_size"),
+            extraction.get("ci_lower"),
+            extraction.get("ci_upper"),
+            extraction.get("effect_type"),
+        )
+        if expected_p is None or not math.isclose(
+            float(extraction.get("p_value")), expected_p, rel_tol=1e-10, abs_tol=1e-12
+        ):
+            return False
+        expected_se = (
+            math.log(float(extraction["ci_upper"]))
+            - math.log(float(extraction["ci_lower"]))
+        ) / (2.0 * WALD_95_Z)
+        if extraction.get("standard_error") is None or not math.isclose(
+            float(extraction["standard_error"]),
+            expected_se,
+            rel_tol=1e-10,
+            abs_tol=1e-12,
+        ):
+            return False
+    elif any(
+        extraction.get(field) is not None
+        for field in (
+            "p_value_method",
+            "p_source_ci_role",
+            "p_value_wald_source_estimate_identity_digest",
+        )
+    ):
+        return False
+    return True
 
 
 @dataclass(frozen=True)
@@ -424,7 +642,19 @@ def configure_runtime(
     """Create an isolated track client on the shared Cornell LiteLLM gateway."""
     if name not in TRACK_NAMES:
         raise ValueError(f"Unknown screening track: {name}")
-    load_dotenv(repo_root / "mykey.env", override=True)
+    credentials_override = one_line(os.getenv("SCREENING_CREDENTIALS_FILE"))
+    credentials_file = (
+        Path(credentials_override).expanduser()
+        if credentials_override
+        else repo_root / "mykey.env"
+    )
+    if credentials_override and not credentials_file.is_file():
+        raise RuntimeError(
+            "SCREENING_CREDENTIALS_FILE does not identify a readable file"
+        )
+    # The override is read in place. Credentials are never copied into this
+    # repository, and the local mykey.env remains the default for ordinary runs.
+    load_dotenv(credentials_file, override=True)
     key = os.getenv("CORNELL_API_KEY") or os.getenv("Cornell_API_Key")
     base_url = os.getenv("CORNELL_API_BASE_URL") or os.getenv("API_Base_URI")
     if not key:
@@ -626,6 +856,7 @@ def full_text_source_manifest(
         provenance_url = one_line(source.get("provenance_url"))
         if not provenance_url and inferred_pmc:
             provenance_url = f"https://pmc.ncbi.nlm.nih.gov/articles/{source_key}/"
+        receipt = source.get("receipt") if isinstance(source.get("receipt"), dict) else {}
         manifest[source_key] = {
             "status": str(source.get("status") or "unavailable"),
             "characters": len(text),
@@ -641,6 +872,19 @@ def full_text_source_manifest(
                 source.get("authorized_access_basis")
             ),
             "text_file": one_line(source.get("text_file")),
+            "raw_xml_file": one_line(source.get("raw_xml_file")),
+            "receipt_file": one_line(source.get("receipt_file")),
+            "receipt_sha256": one_line(receipt.get("receipt_sha256")),
+            "raw_xml_sha256": one_line(receipt.get("raw_xml_sha256")),
+            "matched_article_sha256": one_line(
+                receipt.get("matched_article_sha256")
+            ),
+            "direct_body_sha256": one_line(receipt.get("direct_body_sha256")),
+            "body_text_sha256": one_line(receipt.get("body_text_sha256")),
+            "nested_articles_excluded": receipt.get("nested_articles_excluded")
+            is True,
+            "direct_main_article_body": receipt.get("direct_main_article_body")
+            is True,
         }
     return manifest
 
@@ -649,6 +893,7 @@ def full_text_input_digest(
     second_packet: dict[str, Any],
     model: str,
     source_manifest: dict[str, dict[str, Any]],
+    manual_adjudications: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     """Bind a full-text screen to its second screen and hashed source inputs."""
     return screening_input_digest(
@@ -659,6 +904,7 @@ def full_text_input_digest(
             "second_input_digest": second_packet.get("input_digest"),
             "second_results": second_packet.get("results", []),
             "source_manifest": source_manifest,
+            "manual_adjudications": manual_adjudications or {},
         },
     )
 
@@ -672,6 +918,7 @@ def empty_usage(model: str) -> dict[str, Any]:
         "output_tokens": 0,
         "reasoning_tokens": 0,
         "by_exposure": {},
+        "call_ledger": [],
     }
 
 
@@ -745,7 +992,8 @@ def _add_usage(
     output_allocated = _allocated_tokens(output_tokens, weights)
     reasoning_allocated = _allocated_tokens(reasoning, weights)
     with _USAGE_LOCK:
-        usage["calls"] = int(usage.get("calls") or 0) + 1
+        call_number = int(usage.get("calls") or 0) + 1
+        usage["calls"] = call_number
         usage["input_tokens"] = int(usage.get("input_tokens") or 0) + input_tokens
         usage["cached_input_tokens"] = (
             int(usage.get("cached_input_tokens") or 0) + cached_input
@@ -778,6 +1026,244 @@ def _add_usage(
             entry["reasoning_tokens"] = int(
                 entry.get("reasoning_tokens") or 0
             ) + reasoning_allocated.get(exposure, 0)
+        usage.setdefault("call_ledger", []).append(
+            {
+                "call": call_number,
+                "model": str(usage.get("model") or ""),
+                "input_tokens": input_tokens,
+                "cached_input_tokens": cached_input,
+                "output_tokens": output_tokens,
+                "reasoning_tokens": reasoning,
+                "by_exposure": {
+                    exposure: {
+                        "input_tokens": cached_allocated.get(exposure, 0)
+                        + uncached_allocated.get(exposure, 0),
+                        "cached_input_tokens": cached_allocated.get(exposure, 0),
+                        "output_tokens": output_allocated.get(exposure, 0),
+                        "reasoning_tokens": reasoning_allocated.get(exposure, 0),
+                    }
+                    for exposure in sorted(weights, key=str.casefold)
+                },
+            }
+        )
+
+
+def validate_usage_semantics(usage: Any, model: str) -> None:
+    """Reconcile aggregate token accounting against an immutable call ledger."""
+    expected_fields = {
+        "model",
+        "calls",
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+        "by_exposure",
+        "call_ledger",
+    }
+    if not isinstance(usage, dict) or set(usage) != expected_fields:
+        raise ScreeningValidationError("Screening usage has invalid fields")
+    if usage.get("model") != model:
+        raise ScreeningValidationError("Screening usage has the wrong model")
+    numeric_fields = (
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+    )
+    for field in ("calls", *numeric_fields):
+        value = usage.get(field)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ScreeningValidationError(f"Screening usage {field} is invalid")
+    ledger = usage.get("call_ledger")
+    if not isinstance(ledger, list) or len(ledger) != usage["calls"]:
+        raise ScreeningValidationError(
+            "Screening usage call count does not match its ledger"
+        )
+    totals = {field: 0 for field in numeric_fields}
+    by_exposure: dict[str, dict[str, int]] = {}
+    for index, entry in enumerate(ledger, start=1):
+        if not isinstance(entry, dict) or set(entry) != {
+            "call",
+            "model",
+            *numeric_fields,
+            "by_exposure",
+        }:
+            raise ScreeningValidationError("Screening usage ledger entry is invalid")
+        if entry.get("call") != index or entry.get("model") != model:
+            raise ScreeningValidationError("Screening usage ledger sequence is invalid")
+        for field in numeric_fields:
+            value = entry.get(field)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ScreeningValidationError(
+                    f"Screening usage ledger {field} is invalid"
+                )
+            totals[field] += value
+        if entry["cached_input_tokens"] > entry["input_tokens"]:
+            raise ScreeningValidationError(
+                "Cached input tokens exceed total input tokens"
+            )
+        allocations = entry.get("by_exposure")
+        if not isinstance(allocations, dict):
+            raise ScreeningValidationError("Screening usage exposure ledger is invalid")
+        allocated_totals = {field: 0 for field in numeric_fields}
+        for exposure, raw in allocations.items():
+            if not str(exposure).strip() or not isinstance(raw, dict) or set(raw) != set(
+                numeric_fields
+            ):
+                raise ScreeningValidationError(
+                    "Screening usage exposure allocation is invalid"
+                )
+            target = by_exposure.setdefault(
+                str(exposure), {"calls": 0, **{field: 0 for field in numeric_fields}}
+            )
+            target["calls"] += 1
+            for field in numeric_fields:
+                value = raw.get(field)
+                if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                    raise ScreeningValidationError(
+                        "Screening usage exposure token allocation is invalid"
+                    )
+                allocated_totals[field] += value
+                target[field] += value
+        if allocations and allocated_totals != {
+            field: entry[field] for field in numeric_fields
+        }:
+            raise ScreeningValidationError(
+                "Screening usage exposure allocation does not preserve call totals"
+            )
+    if totals != {field: usage[field] for field in numeric_fields}:
+        raise ScreeningValidationError(
+            "Screening usage aggregates do not match the call ledger"
+        )
+    if usage.get("by_exposure") != by_exposure:
+        raise ScreeningValidationError(
+            "Screening usage exposure aggregates do not match the call ledger"
+        )
+
+
+def _stage_results(packet: dict[str, Any], *, progress: bool) -> list[dict[str, Any]]:
+    if progress:
+        mapping = packet.get("results_by_context")
+        if not isinstance(mapping, dict):
+            raise ScreeningValidationError("Progress packet lacks results_by_context")
+        results: list[dict[str, Any]] = []
+        for key, item in mapping.items():
+            if not isinstance(item, dict) or str(key) != str(
+                item.get("context_id") or ""
+            ):
+                raise ScreeningValidationError(
+                    "Progress result key/context binding is invalid"
+                )
+            results.append(item)
+        return results
+    results = packet.get("results")
+    if not isinstance(results, list) or any(
+        not isinstance(item, dict) for item in results
+    ):
+        raise ScreeningValidationError("Completed packet lacks valid results")
+    return list(results)
+
+
+def prompt_contract_digest(stage: str, model: str) -> str:
+    return screening_input_digest(
+        stage,
+        model,
+        {"semantic_prompt_contract_only": True},
+    )
+
+
+def seal_stage_packet(
+    packet: dict[str, Any],
+    *,
+    stage: str,
+    model: str,
+    results: list[dict[str, Any]],
+    expected_context_ids: Iterable[str],
+    progress: bool = False,
+) -> dict[str, Any]:
+    expected = {str(value) for value in expected_context_ids}
+    actual = [str(item.get("context_id") or "") for item in results]
+    actual_set = set(actual)
+    if (
+        len(actual) != len(actual_set)
+        or not actual_set.issubset(expected)
+        or (not progress and actual_set != expected)
+    ):
+        raise ScreeningValidationError(f"Cannot seal invalid {stage} context set")
+    validate_usage_semantics(packet.get("usage"), model)
+    packet["schema_version"] = SCREENING_PACKET_SCHEMA_VERSION
+    packet["semantic_contract_version"] = SEMANTIC_CONTRACT_VERSION
+    packet["prompt_contract_digest"] = prompt_contract_digest(stage, model)
+    packet["expected_context_ids_digest"] = digest_strings(expected)
+    packet["completed_context_ids_digest"] = digest_strings(actual_set)
+    packet["results_digest"] = digest_json(
+        sorted(results, key=lambda item: item["context_id"])
+    )
+    packet["usage_digest"] = digest_json(packet.get("usage"))
+    packet["result_units"] = result_units(
+        results,
+        stage=stage,
+        model=model,
+        input_digest=str(packet.get("input_digest") or ""),
+    )
+    unsigned = {key: value for key, value in packet.items() if key != "packet_digest"}
+    packet["packet_digest"] = digest_json(unsigned)
+    return packet
+
+
+def validate_stage_packet_seal(
+    packet: dict[str, Any],
+    *,
+    stage: str,
+    model: str,
+    expected_context_ids: Iterable[str],
+    progress: bool = False,
+) -> list[dict[str, Any]]:
+    results = _stage_results(packet, progress=progress)
+    expected = {str(value) for value in expected_context_ids}
+    actual = [str(item.get("context_id") or "") for item in results]
+    actual_set = set(actual)
+    if packet.get("schema_version") != SCREENING_PACKET_SCHEMA_VERSION:
+        raise ScreeningValidationError(f"{stage} packet schema is stale")
+    if packet.get("semantic_contract_version") != SEMANTIC_CONTRACT_VERSION:
+        raise ScreeningValidationError(f"{stage} semantic contract is stale")
+    if packet.get("prompt_contract_digest") != prompt_contract_digest(stage, model):
+        raise ScreeningValidationError(f"{stage} prompt contract is stale")
+    if packet.get("model") != model:
+        raise ScreeningValidationError(f"{stage} packet model is invalid")
+    validate_usage_semantics(packet.get("usage"), model)
+    if (
+        len(actual) != len(actual_set)
+        or not actual_set.issubset(expected)
+        or (not progress and actual_set != expected)
+    ):
+        raise ScreeningValidationError(
+            f"{stage} context lineage mismatch: wrong exact context set"
+        )
+    if packet.get("expected_context_ids_digest") != digest_strings(expected):
+        raise ScreeningValidationError(f"{stage} expected-context digest is invalid")
+    if packet.get("completed_context_ids_digest") != digest_strings(actual_set):
+        raise ScreeningValidationError(f"{stage} completed-context digest is invalid")
+    if packet.get("results_digest") != digest_json(
+        sorted(results, key=lambda item: item["context_id"])
+    ):
+        raise ScreeningValidationError(f"{stage} results digest is invalid")
+    if packet.get("usage_digest") != digest_json(packet.get("usage")):
+        raise ScreeningValidationError(f"{stage} usage digest is invalid")
+    try:
+        validate_result_units(
+            results,
+            packet.get("result_units"),
+            stage=stage,
+            model=model,
+            input_digest=str(packet.get("input_digest") or ""),
+        )
+    except ValueError as exc:
+        raise ScreeningValidationError(str(exc)) from exc
+    unsigned = {key: value for key, value in packet.items() if key != "packet_digest"}
+    if packet.get("packet_digest") != digest_json(unsigned):
+        raise ScreeningValidationError(f"{stage} packet digest is invalid")
+    return results
 
 
 def json_from_text(value: str) -> dict[str, Any]:
@@ -831,6 +1317,23 @@ def _extraction_schema(*, allow_additional_records: bool = True) -> dict[str, An
         "total_n": _nullable("number"),
         "cases": _nullable("number"),
         "comparison_type": _nullable("string"),
+        "comparison_direction": {
+            "type": ["string", "null"],
+            "enum": [
+                "higher_vs_lower",
+                "lower_vs_higher",
+                "per_unit_increase",
+                None,
+            ],
+        },
+        "comparison_group": _nullable("string"),
+        "reference_group": _nullable("string"),
+        "unit": _nullable("string"),
+        "scale": _nullable("string"),
+        "adjusted_model": _nullable("string"),
+        "subgroup": _nullable("string"),
+        "stratum": _nullable("string"),
+        "standard_error": _nullable("number"),
         "design": _nullable("string"),
         "timing": _nullable("string"),
         "continent": _nullable("string"),
@@ -842,7 +1345,7 @@ def _extraction_schema(*, allow_additional_records: bool = True) -> dict[str, An
         },
         "smoking_status": {
             "type": "string",
-            "enum": ["past smoker", "never smoker", "current smoker", "NA"],
+            "enum": ["never smoker", "previous smoker", "current smoker", "NA"],
         },
         "exposure_quantification": _nullable("string"),
         "exposure_subtype": {
@@ -922,6 +1425,8 @@ def response_schema(stage: str) -> dict[str, Any]:
             "status": {"type": "string", "enum": ["INCLUDE", "EXCLUDE"]},
             "exclusion_code": {"type": ["string", "null"]},
             "reason": {"type": "string"},
+            "reaffirms_r2_estimate": {"type": "boolean"},
+            "r2_estimate_identity_digest": {"type": ["string", "null"]},
             "extraction": _extraction_schema(),
             "jbi": _jbi_schema(),
         }
@@ -949,6 +1454,98 @@ def response_schema(stage: str) -> dict[str, Any]:
         "strict": True,
         "schema": schema,
     }
+
+
+def _validate_raw_model_response_shape(payload: Any, stage: str) -> None:
+    """Enforce the strict JSON schema for providers without schema enforcement."""
+    stage_fields = {
+        "first": {"context_id", "decision", "reason"},
+        "second": {
+            "context_id",
+            "eligibility",
+            "exclusion_code",
+            "reason",
+            "extraction",
+            "jbi",
+        },
+        "full_text": {
+            "context_id",
+            "status",
+            "exclusion_code",
+            "reason",
+            "reaffirms_r2_estimate",
+            "r2_estimate_identity_digest",
+            "extraction",
+            "jbi",
+        },
+    }
+    if stage not in stage_fields:
+        raise ScreeningValidationError(f"Unknown screening stage: {stage}")
+    if not isinstance(payload, dict) or set(payload) != {"results"}:
+        raise ScreeningValidationError(
+            "Model response must contain exactly the results array"
+        )
+    results = payload.get("results")
+    if not isinstance(results, list):
+        raise ScreeningValidationError("Model results must be an array")
+
+    extraction_fields = {*EXTRACTION_FIELDS, "evidence"}
+    evidence_entry_fields = {"excerpt", "source", "url", "location"}
+
+    def validate_extraction(raw: Any, *, allow_additional: bool) -> None:
+        if raw is None:
+            return
+        expected_fields = set(extraction_fields)
+        if allow_additional:
+            expected_fields.add("additional_records")
+        if not isinstance(raw, dict) or set(raw) != expected_fields:
+            raise ScreeningValidationError(
+                "Model extraction has missing or unexpected fields"
+            )
+        evidence = raw.get("evidence")
+        if not isinstance(evidence, dict) or set(evidence) != set(EVIDENCE_FIELDS):
+            raise ScreeningValidationError(
+                "Model extraction evidence has missing or unexpected fields"
+            )
+        for field, entry in evidence.items():
+            if entry is not None and (
+                not isinstance(entry, dict) or set(entry) != evidence_entry_fields
+            ):
+                raise ScreeningValidationError(
+                    f"Model evidence for {field} has missing or unexpected fields"
+                )
+        if allow_additional:
+            additional = raw.get("additional_records")
+            if not isinstance(additional, list):
+                raise ScreeningValidationError(
+                    "Model additional_records must be an array"
+                )
+            for record in additional:
+                validate_extraction(record, allow_additional=False)
+
+    for item in results:
+        if not isinstance(item, dict) or set(item) != stage_fields[stage]:
+            raise ScreeningValidationError(
+                f"Model {stage} result has missing or unexpected fields"
+            )
+        if stage == "first":
+            continue
+        validate_extraction(item.get("extraction"), allow_additional=True)
+        jbi = item.get("jbi")
+        if jbi is not None:
+            if not isinstance(jbi, dict) or set(jbi) != {
+                "checklist_type",
+                "answers",
+            }:
+                raise ScreeningValidationError(
+                    "Model JBI appraisal has missing or unexpected fields"
+                )
+            answers = jbi.get("answers")
+            expected_answers = {f"q{index}" for index in range(1, 14)}
+            if not isinstance(answers, dict) or set(answers) != expected_answers:
+                raise ScreeningValidationError(
+                    "Model JBI answers have missing or unexpected fields"
+                )
 
 
 def call_json(
@@ -1073,7 +1670,16 @@ def one_sentence(value: Any) -> str:
     result = one_line(value)
     if not result:
         raise ScreeningValidationError("A non-empty one-sentence reason is required")
-    if re.search(r"[.!?]\s+[A-Z]", result):
+    # ``St. John's wort`` and the catalog spelling ``St. John wort`` contain
+    # an abbreviation period, not a sentence boundary.  Mask only that exact
+    # botanical-name prefix for boundary detection and preserve the reason.
+    boundary_text = re.sub(
+        r"\bSt\.(?=\s+John(?:['’]s)?\b)",
+        "St",
+        result,
+        flags=re.IGNORECASE,
+    )
+    if re.search(r"[.!?]\s+[A-Z]", boundary_text):
         raise ScreeningValidationError(f"Reason contains multiple sentences: {result!r}")
     if result[-1] not in ".!?":
         result += "."
@@ -1197,6 +1803,15 @@ def expected_contexts(candidates: dict[str, Any]) -> dict[str, dict[str, Any]]:
                 "exposure": exposure,
                 "cancer": cancer,
                 "outcome": "Incidence",
+                "reclassification_roles": context.get(
+                    "reclassification_roles"
+                ) or [],
+                "approved_target_for_sources": context.get(
+                    "approved_target_for_sources"
+                ) or [],
+                "classification_instruction": context.get(
+                    "classification_instruction"
+                ) or "",
                 "protocol_exclusion": protocol_exclusion_value,
                 "_abstract_text": " ".join(
                     [str(article.get("title") or ""), str(article.get("abstract") or "")]
@@ -1269,24 +1884,11 @@ def validate_packet_disease_scope(
 
 
 def _exact_results(payload: dict[str, Any], expected: Iterable[str]) -> dict[str, dict[str, Any]]:
-    expected_ids = set(expected)
-    results = payload.get("results")
-    if not isinstance(results, list):
-        raise ScreeningValidationError("results must be an array")
-    returned: dict[str, dict[str, Any]] = {}
-    for raw in results:
-        if not isinstance(raw, dict):
-            raise ScreeningValidationError("Every result must be an object")
-        cid = str(raw.get("context_id") or "")
-        if cid not in expected_ids:
-            raise ScreeningValidationError(f"Unexpected context_id: {cid!r}")
-        if cid in returned:
-            raise ScreeningValidationError(f"Duplicate context_id: {cid}")
-        returned[cid] = raw
-    if set(returned) != expected_ids:
-        missing = sorted(expected_ids - set(returned))
-        raise ScreeningValidationError(f"Model omitted contexts: {missing}")
-    return returned
+    try:
+        results = exact_model_results(payload, expected)
+    except ValueError as exc:
+        raise ScreeningValidationError(str(exc)) from exc
+    return {str(item["context_id"]): item for item in results}
 
 
 def _strict_jbi(raw: Any) -> dict[str, Any]:
@@ -1383,8 +1985,10 @@ def _number_or_none(value: Any, field: str) -> int | float | None:
             raise ScreeningValidationError(f"{field} must be a positive whole number")
         return int(number)
     if field == "p_value":
-        if not 0 <= number <= 1:
-            raise ScreeningValidationError("p_value must be between zero and one")
+        if not 0 < number <= 1:
+            raise ScreeningValidationError(
+                "p_value must be greater than zero and at most one"
+            )
     elif field in {"effect_size", "ci_lower", "ci_upper"} and number <= 0:
         # A ratio and its confidence limits cannot be non-positive.  Treat a
         # model's zero placeholder as missing so the context can be retained
@@ -1826,10 +2430,22 @@ def _require_numeric_support(
             evidence["excerpt"] = repaired_excerpt
             if components:
                 equation = " + ".join(_format_numeric_component(item) for item in components)
-                evidence["location"] = one_line(
-                    f"{evidence.get('location')}; {field} derived from reported group counts "
-                    f"{equation} = {_format_numeric_component(float(value))}"
+                derivation = one_line(
+                    f"{field} derived from reported group counts {equation} = "
+                    f"{_format_numeric_component(float(value))}"
                 )
+                location = one_line(evidence.get("location"))
+                # Normalisation is also used to reconstruct and validate a sealed
+                # packet.  Do not append the same deterministic audit note again
+                # when the already-normalised extraction is validated.
+                location_parts = {
+                    one_line(part)
+                    for part in location.split(";")
+                    if one_line(part)
+                }
+                if derivation not in location_parts:
+                    location = one_line(f"{location}; {derivation}")
+                evidence["location"] = location
             return
     excerpt_numbers = _numbers_in_text((evidence or {}).get("excerpt"))
     if any(math.isclose(float(value), number, rel_tol=1e-9, abs_tol=1e-12) for number in excerpt_numbers):
@@ -2010,8 +2626,11 @@ def _normalise_gender(value: Any) -> str:
 def _normalise_smoking_status(value: Any) -> str:
     text = re.sub(r"[_-]+", " ", one_line(value).casefold())
     text = re.sub(r"\s+", " ", text).strip()
-    if text in {"past smoker", "past smokers", "former smoker", "former smokers", "ex smoker", "ex smokers"}:
-        return "past smoker"
+    if text in {
+        "previous smoker", "previous smokers", "past smoker", "past smokers",
+        "former smoker", "former smokers", "ex smoker", "ex smokers",
+    }:
+        return "previous smoker"
     if text in {"never smoker", "never smokers", "non smoker", "non smokers", "nonsmoker", "nonsmokers"}:
         return "never smoker"
     if text in {"current smoker", "current smokers", "active smoker", "active smokers"}:
@@ -2022,7 +2641,7 @@ def _normalise_smoking_status(value: Any) -> str:
     }:
         return "NA"
     raise ScreeningValidationError(
-        "smoking_status must be past smoker, never smoker, current smoker, or NA, "
+        "smoking_status must be never smoker, previous smoker, current smoker, or NA, "
         f"not {value!r}"
     )
 
@@ -2063,6 +2682,70 @@ def _record_stratum_key(
     return tuple(values)
 
 
+def smoking_status_binding_digest(record: dict[str, Any]) -> str:
+    """Bind one Sol smoking label to the exact quantitative/stratum identity."""
+    return digest_json(
+        {
+            "estimate_identity_digest": estimate_identity_digest(record),
+            "gender": _normalise_gender(record.get("gender")),
+            "smoking_status": _normalise_smoking_status(
+                record.get("smoking_status")
+            ),
+            "exposure_quantification": one_line(
+                record.get("exposure_quantification")
+            )
+            or None,
+            "exposure_subtype": one_line(record.get("exposure_subtype")) or None,
+            "exposure_measurement_type": one_line(
+                record.get("exposure_measurement_type")
+            )
+            or None,
+        }
+    )
+
+
+def validate_smoking_status_lineage(
+    extraction: dict[str, Any] | None,
+    r2_extraction: dict[str, Any] | None,
+) -> None:
+    """Require every non-NA label to come from an exact Sol-bound stratum."""
+    r2_by_digest: dict[str, str] = {}
+    for record in extraction_records(r2_extraction):
+        digest = smoking_status_binding_digest(record)
+        if (
+            record.get("smoking_status_source_stage") != "second"
+            or record.get("smoking_status_source_identity_digest") != digest
+        ):
+            raise ScreeningValidationError("R2 smoking-status lineage is invalid")
+        r2_by_digest[digest] = _normalise_smoking_status(
+            record.get("smoking_status")
+        )
+    for record in extraction_records(extraction):
+        smoking = _normalise_smoking_status(record.get("smoking_status"))
+        stage = record.get("smoking_status_source_stage")
+        binding = record.get("smoking_status_source_identity_digest")
+        current = smoking_status_binding_digest(record)
+        if smoking != "NA":
+            if (
+                stage != "second"
+                or binding != current
+                or r2_by_digest.get(current) != smoking
+            ):
+                raise ScreeningValidationError(
+                    "Final smoking status is not bound to the exact R2 Sol stratum"
+                )
+        elif stage == "second":
+            if binding != current or r2_by_digest.get(current) != "NA":
+                raise ScreeningValidationError(
+                    "Final NA smoking status has stale R2 Sol lineage"
+                )
+        elif stage != "NA_no_exact_sol_identity" or binding is not None:
+            raise ScreeningValidationError(
+                "Final NA smoking status has invalid provenance"
+            )
+
+
+
 def _normalise_extraction(
     raw: Any,
     *,
@@ -2075,25 +2758,44 @@ def _normalise_extraction(
     if not isinstance(raw, dict):
         raise ScreeningValidationError("Included records require an extraction object")
     extraction: dict[str, Any] = {}
-    numeric = {"effect_size", "ci_lower", "ci_upper", "p_value", "total_n", "cases"}
+    numeric = {
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n",
+        "cases",
+        "standard_error",
+    }
+    optional_fields = {
+        "gender",
+        "smoking_status",
+        "exposure_quantification",
+        "comparison_direction",
+        "comparison_group",
+        "reference_group",
+        "unit",
+        "scale",
+        "adjusted_model",
+        "subgroup",
+        "stratum",
+        "standard_error",
+    }
     for field in EXTRACTION_FIELDS:
         if field not in raw:
-            if field == "gender":
-                extraction[field] = "NA"
-                continue
-            if field == "smoking_status":
-                extraction[field] = "NA"
-                continue
-            if field == "exposure_quantification":
-                extraction[field] = None
+            if field in optional_fields:
+                extraction[field] = (
+                    "NA" if field in {"gender", "smoking_status"} else None
+                )
                 continue
             raise ScreeningValidationError(f"Extraction is missing required field: {field}")
         if field in numeric:
             extraction[field] = _number_or_none(raw.get(field), field)
         elif field == "needs_inversion":
-            if not isinstance(raw.get(field), bool):
-                raise ScreeningValidationError("needs_inversion must be boolean")
-            extraction[field] = raw[field]
+            try:
+                extraction[field] = strict_bool(raw.get(field), field)
+            except ValueError as exc:
+                raise ScreeningValidationError(str(exc)) from exc
         else:
             text = one_line(raw.get(field))
             missing_values = {
@@ -2107,7 +2809,12 @@ def _normalise_extraction(
                 "none",
                 "null",
             }
-            if field == "comparison_type":
+            if field in {
+                "comparison_type",
+                "comparison_direction",
+                "comparison_group",
+                "reference_group",
+            }:
                 missing_values.update(
                     {
                         "unclear",
@@ -2122,7 +2829,11 @@ def _normalise_extraction(
                 if text.casefold() in missing_values
                 else text
             )
-    extraction["p_value_relation"] = _p_value_relation(raw.get("p_value"))
+    extraction["p_value_relation"] = (
+        one_line(raw.get("p_value_relation"))
+        or _p_value_relation(raw.get("p_value"))
+        or None
+    )
     extraction["gender"] = _normalise_gender(extraction.get("gender"))
     extraction["smoking_status"] = _normalise_smoking_status(
         extraction.get("smoking_status")
@@ -2175,6 +2886,19 @@ def _normalise_extraction(
         source_url=source_url,
     )
     extraction["evidence"] = evidence
+    relation = extraction.get("p_value_relation")
+    if relation not in {None, "<", "<=", ">", ">="}:
+        raise ScreeningValidationError("p_value_relation is invalid")
+    if extraction.get("p_value") is None and relation is not None:
+        raise ScreeningValidationError(
+            "p_value_relation cannot be retained without a numeric p_value"
+        )
+    p_excerpt = one_line((evidence.get("p_value") or {}).get("excerpt"))
+    evidence_relation = _p_value_relation(p_excerpt)
+    if evidence_relation != relation:
+        raise ScreeningValidationError(
+            "p_value_relation does not match its field-specific source evidence"
+        )
     # Field-specific evidence is retained when available, but it is no longer
     # a prerequisite for retaining an extracted value.  Null evidence renders
     # as an empty excerpt in downstream audit/UI helpers.
@@ -2193,7 +2917,47 @@ def _normalise_extraction(
             source_text=source_text,
             extraction=extraction,
         )
+    # Preserve only recognized deterministic quantitative lineage when a
+    # canonical result is revalidated during resume/final/apply.
+    for field in (
+        "ci_method",
+        "ci_source_p_value",
+        "ci_source_p_value_role",
+        "p_value_method",
+        "p_source_ci_role",
+        "ci_wald_source_estimate_identity_digest",
+        "p_value_wald_source_estimate_identity_digest",
+        "inversion_applied",
+        "needs_inversion_original",
+        "inversion_provenance",
+        "estimate_identity_digest",
+        "estimate_bundle_digest",
+    ):
+        if field in raw:
+            extraction[field] = copy.deepcopy(raw[field])
     add_wald_derivations(extraction)
+    try:
+        extraction = normalize_and_apply_inversion(extraction)
+    except ValueError as exc:
+        raise ScreeningValidationError(
+            f"Invalid quantitative direction/inversion contract: {exc}"
+        ) from exc
+    if extraction.get("estimate_identity_digest") != estimate_identity_digest(
+        extraction
+    ) or extraction.get("estimate_bundle_digest") != estimate_bundle_digest(
+        extraction
+    ):
+        raise ScreeningValidationError("Quantitative estimate digests are invalid")
+    if required_source == "full_text":
+        # Luna is not an authorized smoking-status source in MetaBreath.
+        extraction["smoking_status"] = "NA"
+        extraction["smoking_status_source_stage"] = "NA_no_exact_sol_identity"
+        extraction["smoking_status_source_identity_digest"] = None
+    else:
+        extraction["smoking_status_source_stage"] = "second"
+        extraction["smoking_status_source_identity_digest"] = (
+            smoking_status_binding_digest(extraction)
+        )
     ethnicity, basis, support = infer_ethnicity(extraction)
     extraction["ethnicity"] = ethnicity
     extraction["ethnicity_basis"] = basis
@@ -2248,18 +3012,124 @@ def missing_key_fields(extraction: dict[str, Any] | None) -> list[str]:
     ]
 
 
+def invalid_key_fields(extraction: dict[str, Any] | None) -> list[str]:
+    """Return required quantitative fields that are present but incoherent."""
+    records = extraction_records(extraction)
+    if not records:
+        return []
+    invalid: set[str] = set()
+    for record in records:
+        try:
+            canonical = normalize_and_apply_inversion(record)
+        except ValueError:
+            invalid.add("comparison_type")
+            canonical = None
+        if canonical is not None and (
+            canonical != record or not validate_wald_derivation_binding(record)
+        ):
+            invalid.add("comparison_type")
+        effect_type = record.get("effect_type")
+        if effect_type is not None and effect_type not in WALD_RATIO_EFFECT_TYPES:
+            invalid.add("effect_type")
+        coherent_ratio_value: dict[str, bool] = {}
+        for field in ("effect_size", "ci_lower", "ci_upper"):
+            value = record.get(field)
+            coherent_ratio_value[field] = bool(
+                value is not None
+                and isinstance(value, (int, float))
+                and not isinstance(value, bool)
+                and math.isfinite(float(value))
+                and float(value) > 0
+            )
+            if value is not None and not coherent_ratio_value[field]:
+                invalid.add(field)
+        p_value = record.get("p_value")
+        if p_value is not None and (
+            not isinstance(p_value, (int, float))
+            or isinstance(p_value, bool)
+            or not math.isfinite(float(p_value))
+            or not 0 < float(p_value) <= 1
+        ):
+            invalid.add("p_value")
+        effect = record.get("effect_size")
+        lower = record.get("ci_lower")
+        upper = record.get("ci_upper")
+        if (
+            coherent_ratio_value["ci_lower"]
+            and coherent_ratio_value["ci_upper"]
+            and not float(lower) < float(upper)
+        ):
+            invalid.update({"ci_lower", "ci_upper"})
+        if (
+            coherent_ratio_value["effect_size"]
+            and coherent_ratio_value["ci_lower"]
+            and float(effect) < float(lower)
+        ):
+            invalid.update({"effect_size", "ci_lower"})
+        if (
+            coherent_ratio_value["effect_size"]
+            and coherent_ratio_value["ci_upper"]
+            and float(effect) > float(upper)
+        ):
+            invalid.update({"effect_size", "ci_upper"})
+        total_n, cases = record.get("total_n"), record.get("cases")
+        if total_n is not None and (
+            not isinstance(total_n, int) or isinstance(total_n, bool) or total_n <= 0
+        ):
+            invalid.add("total_n")
+        if cases is not None and (
+            not isinstance(cases, int) or isinstance(cases, bool) or cases <= 0
+        ):
+            invalid.add("cases")
+        if (
+            isinstance(total_n, int)
+            and not isinstance(total_n, bool)
+            and isinstance(cases, int)
+            and not isinstance(cases, bool)
+            and cases > total_n
+        ):
+            invalid.update({"total_n", "cases"})
+    return sorted(invalid)
+
+
+def required_quantitative_issues(extraction: dict[str, Any] | None) -> list[str]:
+    return sorted(set(missing_key_fields(extraction)) | set(invalid_key_fields(extraction)))
+
+
+def exposure_classification_ambiguous(extraction: dict[str, Any] | None) -> bool:
+    return any(
+        record.get("exposure_subtype") == "mixed_or_unclear"
+        or record.get("exposure_measurement_type") == "unclear"
+        for record in extraction_records(extraction)
+    )
+
+
 def needs_full_text(extraction: dict[str, Any] | None, jbi: dict[str, Any] | None) -> bool:
-    """Escalate exactly for Fair JBI or missing key quantitative evidence."""
-    return bool((jbi or {}).get("grade") == "Fair" or missing_key_fields(extraction))
+    """Apply the post-Wald condition; PMCID eligibility is checked separately."""
+    return bool(
+        (jbi or {}).get("grade") == "Fair"
+        or required_quantitative_issues(extraction)
+        or exposure_classification_ambiguous(extraction)
+    )
 
 
 def is_poolable(extraction: dict[str, Any] | None, jbi: dict[str, Any] | None) -> bool:
+    records = extraction_records(extraction)
     return bool(
         (jbi or {}).get("grade") in {"Moderate", "Good"}
-        and any(
-            all(record.get(field) is not None for field in KEY_EVIDENCE_FIELDS)
-            for record in extraction_records(extraction)
-        )
+        and records
+        and not required_quantitative_issues(extraction)
+        and not exposure_classification_ambiguous(extraction)
+        and all(validate_wald_derivation_binding(record) for record in records)
+    )
+
+
+def full_text_gate(item: dict[str, Any]) -> bool:
+    """Return the exact included + PMCID + post-Wald Luna eligibility gate."""
+    return bool(
+        item.get("eligibility") == "INCLUDE"
+        and item.get("pmcid")
+        and needs_full_text(item.get("extraction"), item.get("jbi"))
     )
 
 
@@ -2282,6 +3152,15 @@ def validate_first(payload: dict[str, Any], expected: dict[str, dict[str, Any]])
                 "exposure": base["exposure"],
                 "cancer": base["cancer"],
                 "outcome": "Incidence",
+                "reclassification_roles": base.get(
+                    "reclassification_roles"
+                ) or [],
+                "approved_target_for_sources": base.get(
+                    "approved_target_for_sources"
+                ) or [],
+                "classification_instruction": base.get(
+                    "classification_instruction"
+                ) or "",
                 "decision": decision,
                 "reason": reason,
             }
@@ -2326,6 +3205,8 @@ def validate_second(payload: dict[str, Any], expected: dict[str, dict[str, Any]]
             extraction = None
             jbi = None
             missing = []
+            invalid = []
+            ambiguous = False
             escalate = False
         else:
             if code not in (None, ""):
@@ -2347,10 +3228,14 @@ def validate_second(payload: dict[str, Any], expected: dict[str, dict[str, Any]]
                 extraction = None
                 jbi = None
                 missing = []
+                invalid = []
+                ambiguous = False
                 escalate = False
             else:
                 jbi = _strict_jbi(raw.get("jbi"))
                 missing = missing_key_fields(extraction)
+                invalid = invalid_key_fields(extraction)
+                ambiguous = exposure_classification_ambiguous(extraction)
                 escalate = needs_full_text(extraction, jbi)
                 code = None
         results.append(
@@ -2364,13 +3249,131 @@ def validate_second(payload: dict[str, Any], expected: dict[str, dict[str, Any]]
                 "exclusion_code": code,
                 "reason": reason,
                 "missing_key_fields": missing,
+                "invalid_key_fields": invalid,
+                "exposure_classification_ambiguous": ambiguous,
                 "needs_full_text": escalate,
-                "full_text_eligible": bool(escalate and base.get("pmcid")),
+                "full_text_eligible": bool(
+                    eligibility == "INCLUDE" and escalate and base.get("pmcid")
+                ),
                 "extraction": extraction,
                 "jbi": jbi,
             }
         )
     return sorted(results, key=lambda item: item["context_id"])
+
+
+def validate_first_stage_packet(
+    candidates: dict[str, Any],
+    packet: dict[str, Any],
+    runtime: TrackRuntime,
+    *,
+    progress: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Validate every reusable R1 byte semantically and by exact context lineage."""
+    expected = expected_contexts(candidates)
+    if packet.get("track") != runtime.name:
+        raise ScreeningValidationError("first packet track is invalid")
+    if packet.get("protocol_version") != SCREENING_PROTOCOL_VERSION:
+        raise ScreeningValidationError("first packet protocol_version is stale")
+    if packet.get("model") != runtime.first_model:
+        raise ScreeningValidationError(
+            f"first packet uses model {packet.get('model')!r}; "
+            f"expected {runtime.first_model!r}"
+        )
+    if packet.get("input_digest") != first_input_digest(candidates, runtime.first_model):
+        raise ScreeningValidationError(
+            "first packet input_digest does not match candidates.json"
+        )
+    results = validate_stage_packet_seal(
+        packet,
+        stage="first",
+        model=runtime.first_model,
+        expected_context_ids=expected,
+        progress=progress,
+    )
+    subset = {item["context_id"]: expected[item["context_id"]] for item in results}
+    canonical = validate_first({"results": results}, subset)
+    if sorted(results, key=lambda item: item["context_id"]) != canonical:
+        raise ScreeningValidationError("first packet results are not canonical")
+    validate_packet_disease_scope(
+        {"results": results}, stage=f"{runtime.name} first-screen"
+    )
+    if not progress:
+        if packet.get("source_candidates") != len(candidates.get("articles", [])):
+            raise ScreeningValidationError("first source-candidate count is invalid")
+        if packet.get("source_contexts") != len(expected):
+            raise ScreeningValidationError("first source-context count is invalid")
+        if packet.get("pass") != sum(item["decision"] == "PASS" for item in results):
+            raise ScreeningValidationError("first PASS count is invalid")
+        if packet.get("fail") != sum(item["decision"] == "FAIL" for item in results):
+            raise ScreeningValidationError("first FAIL count is invalid")
+    return {item["context_id"]: item for item in results}
+
+
+def validate_second_stage_packet(
+    candidates: dict[str, Any],
+    first_packet: dict[str, Any],
+    packet: dict[str, Any],
+    runtime: TrackRuntime,
+    *,
+    progress: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Validate every reusable R2 byte and its exact R1/candidate semantics."""
+    first_by_context = validate_first_stage_packet(candidates, first_packet, runtime)
+    expected_all = expected_contexts(candidates)
+    expected = {
+        cid: expected_all[cid]
+        for cid, item in first_by_context.items()
+        if item.get("decision") == "PASS"
+    }
+    if packet.get("track") != runtime.name:
+        raise ScreeningValidationError("second packet track is invalid")
+    if packet.get("protocol_version") != SCREENING_PROTOCOL_VERSION:
+        raise ScreeningValidationError("second packet protocol_version is stale")
+    if packet.get("model") != runtime.second_model:
+        raise ScreeningValidationError(
+            f"second packet uses model {packet.get('model')!r}; "
+            f"expected {runtime.second_model!r}"
+        )
+    if packet.get("source_first_model") != first_packet.get("model"):
+        raise ScreeningValidationError("second packet first-model lineage is invalid")
+    if packet.get("source_first_input_digest") != first_packet.get("input_digest"):
+        raise ScreeningValidationError(
+            "second packet is not linked to the current first-screen digest"
+        )
+    if packet.get("input_digest") != second_input_digest(
+        candidates, first_packet, runtime.second_model
+    ):
+        raise ScreeningValidationError("second packet input digest is stale")
+    results = validate_stage_packet_seal(
+        packet,
+        stage="second",
+        model=runtime.second_model,
+        expected_context_ids=expected,
+        progress=progress,
+    )
+    subset = {item["context_id"]: expected[item["context_id"]] for item in results}
+    canonical = validate_second({"results": results}, subset)
+    if sorted(results, key=lambda item: item["context_id"]) != canonical:
+        raise ScreeningValidationError("second packet results are not canonical")
+    validate_packet_disease_scope(
+        {"results": results}, stage=f"{runtime.name} second-screen"
+    )
+    if not progress:
+        if packet.get("source_first_screen_pass") != len(expected):
+            raise ScreeningValidationError("second source-context count is invalid")
+        checks = {
+            "include": sum(item["eligibility"] == "INCLUDE" for item in results),
+            "exclude": sum(item["eligibility"] == "EXCLUDE" for item in results),
+            "needs_full_text": sum(bool(item.get("needs_full_text")) for item in results),
+            "pmcid_full_text_candidates": sum(
+                bool(item.get("full_text_eligible")) for item in results
+            ),
+        }
+        if any(packet.get(field) != value for field, value in checks.items()):
+            raise ScreeningValidationError("second disposition/gate counts are invalid")
+    return {item["context_id"]: item for item in results}
+
 
 
 def _chunks(values: list[Any], size: int) -> Iterable[list[Any]]:
@@ -2659,6 +3662,7 @@ def _validated_call(
         )
         last_payload = payload
         try:
+            _validate_raw_model_response_shape(payload, stage)
             return validator(payload)
         except ScreeningValidationError as exc:
             errors.append(str(exc))
@@ -2670,6 +3674,7 @@ def _validated_call(
             )
     if fallback_validator is not None and last_payload is not None:
         try:
+            _validate_raw_model_response_shape(last_payload, stage)
             return fallback_validator(last_payload)
         except ScreeningValidationError as exc:
             errors.append(f"conservative fallback failed: {exc}")
@@ -2729,7 +3734,7 @@ def _first_prompt(
                     "contexts": article_contexts,
                 }
             )
-    return FIRST_INSTRUCTIONS + "\n\nARTICLES:\n" + json.dumps(
+    return FIRST_INSTRUCTIONS + RECLASSIFICATION_ROLE_INSTRUCTIONS + "\n\nARTICLES:\n" + json.dumps(
         compact, ensure_ascii=False, separators=(",", ":")
     )
 
@@ -2746,34 +3751,21 @@ def run_first_track(
     expected = expected_contexts(candidates)
     input_digest = first_input_digest(candidates, runtime.first_model)
     existing = {} if force else load_json(output_path, {})
-    if (
-        existing.get("model") != runtime.first_model
-        or existing.get("input_digest") != input_digest
-    ):
-        existing = {}
-    existing_results = {
-        item["context_id"]: item
-        for item in existing.get("results", [])
-        if item.get("context_id") in expected
-    }
-    if existing and set(existing_results) == set(expected):
-        return existing
-
+    if existing:
+        existing_results = validate_first_stage_packet(
+            candidates, existing, runtime
+        )
+        if set(existing_results) == set(expected):
+            return existing
     checkpoint = {} if force else load_json(progress_path, {})
-    if (
-        checkpoint.get("model") != runtime.first_model
-        or checkpoint.get("input_digest") != input_digest
-    ):
-        checkpoint = {}
-    progress = dict(existing_results)
-    progress.update(
-        {
-            cid: item
-            for cid, item in (checkpoint.get("results_by_context") or {}).items()
-            if cid in expected
-        }
-    )
-    usage = checkpoint.get("usage") or existing.get("usage") or empty_usage(runtime.first_model)
+    if checkpoint:
+        progress = validate_first_stage_packet(
+            candidates, checkpoint, runtime, progress=True
+        )
+        usage = copy.deepcopy(checkpoint.get("usage"))
+    else:
+        progress = {}
+        usage = empty_usage(runtime.first_model)
     deferred_by_key = _active_deferred_problems(
         output_dir,
         checkpoint,
@@ -2785,10 +3777,10 @@ def run_first_track(
 
     def persist_progress() -> None:
         _resolve_completed_deferred_problems(output_dir, deferred_by_key, progress)
-        save_json(
-            progress_path,
-            {
+        progress_packet = {
                 "updated_at": utc_now(),
+                "track": runtime.name,
+                "protocol_version": SCREENING_PROTOCOL_VERSION,
                 "model": runtime.first_model,
                 "input_digest": input_digest,
                 "usage": usage,
@@ -2796,8 +3788,16 @@ def run_first_track(
                 "deferred_screening_problems": sorted(
                     deferred_by_key.values(), key=lambda item: item["unit_key"]
                 ),
-            },
+            }
+        seal_stage_packet(
+            progress_packet,
+            stage="first",
+            model=runtime.first_model,
+            results=list(progress.values()),
+            expected_context_ids=expected,
+            progress=True,
         )
+        save_json(progress_path, progress_packet)
         _update_cost_report(output_dir, runtime)
 
     article_by_pmid = _article_lookup(candidates)
@@ -2865,7 +3865,7 @@ def run_first_track(
     if len(results) != len(expected):
         raise ScreeningValidationError(f"{runtime.name} first screen is incomplete")
     packet = {
-        "schema_version": 2,
+        "schema_version": SCREENING_PACKET_SCHEMA_VERSION,
         "created_at": utc_now(),
         "track": runtime.name,
         "model": runtime.first_model,
@@ -2878,6 +3878,13 @@ def run_first_track(
         "usage": usage,
         "results": results,
     }
+    seal_stage_packet(
+        packet,
+        stage="first",
+        model=runtime.first_model,
+        results=results,
+        expected_context_ids=expected,
+    )
     save_json(output_path, packet)
     progress_path.unlink(missing_ok=True)
     _update_cost_report(output_dir, runtime)
@@ -2897,6 +3904,15 @@ def _second_prompt(
                 "exposure": value["exposure"],
                 "cancer": value["cancer"],
                 "outcome": "Incidence",
+                "reclassification_roles": value.get(
+                    "reclassification_roles"
+                ) or [],
+                "approved_target_for_sources": value.get(
+                    "approved_target_for_sources"
+                ) or [],
+                "classification_instruction": value.get(
+                    "classification_instruction"
+                ) or "",
             }
             for cid, value in contexts.items()
             if value["pmid"] == pmid
@@ -2911,7 +3927,7 @@ def _second_prompt(
                     "contexts": article_contexts,
                 }
             )
-    return SECOND_INSTRUCTIONS + "\n\nARTICLES:\n" + json.dumps(
+    return SECOND_INSTRUCTIONS + RECLASSIFICATION_ROLE_INSTRUCTIONS + "\n\nARTICLES:\n" + json.dumps(
         compact, ensure_ascii=False, separators=(",", ":")
     )
 
@@ -2927,46 +3943,30 @@ def run_second_track(
     output_path = output_dir / f"{runtime.name}_second_screen.json"
     progress_path = output_dir / f"{runtime.name}_second_screen_progress.json"
     all_expected = expected_contexts(candidates)
-    validate_packet_disease_scope(
-        first_packet,
-        stage=f"{runtime.name} first-screen",
-    )
+    first_by_context = validate_first_stage_packet(candidates, first_packet, runtime)
     passing = {
-        item["context_id"]: item
-        for item in first_packet.get("results", [])
+        context_id: item
+        for context_id, item in first_by_context.items()
         if item.get("decision") == "PASS"
     }
     expected = {cid: all_expected[cid] for cid in passing if cid in all_expected}
     input_digest = second_input_digest(candidates, first_packet, runtime.second_model)
     existing = {} if force else load_json(output_path, {})
-    if (
-        existing.get("model") != runtime.second_model
-        or existing.get("input_digest") != input_digest
-    ):
-        existing = {}
-    existing_results = {
-        item["context_id"]: item
-        for item in existing.get("results", [])
-        if item.get("context_id") in expected
-    }
-    if existing and set(existing_results) == set(expected):
-        return existing
-
+    if existing:
+        existing_results = validate_second_stage_packet(
+            candidates, first_packet, existing, runtime
+        )
+        if set(existing_results) == set(expected):
+            return existing
     checkpoint = {} if force else load_json(progress_path, {})
-    if (
-        checkpoint.get("model") != runtime.second_model
-        or checkpoint.get("input_digest") != input_digest
-    ):
-        checkpoint = {}
-    progress = dict(existing_results)
-    progress.update(
-        {
-            cid: item
-            for cid, item in (checkpoint.get("results_by_context") or {}).items()
-            if cid in expected
-        }
-    )
-    usage = checkpoint.get("usage") or existing.get("usage") or empty_usage(runtime.second_model)
+    if checkpoint:
+        progress = validate_second_stage_packet(
+            candidates, first_packet, checkpoint, runtime, progress=True
+        )
+        usage = copy.deepcopy(checkpoint.get("usage"))
+    else:
+        progress = {}
+        usage = empty_usage(runtime.second_model)
     deferred_by_key = _active_deferred_problems(
         output_dir,
         checkpoint,
@@ -2978,19 +3978,29 @@ def run_second_track(
 
     def persist_progress() -> None:
         _resolve_completed_deferred_problems(output_dir, deferred_by_key, progress)
-        save_json(
-            progress_path,
-            {
+        progress_packet = {
                 "updated_at": utc_now(),
+                "track": runtime.name,
+                "protocol_version": SCREENING_PROTOCOL_VERSION,
                 "model": runtime.second_model,
                 "input_digest": input_digest,
+                "source_first_model": first_packet.get("model"),
+                "source_first_input_digest": first_packet.get("input_digest"),
                 "usage": usage,
                 "results_by_context": progress,
                 "deferred_screening_problems": sorted(
                     deferred_by_key.values(), key=lambda item: item["unit_key"]
                 ),
-            },
+            }
+        seal_stage_packet(
+            progress_packet,
+            stage="second",
+            model=runtime.second_model,
+            results=list(progress.values()),
+            expected_context_ids=expected,
+            progress=True,
         )
+        save_json(progress_path, progress_packet)
         _update_cost_report(output_dir, runtime)
 
     article_by_pmid = _article_lookup(candidates)
@@ -3051,7 +4061,7 @@ def run_second_track(
     if len(results) != len(expected):
         raise ScreeningValidationError(f"{runtime.name} second screen is incomplete")
     packet = {
-        "schema_version": 2,
+        "schema_version": SCREENING_PACKET_SCHEMA_VERSION,
         "created_at": utc_now(),
         "track": runtime.name,
         "model": runtime.second_model,
@@ -3067,6 +4077,13 @@ def run_second_track(
         "usage": usage,
         "results": results,
     }
+    seal_stage_packet(
+        packet,
+        stage="second",
+        model=runtime.second_model,
+        results=results,
+        expected_context_ids=expected,
+    )
     save_json(output_path, packet)
     progress_path.unlink(missing_ok=True)
     _update_cost_report(output_dir, runtime)
@@ -3076,24 +4093,38 @@ def run_second_track(
 def _merge_extraction_record(
     abstract: dict[str, Any],
     full_text: dict[str, Any],
+    *,
+    reaffirms_r2_estimate: bool = False,
+    claimed_r2_identity_digest: str | None = None,
 ) -> dict[str, Any]:
-    """Overlay one full-text estimate on its matching abstract estimate."""
+    """Merge one R3 record without synthesizing an estimate across stages."""
+    try:
+        quantitative, estimate_source = merge_r3_estimate_bundle(
+            abstract,
+            full_text,
+            reaffirms_r2_estimate=reaffirms_r2_estimate,
+            claimed_r2_identity_digest=claimed_r2_identity_digest,
+        )
+    except ValueError as exc:
+        raise ScreeningValidationError(f"Invalid atomic R3 estimate bundle: {exc}") from exc
     merged = {
-        key: value
+        key: copy.deepcopy(value)
         for key, value in (abstract or {}).items()
-        if key != "additional_records"
+        if key not in {"additional_records", *ESTIMATE_BUNDLE_FIELDS}
     }
+    for field in ESTIMATE_BUNDLE_FIELDS:
+        merged[field] = copy.deepcopy(quantitative.get(field))
     full_evidence = full_text.get("evidence") or {}
     for field in EXTRACTION_FIELDS:
+        if field in ESTIMATE_BUNDLE_FIELDS:
+            continue
         value = full_text.get(field)
         if value is None:
             continue
-        if field == "needs_inversion" and not (
-            full_text.get("comparison_type") and full_evidence.get("comparison")
-        ):
-            # The full-text schema requires a boolean. Do not let a default
-            # False silently undo an abstract direction decision without new
-            # verbatim comparison evidence.
+        if field == "smoking_status":
+            # Smoking status is an R2-Sol field for MetaBreath.  R3 Luna may
+            # recover quantitative/JBI evidence but must not replace Sol's
+            # value, including NA/unavailable.
             continue
         if field == "exposure_subtype" and value == "mixed_or_unclear" and merged.get(field):
             continue
@@ -3103,28 +4134,48 @@ def _merge_extraction_record(
             continue
         merged[field] = value
 
-    # Retain provenance created while normalising a full-text Wald derivation.
-    # Conversely, a newly reported value supersedes stale abstract derivation
-    # metadata for the same field.
-    if full_text.get("ci_lower") is not None or full_text.get("ci_upper") is not None:
-        for field in ("ci_method", "ci_source_p_value"):
-            merged.pop(field, None)
-    if full_text.get("p_value") is not None:
-        merged.pop("p_value_method", None)
-        if full_text.get("p_value_relation"):
-            merged["p_value_relation"] = full_text["p_value_relation"]
-        else:
-            merged.pop("p_value_relation", None)
-    for field in ("ci_method", "ci_source_p_value", "p_value_method"):
-        if full_text.get(field) is not None:
-            merged[field] = full_text[field]
+    for field in (
+        "ci_method",
+        "ci_source_p_value",
+        "ci_source_p_value_role",
+        "p_value_method",
+        "p_source_ci_role",
+        "ci_wald_source_estimate_identity_digest",
+        "p_value_wald_source_estimate_identity_digest",
+        "inversion_applied",
+        "needs_inversion_original",
+        "inversion_provenance",
+        "estimate_identity_digest",
+        "estimate_bundle_digest",
+    ):
+        if field in quantitative:
+            merged[field] = copy.deepcopy(quantitative[field])
 
     merged_evidence = dict((abstract or {}).get("evidence") or {})
     for field, evidence in full_evidence.items():
         if evidence:
             merged_evidence[field] = evidence
     merged["evidence"] = merged_evidence
-    add_wald_derivations(merged)
+    merged["r3_estimate_source"] = estimate_source
+    merged["r3_reaffirms_r2_estimate"] = bool(reaffirms_r2_estimate)
+    merged["source_r2_estimate_identity_digest"] = estimate_identity_digest(abstract)
+    r2_smoking_digest = abstract.get("smoking_status_source_identity_digest")
+    if (
+        abstract.get("smoking_status_source_stage") == "second"
+        and r2_smoking_digest == smoking_status_binding_digest(abstract)
+        and smoking_status_binding_digest(merged) == r2_smoking_digest
+    ):
+        merged["smoking_status"] = _normalise_smoking_status(
+            abstract.get("smoking_status")
+        )
+        merged["smoking_status_source_stage"] = "second"
+        merged["smoking_status_source_identity_digest"] = r2_smoking_digest
+    else:
+        merged["smoking_status"] = "NA"
+        merged["smoking_status_source_stage"] = "NA_no_exact_sol_identity"
+        merged["smoking_status_source_identity_digest"] = None
+    if not validate_wald_derivation_binding(merged):
+        raise ScreeningValidationError("Merged R3 estimate has invalid Wald lineage")
     ethnicity, basis, support = infer_ethnicity(merged)
     merged["ethnicity"] = ethnicity
     merged["ethnicity_basis"] = basis
@@ -3174,14 +4225,30 @@ def _stratum_match_score(
     return len(shared)
 
 
-def _prepare_merged_record(record: dict[str, Any]) -> dict[str, Any]:
+def _prepare_merged_record(
+    record: dict[str, Any], *, source_stage: str = "full_text"
+) -> dict[str, Any]:
     prepared = {
         key: value
         for key, value in (record or {}).items()
         if key != "additional_records"
     }
     prepared["evidence"] = dict((record or {}).get("evidence") or {})
-    add_wald_derivations(prepared)
+    if source_stage == "second":
+        if (
+            prepared.get("smoking_status_source_stage") != "second"
+            or prepared.get("smoking_status_source_identity_digest")
+            != smoking_status_binding_digest(prepared)
+        ):
+            raise ScreeningValidationError("R2 smoking-status lineage is invalid")
+        prepared["r3_estimate_source"] = "r2_no_r3_estimate"
+    else:
+        prepared["smoking_status"] = "NA"
+        prepared["smoking_status_source_stage"] = "NA_no_exact_sol_identity"
+        prepared["smoking_status_source_identity_digest"] = None
+        prepared["r3_estimate_source"] = "r3_new_estimate_unmatched"
+    if not validate_wald_derivation_binding(prepared):
+        raise ScreeningValidationError("Unmatched R3 estimate has invalid Wald lineage")
     ethnicity, basis, support = infer_ethnicity(prepared)
     prepared["ethnicity"] = ethnicity
     prepared["ethnicity_basis"] = basis
@@ -3189,7 +4256,13 @@ def _prepare_merged_record(record: dict[str, Any]) -> dict[str, Any]:
     return prepared
 
 
-def _merge_extractions(abstract: dict[str, Any], full_text: dict[str, Any]) -> dict[str, Any]:
+def _merge_extractions(
+    abstract: dict[str, Any],
+    full_text: dict[str, Any],
+    *,
+    reaffirms_r2_estimate: bool = False,
+    claimed_r2_identity_digest: str | None = None,
+) -> dict[str, Any]:
     """Merge primary/additional estimates without dropping either source's strata."""
     abstract_records = extraction_records(abstract)
     full_text_records = extraction_records(full_text)
@@ -3226,13 +4299,27 @@ def _merge_extractions(abstract: dict[str, Any], full_text: dict[str, Any]) -> d
                 _merge_extraction_record(
                     abstract_record,
                     full_text_records[abstract_to_full[index]],
+                    reaffirms_r2_estimate=(
+                        reaffirms_r2_estimate
+                        if index == 0 and abstract_to_full[index] == 0
+                        else False
+                    ),
+                    claimed_r2_identity_digest=(
+                        claimed_r2_identity_digest
+                        if index == 0 and abstract_to_full[index] == 0
+                        else None
+                    ),
                 )
             )
         else:
-            merged_records.append(_prepare_merged_record(abstract_record))
+            merged_records.append(
+                _prepare_merged_record(abstract_record, source_stage="second")
+            )
     for index, full_record in enumerate(full_text_records):
         if index not in matched_full:
-            merged_records.append(_prepare_merged_record(full_record))
+            merged_records.append(
+                _prepare_merged_record(full_record, source_stage="full_text")
+            )
 
     # Normalised model packets reject duplicates within a source. A duplicate
     # appearing only after cross-source matching is ambiguous: silently choosing
@@ -3250,7 +4337,16 @@ def _merge_extractions(abstract: dict[str, Any], full_text: dict[str, Any]) -> d
             )
         else:
             positions[key] = len(deduplicated)
-            deduplicated.append(_prepare_merged_record(record))
+            deduplicated.append(
+                _prepare_merged_record(
+                    record,
+                    source_stage=(
+                        "second"
+                        if record.get("smoking_status_source_stage") == "second"
+                        else "full_text"
+                    ),
+                )
+            )
 
     if not deduplicated:
         return {}
@@ -3275,13 +4371,28 @@ def validate_full_text(
         status = str(raw.get("status") or "").upper()
         code = raw.get("exclusion_code")
         reason = one_sentence(raw.get("reason"))
+        try:
+            reaffirms_r2 = strict_bool(
+                raw.get("reaffirms_r2_estimate"), "reaffirms_r2_estimate"
+            )
+        except ValueError as exc:
+            raise ScreeningValidationError(str(exc)) from exc
+        claimed_r2_digest = one_line(raw.get("r2_estimate_identity_digest")) or None
+        if claimed_r2_digest is not None and not re.fullmatch(
+            r"[0-9a-f]{64}", claimed_r2_digest
+        ):
+            raise ScreeningValidationError("r2_estimate_identity_digest is invalid")
         pooling_block: str | None = None
         fallback_applied = False
         if status not in {"INCLUDE", "EXCLUDE"}:
             raise ScreeningValidationError(f"Invalid full-text status for {cid}: {status!r}")
         if status == "EXCLUDE":
-            extraction = copy.deepcopy(base.get("extraction") or {})
-            jbi = copy.deepcopy(base.get("jbi"))
+            if reaffirms_r2 or claimed_r2_digest is not None:
+                raise ScreeningValidationError(
+                    "Excluded R3 results cannot reaffirm an R2 estimate"
+                )
+            extraction = None
+            jbi = None
             normalized_code = _normalise_protocol_exclusion_code(code)
             if normalized_code is None:
                 if not allow_nonpoolable_fallback:
@@ -3290,6 +4401,8 @@ def validate_full_text(
                     )
                 code = None
                 final_status = "ELIGIBLE_NOT_POOLABLE"
+                extraction = copy.deepcopy(base.get("extraction") or {})
+                jbi = copy.deepcopy(base.get("jbi"))
                 pooling_block = "unsupported_full_text_exclusion_code"
                 fallback_applied = True
                 reason = (
@@ -3340,7 +4453,10 @@ def validate_full_text(
                         source_url=source_url,
                     )
                     extraction = _merge_extractions(
-                        base.get("extraction") or {}, full_extraction
+                        base.get("extraction") or {},
+                        full_extraction,
+                        reaffirms_r2_estimate=reaffirms_r2,
+                        claimed_r2_identity_digest=claimed_r2_digest,
                     )
                 except ScreeningValidationError as exc:
                     if not allow_nonpoolable_fallback:
@@ -3368,8 +4484,22 @@ def validate_full_text(
                 "exclusion_code": code,
                 "reason": reason,
                 "missing_key_fields": missing_key_fields(extraction),
+                "invalid_key_fields": invalid_key_fields(extraction),
+                "exposure_classification_ambiguous": (
+                    exposure_classification_ambiguous(extraction)
+                ),
                 "extraction": extraction,
                 "jbi": jbi,
+                "reaffirms_r2_estimate": reaffirms_r2,
+                "r2_estimate_identity_digest": estimate_identity_digest(
+                    base.get("extraction") or {}
+                ),
+                "r3_estimate_source": (
+                    (extraction or {}).get("r3_estimate_source")
+                    if isinstance(extraction, dict)
+                    else None
+                ),
+                "r3_model_result": copy.deepcopy(raw),
                 "pmc_source_status": "full_text",
                 "full_text_validation_fallback": fallback_applied,
                 "full_text_pooling_block": pooling_block,
@@ -3400,6 +4530,9 @@ def full_text_result_source_metadata(
         "full_text_provenance_url": one_line(source.get("provenance_url")),
         "full_text_authorized_access_basis": one_line(
             source.get("authorized_access_basis")
+        ),
+        "pmc_source_receipt_sha256": one_line(
+            (source.get("receipt") or {}).get("receipt_sha256")
         ),
     }
 
@@ -3573,15 +4706,39 @@ def load_full_text_manual_adjudications(
     if not path.exists():
         return {}
     packet = load_json(path, {})
+    if not isinstance(packet, dict) or set(packet) != {
+        "schema_version",
+        "recorded_at",
+        "adjudications",
+    }:
+        raise ScreeningValidationError(
+            f"Manual adjudication packet has unexpected fields: {path}"
+        )
     records = packet.get("adjudications")
     if packet.get("schema_version") != 1 or not isinstance(records, list):
         raise ScreeningValidationError(f"Invalid manual adjudication packet: {path}")
     recorded_at = one_line(packet.get("recorded_at"))
     if not recorded_at:
         raise ScreeningValidationError(f"Manual adjudication packet lacks recorded_at: {path}")
+    try:
+        recorded_time = datetime.fromisoformat(recorded_at.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ScreeningValidationError(
+            f"Manual adjudication packet has invalid recorded_at: {path}"
+        ) from exc
+    if recorded_time.tzinfo is None or recorded_time.utcoffset() is None:
+        raise ScreeningValidationError(
+            f"Manual adjudication packet recorded_at must include a timezone: {path}"
+        )
     adjudications: dict[str, dict[str, str | None]] = {}
+    allowed_fields = {
+        "context_id",
+        "full_text_status",
+        "exclusion_code",
+        "reason",
+    }
     for record in records:
-        if not isinstance(record, dict):
+        if not isinstance(record, dict) or set(record) != allowed_fields:
             raise ScreeningValidationError(f"Invalid manual adjudication record: {record!r}")
         context_id = one_line(record.get("context_id"))
         status = one_line(record.get("full_text_status")).upper()
@@ -3612,6 +4769,41 @@ def load_full_text_manual_adjudications(
     return adjudications
 
 
+def apply_full_text_manual_adjudications(
+    results_by_context: dict[str, dict[str, Any]],
+    adjudications: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Apply a timestamped human disposition only after every Luna review exists."""
+    updated = copy.deepcopy(results_by_context)
+    for cid, adjudication in adjudications.items():
+        if cid not in updated:
+            raise ScreeningValidationError(
+                f"Manual adjudication cannot replace missing Luna result {cid}"
+            )
+        item = updated[cid]
+        status = str(adjudication["full_text_status"])
+        item["final_status"] = status
+        item["full_text_status"] = status
+        item["exclusion_code"] = adjudication.get("exclusion_code")
+        item["reason"] = one_sentence(adjudication.get("reason"))
+        item["manual_full_text_adjudication"] = True
+        item["manual_full_text_adjudication_source"] = (
+            FULL_TEXT_MANUAL_ADJUDICATIONS_FILENAME
+        )
+        item["manual_full_text_adjudication_recorded_at"] = adjudication[
+            "recorded_at"
+        ]
+        if status == "EXCLUDE":
+            item["extraction"] = None
+            item["jbi"] = None
+            item["missing_key_fields"] = []
+            item["invalid_key_fields"] = []
+            item["exposure_classification_ambiguous"] = False
+        updated[cid] = item
+    return updated
+
+
+
 def run_full_text_track(
     output_dir: Path,
     second_packet: dict[str, Any],
@@ -3628,74 +4820,78 @@ def run_full_text_track(
     contexts = {
         item["context_id"]: item
         for item in second_packet.get("results", [])
-        if item.get("eligibility") == "INCLUDE" and item.get("needs_full_text")
+        if full_text_gate(item)
     }
     relevant_source_keys = {
         full_text_source_key(item, sources) for item in contexts.values()
     }
     source_manifest = full_text_source_manifest(sources, relevant_source_keys)
+    retrieval_failures = [
+        {
+            "source_key": source_key,
+            "status": entry.get("status") or "unavailable",
+            "reason": entry.get("error") or "Verified full PMC article text was not retrieved.",
+        }
+        for source_key, entry in source_manifest.items()
+        if (
+            entry.get("status") != "full_text"
+            or entry.get("source_type") != "pmc"
+            or not entry.get("receipt_sha256")
+            or entry.get("nested_articles_excluded") is not True
+            or entry.get("direct_main_article_body") is not True
+        )
+    ]
+    if retrieval_failures:
+        save_json(
+            output_dir / f"{runtime.name}_full_text_retrieval_failures.json",
+            {
+                "schema_version": 1,
+                "recorded_at": utc_now(),
+                "model": runtime.full_text_model,
+                "failures": retrieval_failures,
+            },
+        )
+        raise ScreeningValidationError(
+            "Every PMCID-gated context must receive Luna review of verified full "
+            "PMC content; retrieval failed for "
+            + ", ".join(item["source_key"] for item in retrieval_failures)
+        )
+    manual_adjudications = (
+        load_full_text_manual_adjudications(output_dir, contexts) if contexts else {}
+    )
     input_digest = full_text_input_digest(
         second_packet,
         runtime.full_text_model,
         source_manifest,
+        manual_adjudications,
     )
     existing = {} if force else load_json(output_path, {})
-    if (
-        existing.get("model") != runtime.full_text_model
-        or existing.get("input_digest") != input_digest
-    ):
-        existing = {}
-    existing_results = {
-        item["context_id"]: item
-        for item in existing.get("results", [])
-        if item.get("context_id") in contexts
-    }
-    if existing and set(existing_results) == set(contexts):
-        return existing
-
-    checkpoint = {} if force else load_json(progress_path, {})
-    if (
-        checkpoint.get("model") != runtime.full_text_model
-        or checkpoint.get("input_digest") != input_digest
-    ):
-        checkpoint = {}
-    progress = dict(existing_results)
-    progress.update(
-        {
-            cid: item
-            for cid, item in (checkpoint.get("results_by_context") or {}).items()
-            if cid in contexts
-        }
-    )
-    usage = checkpoint.get("usage") or existing.get("usage") or empty_usage(runtime.full_text_model)
-    manual_adjudications = load_full_text_manual_adjudications(output_dir, contexts)
-    for cid, adjudication in manual_adjudications.items():
-        context = contexts[cid]
-        source_key = full_text_source_key(context, sources)
-        source = sources.get(
-            source_key,
-            {"status": "unavailable", "text": "", "error": ""},
+    if existing:
+        existing_results = validate_full_text_packet_lineage(
+            second_packet,
+            existing,
+            runtime.name,
+            runtime.full_text_model,
+            output_dir=output_dir,
+            sources=sources,
         )
-        if source.get("status") != "full_text":
-            raise ScreeningValidationError(
-                f"Manual full-text adjudication {cid} requires a complete full-text source"
-            )
-        status = str(adjudication["full_text_status"])
-        progress[cid] = {
-            **context,
-            "final_status": status,
-            "full_text_status": status,
-            "exclusion_code": adjudication["exclusion_code"],
-            "reason": adjudication["reason"],
-            "missing_key_fields": missing_key_fields(context.get("extraction")),
-            **full_text_result_source_metadata(context, sources),
-            "full_text_characters_reviewed": len(source["text"]),
-            "manual_full_text_adjudication": True,
-            "manual_full_text_adjudication_source": (
-                FULL_TEXT_MANUAL_ADJUDICATIONS_FILENAME
-            ),
-            "manual_full_text_adjudication_recorded_at": adjudication["recorded_at"],
-        }
+        if set(existing_results) == set(contexts):
+            return existing
+    checkpoint = {} if force else load_json(progress_path, {})
+    if checkpoint:
+        progress = validate_full_text_packet_lineage(
+            second_packet,
+            checkpoint,
+            runtime.name,
+            runtime.full_text_model,
+            output_dir=output_dir,
+            sources=sources,
+            progress=True,
+        )
+        usage = copy.deepcopy(checkpoint.get("usage"))
+    else:
+        progress = {}
+        usage = empty_usage(runtime.full_text_model)
     deferred_by_key = _active_deferred_problems(
         output_dir,
         checkpoint,
@@ -3707,22 +4903,31 @@ def run_full_text_track(
 
     def persist_progress() -> None:
         _resolve_completed_deferred_problems(output_dir, deferred_by_key, progress)
-        save_json(
-            progress_path,
-            {
+        progress_packet = {
                 "updated_at": utc_now(),
+                "track": runtime.name,
+                "protocol_version": SCREENING_PROTOCOL_VERSION,
                 "model": runtime.full_text_model,
                 "input_digest": input_digest,
                 "source_second_model": second_packet.get("model"),
                 "source_second_input_digest": second_packet.get("input_digest"),
                 "source_manifest": source_manifest,
+                "manual_adjudications_digest": digest_json(manual_adjudications),
                 "usage": usage,
                 "results_by_context": progress,
                 "deferred_screening_problems": sorted(
                     deferred_by_key.values(), key=lambda item: item["unit_key"]
                 ),
-            },
+            }
+        seal_stage_packet(
+            progress_packet,
+            stage="full_text",
+            model=runtime.full_text_model,
+            results=list(progress.values()),
+            expected_context_ids=contexts,
+            progress=True,
         )
+        save_json(progress_path, progress_packet)
         _update_cost_report(output_dir, runtime)
 
     by_source_key: dict[str, list[dict[str, Any]]] = {}
@@ -3732,14 +4937,10 @@ def run_full_text_track(
         source_key = full_text_source_key(context, sources)
         source = sources.get(source_key, {"status": "no_pmcid"})
         if source.get("status") != "full_text":
-            progress[cid] = unavailable_full_text_record(
-                context,
-                source.get("status") or "unavailable",
-                source.get("error") or "",
-                source_metadata=full_text_result_source_metadata(context, sources),
+            raise ScreeningValidationError(
+                f"Verified full PMC article text is unavailable for {source_key}"
             )
-        else:
-            by_source_key.setdefault(source_key, []).append(context)
+        by_source_key.setdefault(source_key, []).append(context)
 
     work_units = sorted(by_source_key.items())
 
@@ -3778,11 +4979,24 @@ def run_full_text_track(
                 "cancer": item["cancer"],
                 "missing_key_fields": item.get("missing_key_fields") or [],
                 "abstract_jbi_grade": (item.get("jbi") or {}).get("grade"),
+                "r2_estimate_identity_digest": estimate_identity_digest(
+                    item.get("extraction") or {}
+                ),
+                "reclassification_roles": item.get(
+                    "reclassification_roles"
+                ) or [],
+                "approved_target_for_sources": item.get(
+                    "approved_target_for_sources"
+                ) or [],
+                "classification_instruction": item.get(
+                    "classification_instruction"
+                ) or "",
             }
             for item in expected.values()
         ]
         prompt = (
             FULL_TEXT_INSTRUCTIONS
+            + RECLASSIFICATION_ROLE_INSTRUCTIONS
             + "\n\nCONTEXTS:\n"
             + json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
             + "\n\nFULL ARTICLE TEXT:\n"
@@ -3841,11 +5055,14 @@ def run_full_text_track(
         persist_progress,
     )
 
+    progress = apply_full_text_manual_adjudications(
+        progress, manual_adjudications
+    )
     results = sorted(progress.values(), key=lambda item: item["context_id"])
     if len(results) != len(contexts):
         raise ScreeningValidationError(f"{runtime.name} full-text screen is incomplete")
     packet = {
-        "schema_version": 2,
+        "schema_version": SCREENING_PACKET_SCHEMA_VERSION,
         "created_at": utc_now(),
         "track": runtime.name,
         "model": runtime.full_text_model,
@@ -3854,12 +5071,20 @@ def run_full_text_track(
         "source_second_model": second_packet.get("model"),
         "source_second_input_digest": second_packet.get("input_digest"),
         "source_manifest": source_manifest,
+        "manual_adjudications_digest": digest_json(manual_adjudications),
         "contexts": len(results),
         "status_counts": dict(Counter(item["full_text_status"] for item in results)),
         "manual_full_text_adjudications": len(manual_adjudications),
         "usage": usage,
         "results": results,
     }
+    seal_stage_packet(
+        packet,
+        stage="full_text",
+        model=runtime.full_text_model,
+        results=results,
+        expected_context_ids=contexts,
+    )
     save_json(output_path, packet)
     progress_path.unlink(missing_ok=True)
     _update_cost_report(output_dir, runtime)
@@ -3975,7 +5200,7 @@ def _validate_packet_header(
     """Reject stale, cross-provider, or model-substituted screening packets."""
     if not isinstance(packet, dict):
         raise ScreeningValidationError(f"{track} {stage} packet must be an object")
-    if packet.get("schema_version") != 2:
+    if packet.get("schema_version") != SCREENING_PACKET_SCHEMA_VERSION:
         raise ScreeningValidationError(
             f"{track} {stage} packet has unsupported schema_version "
             f"{packet.get('schema_version')!r}"
@@ -4049,214 +5274,198 @@ def validate_full_text_packet_lineage(
     full_text_packet: dict[str, Any],
     track: str,
     expected_model: str,
-) -> dict[str, Any]:
-    """Validate a durable full-text packet without reopening its source text."""
+    *,
+    output_dir: Path | None = None,
+    sources: dict[str, dict[str, Any]] | None = None,
+    progress: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Reopen source receipts and deterministically replay every reusable R3 row."""
     validate_packet_disease_scope(
         second_packet,
         stage=f"{track} second-screen",
     )
-    _validate_packet_header(
-        full_text_packet,
-        stage="full_text",
-        track=track,
-        expected_model=expected_model,
-    )
     expected_contexts = {
         str(item.get("context_id") or ""): item
         for item in second_packet.get("results", [])
-        if item.get("eligibility") == "INCLUDE" and item.get("needs_full_text")
+        if full_text_gate(item)
     }
     if "" in expected_contexts:
         raise ScreeningValidationError(
             f"{track} second packet has a full-text candidate without context_id"
         )
-    _require_exact_context_ids(
-        full_text_packet,
-        expected_contexts,
-        track=track,
-        stage="full_text",
-    )
-    validate_packet_disease_scope(
-        full_text_packet,
-        stage=f"{track} full-text",
-    )
+    if full_text_packet.get("track") != track:
+        raise ScreeningValidationError(f"{track} full-text packet has invalid track")
+    if full_text_packet.get("protocol_version") != SCREENING_PROTOCOL_VERSION:
+        raise ScreeningValidationError(f"{track} full-text protocol is stale")
     if full_text_packet.get("source_second_model") != second_packet.get("model"):
         raise ScreeningValidationError(
-            f"{track} full_text packet is not linked to the current second-screen model"
+            f"{track} full-text packet is not linked to the current second-screen model"
         )
-    if full_text_packet.get("source_second_input_digest") != second_packet.get("input_digest"):
+    if full_text_packet.get("source_second_input_digest") != second_packet.get(
+        "input_digest"
+    ):
         raise ScreeningValidationError(
-            f"{track} full_text packet is not linked to the current second-screen digest"
+            f"{track} full-text packet has stale second-input lineage"
         )
 
-    manifest = full_text_packet.get("source_manifest")
-    if not isinstance(manifest, dict):
-        raise ScreeningValidationError(f"{track} full_text source_manifest must be an object")
-    expected_source_keys = set()
-    for context_id, item in expected_contexts.items():
-        pmcid = one_line(item.get("pmcid"))
-        manual_key = manual_full_text_source_key(context_id)
-        expected_source_keys.add(
-            pmcid if pmcid else (manual_key if manual_key in manifest else "")
-        )
-    if set(manifest) != expected_source_keys:
-        raise ScreeningValidationError(
-            f"{track} full_text source manifest does not match the expected sources"
-        )
-    manifest_fields = {
-        "status",
-        "characters",
-        "sha256",
-        "error",
-        "source_type",
-        "source_identifier",
-        "pmid",
-        "context_id",
-        "provenance_url",
-        "authorized_access_basis",
-        "text_file",
+    active_sources: dict[str, dict[str, Any]] = dict(sources or {})
+    if not active_sources:
+        if expected_contexts and output_dir is None:
+            raise ScreeningValidationError(
+                "Full-text receipts must be reopened to validate an R3 packet"
+            )
+        active_sources[""] = {
+            "status": "no_pmcid",
+            "text": "",
+            "source_type": "unavailable",
+        }
+        if output_dir is not None:
+            for context in expected_contexts.values():
+                pmcid = one_line(context.get("pmcid")).upper()
+                pmid = one_line(context.get("pmid"))
+                if pmcid in active_sources:
+                    if active_sources[pmcid].get("pmid") != pmid:
+                        raise ScreeningValidationError(
+                            f"PMCID {pmcid} has inconsistent PMID lineage"
+                        )
+                    continue
+                text_value, receipt = load_verified_pmc_source(
+                    output_dir / "full_text", pmcid=pmcid, pmid=pmid
+                )
+                active_sources[pmcid] = {
+                    "status": "full_text",
+                    "text": text_value,
+                    "error": "",
+                    "source_type": "pmc",
+                    "source_identifier": pmcid,
+                    "pmid": pmid,
+                    "context_id": "",
+                    "provenance_url": (
+                        f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+                    ),
+                    "authorized_access_basis": "",
+                    "text_file": f"full_text/{pmcid}.txt",
+                    "raw_xml_file": f"full_text/{pmcid}.xml",
+                    "receipt_file": f"full_text/{pmcid}.receipt.json",
+                    "receipt": receipt,
+                }
+
+    source_keys = {
+        full_text_source_key(item, active_sources)
+        for item in expected_contexts.values()
     }
-    for source_key, entry in manifest.items():
-        if not isinstance(entry, dict):
-            raise ScreeningValidationError(
-                f"{track} full_text source manifest entry {source_key!r} must be an object"
-            )
-        if set(entry) != manifest_fields:
-            raise ScreeningValidationError(
-                f"{track} full_text source manifest entry {source_key!r} has invalid fields"
-            )
-        status = entry.get("status")
-        characters = entry.get("characters")
-        sha256 = entry.get("sha256")
-        if status not in {
-            "full_text",
-            "partial_record",
-            "fetch_failed",
-            "no_pmcid",
-            "unavailable",
-        }:
-            raise ScreeningValidationError(
-                f"{track} full_text source manifest has invalid status {status!r}"
-            )
-        if isinstance(characters, bool) or not isinstance(characters, int) or characters < 0:
-            raise ScreeningValidationError(
-                f"{track} full_text source manifest has invalid character count"
-            )
-        if not isinstance(sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", sha256):
-            raise ScreeningValidationError(
-                f"{track} full_text source manifest has invalid SHA-256"
-            )
-        if not isinstance(entry.get("error"), str):
-            raise ScreeningValidationError(
-                f"{track} full_text source manifest has invalid error field"
-            )
-        source_type = entry.get("source_type")
-        if source_type not in {"pmc", "manual_local", "unavailable"}:
-            raise ScreeningValidationError(
-                f"{track} full_text source manifest has invalid source type"
-            )
-        for field in manifest_fields - {"characters"}:
-            if field not in {"status"} and field != "characters" and not isinstance(
-                entry.get(field), str
-            ):
-                raise ScreeningValidationError(
-                    f"{track} full_text source manifest has invalid {field} field"
-                )
-        if source_type == "manual_local":
-            context_id = entry["context_id"]
-            context = expected_contexts.get(context_id)
-            parsed_url = urlparse(entry["provenance_url"])
-            relative = Path(entry["text_file"])
-            if (
-                source_key != manual_full_text_source_key(context_id)
-                or context is None
-                or one_line(context.get("pmcid"))
-                or entry["pmid"] != one_line(context.get("pmid"))
-                or entry["source_identifier"] != context_id
-                or entry["status"] != "full_text"
-                or parsed_url.scheme != "https"
-                or not parsed_url.hostname
-                or parsed_url.username is not None
-                or parsed_url.password is not None
-                or entry["authorized_access_basis"] not in FULL_TEXT_MANUAL_ACCESS_BASES
-                or relative.is_absolute()
-                or relative.suffix.casefold() != ".txt"
-                or not relative.parts
-                or relative.parts[0] != FULL_TEXT_MANUAL_DIRECTORY
-                or any(part in {"", ".", ".."} for part in relative.parts)
-                or relative.as_posix() != entry["text_file"]
-            ):
-                raise ScreeningValidationError(
-                    f"{track} full_text manual source {source_key!r} has invalid provenance"
-                )
-        elif source_type == "pmc":
-            if source_key != entry["source_identifier"] or not source_key.upper().startswith(
-                "PMC"
-            ):
-                raise ScreeningValidationError(
-                    f"{track} full_text PMC source {source_key!r} has invalid identity"
-                )
-        elif source_key:
-            raise ScreeningValidationError(
-                f"{track} unavailable full_text source must use the empty source key"
-            )
-
-    expected_digest = full_text_input_digest(
-        second_packet,
-        expected_model,
-        manifest,
-    )
-    if full_text_packet.get("input_digest") != expected_digest:
+    current_manifest = full_text_source_manifest(active_sources, source_keys)
+    if full_text_packet.get("source_manifest") != current_manifest:
         raise ScreeningValidationError(
-            f"{track} full_text input_digest does not match its second-screen/source lineage"
+            f"{track} full-text source manifest is not the exact current receipt set"
         )
-    if full_text_packet.get("contexts") != len(expected_contexts):
-        raise ScreeningValidationError(f"{track} full_text context count is inconsistent")
-    for item in full_text_packet.get("results", []):
-        context_id = one_line(item.get("context_id"))
-        context = expected_contexts[context_id]
-        source_key = one_line(item.get("full_text_source_key"))
-        if not source_key:
-            source_key = one_line(item.get("pmcid"))
-        expected_source_key = one_line(context.get("pmcid")) or (
-            manual_full_text_source_key(context_id)
-            if manual_full_text_source_key(context_id) in manifest
-            else ""
-        )
-        if source_key != expected_source_key or source_key not in manifest:
-            raise ScreeningValidationError(
-                f"{track} full_text result {context_id} has inconsistent source identity"
-            )
-        source = manifest[source_key]
-        if item.get("pmc_source_status") != source["status"]:
-            raise ScreeningValidationError(
-                f"{track} full_text result {item['context_id']} has inconsistent source status"
-            )
-        if source["status"] == "full_text" and item.get(
-            "full_text_characters_reviewed"
-        ) != source["characters"]:
-            raise ScreeningValidationError(
-                f"{track} full_text result {item['context_id']} has inconsistent source length"
-            )
-        if item.get("full_text_source_type") not in {None, source["source_type"]}:
-            raise ScreeningValidationError(
-                f"{track} full_text result {item['context_id']} has inconsistent source type"
-            )
-        if source["source_type"] == "manual_local" and (
-            item.get("full_text_source_type") != "manual_local"
-            or item.get("full_text_provenance_url") != source["provenance_url"]
-            or item.get("full_text_authorized_access_basis")
-            != source["authorized_access_basis"]
+    for source_key, entry in current_manifest.items():
+        if (
+            entry.get("status") != "full_text"
+            or entry.get("source_type") != "pmc"
+            or not entry.get("receipt_sha256")
+            or entry.get("nested_articles_excluded") is not True
+            or entry.get("direct_main_article_body") is not True
         ):
             raise ScreeningValidationError(
-                f"{track} full_text result {context_id} has inconsistent local provenance"
+                f"{track} full-text source {source_key!r} is not a complete PMC receipt"
             )
-    return {
-        "model": full_text_packet["model"],
-        "input_digest": full_text_packet["input_digest"],
-    }
+    adjudications: dict[str, dict[str, Any]] = {}
+    if output_dir is not None and expected_contexts:
+        adjudications = load_full_text_manual_adjudications(
+            output_dir, expected_contexts
+        )
+    expected_input = full_text_input_digest(
+        second_packet, expected_model, current_manifest, adjudications
+    )
+    if full_text_packet.get("input_digest") != expected_input:
+        raise ScreeningValidationError(
+            f"{track} full-text source lineage/input digest is stale"
+        )
+    if full_text_packet.get("manual_adjudications_digest") != digest_json(
+        adjudications
+    ):
+        raise ScreeningValidationError(
+            f"{track} manual adjudication digest is invalid"
+        )
+    results = validate_stage_packet_seal(
+        full_text_packet,
+        stage="full_text",
+        model=expected_model,
+        expected_context_ids=expected_contexts,
+        progress=progress,
+    )
+    validate_packet_disease_scope(
+        {"results": results}, stage=f"{track} full-text"
+    )
 
+    reconstructed: dict[str, dict[str, Any]] = {}
+    for saved in results:
+        cid = one_line(saved.get("context_id"))
+        context = expected_contexts[cid]
+        source_key = full_text_source_key(context, active_sources)
+        source = active_sources.get(source_key) or {}
+        raw = saved.get("r3_model_result")
+        if not isinstance(raw, dict):
+            raise ScreeningValidationError(
+                f"{track} full-text result {cid} lacks its raw R3 result"
+            )
+        _validate_raw_model_response_shape({"results": [raw]}, "full_text")
+        rebuilt = validate_full_text(
+            {"results": [raw]},
+            {cid: context},
+            source_text=str(source.get("text") or ""),
+            source_identifier=source_key,
+            source_url=one_line(source.get("provenance_url")) or None,
+            allow_nonpoolable_fallback=bool(
+                saved.get("full_text_validation_fallback")
+            ),
+        )[0]
+        rebuilt.update(full_text_result_source_metadata(rebuilt, active_sources))
+        rebuilt["full_text_characters_reviewed"] = len(
+            str(source.get("text") or "")
+        )
+        if rebuilt.get("full_text_status") != "EXCLUDE":
+            validate_smoking_status_lineage(
+                rebuilt.get("extraction"), context.get("extraction")
+            )
+        reconstructed[cid] = rebuilt
 
+    if progress:
+        if any(item.get("manual_full_text_adjudication") for item in results):
+            raise ScreeningValidationError(
+                "Manual adjudication cannot appear in an R3 progress packet"
+            )
+    else:
+        reconstructed = apply_full_text_manual_adjudications(
+            reconstructed, adjudications
+        )
+    for saved in results:
+        cid = one_line(saved.get("context_id"))
+        if saved != reconstructed[cid]:
+            raise ScreeningValidationError(
+                f"{track} full-text result {cid} is not deterministic R3 reconstruction"
+            )
+
+    if not progress:
+        if full_text_packet.get("contexts") != len(expected_contexts):
+            raise ScreeningValidationError(
+                f"{track} full-text context count is invalid"
+            )
+        expected_counts = dict(
+            Counter(item.get("full_text_status") for item in results)
+        )
+        if full_text_packet.get("status_counts") != expected_counts:
+            raise ScreeningValidationError(
+                f"{track} full-text status counts are invalid"
+            )
+        if full_text_packet.get("manual_full_text_adjudications") != len(
+            adjudications
+        ):
+            raise ScreeningValidationError(
+                f"{track} full-text manual adjudication count is invalid"
+            )
+    return {item["context_id"]: item for item in results}
 def validate_track_lineage(
     candidates: dict[str, Any],
     first_packet: dict[str, Any],
@@ -4264,93 +5473,36 @@ def validate_track_lineage(
     full_text_packet: dict[str, Any],
     track: str,
     expected_models: dict[str, str],
+    *,
+    output_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Validate candidate -> first -> second -> full-text lineage before finalization."""
+    """Validate candidate -> R1 -> R2 -> receipt-bound R3 exact lineage."""
     if set(expected_models) != {"first", "second", "full_text"} or not all(
         isinstance(value, str) and value for value in expected_models.values()
     ):
-        raise ScreeningValidationError(f"{track} expected model configuration is incomplete")
-
-    _validate_packet_header(
-        first_packet,
-        stage="first",
-        track=track,
-        expected_model=expected_models["first"],
-    )
-    expected = expected_contexts(candidates)
-    _require_exact_context_ids(
-        first_packet,
-        expected,
-        track=track,
-        stage="first",
-    )
-    validate_packet_disease_scope(
-        first_packet,
-        stage=f"{track} first-screen",
-    )
-    for item in first_packet.get("results", []):
-        if item.get("decision") not in {"PASS", "FAIL"}:
-            raise ScreeningValidationError(
-                f"{track} first result {item['context_id']} has an invalid decision"
-            )
-    expected_first_digest = first_input_digest(candidates, expected_models["first"])
-    if first_packet.get("input_digest") != expected_first_digest:
         raise ScreeningValidationError(
-            f"{track} first input_digest does not match candidates.json"
+            f"{track} expected model configuration is incomplete"
         )
-
-    _validate_packet_header(
-        second_packet,
-        stage="second",
-        track=track,
-        expected_model=expected_models["second"],
-    )
-    passing = {
-        item["context_id"]
-        for item in first_packet.get("results", [])
-        if item.get("decision") == "PASS"
-    }
-    _require_exact_context_ids(
-        second_packet,
-        passing,
-        track=track,
-        stage="second",
-    )
-    validate_packet_disease_scope(
-        second_packet,
-        stage=f"{track} second-screen",
-    )
-    for item in second_packet.get("results", []):
-        if item.get("eligibility") not in {"INCLUDE", "EXCLUDE"}:
-            raise ScreeningValidationError(
-                f"{track} second result {item['context_id']} has invalid eligibility"
-            )
-    if second_packet.get("source_first_model") != first_packet.get("model"):
-        raise ScreeningValidationError(
-            f"{track} second packet is not linked to the current first-screen model"
-        )
-    if second_packet.get("source_first_input_digest") != first_packet.get("input_digest"):
-        raise ScreeningValidationError(
-            f"{track} second packet is not linked to the current first-screen digest"
-        )
-    expected_second_digest = second_input_digest(
-        candidates,
-        first_packet,
+    runtime = TrackRuntime(
+        track,
+        None,
+        expected_models["first"],
         expected_models["second"],
+        expected_models["full_text"],
+        "responses",
     )
-    if second_packet.get("input_digest") != expected_second_digest:
-        raise ScreeningValidationError(
-            f"{track} second input_digest does not match candidate/first-screen lineage"
-        )
-
+    validate_first_stage_packet(candidates, first_packet, runtime)
+    validate_second_stage_packet(candidates, first_packet, second_packet, runtime)
     validate_full_text_packet_lineage(
         second_packet,
         full_text_packet,
         track,
         expected_models["full_text"],
+        output_dir=output_dir,
     )
     return {
         "protocol_version": SCREENING_PROTOCOL_VERSION,
+        "semantic_contract_version": SEMANTIC_CONTRACT_VERSION,
         "screening_models": {
             "first": first_packet["model"],
             "second": second_packet["model"],
@@ -4361,9 +5513,12 @@ def validate_track_lineage(
             "second": second_packet["input_digest"],
             "full_text": full_text_packet["input_digest"],
         },
+        "screening_packet_digests": {
+            "first": first_packet["packet_digest"],
+            "second": second_packet["packet_digest"],
+            "full_text": full_text_packet["packet_digest"],
+        },
     }
-
-
 def finalize_track(
     candidates: dict[str, Any],
     first_packet: dict[str, Any],
@@ -4413,8 +5568,14 @@ def finalize_track(
             elif cid in full_text:
                 final = {**full_text[cid], "screen_layer": "full_text"}
                 if isinstance(final.get("extraction"), dict):
-                    final["extraction"] = dict(final["extraction"])
-                    add_wald_derivations(final["extraction"])
+                    final["extraction"] = copy.deepcopy(final["extraction"])
+                    if not all(
+                        validate_wald_derivation_binding(record)
+                        for record in extraction_records(final["extraction"])
+                    ):
+                        raise ScreeningValidationError(
+                            f"{track} finalization found stale R3 Wald lineage for {cid}"
+                        )
                     final["missing_key_fields"] = missing_key_fields(
                         final["extraction"]
                     )
@@ -4437,11 +5598,17 @@ def finalize_track(
                         final["full_text_status"] = final_status
             else:
                 final_extraction = (
-                    dict(second_item["extraction"])
+                    copy.deepcopy(second_item["extraction"])
                     if isinstance(second_item.get("extraction"), dict)
                     else second_item.get("extraction")
                 )
-                add_wald_derivations(final_extraction)
+                if isinstance(final_extraction, dict) and not all(
+                    validate_wald_derivation_binding(record)
+                    for record in extraction_records(final_extraction)
+                ):
+                    raise ScreeningValidationError(
+                        f"{track} finalization found stale R2 Wald lineage for {cid}"
+                    )
                 poolable = is_poolable(final_extraction, second_item.get("jbi"))
                 final_status = "INCLUDE_META" if poolable else "ELIGIBLE_NOT_POOLABLE"
                 reason = (
@@ -4471,6 +5638,11 @@ def finalize_track(
                     "extraction": None,
                     "jbi": None,
                 }
+            )
+        if final.get("final_status") != "EXCLUDE":
+            validate_smoking_status_lineage(
+                final.get("extraction"),
+                (second.get(cid) or {}).get("extraction"),
             )
         final = apply_whole_food_subtype_disposition(final)
         final["track"] = track
@@ -4537,6 +5709,117 @@ def finalize_track(
     }
 
 
+def _pmc_artifact_paths(
+    full_text_dir: Path, pmcid: str
+) -> tuple[Path, Path, Path]:
+    normalized = one_line(pmcid).upper()
+    return (
+        full_text_dir / f"{normalized}.xml",
+        full_text_dir / f"{normalized}.txt",
+        full_text_dir / f"{normalized}.receipt.json",
+    )
+
+
+def _atomic_write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    with temporary.open("wb") as handle:
+        handle.write(data)
+        handle.flush()
+        os.fsync(handle.fileno())
+    temporary.replace(path)
+
+
+def persist_verified_pmc_source(
+    full_text_dir: Path,
+    *,
+    pmcid: str,
+    pmid: str,
+    xml_bytes: bytes,
+) -> tuple[str, dict[str, Any]]:
+    """Atomically persist and reopen one verified raw-JATS source trio."""
+    text, receipt = validate_and_extract_jats(
+        xml_bytes,
+        expected_pmcid=pmcid,
+        expected_pmid=pmid,
+        minimum_characters=PMC_MINIMUM_BODY_CHARACTERS,
+    )
+    xml_path, text_path, receipt_path = _pmc_artifact_paths(full_text_dir, pmcid)
+    paths = (xml_path, text_path, receipt_path)
+    snapshots = {
+        path: path.read_bytes() if path.exists() else None for path in paths
+    }
+    parents = {path.parent: path.parent.exists() for path in paths}
+    receipt_bytes = (
+        json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"
+    ).encode("utf-8")
+    try:
+        _atomic_write_bytes(xml_path, xml_bytes)
+        _atomic_write_bytes(text_path, (text + "\n").encode("utf-8"))
+        # The receipt is the commit marker and is therefore published last.
+        _atomic_write_bytes(receipt_path, receipt_bytes)
+        reopened_text, reopened_receipt = load_verified_pmc_source(
+            full_text_dir,
+            pmcid=pmcid,
+            pmid=pmid,
+        )
+        if reopened_text != text or reopened_receipt != receipt:
+            raise ScreeningValidationError(
+                f"Verified PMC source {pmcid} changed during atomic publication"
+            )
+    except BaseException:
+        for path, original in snapshots.items():
+            if original is None:
+                path.unlink(missing_ok=True)
+            else:
+                _atomic_write_bytes(path, original)
+        for parent, existed in sorted(
+            parents.items(), key=lambda item: len(item[0].parts), reverse=True
+        ):
+            if not existed:
+                try:
+                    parent.rmdir()
+                except OSError:
+                    pass
+        raise
+    return reopened_text, reopened_receipt
+
+
+def load_verified_pmc_source(
+    full_text_dir: Path,
+    *,
+    pmcid: str,
+    pmid: str,
+) -> tuple[str, dict[str, Any]]:
+    """Reopen and exactly revalidate all three durable PMC source artifacts."""
+    xml_path, text_path, receipt_path = _pmc_artifact_paths(full_text_dir, pmcid)
+    present = [path.exists() for path in (xml_path, text_path, receipt_path)]
+    if not all(present):
+        if any(present):
+            raise ScreeningValidationError(
+                f"Torn PMC source artifacts for {pmcid}; force a verified refetch"
+            )
+        raise FileNotFoundError(pmcid)
+    try:
+        xml_bytes = xml_path.read_bytes()
+        text_bytes = text_path.read_bytes()
+        receipt = load_json(receipt_path, None)
+        text, validated = validate_pmc_receipt(
+            xml_bytes,
+            text_bytes,
+            receipt,
+            expected_pmcid=pmcid,
+            expected_pmid=pmid,
+            minimum_characters=PMC_MINIMUM_BODY_CHARACTERS,
+        )
+    except (OSError, ValueError) as exc:
+        raise ScreeningValidationError(
+            f"Invalid PMC source artifacts for {pmcid}: {exc}"
+        ) from exc
+    return text, validated
+
+
+
 def prepare_full_text_sources(
     output_dir: Path,
     second_packets: Iterable[dict[str, Any]],
@@ -4544,7 +5827,8 @@ def prepare_full_text_sources(
     parser: Callable[[bytes], str],
     force: bool = False,
 ) -> tuple[dict[str, dict[str, Any]], int]:
-    """Prepare automatic PMC and explicitly authorized run-local sources."""
+    """Prepare only identity-bound, complete JATS main-article sources."""
+    del parser  # Text-only parsers cannot establish a complete-article receipt.
     context_rows = [
         item
         for packet in second_packets
@@ -4553,24 +5837,33 @@ def prepare_full_text_sources(
         and item.get("needs_full_text")
     ]
     contexts: dict[str, dict[str, Any]] = {}
+    requirements: dict[str, str] = {}
     for item in context_rows:
-        context_id = one_line(item.get("context_id"))
-        if not context_id:
+        cid = one_line(item.get("context_id"))
+        if not cid:
             raise ScreeningValidationError(
                 "A full-text candidate is missing its context_id"
             )
-        previous = contexts.get(context_id)
+        previous = contexts.get(cid)
         if previous and (
             one_line(previous.get("pmid")) != one_line(item.get("pmid"))
             or one_line(previous.get("pmcid")) != one_line(item.get("pmcid"))
         ):
             raise ScreeningValidationError(
-                f"Full-text context {context_id} has inconsistent article identifiers"
+                f"Full-text context {cid} has inconsistent article identifiers"
             )
-        contexts[context_id] = item
-    pmcids = {
-        one_line(item.get("pmcid")) for item in contexts.values() if item.get("pmcid")
-    }
+        contexts[cid] = item
+        pmcid = one_line(item.get("pmcid")).upper()
+        pmid = one_line(item.get("pmid"))
+        if pmcid:
+            prior_pmid = requirements.get(pmcid)
+            if prior_pmid is not None and prior_pmid != pmid:
+                raise ScreeningValidationError(
+                    f"PMCID {pmcid} is ambiguously bound to PMIDs "
+                    f"{prior_pmid} and {pmid}"
+                )
+            requirements[pmcid] = pmid
+
     sources: dict[str, dict[str, Any]] = {
         "": {
             "status": "no_pmcid",
@@ -4583,81 +5876,122 @@ def prepare_full_text_sources(
             "provenance_url": "",
             "authorized_access_basis": "",
             "text_file": "",
+            "raw_xml_file": "",
+            "receipt_file": "",
+            "receipt": {},
         }
     }
     manual_sources = load_full_text_manual_sources(output_dir, contexts)
     sources.update(manual_sources)
-    for source in manual_sources.values():
-        print(
-            f"Authorized local source {source['context_id']}: full_text "
-            f"({len(source['text']):,} characters)",
-            flush=True,
-        )
     full_text_dir = output_dir / "full_text"
     full_text_dir.mkdir(parents=True, exist_ok=True)
     requests = 0
-    for pmcid in sorted(pmcids):
-        text_path = full_text_dir / f"{pmcid}.txt"
+
+    for pmcid, pmid in sorted(requirements.items()):
         try:
-            if text_path.exists() and not force:
-                text = text_path.read_text(encoding="utf-8")
+            if not force:
+                try:
+                    text_value, receipt = load_verified_pmc_source(
+                        full_text_dir, pmcid=pmcid, pmid=pmid
+                    )
+                except FileNotFoundError:
+                    text_value = ""
+                    receipt = {}
+                except ScreeningValidationError as exc:
+                    sources[pmcid] = {
+                        "status": "receipt_invalid",
+                        "text": "",
+                        "error": one_line(exc)[:500],
+                        "source_type": "pmc",
+                        "source_identifier": pmcid,
+                        "pmid": pmid,
+                        "context_id": "",
+                        "provenance_url": (
+                            f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+                        ),
+                        "authorized_access_basis": "",
+                        "text_file": f"full_text/{pmcid}.txt",
+                        "raw_xml_file": f"full_text/{pmcid}.xml",
+                        "receipt_file": f"full_text/{pmcid}.receipt.json",
+                        "receipt": {},
+                    }
+                    continue
             else:
+                text_value = ""
+                receipt = {}
+            if not receipt:
                 requests += 1
-                text = parser(fetcher(pmcid))
-                # Persist partial PMC records as well as complete articles. They
-                # participate in the full-text input digest; repeatedly fetching
-                # a server-generated partial page can otherwise change a byte and
-                # invalidate every retained full-text result on the next resume.
-                if text:
-                    text_path.write_text(text, encoding="utf-8")
-            status = "full_text" if len(text) >= 2000 else "partial_record"
+                raw_xml = fetcher(pmcid)
+                if not isinstance(raw_xml, (bytes, bytearray)):
+                    raise ScreeningValidationError(
+                        "PMC EFetch must return raw XML bytes"
+                    )
+                text_value, receipt = persist_verified_pmc_source(
+                    full_text_dir,
+                    pmcid=pmcid,
+                    pmid=pmid,
+                    xml_bytes=bytes(raw_xml),
+                )
             sources[pmcid] = {
-                "status": status,
-                "text": text,
+                "status": "full_text",
+                "text": text_value,
                 "error": "",
                 "source_type": "pmc",
                 "source_identifier": pmcid,
-                "pmid": "",
+                "pmid": pmid,
                 "context_id": "",
-                "provenance_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
+                "provenance_url": (
+                    f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+                ),
                 "authorized_access_basis": "",
-                "text_file": "",
+                "text_file": f"full_text/{pmcid}.txt",
+                "raw_xml_file": f"full_text/{pmcid}.xml",
+                "receipt_file": f"full_text/{pmcid}.receipt.json",
+                "receipt": receipt,
             }
-        except Exception as exc:  # network/XML errors must not destroy the monthly run
+        except Exception as exc:
             sources[pmcid] = {
                 "status": "fetch_failed",
                 "text": "",
                 "error": f"{type(exc).__name__}: {one_line(exc)}"[:500],
                 "source_type": "pmc",
                 "source_identifier": pmcid,
-                "pmid": "",
+                "pmid": pmid,
                 "context_id": "",
-                "provenance_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
+                "provenance_url": (
+                    f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+                ),
                 "authorized_access_basis": "",
-                "text_file": "",
+                "text_file": f"full_text/{pmcid}.txt",
+                "raw_xml_file": f"full_text/{pmcid}.xml",
+                "receipt_file": f"full_text/{pmcid}.receipt.json",
+                "receipt": {},
             }
         print(
             f"PMC source {pmcid}: {sources[pmcid]['status']} "
             f"({len(sources[pmcid]['text']):,} characters)",
             flush=True,
         )
+
     save_json(
         output_dir / "pmc_source_status.json",
         {
-            "schema_version": 1,
+            "schema_version": 2,
             "created_at": utc_now(),
             "ncbi_requests": requests,
             "authorized_local_sources": len(manual_sources),
             "sources": {
-                key: {field: value for field, value in source.items() if field != "text"}
+                key: {
+                    field: value
+                    for field, value in source.items()
+                    if field != "text"
+                }
                 for key, source in sources.items()
                 if key
             },
         },
     )
     return sources, requests
-
-
 def _comparison_view(item: dict[str, Any] | None) -> dict[str, Any] | None:
     if item is None:
         return None

@@ -94,7 +94,10 @@ earliest-date transport sentinel for its upper date bound to take effect, and
 every fetched publication date is checked again locally. The historical mode
 uses a separate `all_history_through_YYYY-MM-DD` directory and deliberately
 rejects `--force`; rerun the same stage command to resume its validated
-checkpoints.
+checkpoints. The discovery checkpoint is written after every completed
+exposure–cancer query and is reusable only when its cutoff, vocabulary,
+outcome-query fingerprint, recursive-window audit, request counts, and PMID
+digest all remain exact.
 
 Use separate stage invocations so the inexpensive first screen and detailed
 screen retain their intended batch sizes:
