@@ -1680,6 +1680,12 @@ def one_sentence(value: Any) -> str:
         result,
         flags=re.IGNORECASE,
     )
+    boundary_text = re.sub(
+        r"\bvs\.(?=\s+[A-Z0-9])",
+        "vs",
+        boundary_text,
+        flags=re.IGNORECASE,
+    )
     if re.search(r"[.!?]\s+[A-Z]", boundary_text):
         raise ScreeningValidationError(f"Reason contains multiple sentences: {result!r}")
     if result[-1] not in ".!?":

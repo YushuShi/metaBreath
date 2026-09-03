@@ -53,9 +53,15 @@ DISCOVERY_PROGRESS_SCHEMA_VERSION = 1
 DISCOVERY_FETCH_CHECKPOINT_PROTOCOL_VERSION = 1
 PUBMED_FETCH_BATCH_SIZE = 200
 PUBMED_METADATA_PARSER_VERSION = 1
+NCBI_KEYED_MIN_INTERVAL_SECONDS = 0.1
+NCBI_PUBLIC_MIN_INTERVAL_SECONDS = 0.37
 
 NCBI_RATE_LOCK = threading.Lock()
 NCBI_LAST_REQUEST_AT = 0.0
+_NCBI_RATE_SLEEP = time.sleep
+_ENTREZ_CONFIGURATION_LOCK = threading.RLock()
+_ENTREZ_VALIDATED_KEY_DIGEST: str | None = None
+_ENTREZ_REJECTED_KEY_DIGEST: str | None = None
 
 _Job = TypeVar("_Job")
 _Result = TypeVar("_Result")
@@ -129,15 +135,64 @@ def wait_for_ncbi_request_slot() -> None:
     """Apply one process-wide keyed or public E-utilities rate limit."""
     global NCBI_LAST_REQUEST_AT
     configured = os.getenv("NCBI_REQUEST_MIN_INTERVAL_SECONDS")
-    if configured is None:
-        minimum_interval = 0.11 if Entrez.api_key else 0.34
-    else:
-        minimum_interval = max(0.0, float(configured))
+    safe_minimum = (
+        NCBI_KEYED_MIN_INTERVAL_SECONDS
+        if Entrez.api_key
+        else NCBI_PUBLIC_MIN_INTERVAL_SECONDS
+    )
+    minimum_interval = (
+        safe_minimum
+        if configured is None
+        else max(safe_minimum, float(configured))
+    )
     with NCBI_RATE_LOCK:
         remaining = minimum_interval - (time.monotonic() - NCBI_LAST_REQUEST_AT)
         if remaining > 0:
-            time.sleep(remaining)
+            _NCBI_RATE_SLEEP(remaining)
         NCBI_LAST_REQUEST_AT = time.monotonic()
+
+
+def _ncbi_error_is_http_400(error: BaseException) -> bool:
+    seen: set[int] = set()
+    current: BaseException | None = error
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        for attribute in ("code", "status", "status_code"):
+            try:
+                if int(getattr(current, attribute)) == 400:
+                    return True
+            except (AttributeError, TypeError, ValueError):
+                pass
+        if re.search(r"(?<!\d)400(?!\d)", str(current)):
+            return True
+        current = current.__cause__ or current.__context__
+    return False
+
+
+def reject_invalid_ncbi_api_key(
+    error: BaseException,
+    attempted_api_key: str | None,
+) -> bool:
+    """Latch an HTTP-400 key rejection and select the public endpoint once."""
+    global _ENTREZ_REJECTED_KEY_DIGEST
+    if not attempted_api_key or not _ncbi_error_is_http_400(error):
+        return False
+    if os.getenv("MONTHLY_REQUIRE_VALID_NCBI_KEY", "false").lower() == "true":
+        return False
+    digest = hashlib.sha256(attempted_api_key.encode("utf-8")).hexdigest()
+    with _ENTREZ_CONFIGURATION_LOCK:
+        first_rejection = _ENTREZ_REJECTED_KEY_DIGEST != digest
+        _ENTREZ_REJECTED_KEY_DIGEST = digest
+        current_key = str(Entrez.api_key or "")
+        if current_key and hashlib.sha256(current_key.encode("utf-8")).hexdigest() == digest:
+            Entrez.api_key = None
+    if first_rejection:
+        print(
+            "WARNING: NCBI_API_KEY was rejected (HTTP 400; likely expired or invalid). "
+            "Continuing through NCBI's public rate-limited endpoint.",
+            flush=True,
+        )
+    return True
 
 
 def configure_ncbi_socket_timeout() -> float:
@@ -241,45 +296,59 @@ def previous_month(today: date | None = None) -> tuple[str, str]:
 
 
 def configure_entrez(*, validate_api_key: bool = True) -> str:
+    global _ENTREZ_REJECTED_KEY_DIGEST, _ENTREZ_VALIDATED_KEY_DIGEST
     # A locally edited mykey.env should take precedence over stale variables in
     # a long-lived shell. GitHub Actions has no mykey.env, so repository secrets
     # remain authoritative there.
-    load_dotenv(REPO_ROOT / "mykey.env", override=True)
-    configure_ncbi_socket_timeout()
-    Entrez.email = os.getenv("NCBI_EMAIL") or os.getenv("PUBMED_EMAIL")
-    Entrez.api_key = os.getenv("NCBI_API_KEY") or os.getenv("PUBMED_API_KEY")
-    strict_key = os.getenv("MONTHLY_REQUIRE_VALID_NCBI_KEY", "false").lower() == "true"
-    if not Entrez.email:
-        raise RuntimeError("NCBI_EMAIL (or PUBMED_EMAIL) is not configured")
-    if not Entrez.api_key:
-        if strict_key:
-            raise RuntimeError("NCBI_API_KEY is missing; strict monthly validation is enabled")
-        return "not_configured"
-    if not validate_api_key:
-        return "configured_not_validated"
+    with _ENTREZ_CONFIGURATION_LOCK:
+        load_dotenv(REPO_ROOT / "mykey.env", override=True)
+        configure_ncbi_socket_timeout()
+        Entrez.email = os.getenv("NCBI_EMAIL") or os.getenv("PUBMED_EMAIL")
+        requested_key = os.getenv("NCBI_API_KEY") or os.getenv("PUBMED_API_KEY")
+        # Keep retries in the explicit paced loops below.
+        Entrez.max_tries = 1
+        strict_key = os.getenv("MONTHLY_REQUIRE_VALID_NCBI_KEY", "false").lower() == "true"
+        if not Entrez.email:
+            raise RuntimeError("NCBI_EMAIL (or PUBMED_EMAIL) is not configured")
+        if not requested_key:
+            Entrez.api_key = None
+            if strict_key:
+                raise RuntimeError("NCBI_API_KEY is missing; strict monthly validation is enabled")
+            return "not_configured"
+        key_digest = hashlib.sha256(requested_key.encode("utf-8")).hexdigest()
+        if _ENTREZ_REJECTED_KEY_DIGEST == key_digest:
+            Entrez.api_key = None
+            if strict_key:
+                raise RuntimeError(
+                    "NCBI_API_KEY was previously rejected with HTTP 400; "
+                    "strict monthly validation is enabled"
+                )
+            return "rejected_http_400"
+        Entrez.api_key = requested_key
+        if not validate_api_key:
+            return "configured_not_validated"
+        if _ENTREZ_VALIDATED_KEY_DIGEST == key_digest:
+            return "working"
 
-    # NCBI returns HTTP 400 for an invalid/expired API key. Detect that once and
-    # continue through the public rate-limited endpoint so evidence discovery is
-    # not lost; the status is persisted for alerting and audit purposes.
-    try:
-        with Entrez.esearch(db="pubmed", term="respiratory tract neoplasms", retmax=0) as handle:
-            Entrez.read(handle)
-        return "working"
-    except Exception as exc:
-        if "400" not in str(exc):
-            raise RuntimeError(f"NCBI API-key validation failed: {exc}") from exc
-        if strict_key:
-            raise RuntimeError(
-                "NCBI_API_KEY was rejected with HTTP 400 (expired or invalid); "
-                "strict monthly validation is enabled"
-            ) from exc
-        print(
-            "WARNING: NCBI_API_KEY was rejected (HTTP 400; likely expired or invalid). "
-            "Continuing through NCBI's public rate-limited endpoint.",
-            flush=True,
-        )
-        Entrez.api_key = None
-        return "rejected_http_400"
+        # Validate each distinct process-local credential at most once.
+        try:
+            wait_for_ncbi_request_slot()
+            with Entrez.esearch(
+                db="pubmed", term="respiratory tract neoplasms", retmax=0
+            ) as handle:
+                Entrez.read(handle)
+            _ENTREZ_VALIDATED_KEY_DIGEST = key_digest
+            return "working"
+        except Exception as exc:
+            if not _ncbi_error_is_http_400(exc):
+                raise RuntimeError(f"NCBI API-key validation failed: {exc}") from exc
+            if strict_key:
+                raise RuntimeError(
+                    "NCBI_API_KEY was rejected with HTTP 400 (expired or invalid); "
+                    "strict monthly validation is enabled"
+                ) from exc
+            reject_invalid_ncbi_api_key(exc, requested_key)
+            return "rejected_http_400"
 
 
 def safe_context_part(value: Any) -> str:
@@ -1615,6 +1684,7 @@ def _entrez_search_page(
     for attempt in range(4):
         try:
             request_count += 1
+            wait_for_ncbi_request_slot()
             with Entrez.esearch(
                 db="pubmed",
                 term=query,
@@ -1879,6 +1949,11 @@ def book_article_record(article: dict[str, Any]) -> dict[str, Any]:
     """Parse PubmedBookArticle records, which are absent from PubmedArticle."""
     document = article.get("BookDocument", {})
     book = document.get("Book", {})
+    book_title = scalar_text(book.get("BookTitle"))
+    # NCBI Bookshelf records frequently omit BookDocument/ArticleTitle because
+    # the PMID identifies the report or book as a whole. BookTitle is then the
+    # authoritative visible PubMed title, not missing metadata.
+    title = scalar_text(document.get("ArticleTitle")) or book_title
     pmid = scalar_text(document.get("PMID"))
     abstract = " ".join(
         scalar_text(part) for part in document.get("Abstract", {}).get("AbstractText", [])
@@ -1908,12 +1983,12 @@ def book_article_record(article: dict[str, Any]) -> dict[str, Any]:
         "pmcid": identifiers.get("pmc", ""),
         "doi": identifiers.get("doi", ""),
         "published_date": published,
-        "title": scalar_text(document.get("ArticleTitle")),
+        "title": title,
         "abstract": abstract,
         "mesh": [],
         "publication_types": [scalar_text(value) for value in document.get("PublicationType", [])],
         "authors": authors,
-        "journal": scalar_text(book.get("BookTitle")),
+        "journal": book_title,
         "pubmed_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else "",
     }
 
@@ -2929,11 +3004,15 @@ def jats_to_text(xml_bytes: bytes) -> str:
 def fetch_pmc_full_text(pmcid: str) -> bytes:
     last_error: Exception | None = None
     for attempt in range(4):
+        attempted_api_key = str(Entrez.api_key or "") or None
         try:
+            wait_for_ncbi_request_slot()
             with Entrez.efetch(db="pmc", id=pmcid, retmode="xml") as handle:
                 return handle.read()
         except Exception as exc:  # pragma: no cover - network retry path
             last_error = exc
+            if reject_invalid_ncbi_api_key(exc, attempted_api_key):
+                continue
             if not _retryable_ncbi_request_failure(exc):
                 break
             if attempt < 3:

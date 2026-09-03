@@ -365,6 +365,10 @@ class DualScreeningTests(unittest.TestCase):
         ):
             screening.one_sentence(reason)
 
+    def test_one_sentence_accepts_vs_abbreviation(self):
+        reason = "The cohort reported a risk estimate for Q5 vs. Q1 in lung cancer."
+        self.assertEqual(screening.one_sentence(reason), reason)
+
     def test_discovery_uses_core_and_explicit_downstream_terms(self):
         exposures = ["Tomato", "Ketogenic diet"]
         synonyms = {

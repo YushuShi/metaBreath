@@ -47,8 +47,23 @@ def normalize_effect_type(effect_type):
             return "RR"
     if normalized == "RRR" or "RELATIVE RISK RATIO" in normalized:
         return "RR"
+    # Some model providers emit the bare epidemiologic label "rate ratio" for
+    # an incidence-rate ratio. Keep this exact so a different construct such
+    # as "hazard rate ratio" is never silently reclassified as IRR.
+    if normalized == "RATE RATIO":
+        return "IRR"
+    if normalized in {
+        "SHR",
+        "SUB HAZARD",
+        "SUBHAZARD",
+        "SUBDISTRIBUTION HAZARD",
+        "SUB HAZARD RATIO",
+        "SUBHAZARD RATIO",
+        "SUBDISTRIBUTION HAZARD RATIO",
+    }:
+        return "HR"
     aliases = (
-        ("IRR", ("IRR", "INCIDENCE RATE RATIO", "RATE RATIO")),
+        ("IRR", ("IRR", "INCIDENCE RATE RATIO")),
         ("OR", ("OR", "ODDS RATIO")),
         ("HR", ("HR", "HAZARD RATIO")),
         ("RR", ("RR", "RISK RATIO", "RELATIVE RISK")),

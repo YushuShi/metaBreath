@@ -46,6 +46,8 @@ data/monthly_updates/**/live_screening_status.json
 data/bacterial_alias_delta_through_*/search_checkpoint.json
 data/monthly_updates/**/candidate_generation_state.json
 data/monthly_updates/**/discovery_progress.json
+# OneDrive may create numbered conflict copies of the same local checkpoint.
+data/monthly_updates/**/discovery_progress\ *.json
 data/monthly_updates/**/discovery_fetch_progress/
 data/monthly_updates/**/discovery_query_checkpoint.sqlite3*
 data/monthly_updates/**/.complete_pmc_repair_staging/
@@ -53,3 +55,12 @@ data/monthly_updates/**/.k3_generation_staging/
 data/monthly_updates/**/superseded_generations/
 data/monthly_updates/**/superseded_generation.json
 data/monthly_updates/vitamin_k_subtypes_all_history_through_2026-08-29/
+
+# Claude/Gemini parallel review: full PMC text is a local resumability cache.
+# Sanitized run state, problem ledgers, source receipts, and model results remain tracked.
+data/claude_gemini_screening/**/full_text_cache/*.txt
+data/claude_gemini_screening/**/full_text_cache/*.xml
+data/claude_gemini_screening/**/full_text_cache/*.html
+data/claude_gemini_screening/**/full_text_cache/*.pdf
+# Reconstructible R1 overlay; retain the compact sealed lineage artifacts instead.
+data/claude_gemini_screening/**/r1_selected_decisions.json

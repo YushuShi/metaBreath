@@ -35,6 +35,11 @@ class EffectMeasureConversionTests(unittest.TestCase):
         self.assertEqual(convert_ratio_to_rr(1.9, "RR", p0), 1.9)
         self.assertEqual(normalize_effect_type("incidence rate ratio"), "IRR")
         self.assertEqual(normalize_effect_type("rate ratio"), "IRR")
+        self.assertEqual(normalize_effect_type("SHR"), "HR")
+        self.assertEqual(
+            normalize_effect_type("subdistribution hazard ratio"), "HR"
+        )
+        self.assertIsNone(normalize_effect_type("hazard rate ratio"))
 
     def test_adjustment_qualifiers_normalize_to_base_ratio_measure(self):
         for label in ("adjusted odds ratio", "unadjusted OR", "multivariable OR"):
