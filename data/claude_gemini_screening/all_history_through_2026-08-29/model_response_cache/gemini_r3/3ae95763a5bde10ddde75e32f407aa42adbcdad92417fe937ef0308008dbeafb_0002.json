@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "receipt_id": "a94abcbc20ac016482dc8b07f18406ef3fd9cb4ebe538154605acd7304c5347e",
+  "requested_at": "2026-09-03T17:43:43.098537-04:00",
+  "received_at": "2026-09-03T17:44:06.193394-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3ae95763a5bde10ddde75e32f407aa42adbcdad92417fe937ef0308008dbeafb",
+  "attempt": 2,
+  "context_ids": [
+    "35886627|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "ba7c56d4a24a171e16829f5ae1cbd50f0af379319ade476dc7ef32bea636280d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 23190,
+    "cached_input_tokens": 0,
+    "output_tokens": 4116,
+    "reasoning_tokens": 485
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0328275",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "03909c60-8e2b-4671-a33f-fa9c677e234c",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0328275"
+  },
+  "output_sha256": "d410be15e10404947c9c5e97dd0be68cb9f9cc0197619b6263d487ad4b0d1690",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"35886627|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This matched case-control study reports adjusted odds ratios for excessive alcohol consumption in relation to lung cancer incidence in men and women.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.22,\n        \"effect_type\": \"aOR\",\n        \"ci_lower\": 0.93,\n        \"ci_upper\": 1.62,\n        \"p_value\": 0.232,\n        \"total_n\": 1395,\n        \"cases\": 351,\n        \"comparison_type\": \"categorical_binary\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \">2 glasses of alcohol per day\",\n        \"reference_group\": \"<=2 glasses of alcohol per day\",\n        \"unit\": null,\n        \"scale\": \"dichotomous\",\n        \"adjusted_model\": \"Adjusted for schooling, marital status, physical activity, body size, red meat consumption, smoking habits (pack-years), passive smoke, family history of cancer, environmental pollution sources (fireplace, asbestos artefacts, traffic, chemical plant, asbestos activity, quarry/mining, incinerator, landfill, SO2 from IACS and IAB), and occupational exposures.\",\n        \"subgroup\": null,\n        \"stratum\": \"Men\",\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Italy\",\n        \"population\": \"Hospital- and community-based patients and matched controls living in the province of Lecce for at least 10 years\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">2 glasses of alcohol per day vs. <=2 glasses per day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Men (n = 1404)... Cases [n (%)] 351... Controls [n (%)] 1044\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Table 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Men (n = 1404)... Cases [n (%)] 351\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Table 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Excessive alcohol consumption (>2 glasses of alcohol per day)... Men... aOR 1.22\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Table 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Excessive alcohol consumption (>2 glasses of alcohol per day)... Men... 90%CI 0.93–1.62\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Table 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Excessive alcohol consumption (>2 glasses of alcohol per day)... Men... p 0.232\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Table 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Excessive alcohol consumption (>2 glasses of alcohol per day)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Table 4\"\n          },\n          \"design\": {\n            \"excerpt\": \"PROTOS is a case–control study aimed at investigating possible risk factors for LC in the province area.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"patients with LC diagnosed between 1 July 2015 and 31 December 2016, confirmed by histological diagnosis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Section 2. Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"In the province of Lecce (southern Italy)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Abstract\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"living in the province of Lecce for at least 10 years were enrolled and georeferenced\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Abstract\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Men (n = 1404)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Table 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking habits and ANPYC variables were collinear with each other, and therefore we decided to use the variable ANPYC in the multiple regression model\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Section 2.3.1. Exposure to Tobacco Smoking\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Self-declaration of consumption of more than 2 glasses of alcohol per day\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"The PROTOS questionnaire was aimed at investigating individual risk factors for LC. The questionnaire was made up of 152 questions divided into 6 macro sections: (1) personal information; (2) behaviors and lifestyles\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n            \"location\": \"Section 2.2. Questionnaire\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 2.44,\n            \"effect_type\": \"aOR\",\n            \"ci_lower\": 1.01,\n            \"ci_upper\": 5.94,\n            \"p_value\": 0.099,\n            \"total_n\": 364,\n            \"cases\": 91,\n            \"comparison_type\": \"categorical_binary\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \">2 glasses of alcohol per day\",\n            \"reference_group\": \"<=2 glasses of alcohol per day\",\n            \"unit\": null,\n            \"scale\": \"dichotomous\",\n            \"adjusted_model\": \"Adjusted for schooling, marital status, physical activity, body size, red meat consumption, smoking habits (pack-years), passive smoke, family history of cancer, environmental pollution sources, and occupational exposures.\",\n            \"subgroup\": null,\n            \"stratum\": \"Women\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Italy\",\n            \"population\": \"Hospital- and community-based patients and matched controls living in the province of Lecce for at least 10 years\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">2 glasses of alcohol per day vs. <=2 glasses per day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Women (n = 364)... Cases [n (%)] 91... Controls [n (%)] 273\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Table 3\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Women (n = 364)... Cases [n (%)] 91\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Excessive alcohol consumption (>2 glasses of alcohol per day)... Women... aOR 2.44\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Excessive alcohol consumption (>2 glasses of alcohol per day)... Women... 90%CI 1.01–5.94\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Excessive alcohol consumption (>2 glasses of alcohol per day)... Women... p 0.099\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Excessive alcohol consumption (>2 glasses of alcohol per day)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Table 4\"\n              },\n              \"design\": {\n                \"excerpt\": \"PROTOS is a case–control study aimed at investigating possible risk factors for LC in the province area.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"patients with LC diagnosed between 1 July 2015 and 31 December 2016, confirmed by histological diagnosis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Section 2. Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"In the province of Lecce (southern Italy)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Abstract\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"living in the province of Lecce for at least 10 years were enrolled and georeferenced\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Abstract\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Women (n = 364)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Smoking habits and ANPYC variables were collinear with each other, and therefore we decided to use the variable ANPYC in the multiple regression model\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Section 2.3.1. Exposure to Tobacco Smoking\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Self-declaration of consumption of more than 2 glasses of alcohol per day\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The PROTOS questionnaire was aimed at investigating individual risk factors for LC. The questionnaire was made up of 152 questions divided into 6 macro sections: (1) personal information; (2) behaviors and lifestyles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/\",\n                \"location\": \"Section 2.2. Questionnaire\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"No\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"NA\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "35886627|Alcohol|Lung and bronchus cancer",
+      "pmid": "35886627",
+      "pmcid": "PMC9324751",
+      "published_date": "2022-07-19",
+      "title": "Risk Factors for Lung Cancer in the Province of Lecce: Results from the PROTOS Case-Control Study in Salento (Southern Italy).",
+      "authors": [
+        "Minichilli F",
+        "Gorini F",
+        "De Filippis G",
+        "Bustaffa E",
+        "Raho AM",
+        "Melcarne A",
+        "Quarta F",
+        "Maggiore G",
+        "Idolo A",
+        "Serio F",
+        "Grassi T",
+        "Bagordo F",
+        "Castorini IF",
+        "Imbriani G",
+        "Bianchi F",
+        "Piscitelli P",
+        "RePOL Study Group"
+      ],
+      "journal": "International journal of environmental research and public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full text reports an effect measure outside the supported OR, RR, IRR, or HR set, so the article is eligible but not poolable.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 1768,
+        "cases": 442,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Odds Ratio adjusted for all the other variables",
+        "subgroup": "women",
+        "stratum": "women",
+        "standard_error": null,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "population": "subjects living in the province of Lecce for at least 10 years",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "excessive use of alcohol",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 442 patients with LC and 1326 controls matched by sex and age living in the province of Lecce for at least 10 years were enrolled and georeferenced; they filled in a questionnaire with their personal information and exposures.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+            "location": "abstract; total_n derived from reported group counts 442 + 1326 = 1768"
+          },
+          "cases": {
+            "excerpt": "PROTOS is a case-control study aimed at investigating possible risk factors for LC in the province area. A total of 442 patients with LC and 1326 controls matched by sex and age living in the province of Lecce for at least 10 years were enrolled and georeferenced; they filled in a questionnaire with their personal information and exposures.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The risk of LC increased with excessive use of alcohol in women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "PROTOS is a case-control study aimed at investigating possible risk factors for LC in the province area.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "In the province of Lecce (southern Italy), a higher incidence of lung cancer (LC) among men compared to regional and national data was reported.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "The risk of LC increased with excessive use of alcohol in women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "excessive use of alcohol in women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "they filled in a questionnaire with their personal information and exposures",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35886627/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "1a3c028d995f907d5599dd0bf4eadec92a7fde99615b6a015370ebe119a52967",
+        "estimate_bundle_digest": "fd968549f86cf9c9b06a75297ee3b15536061f6a570dbbd01f529c147c9fa444",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "cdf4682cde021989cef578157f58e66d4aaeedc5560e77d832238efaa553651d",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "No",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "NA",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "1a3c028d995f907d5599dd0bf4eadec92a7fde99615b6a015370ebe119a52967",
+      "r3_estimate_source": null,
+      "r3_model_result": {
+        "context_id": "35886627|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This matched case-control study reports adjusted odds ratios for excessive alcohol consumption in relation to lung cancer incidence in men and women.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.22,
+          "effect_type": "aOR",
+          "ci_lower": 0.93,
+          "ci_upper": 1.62,
+          "p_value": 0.232,
+          "total_n": 1395,
+          "cases": 351,
+          "comparison_type": "categorical_binary",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": ">2 glasses of alcohol per day",
+          "reference_group": "<=2 glasses of alcohol per day",
+          "unit": null,
+          "scale": "dichotomous",
+          "adjusted_model": "Adjusted for schooling, marital status, physical activity, body size, red meat consumption, smoking habits (pack-years), passive smoke, family history of cancer, environmental pollution sources (fireplace, asbestos artefacts, traffic, chemical plant, asbestos activity, quarry/mining, incinerator, landfill, SO2 from IACS and IAB), and occupational exposures.",
+          "subgroup": null,
+          "stratum": "Men",
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "Italy",
+          "population": "Hospital- and community-based patients and matched controls living in the province of Lecce for at least 10 years",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": ">2 glasses of alcohol per day vs. <=2 glasses per day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Men (n = 1404)... Cases [n (%)] 351... Controls [n (%)] 1044",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Table 3"
+            },
+            "cases": {
+              "excerpt": "Men (n = 1404)... Cases [n (%)] 351",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Table 3"
+            },
+            "effect_size": {
+              "excerpt": "Excessive alcohol consumption (>2 glasses of alcohol per day)... Men... aOR 1.22",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Table 4"
+            },
+            "confidence_interval": {
+              "excerpt": "Excessive alcohol consumption (>2 glasses of alcohol per day)... Men... 90%CI 0.93–1.62",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Table 4"
+            },
+            "p_value": {
+              "excerpt": "Excessive alcohol consumption (>2 glasses of alcohol per day)... Men... p 0.232",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Table 4"
+            },
+            "comparison": {
+              "excerpt": "Excessive alcohol consumption (>2 glasses of alcohol per day)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Table 4"
+            },
+            "design": {
+              "excerpt": "PROTOS is a case–control study aimed at investigating possible risk factors for LC in the province area.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "patients with LC diagnosed between 1 July 2015 and 31 December 2016, confirmed by histological diagnosis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Section 2. Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "In the province of Lecce (southern Italy)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Abstract"
+            },
+            "ethnicity": {
+              "excerpt": "living in the province of Lecce for at least 10 years were enrolled and georeferenced",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Abstract"
+            },
+            "gender": {
+              "excerpt": "Men (n = 1404)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Table 3"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking habits and ANPYC variables were collinear with each other, and therefore we decided to use the variable ANPYC in the multiple regression model",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Section 2.3.1. Exposure to Tobacco Smoking"
+            },
+            "exposure_quantification": {
+              "excerpt": "Self-declaration of consumption of more than 2 glasses of alcohol per day",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "The PROTOS questionnaire was aimed at investigating individual risk factors for LC. The questionnaire was made up of 152 questions divided into 6 macro sections: (1) personal information; (2) behaviors and lifestyles",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+              "location": "Section 2.2. Questionnaire"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 2.44,
+              "effect_type": "aOR",
+              "ci_lower": 1.01,
+              "ci_upper": 5.94,
+              "p_value": 0.099,
+              "total_n": 364,
+              "cases": 91,
+              "comparison_type": "categorical_binary",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": ">2 glasses of alcohol per day",
+              "reference_group": "<=2 glasses of alcohol per day",
+              "unit": null,
+              "scale": "dichotomous",
+              "adjusted_model": "Adjusted for schooling, marital status, physical activity, body size, red meat consumption, smoking habits (pack-years), passive smoke, family history of cancer, environmental pollution sources, and occupational exposures.",
+              "subgroup": null,
+              "stratum": "Women",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe",
+              "country": "Italy",
+              "population": "Hospital- and community-based patients and matched controls living in the province of Lecce for at least 10 years",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": ">2 glasses of alcohol per day vs. <=2 glasses per day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Women (n = 364)... Cases [n (%)] 91... Controls [n (%)] 273",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Table 3"
+                },
+                "cases": {
+                  "excerpt": "Women (n = 364)... Cases [n (%)] 91",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "Excessive alcohol consumption (>2 glasses of alcohol per day)... Women... aOR 2.44",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "Excessive alcohol consumption (>2 glasses of alcohol per day)... Women... 90%CI 1.01–5.94",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "Excessive alcohol consumption (>2 glasses of alcohol per day)... Women... p 0.099",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Excessive alcohol consumption (>2 glasses of alcohol per day)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Table 4"
+                },
+                "design": {
+                  "excerpt": "PROTOS is a case–control study aimed at investigating possible risk factors for LC in the province area.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "patients with LC diagnosed between 1 July 2015 and 31 December 2016, confirmed by histological diagnosis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Section 2. Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "In the province of Lecce (southern Italy)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Abstract"
+                },
+                "ethnicity": {
+                  "excerpt": "living in the province of Lecce for at least 10 years were enrolled and georeferenced",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Abstract"
+                },
+                "gender": {
+                  "excerpt": "Women (n = 364)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Smoking habits and ANPYC variables were collinear with each other, and therefore we decided to use the variable ANPYC in the multiple regression model",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Section 2.3.1. Exposure to Tobacco Smoking"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Self-declaration of consumption of more than 2 glasses of alcohol per day",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Table 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The PROTOS questionnaire was aimed at investigating individual risk factors for LC. The questionnaire was made up of 152 questions divided into 6 macro sections: (1) personal information; (2) behaviors and lifestyles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324751/",
+                  "location": "Section 2.2. Questionnaire"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "No",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "NA",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": true,
+      "full_text_pooling_block": "unsupported_effect_measure",
+      "full_text_characters_reviewed": 70743,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "f0efa4e96682fce14b43b60c8869bca8fc5d2e30f110cdd97d11c6fe0bd65cd1",
+      "pmc_source_receipt_digest": "be113e8b503b9ce1c68b6e1cfbb54642f8c0efce10a6ef2950686f4cc095de6d",
+      "pmc_source_raw_sha256": "54ac6108c1649e709099267eab904cc2227ec8248424e12710878a24a78ef460",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "f08d621901df66773e53599c46fdc55c1549faeaa7452f4e1209d7aa16173adf"
+    }
+  ]
+}

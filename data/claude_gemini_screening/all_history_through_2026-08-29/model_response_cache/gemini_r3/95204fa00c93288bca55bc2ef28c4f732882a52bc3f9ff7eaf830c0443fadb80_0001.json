@@ -1,0 +1,2512 @@
+{
+  "schema_version": 1,
+  "receipt_id": "fd2735d015325d4f925cbb660c4e23820a7ce28863f9799f695fcbd35b014301",
+  "requested_at": "2026-09-03T17:30:32.593275-04:00",
+  "received_at": "2026-09-03T17:31:21.022404-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "95204fa00c93288bca55bc2ef28c4f732882a52bc3f9ff7eaf830c0443fadb80",
+  "attempt": 1,
+  "context_ids": [
+    "19369370|Iron|Lung and bronchus cancer",
+    "19369370|Processed meat intake|Lung and bronchus cancer",
+    "19369370|Red meat|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Iron": 1,
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "7977c53bcd8a4bf08d728eb745b5dc29c237221e9b8e7bb58eb0887ff7af91a9",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 22587,
+    "cached_input_tokens": 0,
+    "output_tokens": 11684,
+    "reasoning_tokens": 1152
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.06075525",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "80906a8e-de94-45a1-b6ca-a4b0157979f0",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.06075525"
+  },
+  "output_sha256": "330a997a54941ab11bbdfc74fc08931734fdcd76d3f1ff8496b691a009134644",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"19369370|Iron|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating dietary heme iron intake and incident lung carcinoma with risk estimates and case counts reported.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.25,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.07,\n        \"ci_upper\": 1.45,\n        \"p_value\": 0.02,\n        \"total_n\": 168879,\n        \"cases\": 2279,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q5 (>285.2 μg/1000 kcal)\",\n        \"reference_group\": \"Q1 (≤90.2 μg/1000 kcal)\",\n        \"unit\": \"μg/1000 kcal\",\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, and saturated fat\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NIH-AARP Diet and Health Study\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">285.2 vs ≤90.2 μg/1000 kcal\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Completed meat-cooking modules were available for 168,879 men and 121,493 women.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Men (no. of cases = 2279)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 6\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Heme iron intake increased the risk of lung carcinoma in both men (HR Q5vsQ1 : 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.25 (1.07, 1.45)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 6\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P for trend = 0.02\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Q1: ≤90.2 (58.1), Q5: >285.2 (366.7)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 6\"\n          },\n          \"design\": {\n            \"excerpt\": \"We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Objective\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The NIH-AARP Diet and Health Study is a prospective cohort study of men and women aged 50–71 y\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Subjects and Methods, Study population\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from 8 states in the United States\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Subjects and Methods, Study population\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2 footnote\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Men (no. of cases = 2279)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 6\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Heme iron (μg/1000 kcal)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 6\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Heme iron was estimated by using preliminary data from a National Cancer Institute database based on measured values from meat samples\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Subjects and Methods, Dietary assessment\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.18,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.99,\n            \"ci_upper\": 1.42,\n            \"p_value\": 0.002,\n            \"total_n\": 121493,\n            \"cases\": 1327,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5 (>217.2 μg/1000 kcal)\",\n            \"reference_group\": \"Q1 (≤63.2 μg/1000 kcal)\",\n            \"unit\": \"μg/1000 kcal\",\n            \"scale\": \"quintiles\",\n            \"adjusted_model\": \"Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, and saturated fat\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"NIH-AARP Diet and Health Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">217.2 vs ≤63.2 μg/1000 kcal\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Completed meat-cooking modules were available for 168,879 men and 121,493 women.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Statistical analysis, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Women (no. of cases = 1327)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 6\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"women (HR Q5vsQ1 : 1.18; 95% CI: 0.99, 1.42; P for trend = 0.002)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.18 (0.99, 1.42)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 6\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P for trend = 0.002\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 6\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Q1: ≤63.2 (39.1), Q5: >217.2 (282.0)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 6\"\n              },\n              \"design\": {\n                \"excerpt\": \"We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Objective\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The NIH-AARP Diet and Health Study is a prospective cohort study of men and women aged 50–71 y\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Subjects and Methods, Study population\"\n              },\n              \"continent\": {\n                \"excerpt\": \"from 8 states in the United States\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Subjects and Methods, Study population\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2 footnote\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Women (no. of cases = 1327)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 6\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Heme iron (μg/1000 kcal)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 6\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Heme iron was estimated by using preliminary data from a National Cancer Institute database based on measured values from meat samples\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Subjects and Methods, Dietary assessment\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"19369370|Processed meat intake|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating processed meat intake and incident lung carcinoma with risk estimates and case counts reported.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.23,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.1,\n        \"ci_upper\": 1.37,\n        \"p_value\": 0.003,\n        \"total_n\": 278380,\n        \"cases\": 4089,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q5 (>18.2 g/1000 kcal)\",\n        \"reference_group\": \"Q1 (≤4.0 g/1000 kcal)\",\n        \"unit\": \"g/1000 kcal\",\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and nonprocessed meat\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NIH-AARP Diet and Health Study\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">18.2 vs ≤4.0 g/1000 kcal\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Our final baseline cohort consisted of 278,380 men and 189,596 women.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Men (cases = 4089)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"A high intake of processed meat increased the risk only in men (HR Q5vsQ1 : 1.23; 95% CI: 1.10, 1.37; P for trend = 0.003).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.23 (1.10, 1.37)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.003\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Processed meat (g/1000 kcal) Q1: ≤4.0 (2.3), Q5: >18.2 (24.8)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"The NIH-AARP Diet and Health Study is a prospective cohort study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Subjects and Methods, Study population\"\n          },\n          \"timing\": {\n            \"excerpt\": \"were monitored for 8 y.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from 8 states in the United States\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Subjects and Methods, Study population\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2 footnote\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Men (cases = 4089)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Processed meat (g/1000 kcal)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Diet was assessed with a 124-item food-frequency questionnaire.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Design\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.0,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.87,\n            \"ci_upper\": 1.15,\n            \"p_value\": 0.58,\n            \"total_n\": 189596,\n            \"cases\": 2272,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5 (>12.5 g/1000 kcal)\",\n            \"reference_group\": \"Q1 (≤2.3 g/1000 kcal)\",\n            \"unit\": \"g/1000 kcal\",\n            \"scale\": \"quintiles\",\n            \"adjusted_model\": \"Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and nonprocessed meat\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"NIH-AARP Diet and Health Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">12.5 vs ≤2.3 g/1000 kcal\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Our final baseline cohort consisted of 278,380 men and 189,596 women.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Statistical analysis, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Women (cases = 2272)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"whereas consumption of processed meat was not associated with risk (HR Q5vsQ1 : 1.00; 95% CI: 0.87, 1.15; P for trend = 0.58).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Results, paragraph 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.00 (0.87, 1.15)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.58\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Processed meat (g/1000 kcal) Q1: ≤2.3 (1.2), Q5: >12.5 (18.3)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"The NIH-AARP Diet and Health Study is a prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Subjects and Methods, Study population\"\n              },\n              \"timing\": {\n                \"excerpt\": \"were monitored for 8 y.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Design\"\n              },\n              \"continent\": {\n                \"excerpt\": \"from 8 states in the United States\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Subjects and Methods, Study population\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2 footnote\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Women (cases = 2272)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Processed meat (g/1000 kcal)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Diet was assessed with a 124-item food-frequency questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Design\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"19369370|Red meat|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating red meat consumption and incident lung carcinoma with risk estimates and case counts reported.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.22,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.09,\n        \"ci_upper\": 1.38,\n        \"p_value\": 0.005,\n        \"total_n\": 278380,\n        \"cases\": 4089,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q5 (>54.7 g/1000 kcal)\",\n        \"reference_group\": \"Q1 (≤19.2 g/1000 kcal)\",\n        \"unit\": \"g/1000 kcal\",\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and white meat\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NIH-AARP Diet and Health Study\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">54.7 vs ≤19.2 g/1000 kcal\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Our final baseline cohort consisted of 278,380 men and 189,596 women.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Men (cases = 4089)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR Q5vsQ1 : 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.22 (1.09, 1.38)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.005\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Red meat (g/1000 kcal) Q1: ≤19.2 (12.2), Q5: >54.7 (67.0)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"The NIH-AARP Diet and Health Study is a prospective cohort study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Subjects and Methods, Study population\"\n          },\n          \"timing\": {\n            \"excerpt\": \"were monitored for 8 y.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from 8 states in the United States\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Subjects and Methods, Study population\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2 footnote\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Men (cases = 4089)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Red meat (g/1000 kcal)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Diet was assessed with a 124-item food-frequency questionnaire.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n            \"location\": \"Abstract, Design\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.13,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.97,\n            \"ci_upper\": 1.32,\n            \"p_value\": 0.05,\n            \"total_n\": 189596,\n            \"cases\": 2272,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5 (>43.8 g/1000 kcal)\",\n            \"reference_group\": \"Q1 (≤13.3 g/1000 kcal)\",\n            \"unit\": \"g/1000 kcal\",\n            \"scale\": \"quintiles\",\n            \"adjusted_model\": \"Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and white meat\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"NIH-AARP Diet and Health Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">43.8 vs ≤13.3 g/1000 kcal\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Our final baseline cohort consisted of 278,380 men and 189,596 women.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Statistical analysis, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Women (cases = 2272)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"and women (HR Q5vsQ1 : 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.13 (0.97, 1.32)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.05\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Red meat (g/1000 kcal) Q1: ≤13.3 (8.0), Q5: >43.8 (54.7)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"The NIH-AARP Diet and Health Study is a prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Subjects and Methods, Study population\"\n              },\n              \"timing\": {\n                \"excerpt\": \"were monitored for 8 y.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Design\"\n              },\n              \"continent\": {\n                \"excerpt\": \"from 8 states in the United States\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Subjects and Methods, Study population\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2 footnote\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Women (cases = 2272)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Red meat (g/1000 kcal)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Diet was assessed with a 124-item food-frequency questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/\",\n                \"location\": \"Abstract, Design\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "19369370|Iron|Lung and bronchus cancer",
+      "pmid": "19369370",
+      "pmcid": "PMC2683000",
+      "published_date": "2009-06-01",
+      "title": "A prospective study of meat, cooking methods, meat mutagens, heme iron, and lung cancer risks.",
+      "authors": [
+        "Tasevska N",
+        "Sinha R",
+        "Kipnis V",
+        "Subar AF",
+        "Leitzmann MF",
+        "Hollenbeck AR",
+        "Caporaso NE",
+        "Schatzkin A",
+        "Cross AJ"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+      "exposure": "Iron",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating dietary heme iron intake and incident lung carcinoma with risk estimates and case counts reported.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.25,
+        "effect_type": "HR",
+        "ci_lower": 1.07,
+        "ci_upper": 1.45,
+        "p_value": 0.003999200227832851,
+        "total_n": 278380,
+        "cases": null,
+        "comparison_type": "quintile 5 vs quintile 1 of heme iron intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quintile of heme iron intake",
+        "reference_group": "lowest quintile of heme iron intake",
+        "unit": null,
+        "scale": "hazard ratio",
+        "adjusted_model": null,
+        "subgroup": "men",
+        "stratum": null,
+        "standard_error": 0.07752818683298045,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": "National Institutes of Health-AARP Diet and Health Study participants with no history of cancer at baseline",
+        "gender": "Male",
+        "smoking_status": "NA",
+        "exposure_quantification": "heme iron intake quintiles estimated from a 124-item food-frequency questionnaire with meat-cooking module",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Men (n = 278,380) and women (n = 189,596) from the National Institutes of Health-AARP Diet and Health Study with no history of cancer at baseline were monitored for 8 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Heme iron intake increased the risk of lung carcinoma in both men (HR(Q5vsQ1): 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02) and women (HR(Q5vsQ1): 1.18; 95% CI: 0.99, 1.42; P for trend = 0.002).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Heme iron intake increased the risk of lung carcinoma in both men (HR(Q5vsQ1): 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02) and women (HR(Q5vsQ1): 1.18; 95% CI: 0.99, 1.42; P for trend = 0.002).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, objective"
+          },
+          "timing": {
+            "excerpt": "were monitored for 8 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "in both men (HR(Q5vsQ1): 1.25; 95% CI: 1.07, 1.45",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "A meat-cooking module was used to estimate the intake of individual heterocyclic amines, benzo(a)pyrene, and heme iron.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "34448998d1f2975c2d46e3be0916a7dffcf57e057ebfd6951f63fe90fbf114b8",
+        "inversion_applied": false,
+        "estimate_identity_digest": "34448998d1f2975c2d46e3be0916a7dffcf57e057ebfd6951f63fe90fbf114b8",
+        "estimate_bundle_digest": "c34d6c53dfea09dcdf990b4bb94b5812643971df5c7652dc69950b766607f09f",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "e2fd9921a47e392f4cefcb5a12c7536a86e23d3761daf2a2a62380f351f07f9b",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.18,
+            "effect_type": "HR",
+            "ci_lower": 0.99,
+            "ci_upper": 1.42,
+            "p_value": 0.0720658757490819,
+            "total_n": 189596,
+            "cases": null,
+            "comparison_type": "quintile 5 vs quintile 1 of heme iron intake",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest quintile of heme iron intake",
+            "reference_group": "lowest quintile of heme iron intake",
+            "unit": null,
+            "scale": "hazard ratio",
+            "adjusted_model": null,
+            "subgroup": "women",
+            "stratum": null,
+            "standard_error": 0.09201883562960426,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": null,
+            "country": null,
+            "population": "National Institutes of Health-AARP Diet and Health Study participants with no history of cancer at baseline",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "heme iron intake quintiles estimated from a 124-item food-frequency questionnaire with meat-cooking module",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Men (n = 278,380) and women (n = 189,596) from the National Institutes of Health-AARP Diet and Health Study with no history of cancer at baseline were monitored for 8 y.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "Heme iron intake increased the risk of lung carcinoma in both men (HR(Q5vsQ1): 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02) and women (HR(Q5vsQ1): 1.18; 95% CI: 0.99, 1.42; P for trend = 0.002).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "Heme iron intake increased the risk of lung carcinoma in both men (HR(Q5vsQ1): 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02) and women (HR(Q5vsQ1): 1.18; 95% CI: 0.99, 1.42; P for trend = 0.002).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, objective"
+              },
+              "timing": {
+                "excerpt": "were monitored for 8 y",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              },
+              "continent": null,
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "in both men (HR(Q5vsQ1): 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02) and women",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "A meat-cooking module was used to estimate the intake of individual heterocyclic amines, benzo(a)pyrene, and heme iron.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "2cc0fc9617f66ad4a6fe41bc2cd293fe3f6372cd817a5e9f30dbe66d0f08a38c",
+            "inversion_applied": false,
+            "estimate_identity_digest": "2cc0fc9617f66ad4a6fe41bc2cd293fe3f6372cd817a5e9f30dbe66d0f08a38c",
+            "estimate_bundle_digest": "15d2acad54d57e2aee458cceb5959a342bebf9ddab79b14f67ab109d28e1bebe",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "a1ab62c4feb0c5eaf7b498a626f23af755749383da0350819fbdceddcbca39c0",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.25,
+            "effect_type": "HR",
+            "ci_lower": 1.07,
+            "ci_upper": 1.45,
+            "p_value": 0.02,
+            "total_n": 168879,
+            "cases": 2279,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (>285.2 μg/1000 kcal)",
+            "reference_group": "Q1 (≤90.2 μg/1000 kcal)",
+            "unit": "μg/1000 kcal",
+            "scale": "quintiles",
+            "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, and saturated fat",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": ">285.2 vs ≤90.2 μg/1000 kcal",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Of 168,879 men and 121,493 women who completed the meat cooking module, lung carcinoma was subsequently diagnosed in 2279 men and 1327 women.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "of cases = 2279)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "effect_size": {
+                "excerpt": "Cox proportional hazards regression model additionally adjusted for BMI (in kg/m 2 ; <18.5, ≥18.5 to <25, ≥25 to <30, ≥30 to <35, ≥35, and missing), smoking (never smoker; quit ≥10 y ago; quit 5–9 y ago; quit 1–4 y ago; quit <1 y ago, ≤20 cigarettes/d; quit <1 y ago, >20 cigarettes/d; current, ≤20 cigarettes/d; current, >20–40 cigarettes/d; and current, >40 cigarettes/d), race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown), education (less than high school or unknown, high school graduate, some college, and college graduate), physical activity (never/rarely/missing, 1–3 times/mo, 1–2 times/wk, 3–4 times/wk, and ≥5 times/wk), and intake of alcohol, energy-adjusted vegetable and fruit servings, and saturated fat (as continuous variables). Intake of heme iron was dose-dependently positively associated with lung carcinoma in men ( P for trend = 0.02) with an HR of 1.25 (95% CI:1.07,1.45) in those in the fifth quintile of heme iron intake ( Table 6 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "Heme iron intake increased the risk of lung carcinoma in both men (HR Q5vsQ1 : 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02) and women (HR Q5vsQ1 : 1.18; 95% CI: 0.99, 1.42; P for trend = 0.002).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "p_value": {
+                "excerpt": "P for trend = 0.02",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "design": {
+                "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Objective"
+              },
+              "timing": {
+                "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study of men and women aged 50–71 y",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "continent": {
+                "excerpt": "from 8 states in the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "ethnicity": {
+                "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2 footnote"
+              },
+              "gender": {
+                "excerpt": "Men (no. of cases = 2279)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "smoking_status": {
+                "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "exposure_measurement": {
+                "excerpt": "Heme iron was estimated by using preliminary data from a National Cancer Institute database based on measured values from meat samples",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Dietary assessment"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "cfe6dc4e90e914ca4c4dce8ac87b95231ba82f29927f0bb17b485d8af324cd46",
+            "estimate_bundle_digest": "de0bc846330db6d93c7e0e71a8fdeba1d375a942945533c6412731767e7e0b79",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.18,
+            "effect_type": "HR",
+            "ci_lower": 0.99,
+            "ci_upper": 1.42,
+            "p_value": 0.002,
+            "total_n": 121493,
+            "cases": 1327,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (>217.2 μg/1000 kcal)",
+            "reference_group": "Q1 (≤63.2 μg/1000 kcal)",
+            "unit": "μg/1000 kcal",
+            "scale": "quintiles",
+            "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, and saturated fat",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": ">217.2 vs ≤63.2 μg/1000 kcal",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Of 168,879 men and 121,493 women who completed the meat cooking module, lung carcinoma was subsequently diagnosed in 2279 men and 1327 women.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "of cases = 1327)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "effect_size": {
+                "excerpt": "Heme iron intake increased the risk of lung carcinoma in both men (HR Q5vsQ1 : 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02) and women (HR Q5vsQ1 : 1.18; 95% CI: 0.99, 1.42; P for trend = 0.002).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "We also observed a statistically significant trend in women ( P for trend = 0.002) with an HR Q5 of 1.18 (95% CI: 0.99, 1.42).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "p_value": {
+                "excerpt": "P for trend = 0.002",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "design": {
+                "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Objective"
+              },
+              "timing": {
+                "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study of men and women aged 50–71 y",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "continent": {
+                "excerpt": "from 8 states in the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "ethnicity": {
+                "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2 footnote"
+              },
+              "gender": {
+                "excerpt": "Women (no. of cases = 1327)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "smoking_status": {
+                "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 6"
+              },
+              "exposure_measurement": {
+                "excerpt": "Heme iron was estimated by using preliminary data from a National Cancer Institute database based on measured values from meat samples",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Dietary assessment"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "738b2d4d41fabfb4b8d1c62d7ac488a268b14ab4f1d9aec6fd496260dc24ee42",
+            "estimate_bundle_digest": "591e27632c3a0efb231763a4688c41f036656f3f3991b4c43b750b4af1b9bcbe",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "34448998d1f2975c2d46e3be0916a7dffcf57e057ebfd6951f63fe90fbf114b8",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19369370|Iron|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating dietary heme iron intake and incident lung carcinoma with risk estimates and case counts reported.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.25,
+          "effect_type": "HR",
+          "ci_lower": 1.07,
+          "ci_upper": 1.45,
+          "p_value": 0.02,
+          "total_n": 168879,
+          "cases": 2279,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q5 (>285.2 μg/1000 kcal)",
+          "reference_group": "Q1 (≤90.2 μg/1000 kcal)",
+          "unit": "μg/1000 kcal",
+          "scale": "quintiles",
+          "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, and saturated fat",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NIH-AARP Diet and Health Study",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": ">285.2 vs ≤90.2 μg/1000 kcal",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Completed meat-cooking modules were available for 168,879 men and 121,493 women.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Men (no. of cases = 2279)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 6"
+            },
+            "effect_size": {
+              "excerpt": "Heme iron intake increased the risk of lung carcinoma in both men (HR Q5vsQ1 : 1.25; 95% CI: 1.07, 1.45; P for trend = 0.02)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Results"
+            },
+            "confidence_interval": {
+              "excerpt": "1.25 (1.07, 1.45)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 6"
+            },
+            "p_value": {
+              "excerpt": "P for trend = 0.02",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Results"
+            },
+            "comparison": {
+              "excerpt": "Q1: ≤90.2 (58.1), Q5: >285.2 (366.7)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 6"
+            },
+            "design": {
+              "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Objective"
+            },
+            "timing": {
+              "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study of men and women aged 50–71 y",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Subjects and Methods, Study population"
+            },
+            "continent": {
+              "excerpt": "from 8 states in the United States",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Subjects and Methods, Study population"
+            },
+            "ethnicity": {
+              "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2 footnote"
+            },
+            "gender": {
+              "excerpt": "Men (no. of cases = 2279)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 6"
+            },
+            "smoking_status": {
+              "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Results"
+            },
+            "exposure_quantification": {
+              "excerpt": "Heme iron (μg/1000 kcal)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 6"
+            },
+            "exposure_measurement": {
+              "excerpt": "Heme iron was estimated by using preliminary data from a National Cancer Institute database based on measured values from meat samples",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Subjects and Methods, Dietary assessment"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.18,
+              "effect_type": "HR",
+              "ci_lower": 0.99,
+              "ci_upper": 1.42,
+              "p_value": 0.002,
+              "total_n": 121493,
+              "cases": 1327,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5 (>217.2 μg/1000 kcal)",
+              "reference_group": "Q1 (≤63.2 μg/1000 kcal)",
+              "unit": "μg/1000 kcal",
+              "scale": "quintiles",
+              "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, and saturated fat",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "NIH-AARP Diet and Health Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": ">217.2 vs ≤63.2 μg/1000 kcal",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Completed meat-cooking modules were available for 168,879 men and 121,493 women.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Statistical analysis, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Women (no. of cases = 1327)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 6"
+                },
+                "effect_size": {
+                  "excerpt": "women (HR Q5vsQ1 : 1.18; 95% CI: 0.99, 1.42; P for trend = 0.002)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Results"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.18 (0.99, 1.42)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 6"
+                },
+                "p_value": {
+                  "excerpt": "P for trend = 0.002",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 6"
+                },
+                "comparison": {
+                  "excerpt": "Q1: ≤63.2 (39.1), Q5: >217.2 (282.0)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 6"
+                },
+                "design": {
+                  "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Objective"
+                },
+                "timing": {
+                  "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study of men and women aged 50–71 y",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Subjects and Methods, Study population"
+                },
+                "continent": {
+                  "excerpt": "from 8 states in the United States",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Subjects and Methods, Study population"
+                },
+                "ethnicity": {
+                  "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2 footnote"
+                },
+                "gender": {
+                  "excerpt": "Women (no. of cases = 1327)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 6"
+                },
+                "smoking_status": {
+                  "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Results"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Heme iron (μg/1000 kcal)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 6"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Heme iron was estimated by using preliminary data from a National Cancer Institute database based on measured values from meat samples",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Subjects and Methods, Dietary assessment"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 50611,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "f3b4cfd84c1721aede2348584f67c477b37394ad3dc9c1c56dad04d8a54f8bb1",
+      "pmc_source_receipt_digest": "80f4b616075069da95a205a2839dea84ce1aaf7be51f9cd8845da68029e57cb5",
+      "pmc_source_raw_sha256": "a8e46ece72c7957f76b129513cb94c9549a57b740a445936cba99f63bc493ff5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "fdd2d714adc8d7b29baba083af2b95902ad0cde42f3fa6fa230bd9eadbe639cd"
+    },
+    {
+      "context_id": "19369370|Processed meat intake|Lung and bronchus cancer",
+      "pmid": "19369370",
+      "pmcid": "PMC2683000",
+      "published_date": "2009-06-01",
+      "title": "A prospective study of meat, cooking methods, meat mutagens, heme iron, and lung cancer risks.",
+      "authors": [
+        "Tasevska N",
+        "Sinha R",
+        "Kipnis V",
+        "Subar AF",
+        "Leitzmann MF",
+        "Hollenbeck AR",
+        "Caporaso NE",
+        "Schatzkin A",
+        "Cross AJ"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+      "exposure": "Processed meat intake",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating processed meat intake and incident lung carcinoma with risk estimates and case counts reported.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.23,
+        "effect_type": "HR",
+        "ci_lower": 1.1,
+        "ci_upper": 1.37,
+        "p_value": 0.00021821298173283274,
+        "total_n": 278380,
+        "cases": null,
+        "comparison_type": "quintile 5 vs quintile 1 of processed meat intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quintile of processed meat intake",
+        "reference_group": "lowest quintile of processed meat intake",
+        "unit": null,
+        "scale": "hazard ratio",
+        "adjusted_model": null,
+        "subgroup": "men",
+        "stratum": null,
+        "standard_error": 0.05599606976635825,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": "National Institutes of Health-AARP Diet and Health Study participants with no history of cancer at baseline",
+        "gender": "Male",
+        "smoking_status": "NA",
+        "exposure_quantification": "processed meat intake quintiles from a 124-item food-frequency questionnaire",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Men (n = 278,380) and women (n = 189,596) from the National Institutes of Health-AARP Diet and Health Study with no history of cancer at baseline were monitored for 8 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "A high intake of processed meat increased the risk only in men (HR(Q5vsQ1): 1.23; 95% CI: 1.10, 1.37; P for trend = 0.003).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "A high intake of processed meat increased the risk only in men (HR(Q5vsQ1): 1.23; 95% CI: 1.10, 1.37; P for trend = 0.003).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, objective"
+          },
+          "timing": {
+            "excerpt": "were monitored for 8 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "increased the risk only in men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "A high intake of processed meat increased the risk only in men (HR(Q5vsQ1): 1.23",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "e3b956512aa70c167ac7d308a55ad4b41f539f3633fac642c69756a30f881653",
+        "inversion_applied": false,
+        "estimate_identity_digest": "e3b956512aa70c167ac7d308a55ad4b41f539f3633fac642c69756a30f881653",
+        "estimate_bundle_digest": "6bacd8ec77bae7128c46615aa610fa340e79b325c8f5ad69f7f04f1dc2842fce",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "8377007dd15989e11ac5b6112906772698a757ee753f796e93400fd8d2d075ee",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.23,
+            "effect_type": "HR",
+            "ci_lower": 1.1,
+            "ci_upper": 1.37,
+            "p_value": 0.003,
+            "total_n": 278380,
+            "cases": 4089,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (>18.2 g/1000 kcal)",
+            "reference_group": "Q1 (≤4.0 g/1000 kcal)",
+            "unit": "g/1000 kcal",
+            "scale": "quintiles",
+            "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and nonprocessed meat",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": ">18.2 vs ≤4.0 g/1000 kcal",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After up to 8 y of follow-up in our cohort of 278,380 men and 189,596 women, lung carcinoma was diagnosed in 4089 men and in 2272 women.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Men (cases = 4089)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "A high intake of processed meat increased the risk only in men (HR Q5vsQ1 : 1.23; 95% CI: 1.10, 1.37; P for trend = 0.003).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "A high intake of processed meat increased the risk only in men (HR Q5vsQ1 : 1.23; 95% CI: 1.10, 1.37; P for trend = 0.003).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.003",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "timing": {
+                "excerpt": "were monitored for 8 y.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Design"
+              },
+              "continent": {
+                "excerpt": "from 8 states in the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "ethnicity": {
+                "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2 footnote"
+              },
+              "gender": {
+                "excerpt": "Men (cases = 4089)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "exposure_quantification": {
+                "excerpt": "Processed meat (g/1000 kcal)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Design"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "390ed0a64d959fd25ebbc2b2a95e6b63c9873e490f6def889ade4265eb2401cd",
+            "estimate_bundle_digest": "3cee95c275ed042afbbd062905292a85b1511da9ba6315426d43bdcd04bbdbf4",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.0,
+            "effect_type": "HR",
+            "ci_lower": 0.87,
+            "ci_upper": 1.15,
+            "p_value": 0.58,
+            "total_n": 189596,
+            "cases": 2272,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (>12.5 g/1000 kcal)",
+            "reference_group": "Q1 (≤2.3 g/1000 kcal)",
+            "unit": "g/1000 kcal",
+            "scale": "quintiles",
+            "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and nonprocessed meat",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": ">12.5 vs ≤2.3 g/1000 kcal",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After up to 8 y of follow-up in our cohort of 278,380 men and 189,596 women, lung carcinoma was diagnosed in 4089 men and in 2272 women.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Women (cases = 2272)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "Consumption of red meat in women was of borderline statistical significance with lung carcinoma risk (HR Q5vsQ1 : 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05), whereas consumption of processed meat was not associated with risk (HR Q5vsQ1 : 1.00; 95% CI: 0.87, 1.15; P for trend = 0.58).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Results, paragraph 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Consumption of red meat in women was of borderline statistical significance with lung carcinoma risk (HR Q5vsQ1 : 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05), whereas consumption of processed meat was not associated with risk (HR Q5vsQ1 : 1.00; 95% CI: 0.87, 1.15; P for trend = 0.58).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.58",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "timing": {
+                "excerpt": "were monitored for 8 y.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Design"
+              },
+              "continent": {
+                "excerpt": "from 8 states in the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "ethnicity": {
+                "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2 footnote"
+              },
+              "gender": {
+                "excerpt": "Women (cases = 2272)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "exposure_quantification": {
+                "excerpt": "Processed meat (g/1000 kcal)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Design"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "1b3794859a291b979d934309f10203dd283d8eca8ae553952c60a4443952f61c",
+            "estimate_bundle_digest": "a2d861f962470ff14bdfd2161a5aff06b0490fe056a28b960cd603b6815e35fe",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "e3b956512aa70c167ac7d308a55ad4b41f539f3633fac642c69756a30f881653",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19369370|Processed meat intake|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating processed meat intake and incident lung carcinoma with risk estimates and case counts reported.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.23,
+          "effect_type": "HR",
+          "ci_lower": 1.1,
+          "ci_upper": 1.37,
+          "p_value": 0.003,
+          "total_n": 278380,
+          "cases": 4089,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q5 (>18.2 g/1000 kcal)",
+          "reference_group": "Q1 (≤4.0 g/1000 kcal)",
+          "unit": "g/1000 kcal",
+          "scale": "quintiles",
+          "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and nonprocessed meat",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NIH-AARP Diet and Health Study",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": ">18.2 vs ≤4.0 g/1000 kcal",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Our final baseline cohort consisted of 278,380 men and 189,596 women.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Men (cases = 4089)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "effect_size": {
+              "excerpt": "A high intake of processed meat increased the risk only in men (HR Q5vsQ1 : 1.23; 95% CI: 1.10, 1.37; P for trend = 0.003).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Results"
+            },
+            "confidence_interval": {
+              "excerpt": "1.23 (1.10, 1.37)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "0.003",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Processed meat (g/1000 kcal) Q1: ≤4.0 (2.3), Q5: >18.2 (24.8)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Subjects and Methods, Study population"
+            },
+            "timing": {
+              "excerpt": "were monitored for 8 y.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Design"
+            },
+            "continent": {
+              "excerpt": "from 8 states in the United States",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Subjects and Methods, Study population"
+            },
+            "ethnicity": {
+              "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2 footnote"
+            },
+            "gender": {
+              "excerpt": "Men (cases = 4089)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "smoking_status": {
+              "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Results"
+            },
+            "exposure_quantification": {
+              "excerpt": "Processed meat (g/1000 kcal)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Design"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.0,
+              "effect_type": "HR",
+              "ci_lower": 0.87,
+              "ci_upper": 1.15,
+              "p_value": 0.58,
+              "total_n": 189596,
+              "cases": 2272,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5 (>12.5 g/1000 kcal)",
+              "reference_group": "Q1 (≤2.3 g/1000 kcal)",
+              "unit": "g/1000 kcal",
+              "scale": "quintiles",
+              "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and nonprocessed meat",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "NIH-AARP Diet and Health Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": ">12.5 vs ≤2.3 g/1000 kcal",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Our final baseline cohort consisted of 278,380 men and 189,596 women.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Statistical analysis, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Women (cases = 2272)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "whereas consumption of processed meat was not associated with risk (HR Q5vsQ1 : 1.00; 95% CI: 0.87, 1.15; P for trend = 0.58).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Results, paragraph 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.00 (0.87, 1.15)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "0.58",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Processed meat (g/1000 kcal) Q1: ≤2.3 (1.2), Q5: >12.5 (18.3)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Subjects and Methods, Study population"
+                },
+                "timing": {
+                  "excerpt": "were monitored for 8 y.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Design"
+                },
+                "continent": {
+                  "excerpt": "from 8 states in the United States",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Subjects and Methods, Study population"
+                },
+                "ethnicity": {
+                  "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2 footnote"
+                },
+                "gender": {
+                  "excerpt": "Women (cases = 2272)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "smoking_status": {
+                  "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Results"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Processed meat (g/1000 kcal)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Design"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 50611,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "f3b4cfd84c1721aede2348584f67c477b37394ad3dc9c1c56dad04d8a54f8bb1",
+      "pmc_source_receipt_digest": "80f4b616075069da95a205a2839dea84ce1aaf7be51f9cd8845da68029e57cb5",
+      "pmc_source_raw_sha256": "a8e46ece72c7957f76b129513cb94c9549a57b740a445936cba99f63bc493ff5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "25b9c8a467c99bb791d971672e23da564de88587cb19199ca452b59c03fce6b1"
+    },
+    {
+      "context_id": "19369370|Red meat|Lung and bronchus cancer",
+      "pmid": "19369370",
+      "pmcid": "PMC2683000",
+      "published_date": "2009-06-01",
+      "title": "A prospective study of meat, cooking methods, meat mutagens, heme iron, and lung cancer risks.",
+      "authors": [
+        "Tasevska N",
+        "Sinha R",
+        "Kipnis V",
+        "Subar AF",
+        "Leitzmann MF",
+        "Hollenbeck AR",
+        "Caporaso NE",
+        "Schatzkin A",
+        "Cross AJ"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+      "exposure": "Red meat",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating red meat consumption and incident lung carcinoma with risk estimates and case counts reported.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.22,
+        "effect_type": "HR",
+        "ci_lower": 1.09,
+        "ci_upper": 1.38,
+        "p_value": 0.0009524628782073835,
+        "total_n": 278380,
+        "cases": null,
+        "comparison_type": "quintile 5 vs quintile 1 of red meat intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quintile of red meat intake",
+        "reference_group": "lowest quintile of red meat intake",
+        "unit": null,
+        "scale": "hazard ratio",
+        "adjusted_model": null,
+        "subgroup": "men",
+        "stratum": null,
+        "standard_error": 0.060181157610256046,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": "National Institutes of Health-AARP Diet and Health Study participants with no history of cancer at baseline",
+        "gender": "Male",
+        "smoking_status": "NA",
+        "exposure_quantification": "red meat intake quintiles from a 124-item food-frequency questionnaire",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Men (n = 278,380) and women (n = 189,596) from the National Institutes of Health-AARP Diet and Health Study with no history of cancer at baseline were monitored for 8 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1), a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR(Q5vsQ1): 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005) and women (HR(Q5vsQ1): 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1), a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR(Q5vsQ1): 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005) and women (HR(Q5vsQ1): 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, objective"
+          },
+          "timing": {
+            "excerpt": "were monitored for 8 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "in both men (HR(Q5vsQ1): 1.22; 95% CI: 1.09, 1.38",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "a high intake of red meat was associated with an increased risk of lung carcinoma",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "832026f24f7401b2ad9338f1a06d12141e0ac69563d505808ca72cbb6a1f1a03",
+        "inversion_applied": false,
+        "estimate_identity_digest": "832026f24f7401b2ad9338f1a06d12141e0ac69563d505808ca72cbb6a1f1a03",
+        "estimate_bundle_digest": "269d64ac62494f514a086cfd0bda069b6365dfa3c41bafb02e422eb3043015f7",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "48bdb2c98617b6e2f6a206025aa9742ce181c805b141bce2bdd249bab1839288",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.13,
+            "effect_type": "HR",
+            "ci_lower": 0.97,
+            "ci_upper": 1.32,
+            "p_value": 0.1199438285122913,
+            "total_n": 189596,
+            "cases": null,
+            "comparison_type": "quintile 5 vs quintile 1 of red meat intake",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest quintile of red meat intake",
+            "reference_group": "lowest quintile of red meat intake",
+            "unit": null,
+            "scale": "hazard ratio",
+            "adjusted_model": null,
+            "subgroup": "women",
+            "stratum": null,
+            "standard_error": 0.07859607281388085,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": null,
+            "country": null,
+            "population": "National Institutes of Health-AARP Diet and Health Study participants with no history of cancer at baseline",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "red meat intake quintiles from a 124-item food-frequency questionnaire",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Men (n = 278,380) and women (n = 189,596) from the National Institutes of Health-AARP Diet and Health Study with no history of cancer at baseline were monitored for 8 y.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1), a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR(Q5vsQ1): 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005) and women (HR(Q5vsQ1): 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1), a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR(Q5vsQ1): 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005) and women (HR(Q5vsQ1): 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "In a comparison of quintiles 5 with 1 (Q5vsQ1)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, objective"
+              },
+              "timing": {
+                "excerpt": "were monitored for 8 y",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              },
+              "continent": null,
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "and women (HR(Q5vsQ1): 1.13; 95% CI: 0.97, 1.32",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "a high intake of red meat was associated with an increased risk of lung carcinoma",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "801b865ae2bd2d8ab77bc50ddd974f1277a973dd44bb5d901befc1aca6bac6f9",
+            "inversion_applied": false,
+            "estimate_identity_digest": "801b865ae2bd2d8ab77bc50ddd974f1277a973dd44bb5d901befc1aca6bac6f9",
+            "estimate_bundle_digest": "c0ca55c6feb25a6ee4a60507dc557fde983db31d95291e8bd8aa3f21d0222206",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "b6493982aea09c4da359ba6eaeff72d63316c44068bdaea366cac219bff8ff74",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.2,
+            "effect_type": "HR",
+            "ci_lower": 1.07,
+            "ci_upper": 1.35,
+            "p_value": 0.0021075747081140393,
+            "total_n": 278380,
+            "cases": null,
+            "comparison_type": "tertile 3 vs tertile 1 of well-/very-well-done meat intake",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest tertile of well-/very-well-done meat intake",
+            "reference_group": "lowest tertile of well-/very-well-done meat intake",
+            "unit": null,
+            "scale": "hazard ratio",
+            "adjusted_model": null,
+            "subgroup": "men",
+            "stratum": null,
+            "standard_error": 0.05929852431218822,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": null,
+            "country": null,
+            "population": "National Institutes of Health-AARP Diet and Health Study participants with no history of cancer at baseline",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "intake of well-/very-well-done meat, tertiles from food-frequency questionnaire with meat-cooking module",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Men (n = 278,380) and women (n = 189,596) from the National Institutes of Health-AARP Diet and Health Study with no history of cancer at baseline were monitored for 8 y.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "In a comparison of tertiles 3 and 1 (T3vsT1), the risk of lung carcinoma was associated with intake of well-/very-well-done meat (HR(T3vsT1): 1.20; 95% CI: 1.07, 1.35; P for trend = 0.002) and the intake of 2-amino-3,8-dimethylimidazo[4,5-f]quinoxaline (HR(Q5vsQ1): 1.20; 95% CI: 1.04, 1.38; P for trend = 0.04) in men.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "In a comparison of tertiles 3 and 1 (T3vsT1), the risk of lung carcinoma was associated with intake of well-/very-well-done meat (HR(T3vsT1): 1.20; 95% CI: 1.07, 1.35; P for trend = 0.002) and the intake of 2-amino-3,8-dimethylimidazo[4,5-f]quinoxaline (HR(Q5vsQ1): 1.20; 95% CI: 1.04, 1.38; P for trend = 0.04) in men.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "In a comparison of tertiles 3 and 1 (T3vsT1)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "We prospectively investigated whether meat type, cooking method, doneness level, and intake of specific meat mutagens and heme iron are associated with lung carcinoma.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, objective"
+              },
+              "timing": {
+                "excerpt": "were monitored for 8 y",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              },
+              "continent": null,
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "and the intake of 2-amino-3,8-dimethylimidazo[4,5-f]quinoxaline (HR(Q5vsQ1): 1.20; 95% CI: 1.04, 1.38; P for trend = 0.04) in men",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "intake of well-/very-well-done meat",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19369370/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "e8e26604eb6131ec3a53574fac9b0d85478fc835a191f0edbcc9666aefbe90d7",
+            "inversion_applied": false,
+            "estimate_identity_digest": "e8e26604eb6131ec3a53574fac9b0d85478fc835a191f0edbcc9666aefbe90d7",
+            "estimate_bundle_digest": "254c2e3b789bb8969cb1d0eab24e1a78fbe5d907d1f91013a02932adacc1e53e",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "0ce98e1ff66300040c69577e9a333286790eeaf24b665c6a7707d0762f2f4c31",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.22,
+            "effect_type": "HR",
+            "ci_lower": 1.09,
+            "ci_upper": 1.38,
+            "p_value": 0.005,
+            "total_n": 278380,
+            "cases": 4089,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (>54.7 g/1000 kcal)",
+            "reference_group": "Q1 (≤19.2 g/1000 kcal)",
+            "unit": "g/1000 kcal",
+            "scale": "quintiles",
+            "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and white meat",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": ">54.7 vs ≤19.2 g/1000 kcal",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After up to 8 y of follow-up in our cohort of 278,380 men and 189,596 women, lung carcinoma was diagnosed in 4089 men and in 2272 women.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Men (cases = 4089)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "Results: In a comparison of quintiles 5 with 1 ( Q5vsQ1 ), a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR Q5vsQ1 : 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005) and women (HR Q5vsQ1 : 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "Men in the fifth quintile (Q5) of red and processed meat intake were more likely to develop lung carcinoma than were those in the first quintile (red meat: 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005; processed meat: 1.23; 95% CI: 1.10, 1.37; P for trend = 0.003) ( Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.005",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "timing": {
+                "excerpt": "were monitored for 8 y.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Design"
+              },
+              "continent": {
+                "excerpt": "from 8 states in the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "ethnicity": {
+                "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2 footnote"
+              },
+              "gender": {
+                "excerpt": "Men (cases = 4089)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "exposure_quantification": {
+                "excerpt": "Red meat (g/1000 kcal)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Design"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "fbb91ca6e83ee6272e44e15bb9f3ceaf9cd4a2f024cff2d27c7da411a0ef8dae",
+            "estimate_bundle_digest": "652b01dea7a76ea210f22e73b8f0bd5fde073ed588cf738d78cb9c8a3cb9fd0b",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.13,
+            "effect_type": "HR",
+            "ci_lower": 0.97,
+            "ci_upper": 1.32,
+            "p_value": 0.05,
+            "total_n": 189596,
+            "cases": 2272,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (>43.8 g/1000 kcal)",
+            "reference_group": "Q1 (≤13.3 g/1000 kcal)",
+            "unit": "g/1000 kcal",
+            "scale": "quintiles",
+            "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and white meat",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": ">43.8 vs ≤13.3 g/1000 kcal",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After up to 8 y of follow-up in our cohort of 278,380 men and 189,596 women, lung carcinoma was diagnosed in 4089 men and in 2272 women.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Women (cases = 2272)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "Results: In a comparison of quintiles 5 with 1 ( Q5vsQ1 ), a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR Q5vsQ1 : 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005) and women (HR Q5vsQ1 : 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "Results: In a comparison of quintiles 5 with 1 ( Q5vsQ1 ), a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR Q5vsQ1 : 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005) and women (HR Q5vsQ1 : 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.05",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "timing": {
+                "excerpt": "were monitored for 8 y.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Design"
+              },
+              "continent": {
+                "excerpt": "from 8 states in the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Subjects and Methods, Study population"
+              },
+              "ethnicity": {
+                "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2 footnote"
+              },
+              "gender": {
+                "excerpt": "Women (cases = 2272)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Results"
+              },
+              "exposure_quantification": {
+                "excerpt": "Red meat (g/1000 kcal)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                "location": "Abstract, Design"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "cf527ccce2d5b1dbf244f58ee30fd4ba5cce87db8835b99c2befa26cca85b0a4",
+            "estimate_bundle_digest": "f87dde016192d85b710a35e4923e0a155b58506eaec9c579a3f74686f4c44152",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "832026f24f7401b2ad9338f1a06d12141e0ac69563d505808ca72cbb6a1f1a03",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19369370|Red meat|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating red meat consumption and incident lung carcinoma with risk estimates and case counts reported.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.22,
+          "effect_type": "HR",
+          "ci_lower": 1.09,
+          "ci_upper": 1.38,
+          "p_value": 0.005,
+          "total_n": 278380,
+          "cases": 4089,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q5 (>54.7 g/1000 kcal)",
+          "reference_group": "Q1 (≤19.2 g/1000 kcal)",
+          "unit": "g/1000 kcal",
+          "scale": "quintiles",
+          "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and white meat",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NIH-AARP Diet and Health Study",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": ">54.7 vs ≤19.2 g/1000 kcal",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Our final baseline cohort consisted of 278,380 men and 189,596 women.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Men (cases = 4089)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "effect_size": {
+              "excerpt": "a high intake of red meat was associated with an increased risk of lung carcinoma in both men (HR Q5vsQ1 : 1.22; 95% CI: 1.09, 1.38; P for trend = 0.005)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Results"
+            },
+            "confidence_interval": {
+              "excerpt": "1.22 (1.09, 1.38)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "0.005",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Red meat (g/1000 kcal) Q1: ≤19.2 (12.2), Q5: >54.7 (67.0)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Subjects and Methods, Study population"
+            },
+            "timing": {
+              "excerpt": "were monitored for 8 y.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Design"
+            },
+            "continent": {
+              "excerpt": "from 8 states in the United States",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Subjects and Methods, Study population"
+            },
+            "ethnicity": {
+              "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2 footnote"
+            },
+            "gender": {
+              "excerpt": "Men (cases = 4089)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "smoking_status": {
+              "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Results"
+            },
+            "exposure_quantification": {
+              "excerpt": "Red meat (g/1000 kcal)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+              "location": "Abstract, Design"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.13,
+              "effect_type": "HR",
+              "ci_lower": 0.97,
+              "ci_upper": 1.32,
+              "p_value": 0.05,
+              "total_n": 189596,
+              "cases": 2272,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5 (>43.8 g/1000 kcal)",
+              "reference_group": "Q1 (≤13.3 g/1000 kcal)",
+              "unit": "g/1000 kcal",
+              "scale": "quintiles",
+              "adjusted_model": "Multivariable adjusted for BMI, smoking, race, education, physical activity, alcohol, energy-adjusted vegetable and fruit servings, saturated fat, and white meat",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "NIH-AARP Diet and Health Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": ">43.8 vs ≤13.3 g/1000 kcal",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Our final baseline cohort consisted of 278,380 men and 189,596 women.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Statistical analysis, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Women (cases = 2272)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "and women (HR Q5vsQ1 : 1.13; 95% CI: 0.97, 1.32; P for trend = 0.05).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Results"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.13 (0.97, 1.32)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "0.05",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Red meat (g/1000 kcal) Q1: ≤13.3 (8.0), Q5: >43.8 (54.7)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "The NIH-AARP Diet and Health Study is a prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Subjects and Methods, Study population"
+                },
+                "timing": {
+                  "excerpt": "were monitored for 8 y.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Design"
+                },
+                "continent": {
+                  "excerpt": "from 8 states in the United States",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Subjects and Methods, Study population"
+                },
+                "ethnicity": {
+                  "excerpt": "race (white, black, or Hispanic/Asian/Pacific Islander/American Indian/Alaskan native/unknown)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2 footnote"
+                },
+                "gender": {
+                  "excerpt": "Women (cases = 2272)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "smoking_status": {
+                  "excerpt": "In an analysis stratified by smoking status, we observed a tendency for an increased risk with red meat intake in never smoking men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Results"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Red meat (g/1000 kcal)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Diet was assessed with a 124-item food-frequency questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2683000/",
+                  "location": "Abstract, Design"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 50611,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "f3b4cfd84c1721aede2348584f67c477b37394ad3dc9c1c56dad04d8a54f8bb1",
+      "pmc_source_receipt_digest": "80f4b616075069da95a205a2839dea84ce1aaf7be51f9cd8845da68029e57cb5",
+      "pmc_source_raw_sha256": "a8e46ece72c7957f76b129513cb94c9549a57b740a445936cba99f63bc493ff5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "45573a32df3aa9584b2125d0c071303683e86de174e31532a12200af4878a2f4"
+    }
+  ]
+}

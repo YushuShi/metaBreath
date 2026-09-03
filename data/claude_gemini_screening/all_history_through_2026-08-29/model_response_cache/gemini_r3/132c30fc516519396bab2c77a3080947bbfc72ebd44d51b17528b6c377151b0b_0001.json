@@ -1,0 +1,1838 @@
+{
+  "schema_version": 1,
+  "receipt_id": "58dc6982bcd90acfd1809013d1f8c3b11bbcfccc6522be799ea20377ac42e624",
+  "requested_at": "2026-09-03T17:33:56.302194-04:00",
+  "received_at": "2026-09-03T17:36:37.799857-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "132c30fc516519396bab2c77a3080947bbfc72ebd44d51b17528b6c377151b0b",
+  "attempt": 1,
+  "context_ids": [
+    "23093548|Calcium|Lung and bronchus cancer",
+    "23093548|Magnesium|Lung and bronchus cancer",
+    "23093548|Vitamin D|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Calcium": 1,
+    "Magnesium": 1,
+    "Vitamin D": 1
+  },
+  "input_digest": "bccba636c32a249659c38e110b29ea70c7a62c8a2cd69c661d1b96da3caeff0c",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13719,
+    "cached_input_tokens": 0,
+    "output_tokens": 8550,
+    "reasoning_tokens": 1364
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.04235175",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "5131a072-3f4d-4936-b097-a15b0e0a07e4",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.04235175"
+  },
+  "output_sha256": "6a8d8e32dde8cdb4549c855a2a4e4a567f0f152f06daa7260b186b81ce039654",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"23093548|Calcium|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study evaluated dietary calcium intake in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.66,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.48,\n        \"ci_upper\": 0.91,\n        \"p_value\": 0.007,\n        \"total_n\": 71267,\n        \"cases\": 428,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (>578 mg/day)\",\n        \"reference_group\": \"Quartile 1 (<321 mg/day)\",\n        \"unit\": \"mg/day\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma and BMI\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women's Health Study\",\n        \"gender\": \"Female\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">578 vs. <321 mg/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 71,267 participants were included in the current analyses.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Results (Abstract), paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"0.66\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.48, 0.91\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.007\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Results (Abstract), paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"the Shanghai Women's Health Study, a population-based, prospective cohort study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"permanent residents of urban areas of Shanghai\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"prospective cohort study of 74,941 Chinese women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"among 71,267 female non-smokers who were cancer free at baseline\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \">578\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"The participants completed an interviewer-administered food frequency questionnaire (FFQ) during home visits.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Dietary intake and supplement use assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.89,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.72,\n            \"ci_upper\": 1.1,\n            \"p_value\": 0.28,\n            \"total_n\": 71267,\n            \"cases\": 428,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Yes\",\n            \"reference_group\": \"No\",\n            \"unit\": null,\n            \"scale\": \"binary\",\n            \"adjusted_model\": \"Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma, and BMI\",\n            \"subgroup\": null,\n            \"stratum\": \"Calcium-containing supplements\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Shanghai Women's Health Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Supplement use: Yes vs. No\",\n            \"exposure_subtype\": \"supplement\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"A total of 71,267 participants were included in the current analyses.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Statistical analysis, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"428 incident lung cancer cases accrued.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Results (Abstract), paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"0.89\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.72, 1.10\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.28\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Results, paragraph 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"the Shanghai Women's Health Study, a population-based, prospective cohort study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Methods (Abstract), paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Materials and Methods, Study population, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"permanent residents of urban areas of Shanghai\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Materials and Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"prospective cohort study of 74,941 Chinese women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Materials and Methods, Study population, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Methods (Abstract), paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"among 71,267 female non-smokers who were cancer free at baseline\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Methods (Abstract), paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Yes\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Table 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Use of supplements containing calcium or vitamin D and the use of multivitamin supplements were assessed at baseline and the first follow-up\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n                \"location\": \"Materials and Methods, Dietary intake and supplement use assessment, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"23093548|Magnesium|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study evaluated dietary magnesium intake in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.81,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.54,\n        \"ci_upper\": 1.23,\n        \"p_value\": 0.5,\n        \"total_n\": 71267,\n        \"cases\": 428,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (>319 mg/day)\",\n        \"reference_group\": \"Quartile 1 (<222 mg/day)\",\n        \"unit\": \"mg/day\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma and BMI\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women's Health Study\",\n        \"gender\": \"Female\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">319 vs. <222 mg/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 71,267 participants were included in the current analyses.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Results (Abstract), paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"0.81\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.54, 1.23\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.50\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Magnesium (mg/day) Quartile 4 vs Quartile 1\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"the Shanghai Women's Health Study, a population-based, prospective cohort study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"permanent residents of urban areas of Shanghai\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"prospective cohort study of 74,941 Chinese women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"among 71,267 female non-smokers who were cancer free at baseline\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \">319\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"The participants completed an interviewer-administered food frequency questionnaire (FFQ) during home visits.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Dietary intake and supplement use assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"23093548|Vitamin D|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study assessed vitamin D-containing supplement use in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.11,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.87,\n        \"ci_upper\": 1.41,\n        \"p_value\": 0.4,\n        \"total_n\": 71267,\n        \"cases\": 428,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Yes\",\n        \"reference_group\": \"No\",\n        \"unit\": null,\n        \"scale\": \"binary\",\n        \"adjusted_model\": \"Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma, and BMI\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women's Health Study\",\n        \"gender\": \"Female\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Supplement use: Yes vs. No\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 71,267 participants were included in the current analyses.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Results (Abstract), paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"1.11\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.87, 1.41\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.40\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium and HR = 1.11; 95% CI: 0.87, 1.41 for vitamin D)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Results, paragraph 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"the Shanghai Women's Health Study, a population-based, prospective cohort study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"permanent residents of urban areas of Shanghai\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"prospective cohort study of 74,941 Chinese women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"among 71,267 female non-smokers who were cancer free at baseline\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Methods (Abstract), paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Yes\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Table 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Use of supplements containing calcium or vitamin D and the use of multivitamin supplements were assessed at baseline and the first follow-up\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/\",\n            \"location\": \"Materials and Methods, Dietary intake and supplement use assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "23093548|Calcium|Lung and bronchus cancer",
+      "pmid": "23093548",
+      "pmcid": "PMC3538907",
+      "published_date": "2013-01-01",
+      "title": "Calcium intake and lung cancer risk among female nonsmokers: a report from the Shanghai Women's Health Study.",
+      "authors": [
+        "Takata Y",
+        "Shu XO",
+        "Yang G",
+        "Li H",
+        "Dai Q",
+        "Gao J",
+        "Cai Q",
+        "Gao YT",
+        "Zheng W"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+      "exposure": "Calcium",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study evaluated dietary calcium intake in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.66,
+        "effect_type": "HR",
+        "ci_lower": 0.48,
+        "ci_upper": 0.91,
+        "p_value": 0.010885783645048669,
+        "total_n": 71267,
+        "cases": 428,
+        "comparison_type": "highest vs lowest quartile of dietary calcium intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile of dietary calcium intake",
+        "reference_group": "lowest quartile of dietary calcium intake",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": "female nonsmokers",
+        "stratum": null,
+        "standard_error": 0.16318118614793536,
+        "design": "prospective cohort",
+        "timing": "baseline dietary assessment with follow-up through December 2009 (median 11.2 years)",
+        "continent": "Asia",
+        "country": "China",
+        "population": "female nonsmokers in the Shanghai Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "quartiles of dietary calcium intake (median 441 mg/d) assessed by food frequency questionnaire",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium, 0.55 (0.36, 0.85) for phosphorus, and 0.62 (0.47, 0.82) for the Ca:Mg ratio. No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium, 0.55 (0.36, 0.85) for phosphorus, and 0.62 (0.47, 0.82) for the Ca:Mg ratio.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for the highest compared with the lowest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Shanghai Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "among 71,267 female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": {
+            "excerpt": "lung cancer risk among female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "exposure_quantification": {
+            "excerpt": "The median intakes of dietary calcium, magnesium, and phosphorus were 441, 266, and 935 mg/d, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "intakes of calcium and related minerals, assessed through a food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "e21a660c86ce6ec7b89205e7f29efbdb9889f61a53e2490e3dd80ecb5ad53f7c",
+        "inversion_applied": false,
+        "estimate_identity_digest": "e21a660c86ce6ec7b89205e7f29efbdb9889f61a53e2490e3dd80ecb5ad53f7c",
+        "estimate_bundle_digest": "795e4c8316f797797f1278b077e9f3a4bd43add9bea119620e8907cf4d00c056",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "c08b6e7200f846bae27917d3ee29fb18b609d41272013956ec8430bbd45c13f5",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": null,
+            "effect_type": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 71267,
+            "cases": 428,
+            "comparison_type": "use of calcium-containing supplements vs non-use",
+            "comparison_direction": null,
+            "comparison_group": null,
+            "reference_group": null,
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Multivariate Cox regression",
+            "subgroup": "female nonsmokers",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "baseline supplement use with follow-up through December 2009",
+            "continent": "Asia",
+            "country": "China",
+            "population": "female nonsmokers in the Shanghai Women's Health Study",
+            "gender": "Female",
+            "smoking_status": "never smoker",
+            "exposure_quantification": "use of calcium-containing supplements",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, methods"
+              },
+              "cases": {
+                "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              },
+              "effect_size": null,
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "a population-based, prospective cohort study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              },
+              "continent": {
+                "excerpt": "Shanghai Women's Health Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "among 71,267 female nonsmokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": {
+                "excerpt": "lung cancer risk among female nonsmokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "title"
+              },
+              "exposure_quantification": {
+                "excerpt": "the use of calcium- or vitamin D-containing supplements",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "the use of calcium- or vitamin D-containing supplements",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "074af4b7914a47e88164fb383a8f365dbf9d8a9a9aa859c5afb794a41e647db6",
+            "estimate_bundle_digest": "aa902e136d16b01bce6bfe5115083c683804479461a017396e60ee511d92f214",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "a566612fd02166073c7b86c5288af6aba2ae7d8b072b47e38c914a12a4b8726c",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.66,
+            "effect_type": "HR",
+            "ci_lower": 0.48,
+            "ci_upper": 0.91,
+            "p_value": 0.007,
+            "total_n": 71267,
+            "cases": 428,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4 (>578 mg/day)",
+            "reference_group": "Quartile 1 (<321 mg/day)",
+            "unit": "mg/day",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma and BMI",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women's Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": ">578 vs. <321 mg/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A total of 71,267 participants were included in the current analyses. Baseline characteristics of the study population were compared between cases and the rest of the cohort (non-cases) after adjusting for age at baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "The current analysis includes 428 lung cancer cases who were diagnosed between April 1998 and December 2009.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Results (Abstract), paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium, 0.55 (0.36, 0.85) for phosphorus, and 0.62 (0.47, 0.82) for the Ca:Mg ratio. No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "Dietary intakes of calcium and phosphorus were inversely associated with lung cancer risk; those in the highest quartile had 34% and 45% lower risk, respectively, than those in the lowest quartile (HR = 0.66; 95% CI: 0.48, 0.91; P for trend = 0.007 for calcium intake and HR = 0.55; 95% CI: 0.36, 0.85; P for trend = 0.02 for phosphorus intake) ( Table 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.007",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Results (Abstract), paragraph 1"
+              },
+              "design": {
+                "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "permanent residents of urban areas of Shanghai",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "prospective cohort study of 74,941 Chinese women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "among 71,267 female non-smokers who were cancer free at baseline",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": ">578",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "The participants completed an interviewer-administered food frequency questionnaire (FFQ) during home visits.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Dietary intake and supplement use assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "530d2836b811d096011592832b5cdad7cb6dfd0f949e9a40582a93abff0d8fc9",
+            "estimate_bundle_digest": "59a6228d93e005618a981f0bd5a4906785e9a20f8ea41b695ad832900d2aade8",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "prospective cohort study of 74,941 Chinese women",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.89,
+            "effect_type": "HR",
+            "ci_lower": 0.72,
+            "ci_upper": 1.1,
+            "p_value": 0.28,
+            "total_n": 71267,
+            "cases": 428,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Yes",
+            "reference_group": "No",
+            "unit": null,
+            "scale": "binary",
+            "adjusted_model": "Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma, and BMI",
+            "subgroup": null,
+            "stratum": "Calcium-containing supplements",
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women's Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "Supplement use: Yes vs. No",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A total of 71,267 participants were included in the current analyses. Baseline characteristics of the study population were compared between cases and the rest of the cohort (non-cases) after adjusting for age at baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "The current analysis includes 428 lung cancer cases who were diagnosed between April 1998 and December 2009.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Results (Abstract), paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium and HR = 1.11; 95% CI: 0.87, 1.41 for vitamin D) ( Table 4 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium and HR = 1.11; 95% CI: 0.87, 1.41 for vitamin D) ( Table 4 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "0.28",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Results, paragraph 3"
+              },
+              "design": {
+                "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "permanent residents of urban areas of Shanghai",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "prospective cohort study of 74,941 Chinese women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "among 71,267 female non-smokers who were cancer free at baseline",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Yes",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Use of supplements containing calcium or vitamin D and the use of multivitamin supplements were assessed at baseline and the first follow-up",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Dietary intake and supplement use assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "9e1b4405ebaba969e588d4870685419492150bedc6832942cd698480d05a1fd8",
+            "estimate_bundle_digest": "c5e35ecc1977f4182a155787d37a14f57ebf00b45724d79fa616a47198d0d43a",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "prospective cohort study of 74,941 Chinese women",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "e21a660c86ce6ec7b89205e7f29efbdb9889f61a53e2490e3dd80ecb5ad53f7c",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "23093548|Calcium|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study evaluated dietary calcium intake in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.66,
+          "effect_type": "HR",
+          "ci_lower": 0.48,
+          "ci_upper": 0.91,
+          "p_value": 0.007,
+          "total_n": 71267,
+          "cases": 428,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (>578 mg/day)",
+          "reference_group": "Quartile 1 (<321 mg/day)",
+          "unit": "mg/day",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma and BMI",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women's Health Study",
+          "gender": "Female",
+          "smoking_status": "NA",
+          "exposure_quantification": ">578 vs. <321 mg/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 71,267 participants were included in the current analyses.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Results (Abstract), paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "0.66",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "0.48, 0.91",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "0.007",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Results (Abstract), paragraph 1"
+            },
+            "design": {
+              "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "timing": {
+              "excerpt": "The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "permanent residents of urban areas of Shanghai",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "prospective cohort study of 74,941 Chinese women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "among 71,267 female non-smokers who were cancer free at baseline",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": ">578",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "The participants completed an interviewer-administered food frequency questionnaire (FFQ) during home visits.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Dietary intake and supplement use assessment, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.89,
+              "effect_type": "HR",
+              "ci_lower": 0.72,
+              "ci_upper": 1.1,
+              "p_value": 0.28,
+              "total_n": 71267,
+              "cases": 428,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Yes",
+              "reference_group": "No",
+              "unit": null,
+              "scale": "binary",
+              "adjusted_model": "Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma, and BMI",
+              "subgroup": null,
+              "stratum": "Calcium-containing supplements",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Shanghai Women's Health Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "Supplement use: Yes vs. No",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A total of 71,267 participants were included in the current analyses.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Statistical analysis, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "428 incident lung cancer cases accrued.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Results (Abstract), paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "0.89",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.72, 1.10",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "0.28",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Results, paragraph 3"
+                },
+                "design": {
+                  "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Methods (Abstract), paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Materials and Methods, Study population, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "permanent residents of urban areas of Shanghai",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Materials and Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "prospective cohort study of 74,941 Chinese women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Materials and Methods, Study population, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Methods (Abstract), paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "among 71,267 female non-smokers who were cancer free at baseline",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Methods (Abstract), paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Yes",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Table 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Use of supplements containing calcium or vitamin D and the use of multivitamin supplements were assessed at baseline and the first follow-up",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                  "location": "Materials and Methods, Dietary intake and supplement use assessment, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32369,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "e926fe115de38ee7ee4efc75e77c1cc210d11b952b58984e4583002f7c90efef",
+      "pmc_source_receipt_digest": "396b91042d6b85843c4b77d236c8515fd9587ab18e4ed3dd981a110fbd8e9faa",
+      "pmc_source_raw_sha256": "bf6b0dcb7ba3aceceb4c3cae65a53276c29b1fc847cbc8c57fa22bc10be8f73d",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "2bf937e46dde4a4ba20da646827eda0f4f565c4d8b7d3f394775754c6e2ef991"
+    },
+    {
+      "context_id": "23093548|Magnesium|Lung and bronchus cancer",
+      "pmid": "23093548",
+      "pmcid": "PMC3538907",
+      "published_date": "2013-01-01",
+      "title": "Calcium intake and lung cancer risk among female nonsmokers: a report from the Shanghai Women's Health Study.",
+      "authors": [
+        "Takata Y",
+        "Shu XO",
+        "Yang G",
+        "Li H",
+        "Dai Q",
+        "Gao J",
+        "Cai Q",
+        "Gao YT",
+        "Zheng W"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+      "exposure": "Magnesium",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study evaluated dietary magnesium intake in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 71267,
+        "cases": 428,
+        "comparison_type": "quartiles of dietary magnesium intake (no association reported)",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": "female nonsmokers",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "baseline dietary assessment with follow-up through December 2009 (median 11.2 years)",
+        "continent": "Asia",
+        "country": "China",
+        "population": "female nonsmokers in the Shanghai Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "dietary magnesium intake (median 266 mg/d) assessed by food frequency questionnaire",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "No association was observed for dietary magnesium intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Shanghai Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "among 71,267 female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": {
+            "excerpt": "lung cancer risk among female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "exposure_quantification": {
+            "excerpt": "The median intakes of dietary calcium, magnesium, and phosphorus were 441, 266, and 935 mg/d, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "intakes of calcium and related minerals, assessed through a food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3908c4075b2fc15343ac7fe3a303992d3ba3d2d80673896a1409c7be8de9a58d",
+        "estimate_bundle_digest": "b5d8ab7abf7123011057f7e8f9869d705178749a846b358fd774e111fde696bc",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "eec0421a7a95e11650def592f01fd15b48ccafaeab9fa63e84ed2c5e9158db7c",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.81,
+            "effect_type": "HR",
+            "ci_lower": 0.54,
+            "ci_upper": 1.23,
+            "p_value": 0.5,
+            "total_n": 71267,
+            "cases": 428,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4 (>319 mg/day)",
+            "reference_group": "Quartile 1 (<222 mg/day)",
+            "unit": "mg/day",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma and BMI",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women's Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": ">319 vs. <222 mg/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A total of 71,267 participants were included in the current analyses. Baseline characteristics of the study population were compared between cases and the rest of the cohort (non-cases) after adjusting for age at baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "The current analysis includes 428 lung cancer cases who were diagnosed between April 1998 and December 2009.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Results (Abstract), paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.81 Adjusted for age at baseline and presented as mean ± standard error or frequency (%), except for age at baseline where unadjusted mean ± standard deviation is shown.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "Soy food intake was inversely associated with lung cancer risk in our study population, as we reported in a separate publication ( 21 ), although total vegetable intake was not (HR= 0.93; 95% CI: 0.70, 1.23).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.50",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "permanent residents of urban areas of Shanghai",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "prospective cohort study of 74,941 Chinese women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "among 71,267 female non-smokers who were cancer free at baseline",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": ">319",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "The participants completed an interviewer-administered food frequency questionnaire (FFQ) during home visits.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Dietary intake and supplement use assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "04502616a15a68e1ba2ea32c2e429bf0e8845fd350b3e468ba7088ec081d7f21",
+            "estimate_bundle_digest": "f903b78654b094bcb8ec892762bdd61c88cf3ba068fc82fd7a7d31d3f886d5a9",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "prospective cohort study of 74,941 Chinese women",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "3908c4075b2fc15343ac7fe3a303992d3ba3d2d80673896a1409c7be8de9a58d",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "23093548|Magnesium|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study evaluated dietary magnesium intake in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.81,
+          "effect_type": "HR",
+          "ci_lower": 0.54,
+          "ci_upper": 1.23,
+          "p_value": 0.5,
+          "total_n": 71267,
+          "cases": 428,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (>319 mg/day)",
+          "reference_group": "Quartile 1 (<222 mg/day)",
+          "unit": "mg/day",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma and BMI",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women's Health Study",
+          "gender": "Female",
+          "smoking_status": "NA",
+          "exposure_quantification": ">319 vs. <222 mg/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 71,267 participants were included in the current analyses.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Results (Abstract), paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "0.81",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "0.54, 1.23",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "0.50",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Magnesium (mg/day) Quartile 4 vs Quartile 1",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "design": {
+              "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "timing": {
+              "excerpt": "The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "permanent residents of urban areas of Shanghai",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "prospective cohort study of 74,941 Chinese women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "among 71,267 female non-smokers who were cancer free at baseline",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": ">319",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "The participants completed an interviewer-administered food frequency questionnaire (FFQ) during home visits.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Dietary intake and supplement use assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32369,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "e926fe115de38ee7ee4efc75e77c1cc210d11b952b58984e4583002f7c90efef",
+      "pmc_source_receipt_digest": "396b91042d6b85843c4b77d236c8515fd9587ab18e4ed3dd981a110fbd8e9faa",
+      "pmc_source_raw_sha256": "bf6b0dcb7ba3aceceb4c3cae65a53276c29b1fc847cbc8c57fa22bc10be8f73d",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "2ead14629664bed8948b7304d77c47cb4017df325233a0a1dbf42cbadd1532c3"
+    },
+    {
+      "context_id": "23093548|Vitamin D|Lung and bronchus cancer",
+      "pmid": "23093548",
+      "pmcid": "PMC3538907",
+      "published_date": "2013-01-01",
+      "title": "Calcium intake and lung cancer risk among female nonsmokers: a report from the Shanghai Women's Health Study.",
+      "authors": [
+        "Takata Y",
+        "Shu XO",
+        "Yang G",
+        "Li H",
+        "Dai Q",
+        "Gao J",
+        "Cai Q",
+        "Gao YT",
+        "Zheng W"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+      "exposure": "Vitamin D",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study assessed vitamin D-containing supplement use in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 71267,
+        "cases": 428,
+        "comparison_type": "use of vitamin D-containing supplements vs non-use (no association reported)",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": "female nonsmokers",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "baseline supplement use with follow-up through December 2009 (median 11.2 years)",
+        "continent": "Asia",
+        "country": "China",
+        "population": "female nonsmokers in the Shanghai Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "use of vitamin D-containing supplements",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Shanghai Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "among 71,267 female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": {
+            "excerpt": "lung cancer risk among female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "exposure_quantification": {
+            "excerpt": "the use of calcium- or vitamin D-containing supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "the use of calcium- or vitamin D-containing supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4369763fea24ebe36b5a4abfdad70db7ba785e42b7ec7cb20a610e309b06e489",
+        "estimate_bundle_digest": "a6c338499371f954c77855f76722aebd058dae1815ce48e0329b072b4a781cc0",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "bf9d3f61c42a1798281b07729b46c9190daaa3d53f235b87914448bd0cadccf5",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.11,
+            "effect_type": "HR",
+            "ci_lower": 0.87,
+            "ci_upper": 1.41,
+            "p_value": 0.4,
+            "total_n": 71267,
+            "cases": 428,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Yes",
+            "reference_group": "No",
+            "unit": null,
+            "scale": "binary",
+            "adjusted_model": "Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma, and BMI",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women's Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "Supplement use: Yes vs. No",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A total of 71,267 participants were included in the current analyses. Baseline characteristics of the study population were compared between cases and the rest of the cohort (non-cases) after adjusting for age at baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "The current analysis includes 428 lung cancer cases who were diagnosed between April 1998 and December 2009.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Results (Abstract), paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium and HR = 1.11; 95% CI: 0.87, 1.41 for vitamin D) ( Table 4 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium and HR = 1.11; 95% CI: 0.87, 1.41 for vitamin D) ( Table 4 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "0.40",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium and HR = 1.11; 95% CI: 0.87, 1.41 for vitamin D)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Results, paragraph 3"
+              },
+              "design": {
+                "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "permanent residents of urban areas of Shanghai",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "prospective cohort study of 74,941 Chinese women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "among 71,267 female non-smokers who were cancer free at baseline",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Methods (Abstract), paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Yes",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Use of supplements containing calcium or vitamin D and the use of multivitamin supplements were assessed at baseline and the first follow-up",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+                "location": "Materials and Methods, Dietary intake and supplement use assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "0f54362cb7fb8a35f50d8f33927f73908c53d8a2e3831cd9e27d532b5a6636bc",
+            "estimate_bundle_digest": "657e53e6ea6905a877ec7e267afb0a614893d5acd55cb85fe4a1112ebf9c6713",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "prospective cohort study of 74,941 Chinese women",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "4369763fea24ebe36b5a4abfdad70db7ba785e42b7ec7cb20a610e309b06e489",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "23093548|Vitamin D|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study assessed vitamin D-containing supplement use in relation to incident lung cancer risk among female nonsmokers in the Shanghai Women's Health Study.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.11,
+          "effect_type": "HR",
+          "ci_lower": 0.87,
+          "ci_upper": 1.41,
+          "p_value": 0.4,
+          "total_n": 71267,
+          "cases": 428,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Yes",
+          "reference_group": "No",
+          "unit": null,
+          "scale": "binary",
+          "adjusted_model": "Adjusted for age, total caloric intake, income, occupation, passive smoking, history of asthma, and BMI",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women's Health Study",
+          "gender": "Female",
+          "smoking_status": "NA",
+          "exposure_quantification": "Supplement use: Yes vs. No",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 71,267 participants were included in the current analyses.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Results (Abstract), paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "1.11",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 4"
+            },
+            "confidence_interval": {
+              "excerpt": "0.87, 1.41",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 4"
+            },
+            "p_value": {
+              "excerpt": "0.40",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 4"
+            },
+            "comparison": {
+              "excerpt": "Use of calcium- or vitamin D-containing supplements was not significantly associated with the risk of lung cancer (HR = 0.89; 95% CI: 0.72, 1.10 for calcium and HR = 1.11; 95% CI: 0.87, 1.41 for vitamin D)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Results, paragraph 3"
+            },
+            "design": {
+              "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "timing": {
+              "excerpt": "The current analysis is based on the Shanghai Women's Health Study, a population-based, prospective cohort study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "permanent residents of urban areas of Shanghai",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "prospective cohort study of 74,941 Chinese women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "with lung cancer risk among 71,267 female non-smokers who were cancer free at baseline in the Shanghai Women's Health Study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "among 71,267 female non-smokers who were cancer free at baseline",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Methods (Abstract), paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Yes",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Table 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "Use of supplements containing calcium or vitamin D and the use of multivitamin supplements were assessed at baseline and the first follow-up",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538907/",
+              "location": "Materials and Methods, Dietary intake and supplement use assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32369,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "e926fe115de38ee7ee4efc75e77c1cc210d11b952b58984e4583002f7c90efef",
+      "pmc_source_receipt_digest": "396b91042d6b85843c4b77d236c8515fd9587ab18e4ed3dd981a110fbd8e9faa",
+      "pmc_source_raw_sha256": "bf6b0dcb7ba3aceceb4c3cae65a53276c29b1fc847cbc8c57fa22bc10be8f73d",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "3224cab58ccebbdd812d2945cea243d0eb1e99494518a7e4ff53338330599831"
+    }
+  ]
+}

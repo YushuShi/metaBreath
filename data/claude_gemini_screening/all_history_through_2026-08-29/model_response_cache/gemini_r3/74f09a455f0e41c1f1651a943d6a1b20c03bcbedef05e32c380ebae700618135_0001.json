@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "receipt_id": "223ede62c3a8932d4e030e2569a58eefbfa5d43329f849308124f41efe8d034f",
+  "requested_at": "2026-09-03T17:25:02.498456-04:00",
+  "received_at": "2026-09-03T17:25:36.746557-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "74f09a455f0e41c1f1651a943d6a1b20c03bcbedef05e32c380ebae700618135",
+  "attempt": 1,
+  "context_ids": [
+    "37654016|Planetary health diet|Lung and bronchus cancer",
+    "37654016|Planetary health diet|Non-small cell lung cancer"
+  ],
+  "exposure_weights": {
+    "Planetary health diet": 2
+  },
+  "input_digest": "5139879736ce3c58c320215156ce9ceeb20856524ce0d0f1a2ebb03ed77c83cf",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 19689,
+    "cached_input_tokens": 0,
+    "output_tokens": 6275,
+    "reasoning_tokens": 1869
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.038298",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "234ec012-6eed-4a67-8c02-77e64dde785c",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.038298"
+  },
+  "output_sha256": "5c7835b1acb60c4bdabfe0ea6184df72ec053d2265a720d8261dfc9f6fdd74ec",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"37654016|Planetary health diet|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study analyzing the association between Eat-Lancet diet score and incidence of lung cancer in the PLCO trial.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.73,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.6,\n        \"ci_upper\": 0.89,\n        \"p_value\": 0.001,\n        \"total_n\": 101755,\n        \"cases\": 1706,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (12–13)\",\n        \"reference_group\": \"Quartile 1 (4–9)\",\n        \"unit\": \"score points\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Model 2: controlled with age, sex, race, education levels, occupation situation, BMI at baseline, BMI at age 20, weight change, trail arm, smoking status, daily cigarette consumption, history of drinking alcohol, alcohol consumption, aspirin use, family history of lung cancer, history of hypertension, history of diabetes, history of chronic bronchitis, history of emphysema, total energy intake and physical activity level\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"USA\",\n        \"population\": \"PLCO Cancer Screening Trial participants\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Quartile 1 (4–9), Quartile 2 (10), Quartile 3 (11), Quartile 4 (12–13)\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Ultimately, in total, 101,755 participants, including 49,496 men and 52,259 women, were eligible for inclusion, as depicted in Figure 1 .\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Study design, paragraph 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"In total, 1706 newly diagnosed lung cancer cases, comprising 1464 NSCLC and 242 SCLC cases, were reported during a mean follow‐up of 8.82 ± 1.95 years (897,809 person‐years)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"RESULTS / Association between lung cancer incidence and ELD score, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"In comparison with participants in the lowest ELD score quartile, those in the highest quartile had a significantly reduced incidence of lung cancer post‐adjustment for possible confounding variables (multivariable model: HR Quartile 4 vs. Quartile 1 : 0.73; 95% CI: 0.60, 0.89; p = 0.001 for trend).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"RESULTS / Association between lung cancer incidence and ELD score, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.73 (0.60, 0.89)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p for trend: 0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartile 4 vs. Quartile 1\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"RESULTS / Association between lung cancer incidence and ELD score, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"To address this gap, we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Participants were followed up until 2009 for cancer incidence and in 2018 for cancer‐related mortality\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Study design, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from 10 strategically located screening centers across the USA.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Study design, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 94,066 (92.4%), Non‐white 7689 (7.6%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"101,755 participants, including 49,496 men and 52,259 women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Study design, paragraph 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Never 48,580 (47.7%), Current/Former 53,175 (52.3%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Quartile 1: 4–9, Quartile 2: 10, Quartile 3: 11, Quartile 4: 12–13\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"RESULTS / Participant baseline features, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary data, including drinking status, alcohol consumption, dietary energy intake, and nutritional profile, were collected via a DHQ in the PLCO trial over a 3‐year period after participant enrollment.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Data collection and covariates assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"37654016|Planetary health diet|Non-small cell lung cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study analyzing the association between Eat-Lancet diet score and non-small cell lung cancer incidence.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.75,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.61,\n        \"ci_upper\": 0.92,\n        \"p_value\": 0.002,\n        \"total_n\": 101755,\n        \"cases\": 1464,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (12–13)\",\n        \"reference_group\": \"Quartile 1 (4–9)\",\n        \"unit\": \"score points\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Model 2: controlled with age, sex, race, education levels, occupation situation, BMI at baseline, BMI at age 20, weight change, trail arm, smoking status, daily cigarette consumption, history of drinking alcohol, alcohol consumption, aspirin use, family history of lung cancer, history of hypertension, history of diabetes, history of chronic bronchitis, history of emphysema, total energy intake and physical activity level\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"USA\",\n        \"population\": \"PLCO Cancer Screening Trial participants\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Quartile 1 (4–9), Quartile 2 (10), Quartile 3 (11), Quartile 4 (12–13)\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Ultimately, in total, 101,755 participants, including 49,496 men and 52,259 women, were eligible for inclusion, as depicted in Figure 1 .\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Study design, paragraph 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"In total, 1706 newly diagnosed lung cancer cases, comprising 1464 NSCLC and 242 SCLC cases, were reported\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"RESULTS / Association between lung cancer incidence and ELD score, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"A similar inverse association was obtained when studying the relationship between ELD score and NSCLC incidence (multivariable model: HR Quartile 4 vs. Quartile 1 : 0.75; 95% CI: 0.61, 0.92; p = 0.002 for trend\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"RESULTS / Association between lung cancer incidence and ELD score, paragraph 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.75 (0.61, 0.92)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p for trend: 0.002\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"HR Quartile 4 vs. Quartile 1\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"RESULTS / Association between lung cancer incidence and ELD score, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"To address this gap, we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Participants were followed up until 2009 for cancer incidence and in 2018 for cancer‐related mortality\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Study design, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from 10 strategically located screening centers across the USA.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Study design, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 94,066 (92.4%), Non‐white 7689 (7.6%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"101,755 participants, including 49,496 men and 52,259 women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Study design, paragraph 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Never 48,580 (47.7%), Current/Former 53,175 (52.3%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Quartile 1: 4–9, Quartile 2: 10, Quartile 3: 11, Quartile 4: 12–13\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"RESULTS / Participant baseline features, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary data, including drinking status, alcohol consumption, dietary energy intake, and nutritional profile, were collected via a DHQ in the PLCO trial over a 3‐year period after participant enrollment.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/\",\n            \"location\": \"METHODS / Data collection and covariates assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "37654016|Planetary health diet|Lung and bronchus cancer",
+      "pmid": "37654016",
+      "pmcid": "PMC10637065",
+      "published_date": "2023-11-01",
+      "title": "Association between adherence to Eat-Lancet diet and incidence and mortality of lung cancer: A prospective cohort study.",
+      "authors": [
+        "Xiao Y",
+        "Peng L",
+        "Xu Z",
+        "Tang Y",
+        "He H",
+        "Gu H",
+        "Wang Y",
+        "Xiang L"
+      ],
+      "journal": "Cancer science",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+      "exposure": "Planetary health diet",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study analyzing the association between Eat-Lancet diet score and incidence of lung cancer in the PLCO trial.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.73,
+        "effect_type": "HR",
+        "ci_lower": 0.6,
+        "ci_upper": 0.89,
+        "p_value": 0.0017554711934102583,
+        "total_n": 101755,
+        "cases": 1706,
+        "comparison_type": "quartile 4 vs quartile 1 of Eat-Lancet diet score",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Quartile 4 of ELD score (highest adherence)",
+        "reference_group": "Quartile 1 of ELD score (lowest adherence)",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.10058649307338371,
+        "design": "prospective cohort",
+        "timing": "prediagnostic",
+        "continent": "North America",
+        "country": "USA",
+        "population": "adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "ELD score quartiles",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "To address this gap, we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "In total, 1706 cases of lung cancer and 1217 lung cancer-associated deaths were recorded during the study period.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract results"
+          },
+          "effect_size": {
+            "excerpt": "<sub>Quartile 1</sub> : 0.73; 95% CI: 0.60, 0.89; p<sub>trend</sub> = 0.001) and mortality (HR<sub>Quartile 4 vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "<sub>Quartile 1</sub> : 0.73; 95% CI: 0.60, 0.89; p<sub>trend</sub> = 0.001) and mortality (HR<sub>Quartile 4 vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "associations between ELD and lung cancer incidence and mortality",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "a prospective cohort study involving 101,755 adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "The ELD score was utilized to assess compliance with the ELD, with higher scores indicating greater compliance.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "eef8e582fe749b90e4067c1a8a446962ccaee387e387f18f02947d466e770834",
+        "inversion_applied": false,
+        "estimate_identity_digest": "eef8e582fe749b90e4067c1a8a446962ccaee387e387f18f02947d466e770834",
+        "estimate_bundle_digest": "f426e0805866a8973f41a041319e7116475bd3d7912634e168ccf8052f350a8f",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "f81f81bfd5db0670e651f124af0562999002a42c1138bb5ac676b8cfb6dbcaed",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.73,
+            "effect_type": "HR",
+            "ci_lower": 0.6,
+            "ci_upper": 0.89,
+            "p_value": 0.001,
+            "total_n": 101755,
+            "cases": 1706,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4 (12–13)",
+            "reference_group": "Quartile 1 (4–9)",
+            "unit": "score points",
+            "scale": "quartiles",
+            "adjusted_model": "Model 2: controlled with age, sex, race, education levels, occupation situation, BMI at baseline, BMI at age 20, weight change, trail arm, smoking status, daily cigarette consumption, history of drinking alcohol, alcohol consumption, aspirin use, family history of lung cancer, history of hypertension, history of diabetes, history of chronic bronchitis, history of emphysema, total energy intake and physical activity level",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "USA",
+            "population": "PLCO Cancer Screening Trial participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Quartile 1 (4–9), Quartile 2 (10), Quartile 3 (11), Quartile 4 (12–13)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In our study, 101,755 American adults from the PLCO trial were chosen as the study population. The PLCO participants were included according to gender equality, and no significant differences with the general population of the USA have been reported.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Study design, paragraph 3"
+              },
+              "cases": {
+                "excerpt": "In total, 1706 newly diagnosed lung cancer cases, comprising 1464 NSCLC and 242 SCLC cases, were reported during a mean follow‐up of 8.82 ± 1.95 years (897,809 person‐years), with the overall incidence rate close to 0.19 cases per 100 person‐years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Quartile 1 : 0.73; 95% CI: 0.60, 0.89; p trend = 0.001) and mortality (HR Quartile 4 vs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "Quartile 1 : 0.73; 95% CI: 0.60, 0.89; p = 0.001 for trend).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "p for trend <0.001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Quartile 4 vs. Quartile 1",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 1"
+              },
+              "design": {
+                "excerpt": "To address this gap, we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "Participants were followed up until 2009 for cancer incidence and in 2018 for cancer‐related mortality",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Study design, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "from 10 strategically located screening centers across the USA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Study design, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "101,755 participants, including 49,496 men and 52,259 women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Study design, paragraph 3"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Quartile 1: 4–9, Quartile 2: 10, Quartile 3: 11, Quartile 4: 12–13",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "RESULTS / Participant baseline features, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary data, including drinking status, alcohol consumption, dietary energy intake, and nutritional profile, were collected via a DHQ in the PLCO trial over a 3‐year period after participant enrollment.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Data collection and covariates assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "84ce71dfa0221ecc34346696f8056e1f8eb27854819b2d05b262b9c02a5c1407",
+            "estimate_bundle_digest": "2b3f7016a91c99bcd86273363745496d5b98e28c18ac8cdb6f0aa0d3a0eaf950",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "USA",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "eef8e582fe749b90e4067c1a8a446962ccaee387e387f18f02947d466e770834",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "37654016|Planetary health diet|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study analyzing the association between Eat-Lancet diet score and incidence of lung cancer in the PLCO trial.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.73,
+          "effect_type": "HR",
+          "ci_lower": 0.6,
+          "ci_upper": 0.89,
+          "p_value": 0.001,
+          "total_n": 101755,
+          "cases": 1706,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (12–13)",
+          "reference_group": "Quartile 1 (4–9)",
+          "unit": "score points",
+          "scale": "quartiles",
+          "adjusted_model": "Model 2: controlled with age, sex, race, education levels, occupation situation, BMI at baseline, BMI at age 20, weight change, trail arm, smoking status, daily cigarette consumption, history of drinking alcohol, alcohol consumption, aspirin use, family history of lung cancer, history of hypertension, history of diabetes, history of chronic bronchitis, history of emphysema, total energy intake and physical activity level",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "USA",
+          "population": "PLCO Cancer Screening Trial participants",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Quartile 1 (4–9), Quartile 2 (10), Quartile 3 (11), Quartile 4 (12–13)",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Ultimately, in total, 101,755 participants, including 49,496 men and 52,259 women, were eligible for inclusion, as depicted in Figure 1 .",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Study design, paragraph 3"
+            },
+            "cases": {
+              "excerpt": "In total, 1706 newly diagnosed lung cancer cases, comprising 1464 NSCLC and 242 SCLC cases, were reported during a mean follow‐up of 8.82 ± 1.95 years (897,809 person‐years)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "In comparison with participants in the lowest ELD score quartile, those in the highest quartile had a significantly reduced incidence of lung cancer post‐adjustment for possible confounding variables (multivariable model: HR Quartile 4 vs. Quartile 1 : 0.73; 95% CI: 0.60, 0.89; p = 0.001 for trend).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "0.73 (0.60, 0.89)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "p for trend: 0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Quartile 4 vs. Quartile 1",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 1"
+            },
+            "design": {
+              "excerpt": "To address this gap, we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "Participants were followed up until 2009 for cancer incidence and in 2018 for cancer‐related mortality",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Study design, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "from 10 strategically located screening centers across the USA.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Study design, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "White 94,066 (92.4%), Non‐white 7689 (7.6%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "101,755 participants, including 49,496 men and 52,259 women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Study design, paragraph 3"
+            },
+            "smoking_status": {
+              "excerpt": "Never 48,580 (47.7%), Current/Former 53,175 (52.3%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Quartile 1: 4–9, Quartile 2: 10, Quartile 3: 11, Quartile 4: 12–13",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "RESULTS / Participant baseline features, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary data, including drinking status, alcohol consumption, dietary energy intake, and nutritional profile, were collected via a DHQ in the PLCO trial over a 3‐year period after participant enrollment.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Data collection and covariates assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 49977,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "837a78f3fa8fdc16b78aaf47275f148ef3d2e079d5232d9f652b63b56b74ab61",
+      "pmc_source_receipt_digest": "080eac7ba2214250c52f09a1fb40ea750db7d17052ed153623af77506372fd45",
+      "pmc_source_raw_sha256": "7307da1e75b0deed17ebe22692f455118d2fc774a610d7b3d8dbe3af3a0041a0",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "096bd4c93b489f4db3f96f7b8f3510f761b3ccec9a5d26fb14f39544e792ce2e"
+    },
+    {
+      "context_id": "37654016|Planetary health diet|Non-small cell lung cancer",
+      "pmid": "37654016",
+      "pmcid": "PMC10637065",
+      "published_date": "2023-11-01",
+      "title": "Association between adherence to Eat-Lancet diet and incidence and mortality of lung cancer: A prospective cohort study.",
+      "authors": [
+        "Xiao Y",
+        "Peng L",
+        "Xu Z",
+        "Tang Y",
+        "He H",
+        "Gu H",
+        "Wang Y",
+        "Xiang L"
+      ],
+      "journal": "Cancer science",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+      "exposure": "Planetary health diet",
+      "cancer": "Non-small cell lung cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study analyzing the association between Eat-Lancet diet score and non-small cell lung cancer incidence.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 101755,
+        "cases": null,
+        "comparison_type": "quartile 4 vs quartile 1 of Eat-Lancet diet score",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": "non-small-cell lung cancer",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prediagnostic",
+        "continent": "North America",
+        "country": "USA",
+        "population": "adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "ELD score quartiles",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "To address this gap, we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Notably, these associations were primarily observed in non-small-cell lung cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "the incidence and mortality of lung cancer and its subtypes",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "a prospective cohort study involving 101,755 adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "The ELD score was utilized to assess compliance with the ELD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37654016/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "edbb4c64859ce61f6f6ed3004b17384681f24cf6dc8352c39dbd33e677af2846",
+        "estimate_bundle_digest": "0effc0e1d763c893abf1fa1215e93efb1e56f3dc3d1898e818f1f87b6055f8d0",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "adfcb4ab2a394d70e63afac7aafc3a0d576809e3b572032b2354cf7604920d15",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.75,
+            "effect_type": "HR",
+            "ci_lower": 0.61,
+            "ci_upper": 0.92,
+            "p_value": 0.002,
+            "total_n": 101755,
+            "cases": 1464,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4 (12–13)",
+            "reference_group": "Quartile 1 (4–9)",
+            "unit": "score points",
+            "scale": "quartiles",
+            "adjusted_model": "Model 2: controlled with age, sex, race, education levels, occupation situation, BMI at baseline, BMI at age 20, weight change, trail arm, smoking status, daily cigarette consumption, history of drinking alcohol, alcohol consumption, aspirin use, family history of lung cancer, history of hypertension, history of diabetes, history of chronic bronchitis, history of emphysema, total energy intake and physical activity level",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "USA",
+            "population": "PLCO Cancer Screening Trial participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Quartile 1 (4–9), Quartile 2 (10), Quartile 3 (11), Quartile 4 (12–13)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In our study, 101,755 American adults from the PLCO trial were chosen as the study population. The PLCO participants were included according to gender equality, and no significant differences with the general population of the USA have been reported.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Study design, paragraph 3"
+              },
+              "cases": {
+                "excerpt": "In total, 1706 newly diagnosed lung cancer cases, comprising 1464 NSCLC and 242 SCLC cases, were reported during a mean follow‐up of 8.82 ± 1.95 years (897,809 person‐years), with the overall incidence rate close to 0.19 cases per 100 person‐years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "A similar inverse association was obtained when studying the relationship between ELD score and NSCLC incidence (multivariable model: HR Quartile 4 vs. Quartile 1 : 0.75; 95% CI: 0.61, 0.92; p = 0.002 for trend, HR for 1‐point ELD score increment: 0.94; 95% CI: 0.90, 0.97).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Quartile 1 : 0.75; 95% CI: 0.61, 0.92; p = 0.002 for trend, HR for 1‐point ELD score increment: 0.94; 95% CI: 0.90, 0.97).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "Quartile 1 : 0.75; 95% CI: 0.61, 0.92; p = 0.002 for trend, HR for 1‐point ELD score increment: 0.94; 95% CI: 0.90, 0.97).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "HR Quartile 4 vs. Quartile 1",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 2"
+              },
+              "design": {
+                "excerpt": "To address this gap, we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "Participants were followed up until 2009 for cancer incidence and in 2018 for cancer‐related mortality",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Study design, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "from 10 strategically located screening centers across the USA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Study design, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "101,755 participants, including 49,496 men and 52,259 women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Study design, paragraph 3"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Quartile 1: 4–9, Quartile 2: 10, Quartile 3: 11, Quartile 4: 12–13",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "RESULTS / Participant baseline features, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary data, including drinking status, alcohol consumption, dietary energy intake, and nutritional profile, were collected via a DHQ in the PLCO trial over a 3‐year period after participant enrollment.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+                "location": "METHODS / Data collection and covariates assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "f501788c65f1fd130c73736dbf92b3eb510d9c4af427d534c6a84964a0b2bb0c",
+            "estimate_bundle_digest": "54ee61b8d15a8d73e42f7a559496b7bbb39ed95f44a013ac052fe501c612b761",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "USA",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "edbb4c64859ce61f6f6ed3004b17384681f24cf6dc8352c39dbd33e677af2846",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "37654016|Planetary health diet|Non-small cell lung cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study analyzing the association between Eat-Lancet diet score and non-small cell lung cancer incidence.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.75,
+          "effect_type": "HR",
+          "ci_lower": 0.61,
+          "ci_upper": 0.92,
+          "p_value": 0.002,
+          "total_n": 101755,
+          "cases": 1464,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (12–13)",
+          "reference_group": "Quartile 1 (4–9)",
+          "unit": "score points",
+          "scale": "quartiles",
+          "adjusted_model": "Model 2: controlled with age, sex, race, education levels, occupation situation, BMI at baseline, BMI at age 20, weight change, trail arm, smoking status, daily cigarette consumption, history of drinking alcohol, alcohol consumption, aspirin use, family history of lung cancer, history of hypertension, history of diabetes, history of chronic bronchitis, history of emphysema, total energy intake and physical activity level",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "USA",
+          "population": "PLCO Cancer Screening Trial participants",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Quartile 1 (4–9), Quartile 2 (10), Quartile 3 (11), Quartile 4 (12–13)",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Ultimately, in total, 101,755 participants, including 49,496 men and 52,259 women, were eligible for inclusion, as depicted in Figure 1 .",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Study design, paragraph 3"
+            },
+            "cases": {
+              "excerpt": "In total, 1706 newly diagnosed lung cancer cases, comprising 1464 NSCLC and 242 SCLC cases, were reported",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "A similar inverse association was obtained when studying the relationship between ELD score and NSCLC incidence (multivariable model: HR Quartile 4 vs. Quartile 1 : 0.75; 95% CI: 0.61, 0.92; p = 0.002 for trend",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.75 (0.61, 0.92)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "p for trend: 0.002",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "HR Quartile 4 vs. Quartile 1",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "RESULTS / Association between lung cancer incidence and ELD score, paragraph 2"
+            },
+            "design": {
+              "excerpt": "To address this gap, we conducted a prospective cohort study involving 101,755 adults from the Prostate, Lung, Colorectal, and Ovarian (PLCO) trial in the USA.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "Participants were followed up until 2009 for cancer incidence and in 2018 for cancer‐related mortality",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Study design, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "from 10 strategically located screening centers across the USA.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Study design, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "White 94,066 (92.4%), Non‐white 7689 (7.6%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "101,755 participants, including 49,496 men and 52,259 women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Study design, paragraph 3"
+            },
+            "smoking_status": {
+              "excerpt": "Never 48,580 (47.7%), Current/Former 53,175 (52.3%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Quartile 1: 4–9, Quartile 2: 10, Quartile 3: 11, Quartile 4: 12–13",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "RESULTS / Participant baseline features, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary data, including drinking status, alcohol consumption, dietary energy intake, and nutritional profile, were collected via a DHQ in the PLCO trial over a 3‐year period after participant enrollment.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10637065/",
+              "location": "METHODS / Data collection and covariates assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 49977,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "837a78f3fa8fdc16b78aaf47275f148ef3d2e079d5232d9f652b63b56b74ab61",
+      "pmc_source_receipt_digest": "080eac7ba2214250c52f09a1fb40ea750db7d17052ed153623af77506372fd45",
+      "pmc_source_raw_sha256": "7307da1e75b0deed17ebe22692f455118d2fc774a610d7b3d8dbe3af3a0041a0",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "b223e18bcda15248fa9d6b1383b39b46101869f30bdc1902adf5a0461d6b1b9a"
+    }
+  ]
+}

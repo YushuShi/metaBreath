@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "receipt_id": "b9a8ca6711eb86870bcb7b46c94df52b8ea580c6dbe40408b1efd1562694d021",
+  "requested_at": "2026-09-03T17:29:47.266359-04:00",
+  "received_at": "2026-09-03T17:30:18.221000-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "7a95af5a82d05d2a041630b4d6bbf6305496613ba62bfd9487d87b0c0aa1b884",
+  "attempt": 1,
+  "context_ids": [
+    "11237398|Tomato|Lung and bronchus cancer",
+    "11237398|Vitamin A|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Tomato": 1,
+    "Vitamin A": 1
+  },
+  "input_digest": "1e1afc3df0d72aa976acd1e7cb58c2eaeecc8abf5e5ddd6677c171a51a800da6",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18112,
+    "cached_input_tokens": 0,
+    "output_tokens": 5972,
+    "reasoning_tokens": 1886
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.035979000000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "48c5130a-217d-47c3-97c8-b90058416a7a",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.035979000000000004"
+  },
+  "output_sha256": "8e6a0d64f185f464b7cd965eb5eae7fad7d2764c2e666ea086b607e7e5ee02e8",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"11237398|Tomato|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This population-based case-control study assessed the association between dietary tomato intake and lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"72d77696a5d0150914678d8533608e9d717ecda5e28bbf4846d48d86c61b2448\",\n      \"extraction\": {\n        \"effect_size\": 0.74,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.57,\n        \"ci_upper\": 0.96,\n        \"p_value\": \"0.01\",\n        \"total_n\": 2468,\n        \"cases\": 982,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"45+ g day-1\",\n        \"reference_group\": \"<16 g day-1\",\n        \"unit\": \"g/day\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Adjusted for age (in 5-year groups) and smoking status separately for males and females\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"United Kingdom\",\n        \"population\": \"Residents of Devon and Cornwall aged less than 75 years\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"45+ vs <16 g/day\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The final number of subjects in the analysis was 2468, comprising 982 subjects with cancer of the trachea, bronchus or lung ... and 1486 controls\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"comprising 982 subjects with cancer of the trachea, bronchus or lung (International Classification of Diseases, 9th revision, code 162 (World Health Organization, 1975), but excluding carcinoids)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Tomatoes (g day-1) ... 45+ ... 0.74 (0.57, 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.74 (0.57, 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P value for trend ... 0.01\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"<16 ... 45+\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"We have examined the relationship between diet and lung cancer in a case–control study of 982 cases of lung cancer and 1486 population controls in south-west England\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"research assistants sought, over a 4-year period during 1988-1993, to interview all long-term residents of the area who were aged less than 75 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"case-control study of 1000 cases and 1500 controls in South-West England\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"were ethnically white, and who were referred with a suspected diagnosis of lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"33% of subjects were female.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Numbers of subjects by sex and smoking status\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Tomatoes (g day-1) <16 ... 45+\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"estimates were made of the daily intake of 5 nutrients or proxies for nutrients: pre-formed retinol, carotene (as -carotene equivalents (Holland et al, 1991)), `all vegetables', green vegetables (as a proxy measure for lutein), and tomatoes (as a proxy measure for lycopene).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Information on diet and other factors, paragraph 2\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"11237398|Vitamin A|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This population-based case-control study evaluated pre-formed retinol (vitamin A) intake in relation to incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"706b64dbd8bdd1baba8b94b0bb0e683da2c4e20129bd2c6cd992a3ef503f4efc\",\n      \"extraction\": {\n        \"effect_size\": 2.89,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.38,\n        \"ci_upper\": 6.03,\n        \"p_value\": \"0.0006\",\n        \"total_n\": 2468,\n        \"cases\": 982,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"1536+ µg/day\",\n        \"reference_group\": \"<430 µg/day\",\n        \"unit\": \"µg/day\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Adjusted for age, sex, smoking, social class and all other dietary variables listed in Table 2 simultaneously\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"United Kingdom\",\n        \"population\": \"Residents of Devon and Cornwall aged less than 75 years\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"1536+ vs <430 µg/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The final number of subjects in the analysis was 2468, comprising 982 subjects with cancer of the trachea, bronchus or lung ... and 1486 controls\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"comprising 982 subjects with cancer of the trachea, bronchus or lung (International Classification of Diseases, 9th revision, code 162 (World Health Organization, 1975), but excluding carcinoids)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Pre-formed retinol (g day-1 ) ... 1536+ ... 2.89 (1.38, 6.03)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"2.89 (1.38, 6.03)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P value for trend ... 0.0006\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"<430 ... 1536+\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"We have examined the relationship between diet and lung cancer in a case–control study of 982 cases of lung cancer and 1486 population controls in south-west England\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"research assistants sought, over a 4-year period during 1988-1993, to interview all long-term residents of the area who were aged less than 75 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"case-control study of 1000 cases and 1500 controls in South-West England\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"were ethnically white, and who were referred with a suspected diagnosis of lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"33% of subjects were female.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Study subjects, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Numbers of subjects by sex and smoking status\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Pre-formed retinol (g day-1 ) <430 ... 1536+\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"estimates were made of the daily intake of 5 nutrients or proxies for nutrients: pre-formed retinol, carotene (as -carotene equivalents (Holland et al, 1991)), `all vegetables', green vegetables (as a proxy measure for lutein), and tomatoes (as a proxy measure for lycopene).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/\",\n            \"location\": \"METHODS, Information on diet and other factors, paragraph 2\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "11237398|Tomato|Lung and bronchus cancer",
+      "pmid": "11237398",
+      "pmcid": "PMC2363798",
+      "published_date": "2001-03-02",
+      "title": "Diet, smoking and lung cancer: a case-control study of 1000 cases and 1500 controls in South-West England.",
+      "authors": [
+        "Darby S",
+        "Whitley E",
+        "Doll R",
+        "Key T",
+        "Silcocks P"
+      ],
+      "journal": "British journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+      "exposure": "Tomato",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This population-based case-control study assessed the association between dietary tomato intake and lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 2468,
+        "cases": 982,
+        "comparison_type": "tomato sauce consumption categories",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "adjusted for smoking and considered simultaneously with 15 dietary variables",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "England",
+        "population": "cases of lung cancer and population controls in south-west England",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": null,
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We have examined the relationship between diet and lung cancer in a case-control study of 982 cases of lung cancer and 1486 population controls in south-west England in which subjects were interviewed personally about their smoking habits and their consumption of foods and supplements rich in retinol or carotene.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract; total_n derived from reported group counts 982 + 1486 = 2468"
+          },
+          "cases": {
+            "excerpt": "We have examined the relationship between diet and lung cancer in a case-control study of 982 cases of lung cancer and 1486 population controls in south-west England in which subjects were interviewed personally about their smoking habits and their consumption of foods and supplements rich in retinol or carotene.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "independent significant associations remained for 5: pre-formed retinol (increased risk), and fish liver oil, vitamin pills, carrots and tomato sauce (decreased risk)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "a case-control study of 982 cases of lung cancer and 1486 population controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "south-west England",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract/title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "subjects were interviewed personally about their smoking habits",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": null,
+          "exposure_measurement": {
+            "excerpt": "subjects were interviewed personally about their smoking habits and their consumption of foods and supplements rich in retinol or carotene",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "72d77696a5d0150914678d8533608e9d717ecda5e28bbf4846d48d86c61b2448",
+        "estimate_bundle_digest": "650fb138007d0c32aa997086c3d066067e5b16000efa44347c5247218c7b7a72",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "00a09c7992d89c3a17ce14031680d90c5ea056de28505e68f19bd43dec7d051f",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.74,
+            "effect_type": "OR",
+            "ci_lower": 0.57,
+            "ci_upper": 0.96,
+            "p_value": 0.01,
+            "total_n": 2468,
+            "cases": 982,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "45+ g day-1",
+            "reference_group": "<16 g day-1",
+            "unit": "g/day",
+            "scale": "quartiles",
+            "adjusted_model": "Adjusted for age (in 5-year groups) and smoking status separately for males and females",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "United Kingdom",
+            "population": "Residents of Devon and Cornwall aged less than 75 years",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "45+ vs <16 g/day",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The final number of subjects in the analysis was 2468, comprising 982 subjects with cancer of the trachea, bronchus or lung (International Classification of Diseases, 9th revi- sion, code 162 (World Health Organization, 1975), but excluding carcinoids) and 1486 controls (see Table 1).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "The final number of subjects in the analysis was 2468, comprising 982 subjects with cancer of the trachea, bronchus or lung (International Classification of Diseases, 9th revi- sion, code 162 (World Health Organization, 1975), but excluding carcinoids) and 1486 controls (see Table 1).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "When adjustment was also made for smoking, the significance level of the trend became somewhat less extreme (P = 0.01) and the RR for subjects with the highest intake increased to 0.74 (95% CI 0.57, 0.96). Individual foods and supplements Among the individual foods/supplements, there were negative associations for carrots, margarine, tomato sauce, vitamin pills and fish liver oil which remained statistically significant (P < 0.001, P = 0.001, P = 0.001, P = 0.02, and P < 0.001 respectively) after 730 S Darby et al British Journal of Cancer (2001) 84(5), 728-735 (c) 2001 Cancer Research Campaign Diet, smoking and lung cancer 731 British Journal of Cancer (2001) 84(5), 728-735 (c) 2001 Cancer Research Campaign Table 2 Distribution of cases and controls and relative risk of lung cancer by nutrient, food, or supplement intake, based on usual habits one year before interview.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "When adjustment was also made for smoking, the significance level of the trend became somewhat less extreme (P = 0.01) and the RR for subjects with the highest intake increased to 0.74 (95% CI 0.57, 0.96).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "There were significant associations (P < 0.01) with lung cancer risk for 13 of the variables, eight of which remained after adjustment for smoking.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "We have examined the relationship between diet and lung cancer in a case–control study of 982 cases of lung cancer and 1486 population controls in south-west England",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Abstract, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "research assistants sought, over a 4-year period during 1988-1993, to interview all long-term residents of the area who were aged less than 75 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "case-control study of 1000 cases and 1500 controls in South-West England",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Title"
+              },
+              "ethnicity": {
+                "excerpt": "were ethnically white, and who were referred with a suspected diagnosis of lung cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "33% of subjects were female.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Numbers of subjects by sex and smoking status",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Information on diet and other factors, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "e38ac2311c3efed24f7a54bf6e46cc7a708ef68ba28cd1f0a8eba0f96d015df8",
+            "estimate_bundle_digest": "af0bc2187f8ef1a15622fca44bbdf457f277d3273910ce93dfcbce8f81563733",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "were ethnically white, and who were referred with a suspected diagnosis of lung cancer",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "72d77696a5d0150914678d8533608e9d717ecda5e28bbf4846d48d86c61b2448",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "11237398|Tomato|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This population-based case-control study assessed the association between dietary tomato intake and lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "72d77696a5d0150914678d8533608e9d717ecda5e28bbf4846d48d86c61b2448",
+        "extraction": {
+          "effect_size": 0.74,
+          "effect_type": "OR",
+          "ci_lower": 0.57,
+          "ci_upper": 0.96,
+          "p_value": "0.01",
+          "total_n": 2468,
+          "cases": 982,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "45+ g day-1",
+          "reference_group": "<16 g day-1",
+          "unit": "g/day",
+          "scale": "quartiles",
+          "adjusted_model": "Adjusted for age (in 5-year groups) and smoking status separately for males and females",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "United Kingdom",
+          "population": "Residents of Devon and Cornwall aged less than 75 years",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "45+ vs <16 g/day",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The final number of subjects in the analysis was 2468, comprising 982 subjects with cancer of the trachea, bronchus or lung ... and 1486 controls",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "comprising 982 subjects with cancer of the trachea, bronchus or lung (International Classification of Diseases, 9th revision, code 162 (World Health Organization, 1975), but excluding carcinoids)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Tomatoes (g day-1) ... 45+ ... 0.74 (0.57, 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.74 (0.57, 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P value for trend ... 0.01",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "<16 ... 45+",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "We have examined the relationship between diet and lung cancer in a case–control study of 982 cases of lung cancer and 1486 population controls in south-west England",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Abstract, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "research assistants sought, over a 4-year period during 1988-1993, to interview all long-term residents of the area who were aged less than 75 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "case-control study of 1000 cases and 1500 controls in South-West England",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Title"
+            },
+            "ethnicity": {
+              "excerpt": "were ethnically white, and who were referred with a suspected diagnosis of lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "33% of subjects were female.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Numbers of subjects by sex and smoking status",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Tomatoes (g day-1) <16 ... 45+",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "estimates were made of the daily intake of 5 nutrients or proxies for nutrients: pre-formed retinol, carotene (as -carotene equivalents (Holland et al, 1991)), `all vegetables', green vegetables (as a proxy measure for lutein), and tomatoes (as a proxy measure for lycopene).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Information on diet and other factors, paragraph 2"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 46275,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "62416dd9c231bad82ea5018d7c728cdcf28e1fd9edd8c88c50621fc39a293f57",
+      "pmc_source_receipt_digest": "8fa0fa065f9bc128e6f1f773d66155e3ff63d39f9aaa9e46f1c7f879fed142b6",
+      "pmc_source_raw_sha256": "5b588a7fb7e57009ed50b73cfb95a47f3be62af227c778bb78bad7f20a2f3afa",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "df844fd37e5e26c15bea0252b49be00f4972f9158a161016d008fa867281efc9"
+    },
+    {
+      "context_id": "11237398|Vitamin A|Lung and bronchus cancer",
+      "pmid": "11237398",
+      "pmcid": "PMC2363798",
+      "published_date": "2001-03-02",
+      "title": "Diet, smoking and lung cancer: a case-control study of 1000 cases and 1500 controls in South-West England.",
+      "authors": [
+        "Darby S",
+        "Whitley E",
+        "Doll R",
+        "Key T",
+        "Silcocks P"
+      ],
+      "journal": "British journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+      "exposure": "Vitamin A",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This population-based case-control study evaluated pre-formed retinol (vitamin A) intake in relation to incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 2468,
+        "cases": 982,
+        "comparison_type": "pre-formed retinol intake categories",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "adjusted for smoking and considered simultaneously with 15 dietary variables",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "England",
+        "population": "cases of lung cancer and population controls in south-west England",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "intake of pre-formed retinol",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We have examined the relationship between diet and lung cancer in a case-control study of 982 cases of lung cancer and 1486 population controls in south-west England in which subjects were interviewed personally about their smoking habits and their consumption of foods and supplements rich in retinol or carotene.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract; total_n derived from reported group counts 982 + 1486 = 2468"
+          },
+          "cases": {
+            "excerpt": "We have examined the relationship between diet and lung cancer in a case-control study of 982 cases of lung cancer and 1486 population controls in south-west England in which subjects were interviewed personally about their smoking habits and their consumption of foods and supplements rich in retinol or carotene.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "independent significant associations remained for 5: pre-formed retinol (increased risk)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "a case-control study of 982 cases of lung cancer and 1486 population controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "south-west England",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract/title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "subjects were interviewed personally about their smoking habits",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Analyses were performed for 15 dietary variables, including intake of pre-formed retinol and carotene",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11237398/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "706b64dbd8bdd1baba8b94b0bb0e683da2c4e20129bd2c6cd992a3ef503f4efc",
+        "estimate_bundle_digest": "b7c89a793701be1587fd7dd0fb8ded0894ce054461fe763e60093e8b892f0523",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "e149c5d6b7393b284a67b2b302114188079bf212487065fe5bd9d3e689ef6840",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 2.89,
+            "effect_type": "OR",
+            "ci_lower": 1.38,
+            "ci_upper": 6.03,
+            "p_value": 0.0006,
+            "total_n": 2468,
+            "cases": 982,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "1536+ µg/day",
+            "reference_group": "<430 µg/day",
+            "unit": "µg/day",
+            "scale": "quartiles",
+            "adjusted_model": "Adjusted for age, sex, smoking, social class and all other dietary variables listed in Table 2 simultaneously",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "United Kingdom",
+            "population": "Residents of Devon and Cornwall aged less than 75 years",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "1536+ vs <430 µg/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The final number of subjects in the analysis was 2468, comprising 982 subjects with cancer of the trachea, bronchus or lung (International Classification of Diseases, 9th revi- sion, code 162 (World Health Organization, 1975), but excluding carcinoids) and 1486 controls (see Table 1).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "The final number of subjects in the analysis was 2468, comprising 982 subjects with cancer of the trachea, bronchus or lung (International Classification of Diseases, 9th revi- sion, code 162 (World Health Organization, 1975), but excluding carcinoids) and 1486 controls (see Table 1).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "All the nutrients, foods and supplements shown in Table 2 were included simultaneously in the regression and the variables shown below were the only ones for which there was a significant (P< 0.01) trend Nutrient, food or supplement Categoriesa Relative risk adjusted for age, P value for trendb sex, smoking, social class and other dietary variablesb Pre-formed retinol (g day-1 ) <430 1.00c 0.0006 4302 1.51 (1.08, 2.12)d 7552 1.71 (1.09, 2.69) 1536+ 2.89 (1.38, 6.03) Fish liver oil No 1.00 0.0001 Yes 0.49 (0.33, 0.71) Vitamin pills No 1.00 0.0006 Yes 0.56 (0.36, 0.88) Carrots (serving) Never 1.00 0.0066 Monthly or less 0.62 (0.35, 1.09) Weekly 0.77 (0.47, 1.28) More than weekly 0.60 (0.33, 1.08) Tomato sauce (serving) Never 1.00 0.0096 Few times per year 0.81 (0.54, 1.20) Monthly 0.83 (0.62, 1.11) Few times per week or more 0.74 (0.56, 0.98) a Numbers of cases and controls in each category as in Table 2.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "Pre-formed retinol was positively associated with lung cancer risk (P = 0.0006) and the RR for subjects in the highest intake quartile was 2.89 (95% CI 1.38, 6.03) compared with subjects in the lowest quartile.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "Pre-formed retinol was positively associated with lung cancer risk (P = 0.0006) and the RR for subjects in the highest intake quartile was 2.89 (95% CI 1.38, 6.03) compared with subjects in the lowest quartile.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "We have examined the relationship between diet and lung cancer in a case–control study of 982 cases of lung cancer and 1486 population controls in south-west England",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Abstract, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "research assistants sought, over a 4-year period during 1988-1993, to interview all long-term residents of the area who were aged less than 75 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "case-control study of 1000 cases and 1500 controls in South-West England",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Title"
+              },
+              "ethnicity": {
+                "excerpt": "were ethnically white, and who were referred with a suspected diagnosis of lung cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "33% of subjects were female.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Study subjects, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Numbers of subjects by sex and smoking status",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+                "location": "METHODS, Information on diet and other factors, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "ef06646c28848f197f5e48709e46381b6d124da318bf2850e3493cfa60b607a7",
+            "estimate_bundle_digest": "bc990af14dc69e8a371c8257d683a5ed48629a2f554dd93e2d864fdded0590e4",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "were ethnically white, and who were referred with a suspected diagnosis of lung cancer",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "706b64dbd8bdd1baba8b94b0bb0e683da2c4e20129bd2c6cd992a3ef503f4efc",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "11237398|Vitamin A|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This population-based case-control study evaluated pre-formed retinol (vitamin A) intake in relation to incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "706b64dbd8bdd1baba8b94b0bb0e683da2c4e20129bd2c6cd992a3ef503f4efc",
+        "extraction": {
+          "effect_size": 2.89,
+          "effect_type": "OR",
+          "ci_lower": 1.38,
+          "ci_upper": 6.03,
+          "p_value": "0.0006",
+          "total_n": 2468,
+          "cases": 982,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "1536+ µg/day",
+          "reference_group": "<430 µg/day",
+          "unit": "µg/day",
+          "scale": "quartiles",
+          "adjusted_model": "Adjusted for age, sex, smoking, social class and all other dietary variables listed in Table 2 simultaneously",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "United Kingdom",
+          "population": "Residents of Devon and Cornwall aged less than 75 years",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "1536+ vs <430 µg/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The final number of subjects in the analysis was 2468, comprising 982 subjects with cancer of the trachea, bronchus or lung ... and 1486 controls",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "comprising 982 subjects with cancer of the trachea, bronchus or lung (International Classification of Diseases, 9th revision, code 162 (World Health Organization, 1975), but excluding carcinoids)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Pre-formed retinol (g day-1 ) ... 1536+ ... 2.89 (1.38, 6.03)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "2.89 (1.38, 6.03)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "P value for trend ... 0.0006",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "<430 ... 1536+",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 3"
+            },
+            "design": {
+              "excerpt": "We have examined the relationship between diet and lung cancer in a case–control study of 982 cases of lung cancer and 1486 population controls in south-west England",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Abstract, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "research assistants sought, over a 4-year period during 1988-1993, to interview all long-term residents of the area who were aged less than 75 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "case-control study of 1000 cases and 1500 controls in South-West England",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Title"
+            },
+            "ethnicity": {
+              "excerpt": "were ethnically white, and who were referred with a suspected diagnosis of lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "33% of subjects were female.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Study subjects, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Numbers of subjects by sex and smoking status",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Pre-formed retinol (g day-1 ) <430 ... 1536+",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "estimates were made of the daily intake of 5 nutrients or proxies for nutrients: pre-formed retinol, carotene (as -carotene equivalents (Holland et al, 1991)), `all vegetables', green vegetables (as a proxy measure for lutein), and tomatoes (as a proxy measure for lycopene).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2363798/",
+              "location": "METHODS, Information on diet and other factors, paragraph 2"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 46275,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "62416dd9c231bad82ea5018d7c728cdcf28e1fd9edd8c88c50621fc39a293f57",
+      "pmc_source_receipt_digest": "8fa0fa065f9bc128e6f1f773d66155e3ff63d39f9aaa9e46f1c7f879fed142b6",
+      "pmc_source_raw_sha256": "5b588a7fb7e57009ed50b73cfb95a47f3be62af227c778bb78bad7f20a2f3afa",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "388cd889fc046c655b9bd4131ce64e1f75e7d31f5ae84350b9164f187c2ee1ea"
+    }
+  ]
+}

@@ -1,0 +1,998 @@
+{
+  "schema_version": 1,
+  "receipt_id": "6762ff48f54218cf39108738d92c021b1d300480e0daeede6c232df879efffc9",
+  "requested_at": "2026-09-03T17:50:45.020506-04:00",
+  "received_at": "2026-09-03T17:51:17.908849-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "cecf5d2d17c173e8e6243fae238a07314d74f308db11f842d19a4b1ac6231b6b",
+  "attempt": 2,
+  "context_ids": [
+    "28453699|Iron|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Iron": 1
+  },
+  "input_digest": "2ca48939a2d780a312c7a704e3fb494c3c10e72edbb05c06e7315de38e9e1a2f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10577,
+    "cached_input_tokens": 0,
+    "output_tokens": 6289,
+    "reasoning_tokens": 1248
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0315165",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "9af879ba-2669-48f9-a10b-b703091dc99d",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0315165"
+  },
+  "output_sha256": "325482fcd1c8661c15107bd22597a69df6d43ddf3108e0568fcddcba41b3962b",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"28453699|Iron|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"The full text provides case-control data on dietary iron intake and lung cancer risk with sample sizes and effect estimates.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"2e59a4bfc6bdea19500b2c68d11952281b4725ecd1bba35e2a35722e38cce611\",\n      \"extraction\": {\n        \"effect_size\": 0.61,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.52,\n        \"ci_upper\": 0.73,\n        \"p_value\": 2.04e-08,\n        \"total_n\": 2657,\n        \"cases\": 1340,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"High\",\n        \"reference_group\": \"Low\",\n        \"unit\": null,\n        \"scale\": \"binary (median split)\",\n        \"adjusted_model\": \"Adjusted for age, gender, smoking status and total energy intake.\",\n        \"subgroup\": null,\n        \"stratum\": \"Overall\",\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"MD Anderson Cancer Center lung cancer case-control study\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"median cutoff in controls\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Among the MD Anderson study population, 1,340 cases and 1,317 controls had dietary information available that was used for analysis of dietary iron intake.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Among the MD Anderson study population, 1,340 cases and 1,317 controls had dietary information available\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"A higher dietary iron intake level was significantly associated with 39% reduced odds of LC (OR = 0.61, 95%CI = 0.52–0.73, P = 2.0×10 − 8).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"OR = 0.61, 95%CI = 0.52–0.73\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"2.04E-08\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Low ... High ... 0.61 (0.52–0.73)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Abstract, Patients and methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Methods, Dietary iron level analysis\"\n          },\n          \"continent\": {\n            \"excerpt\": \"MD Anderson's Institutional Review Board\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Methods, Study design and data collection\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"contributing to LC risk in Caucasians\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Introduction, paragraph 2\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Adjusted for age, gender, smoking status and total energy intake.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Table 2 footnote\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusted for age, gender, smoking status and total energy intake.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Table 2 footnote\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Low and high are defined by the median cutoff in controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Figure 1 legend\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n            \"location\": \"Methods, Dietary iron level analysis\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.5,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.39,\n            \"ci_upper\": 0.64,\n            \"p_value\": 1.58e-08,\n            \"total_n\": 1489,\n            \"cases\": 684,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"High\",\n            \"reference_group\": \"Low\",\n            \"unit\": null,\n            \"scale\": \"binary (median split)\",\n            \"adjusted_model\": \"Adjusted for age, gender, smoking status and total energy intake.\",\n            \"subgroup\": \"Male\",\n            \"stratum\": \"Male\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"MD Anderson Cancer Center lung cancer case-control study\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"median cutoff in controls\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Male Low 482 403 High 202 402\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Male Low 482 High 202\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"0.50 (0.39–0.64)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.39–0.64\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"1.58E-08\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Male Low 482 403 1(reference) High 202 402 0.50 (0.39–0.64)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Abstract, Patients and methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Methods, Dietary iron level analysis\"\n              },\n              \"continent\": {\n                \"excerpt\": \"MD Anderson's Institutional Review Board\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Methods, Study design and data collection\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"contributing to LC risk in Caucasians\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Introduction, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Gender Male\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusted for age, gender, smoking status and total energy intake.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Low and high are defined by the median cutoff in controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Figure 1 legend\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Methods, Dietary iron level analysis\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.79,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.61,\n            \"ci_upper\": 1.01,\n            \"p_value\": 0.06,\n            \"total_n\": 1168,\n            \"cases\": 656,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"High\",\n            \"reference_group\": \"Low\",\n            \"unit\": null,\n            \"scale\": \"binary (median split)\",\n            \"adjusted_model\": \"Adjusted for age, gender, smoking status and total energy intake.\",\n            \"subgroup\": \"Female\",\n            \"stratum\": \"Female\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"MD Anderson Cancer Center lung cancer case-control study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"median cutoff in controls\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Female Low 378 256 High 278 256\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Female Low 378 High 278\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"0.79 (0.61–1.01)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.61–1.01\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.06\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Female Low 378 256 1(reference) High 278 256 0.79 (0.61–1.01)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Abstract, Patients and methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Methods, Dietary iron level analysis\"\n              },\n              \"continent\": {\n                \"excerpt\": \"MD Anderson's Institutional Review Board\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Methods, Study design and data collection\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"contributing to LC risk in Caucasians\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Introduction, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Gender Female\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusted for age, gender, smoking status and total energy intake.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Table 2 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Low and high are defined by the median cutoff in controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Figure 1 legend\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/\",\n                \"location\": \"Methods, Dietary iron level analysis\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "28453699|Iron|Lung and bronchus cancer",
+      "pmid": "28453699",
+      "pmcid": "PMC5834125",
+      "published_date": "2017-05-01",
+      "title": "MicroRNA-related genetic variants in iron regulatory genes, dietary iron intake, microRNAs and lung cancer risk.",
+      "authors": [
+        "Zhang L",
+        "Ye Y",
+        "Tu H",
+        "Hildebrandt MA",
+        "Zhao L",
+        "Heymach JV",
+        "Roth JA",
+        "Wu X"
+      ],
+      "journal": "Annals of oncology : official journal of the European Society for Medical Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28453699/",
+      "exposure": "Iron",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full text provides case-control data on dietary iron intake and lung cancer risk with sample sizes and effect estimates.",
+      "missing_key_fields": [
+        "total_n",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.61,
+        "effect_type": "OR",
+        "ci_lower": 0.5132835309991618,
+        "ci_upper": 0.7249404618061039,
+        "p_value": 2e-08,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "higher versus lower dietary iron intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher level of dietary iron intake",
+        "reference_group": "lower level of dietary iron intake",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.08807844125202587,
+        "design": "case-control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "population": "participants of a large-scale lung cancer case-control study",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "higher level of dietary iron intake (39% reduced lung cancer risk)",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Higher level of dietary iron intake was significantly associated with 39% reduced LC risk (P value = 2.0×10 - 8).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28453699/",
+            "location": "abstract results"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28453699/",
+            "location": "abstract results"
+          },
+          "comparison": {
+            "excerpt": "Higher level of dietary iron intake was significantly associated with 39% reduced LC risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28453699/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28453699/",
+            "location": "abstract methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "This association was evident in males and ever-smokers but not in females and never-smokers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28453699/",
+            "location": "abstract results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Higher level of dietary iron intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28453699/",
+            "location": "abstract results"
+          },
+          "exposure_measurement": {
+            "excerpt": "dietary iron intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28453699/",
+            "location": "abstract methods"
+          }
+        },
+        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+        "ci_source_p_value": 2e-08,
+        "ci_source_p_value_role": "exact_two_sided_target_effect",
+        "ci_wald_source_estimate_identity_digest": "2e59a4bfc6bdea19500b2c68d11952281b4725ecd1bba35e2a35722e38cce611",
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2e59a4bfc6bdea19500b2c68d11952281b4725ecd1bba35e2a35722e38cce611",
+        "estimate_bundle_digest": "ae1d2f7625d64303521d0fb14db72a5cd19206b0b586b0e00055a9d68ed69c63",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "7a0ef326ed1bc79142d613093603d38ab7adf498f6ae79b887a91c27caf37a31",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.61,
+            "effect_type": "OR",
+            "ci_lower": 0.52,
+            "ci_upper": 0.73,
+            "p_value": 2.04e-08,
+            "total_n": 2657,
+            "cases": 1340,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "High",
+            "reference_group": "Low",
+            "unit": null,
+            "scale": "binary (median split)",
+            "adjusted_model": "Adjusted for age, gender, smoking status and total energy intake.",
+            "subgroup": null,
+            "stratum": "Overall",
+            "standard_error": null,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "MD Anderson Cancer Center lung cancer case-control study",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "median cutoff in controls",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Among the MD Anderson study population, 1,340 cases and 1,317 controls had dietary information available that was used for analysis of dietary iron intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Results, paragraph 4; total_n derived from reported group counts 1340 + 1317 = 2657"
+              },
+              "cases": {
+                "excerpt": "Among the MD Anderson study population, 1,340 cases and 1,317 controls had dietary information available that was used for analysis of dietary iron intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Results, paragraph 4"
+              },
+              "effect_size": {
+                "excerpt": "A higher dietary iron intake level was significantly associated with 39% reduced odds of LC (OR = 0.61, 95%CI = 0.52–0.73, P = 2.0×10 − 8 ). Similar results of the association were also observed as dichotomized by tertiles or continuous/ordinal analyses ( supplementary Table S3 , available at Annals of Oncology online) and adjusted for BMI at diagnosis or BMI 3 years before diagnosis ( supplementary Table S4 , available at Annals of Oncology online).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Results, paragraph 4"
+              },
+              "confidence_interval": {
+                "excerpt": "A higher dietary iron intake level was significantly associated with 39% reduced odds of LC (OR = 0.61, 95%CI = 0.52–0.73, P = 2.0×10 − 8 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Results, paragraph 4"
+              },
+              "p_value": {
+                "excerpt": "2.04E-08",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Abstract, Patients and methods"
+              },
+              "timing": {
+                "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Dietary iron level analysis"
+              },
+              "continent": {
+                "excerpt": "MD Anderson's Institutional Review Board",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Study design and data collection"
+              },
+              "ethnicity": {
+                "excerpt": "contributing to LC risk in Caucasians",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Introduction, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "Adjusted for age, gender, smoking status and total energy intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2 footnote"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age, gender, smoking status and total energy intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "Low and high are defined by the median cutoff in controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Figure 1 legend"
+              },
+              "exposure_measurement": {
+                "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Dietary iron level analysis"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "07b532763406c3e9599fc7190d46fb3c6b4e0f72acbfc46b77b72d1050188e64",
+            "estimate_bundle_digest": "94ca860fa5bfc92c4f24579cd2e0b7c0ce43c0a7ec500d0b78924230611cac57",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "contributing to LC risk in Caucasians",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.5,
+            "effect_type": "OR",
+            "ci_lower": 0.39,
+            "ci_upper": 0.64,
+            "p_value": 1.58e-08,
+            "total_n": 1489,
+            "cases": 684,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "High",
+            "reference_group": "Low",
+            "unit": null,
+            "scale": "binary (median split)",
+            "adjusted_model": "Adjusted for age, gender, smoking status and total energy intake.",
+            "subgroup": "Male",
+            "stratum": "Male",
+            "standard_error": null,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "MD Anderson Cancer Center lung cancer case-control study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "median cutoff in controls",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "0.50 (0.39–0.64)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "0.50 (0.39–0.64)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "1.58E-08",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Abstract, Patients and methods"
+              },
+              "timing": {
+                "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Dietary iron level analysis"
+              },
+              "continent": {
+                "excerpt": "MD Anderson's Institutional Review Board",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Study design and data collection"
+              },
+              "ethnicity": {
+                "excerpt": "contributing to LC risk in Caucasians",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Introduction, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "Gender Male",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age, gender, smoking status and total energy intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "Low and high are defined by the median cutoff in controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Figure 1 legend"
+              },
+              "exposure_measurement": {
+                "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Dietary iron level analysis"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "b0874134219a393b826aed0ec5fc62d266de2e0e12d00c80d4b53038b16e986f",
+            "estimate_bundle_digest": "a74c5bf5f301303e586cbe478ac4dc6eb4cbd8c2a98528e24bd340f33ee0127a",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "contributing to LC risk in Caucasians",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.79,
+            "effect_type": "OR",
+            "ci_lower": 0.61,
+            "ci_upper": 1.01,
+            "p_value": 0.06,
+            "total_n": 1168,
+            "cases": 656,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "High",
+            "reference_group": "Low",
+            "unit": null,
+            "scale": "binary (median split)",
+            "adjusted_model": "Adjusted for age, gender, smoking status and total energy intake.",
+            "subgroup": "Female",
+            "stratum": "Female",
+            "standard_error": null,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "MD Anderson Cancer Center lung cancer case-control study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "median cutoff in controls",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "0.79 (0.61–1.01)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "0.79 (0.61–1.01)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.06",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Female Low 378 256 1(reference) High 278 256 0.79 (0.61–1.01)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Abstract, Patients and methods"
+              },
+              "timing": {
+                "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Dietary iron level analysis"
+              },
+              "continent": {
+                "excerpt": "MD Anderson's Institutional Review Board",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Study design and data collection"
+              },
+              "ethnicity": {
+                "excerpt": "contributing to LC risk in Caucasians",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Introduction, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age, gender, smoking status and total energy intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Table 2 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "Low and high are defined by the median cutoff in controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Figure 1 legend"
+              },
+              "exposure_measurement": {
+                "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                "location": "Methods, Dietary iron level analysis"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "6363763a306b1b130a0c8eb8d108a6d5def9c7af8438b967888ecb0fd1966823",
+            "estimate_bundle_digest": "70a7c7f6b72682861154f86973422a091cbc2d28ed94dfa7ba686561d2739ed9",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "contributing to LC risk in Caucasians",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: cases, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "2e59a4bfc6bdea19500b2c68d11952281b4725ecd1bba35e2a35722e38cce611",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "28453699|Iron|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "The full text provides case-control data on dietary iron intake and lung cancer risk with sample sizes and effect estimates.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "2e59a4bfc6bdea19500b2c68d11952281b4725ecd1bba35e2a35722e38cce611",
+        "extraction": {
+          "effect_size": 0.61,
+          "effect_type": "OR",
+          "ci_lower": 0.52,
+          "ci_upper": 0.73,
+          "p_value": 2.04e-08,
+          "total_n": 2657,
+          "cases": 1340,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "High",
+          "reference_group": "Low",
+          "unit": null,
+          "scale": "binary (median split)",
+          "adjusted_model": "Adjusted for age, gender, smoking status and total energy intake.",
+          "subgroup": null,
+          "stratum": "Overall",
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "MD Anderson Cancer Center lung cancer case-control study",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "median cutoff in controls",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Among the MD Anderson study population, 1,340 cases and 1,317 controls had dietary information available that was used for analysis of dietary iron intake.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Results, paragraph 4"
+            },
+            "cases": {
+              "excerpt": "Among the MD Anderson study population, 1,340 cases and 1,317 controls had dietary information available",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Results, paragraph 4"
+            },
+            "effect_size": {
+              "excerpt": "A higher dietary iron intake level was significantly associated with 39% reduced odds of LC (OR = 0.61, 95%CI = 0.52–0.73, P = 2.0×10 − 8).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Results, paragraph 4"
+            },
+            "confidence_interval": {
+              "excerpt": "OR = 0.61, 95%CI = 0.52–0.73",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Results, paragraph 4"
+            },
+            "p_value": {
+              "excerpt": "2.04E-08",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Low ... High ... 0.61 (0.52–0.73)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Abstract, Patients and methods"
+            },
+            "timing": {
+              "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Methods, Dietary iron level analysis"
+            },
+            "continent": {
+              "excerpt": "MD Anderson's Institutional Review Board",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Methods, Study design and data collection"
+            },
+            "ethnicity": {
+              "excerpt": "contributing to LC risk in Caucasians",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Introduction, paragraph 2"
+            },
+            "gender": {
+              "excerpt": "Adjusted for age, gender, smoking status and total energy intake.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Table 2 footnote"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusted for age, gender, smoking status and total energy intake.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Table 2 footnote"
+            },
+            "exposure_quantification": {
+              "excerpt": "Low and high are defined by the median cutoff in controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Figure 1 legend"
+            },
+            "exposure_measurement": {
+              "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+              "location": "Methods, Dietary iron level analysis"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.5,
+              "effect_type": "OR",
+              "ci_lower": 0.39,
+              "ci_upper": 0.64,
+              "p_value": 1.58e-08,
+              "total_n": 1489,
+              "cases": 684,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "High",
+              "reference_group": "Low",
+              "unit": null,
+              "scale": "binary (median split)",
+              "adjusted_model": "Adjusted for age, gender, smoking status and total energy intake.",
+              "subgroup": "Male",
+              "stratum": "Male",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "MD Anderson Cancer Center lung cancer case-control study",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "median cutoff in controls",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Male Low 482 403 High 202 402",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "cases": {
+                  "excerpt": "Male Low 482 High 202",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "0.50 (0.39–0.64)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.39–0.64",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "1.58E-08",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Male Low 482 403 1(reference) High 202 402 0.50 (0.39–0.64)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Abstract, Patients and methods"
+                },
+                "timing": {
+                  "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Methods, Dietary iron level analysis"
+                },
+                "continent": {
+                  "excerpt": "MD Anderson's Institutional Review Board",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Methods, Study design and data collection"
+                },
+                "ethnicity": {
+                  "excerpt": "contributing to LC risk in Caucasians",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Introduction, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "Gender Male",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusted for age, gender, smoking status and total energy intake.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Low and high are defined by the median cutoff in controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Figure 1 legend"
+                },
+                "exposure_measurement": {
+                  "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Methods, Dietary iron level analysis"
+                }
+              }
+            },
+            {
+              "effect_size": 0.79,
+              "effect_type": "OR",
+              "ci_lower": 0.61,
+              "ci_upper": 1.01,
+              "p_value": 0.06,
+              "total_n": 1168,
+              "cases": 656,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "High",
+              "reference_group": "Low",
+              "unit": null,
+              "scale": "binary (median split)",
+              "adjusted_model": "Adjusted for age, gender, smoking status and total energy intake.",
+              "subgroup": "Female",
+              "stratum": "Female",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "MD Anderson Cancer Center lung cancer case-control study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "median cutoff in controls",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Female Low 378 256 High 278 256",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "cases": {
+                  "excerpt": "Female Low 378 High 278",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "0.79 (0.61–1.01)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.61–1.01",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "0.06",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Female Low 378 256 1(reference) High 278 256 0.79 (0.61–1.01)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "The interplay of genetic variant, dietary iron intake and LC risk was assessed in large-scale case–control study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Abstract, Patients and methods"
+                },
+                "timing": {
+                  "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire [ 14 ] to assess dietary intake for the year prior to diagnosis or study enrollment.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Methods, Dietary iron level analysis"
+                },
+                "continent": {
+                  "excerpt": "MD Anderson's Institutional Review Board",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Methods, Study design and data collection"
+                },
+                "ethnicity": {
+                  "excerpt": "contributing to LC risk in Caucasians",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Introduction, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "Gender Female",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusted for age, gender, smoking status and total energy intake.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Table 2 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Low and high are defined by the median cutoff in controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Figure 1 legend"
+                },
+                "exposure_measurement": {
+                  "excerpt": "We used a previously validated semi-quantitative food frequency questionnaire (FFQ), a modified version of the National Cancer Institute’s Health Habits and History Questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834125/",
+                  "location": "Methods, Dietary iron level analysis"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 24552,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "817ec58d43d8b058f43539bf88335bbd68d7b1cbac6f0fbddde417a81c05d64b",
+      "pmc_source_receipt_digest": "2d36891e5b273c91837b9d04e3238974bfc094cba2c12697fd4aa18cb235f434",
+      "pmc_source_raw_sha256": "c2344e0e8b51d6258a11a731dfa73cdf874629ece8033fac437ca52697ac7ea1",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "cb8e2820bcc8ae5c00bc1520a79ec1b452ccfe4568b6362b6732efa9fca9d89a"
+    }
+  ]
+}

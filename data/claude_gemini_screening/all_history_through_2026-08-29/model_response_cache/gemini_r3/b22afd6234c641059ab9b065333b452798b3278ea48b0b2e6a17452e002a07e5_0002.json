@@ -1,0 +1,1240 @@
+{
+  "schema_version": 1,
+  "receipt_id": "0389646e262540d4cc19647ba8bae84649f06e7ccda488cadcaef5db45e95d76",
+  "requested_at": "2026-09-03T17:43:33.190291-04:00",
+  "received_at": "2026-09-03T17:44:08.002617-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "b22afd6234c641059ab9b065333b452798b3278ea48b0b2e6a17452e002a07e5",
+  "attempt": 2,
+  "context_ids": [
+    "34821435|Low-carbohydrate diet|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Low-carbohydrate diet": 1
+  },
+  "input_digest": "c88de5bd71bb53b41621434b7d1ddea0ee7709150f7d657830cd401c9fc946f0",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 21235,
+    "cached_input_tokens": 0,
+    "output_tokens": 6628,
+    "reasoning_tokens": 1077
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.040781250000000005",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "ef077f71-cc59-47f8-aab2-b6df50cbe6c8",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.040781250000000005"
+  },
+  "output_sha256": "117f3fb1ada18f957aa0765d7af95d2ae11f83f8c71660ca6a56724d16bd1adb",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"34821435|Low-carbohydrate diet|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting risk of lung cancer incidence across quintiles of low-carbohydrate diet score.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.14,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.98,\n        \"ci_upper\": 1.33,\n        \"p_value\": 0.17,\n        \"total_n\": 90171,\n        \"cases\": 404,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q5 (score 24-28)\",\n        \"reference_group\": \"Q1 (score 2-5)\",\n        \"unit\": \"score quintiles\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"Japan\",\n        \"population\": \"Japan Public Health Center-based prospective study (JPHC)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Overall LCD score Q5 vs Q1\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Finally, 90 171 participants were included in the present study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"MATERIALS AND METHODS, Study population, paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Lung cancer, cases 368 [Q1] 390 [Q3] 404 [Q5]\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"Table 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Model 2 1.00 1.05 (0.91-1.22) 1.14 (0.98-1.33) .170\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"Table 2, Lung cancer row\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.14 (0.98-1.33)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"Table 2, Lung cancer row\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P -trend a .170\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"Table 2, Lung cancer row\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Study participants were grouped into quintiles of overall LCD score, animal‐based LCD score, and plant‐based LCD score.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"MATERIALS AND METHODS, Statistical analysis, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"MATERIALS AND METHODS, Follow-up and case identification, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"DISCUSSION, paragraph 2\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"Abstract\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex (men, %) 44.7 [Q1] 50.4 [Q3] 46.3 [Q5]\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"MATERIALS AND METHODS, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"The LCD score was calculated as the total score of carbohydrate, protein, and fat, ranging from 0 to 30 points.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"MATERIALS AND METHODS, Assessment of LCD score, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n            \"location\": \"MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.16,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 1.0,\n            \"ci_upper\": 1.34,\n            \"p_value\": 0.042,\n            \"total_n\": 90171,\n            \"cases\": 434,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5 (score 25-28)\",\n            \"reference_group\": \"Q1 (score 1-5)\",\n            \"unit\": \"score quintiles\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption\",\n            \"subgroup\": \"Animal-based LCD score\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"Japan\",\n            \"population\": \"Japan Public Health Center-based prospective study (JPHC)\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Animal-based LCD score Q5 vs Q1\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Finally, 90 171 participants were included in the present study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Study population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Lung cancer, cases 400 [Q1] 373 [Q3] 434 [Q5]\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Model 2 1.00 1.11 (0.96-1.28) 1.16 (1.00-1.34) .042\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 2, Lung cancer row (Animal-based LCD score)\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.16 (1.00-1.34)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 2, Lung cancer row (Animal-based LCD score)\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P -trend a .042\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 2, Lung cancer row (Animal-based LCD score)\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Similarly, the animal‐based LCD score was defined as the total score of carbohydrate, animal protein, and animal fat.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Assessment of LCD score, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Follow-up and case identification, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"DISCUSSION, paragraph 2\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Abstract\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex (men, %) 46.0 [Q1] 49.5 [Q3] 46.8 [Q5]\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Statistical analysis, paragraph 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Similarly, the animal‐based LCD score was defined as the total score of carbohydrate, animal protein, and animal fat.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Assessment of LCD score, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.92,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.8,\n            \"ci_upper\": 1.07,\n            \"p_value\": 0.379,\n            \"total_n\": 90171,\n            \"cases\": 373,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5 (score 21-24)\",\n            \"reference_group\": \"Q1 (score 6-9)\",\n            \"unit\": \"score quintiles\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption\",\n            \"subgroup\": \"Plant-based LCD score\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"Japan\",\n            \"population\": \"Japan Public Health Center-based prospective study (JPHC)\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Plant-based LCD score Q5 vs Q1\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Finally, 90 171 participants were included in the present study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Study population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Lung cancer, cases 415 [Q1] 351 [Q3] 373 [Q5]\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Model 2 1.00 0.99 (0.85-1.14) 0.92 (0.80-1.07) .379\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 2, Lung cancer row (Plant-based LCD score)\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.92 (0.80-1.07)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 2, Lung cancer row (Plant-based LCD score)\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P -trend a .379\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 2, Lung cancer row (Plant-based LCD score)\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"The plant‐based LCD score was the total score of carbohydrate, plant protein, and plant fat.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Assessment of LCD score, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Follow-up and case identification, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"DISCUSSION, paragraph 2\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Abstract\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex (men, %) 50.2 [Q1] 48.9 [Q3] 49.7 [Q5]\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Statistical analysis, paragraph 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"The plant‐based LCD score was the total score of carbohydrate, plant protein, and plant fat.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Assessment of LCD score, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/\",\n                \"location\": \"MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "34821435|Low-carbohydrate diet|Lung and bronchus cancer",
+      "pmid": "34821435",
+      "pmcid": "PMC8819285",
+      "published_date": "2022-02-01",
+      "title": "Low-carbohydrate diet and risk of cancer incidence: The Japan Public Health Center-based prospective study.",
+      "authors": [
+        "Cai H",
+        "Sobue T",
+        "Kitamura T",
+        "Ishihara J",
+        "Nanri A",
+        "Mizoue T",
+        "Iwasaki M",
+        "Yamaji T",
+        "Inoue M",
+        "Tsugane S",
+        "Sawada N"
+      ],
+      "journal": "Cancer science",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+      "exposure": "Low-carbohydrate diet",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting risk of lung cancer incidence across quintiles of low-carbohydrate diet score.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.16,
+        "effect_type": "HR",
+        "ci_lower": 1.0,
+        "ci_upper": 1.34,
+        "p_value": 0.0468235809151861,
+        "total_n": 90171,
+        "cases": null,
+        "comparison_type": "score category comparison (higher vs lower animal-based LCD score)",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher animal-based low-carbohydrate diet score",
+        "reference_group": "lower animal-based low-carbohydrate diet score",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Cox proportional hazards model",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.07466198773838721,
+        "design": "prospective cohort",
+        "timing": "median 17.0 years of follow-up",
+        "continent": "Asia",
+        "country": "Japan",
+        "population": "Japanese population-based prospective cohort participants aged 45-74",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "animal-based low-carbohydrate diet score",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population-based prospective cohort study among 90 171 participants aged 45-74.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, methods sentence"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "A higher overall LCD score was associated with increased overall cancer risk (HR = 1.08 [CI: 1.02-1.14], P-trend = .012), while it was associated with decreased gastric cancer (GC) risk (0.81 [0.71-0.93], P-trend = .006). A higher animal-based LCD score was associated with higher risk of overall cancer (1.08 [1.02-1.14], P-trend = .003), colorectal cancer (CRC) (1.11 [0.98-1.25], P-trend = .018), rectal cancer (RC) (1.24 [1.00-1.54], P-trend = .025), lung cancer (LC) (1.16 [1.00-1.34], P-trend = .042), and lower risk of GC (0.90 [0.79-1.01], P-trend = .033).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "A higher overall LCD score was associated with increased overall cancer risk (HR = 1.08 [CI: 1.02-1.14], P-trend = .012), while it was associated with decreased gastric cancer (GC) risk (0.81 [0.71-0.93], P-trend = .006). A higher animal-based LCD score was associated with higher risk of overall cancer (1.08 [1.02-1.14], P-trend = .003), colorectal cancer (CRC) (1.11 [0.98-1.25], P-trend = .018), rectal cancer (RC) (1.24 [1.00-1.54], P-trend = .025), lung cancer (LC) (1.16 [1.00-1.34], P-trend = .042), and lower risk of GC (0.90 [0.79-1.01], P-trend = .033).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "A higher animal-based LCD score was associated with higher risk of overall cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a Japanese population-based prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a median 17.0 y of follow-up, we identified 15 203 cancer cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "The Japan Public Health Center-based prospective study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "90 171 participants aged 45-74",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "A higher animal-based LCD score",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "the effects of a long-term low-carbohydrate diet (LCD) on cancer incidence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+            "location": "abstract, background"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "54df4aff0e97d309e2dffed312961524cdd0b49a5d72c6dc084519233cf06dbb",
+        "inversion_applied": false,
+        "estimate_identity_digest": "54df4aff0e97d309e2dffed312961524cdd0b49a5d72c6dc084519233cf06dbb",
+        "estimate_bundle_digest": "e275bf729a2b1052eb8a42307b5d24192399448b0302f3616dbab29849644125",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "3d9977dc9780f2e82aefd3bbd36870186a056be895758be92d1531a904b171c0",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.14,
+            "effect_type": "HR",
+            "ci_lower": 0.98,
+            "ci_upper": 1.33,
+            "p_value": 0.09258826180428877,
+            "total_n": 90171,
+            "cases": null,
+            "comparison_type": "score category comparison (higher vs lower LCD score), model without plant fat adjustment",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "higher low-carbohydrate diet score",
+            "reference_group": "lower low-carbohydrate diet score",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Cox model not adjusted for plant fat intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.07790491354943088,
+            "design": "prospective cohort",
+            "timing": "median 17.0 years of follow-up",
+            "continent": "Asia",
+            "country": "Japan",
+            "population": "Japanese population-based prospective cohort participants aged 45-74",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "low-carbohydrate diet score (model without plant fat adjustment)",
+            "exposure_subtype": "mixed_or_unclear",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population-based prospective cohort study among 90 171 participants aged 45-74.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "A higher overall LCD score was associated with increased overall cancer risk (HR = 1.08 [CI: 1.02-1.14], P-trend = .012), while it was associated with decreased gastric cancer (GC) risk (0.81 [0.71-0.93], P-trend = .006). A higher animal-based LCD score was associated with higher risk of overall cancer (1.08 [1.02-1.14], P-trend = .003), colorectal cancer (CRC) (1.11 [0.98-1.25], P-trend = .018), rectal cancer (RC) (1.24 [1.00-1.54], P-trend = .025), lung cancer (LC) (1.16 [1.00-1.34], P-trend = .042), and lower risk of GC (0.90 [0.79-1.01], P-trend = .033).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "1.13 [0.99-1.30]; LC: 1.14 [0.98-1.33] vs.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Additionally, adjusted for plant fat intake amplified the adverse associations",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "a Japanese population-based prospective cohort study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "During a median 17.0 y of follow-up",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "continent": {
+                "excerpt": "The Japan Public Health Center-based prospective study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "90 171 participants aged 45-74",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "adjusted for plant fat intake amplified the adverse associations (overall cancer: 1.08 [1.02-1.14] vs. 1.11 [1.05-1.18]",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "the effects of a long-term low-carbohydrate diet (LCD) on cancer incidence",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, background"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "a8e416adf1c95fadb59b05eb7875c2e84ac0098b8415672dcb32faca80ace358",
+            "inversion_applied": false,
+            "estimate_identity_digest": "a8e416adf1c95fadb59b05eb7875c2e84ac0098b8415672dcb32faca80ace358",
+            "estimate_bundle_digest": "e3c55bb0f2f29f713f4803a6d8b099c30fa907107ee6bc68a4b22d9cbb8bf74d",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "1a68c6c057b1796e62cec54cbdf5ff9d2145d2b9cef754011af5968c67f1371f",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.19,
+            "effect_type": "HR",
+            "ci_lower": 1.01,
+            "ci_upper": 1.41,
+            "p_value": 0.04097559537080496,
+            "total_n": 90171,
+            "cases": null,
+            "comparison_type": "score category comparison (higher vs lower LCD score), model additionally adjusted for plant fat",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "higher low-carbohydrate diet score",
+            "reference_group": "lower low-carbohydrate diet score",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Cox model additionally adjusted for plant fat intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.08511364906922109,
+            "design": "prospective cohort",
+            "timing": "median 17.0 years of follow-up",
+            "continent": "Asia",
+            "country": "Japan",
+            "population": "Japanese population-based prospective cohort participants aged 45-74",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "low-carbohydrate diet score (model adjusted for plant fat intake)",
+            "exposure_subtype": "mixed_or_unclear",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population-based prospective cohort study among 90 171 participants aged 45-74.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "1.19 [1.01-1.41]).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "1.19 [1.01-1.41]).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "adjusted for plant fat intake amplified the adverse associations",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "a Japanese population-based prospective cohort study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "During a median 17.0 y of follow-up",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "continent": {
+                "excerpt": "The Japan Public Health Center-based prospective study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "90 171 participants aged 45-74",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "Additionally, adjusted for plant fat intake amplified the adverse associations",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "the effects of a long-term low-carbohydrate diet (LCD) on cancer incidence",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34821435/",
+                "location": "abstract, background"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "b197d6bc9d3fcd998f532d57e7c0f7f0c2e0a37086cd449c48653a1f1840a1fb",
+            "inversion_applied": false,
+            "estimate_identity_digest": "b197d6bc9d3fcd998f532d57e7c0f7f0c2e0a37086cd449c48653a1f1840a1fb",
+            "estimate_bundle_digest": "090856e28f9897e7ef29622ed961af33e259bebd9180b1e79aa85842a1160459",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "395439631dbe9186f868f78a400f47385cd568eab3348ee2936bcc6dd1fce9ff",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.14,
+            "effect_type": "HR",
+            "ci_lower": 0.98,
+            "ci_upper": 1.33,
+            "p_value": 0.17,
+            "total_n": 90171,
+            "cases": 404,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (score 24-28)",
+            "reference_group": "Q1 (score 2-5)",
+            "unit": "score quintiles",
+            "scale": "ordinal",
+            "adjusted_model": "Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "Japan",
+            "population": "Japan Public Health Center-based prospective study (JPHC)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Overall LCD score Q5 vs Q1",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 90 171 participants were included in the present study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Study population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "404",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "A higher overall LCD score was associated with increased overall cancer risk (HR = 1.08 [CI: 1.02‐1.14], P ‐trend = .012), while it was associated with decreased gastric cancer (GC) risk (0.81 [0.71‐0.93], P ‐trend = .006). A higher animal‐based LCD score was associated with higher risk of overall cancer (1.08 [1.02‐1.14], P ‐trend = .003), colorectal cancer (CRC) (1.11 [0.98‐1.25], P ‐trend = .018), rectal cancer (RC) (1.24 [1.00‐1.54], P ‐trend = .025), lung cancer (LC) (1.16 [1.00‐1.34], P ‐trend = .042), and lower risk of GC (0.90 [0.79‐1.01], P ‐trend = .033).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row"
+              },
+              "confidence_interval": {
+                "excerpt": "1.14 (0.98‐1.33)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row"
+              },
+              "p_value": {
+                "excerpt": "1.13 [0.99‐1.30], P ‐trend = .040; LC: 1.14 [0.98‐1.33], P ‐trend = .170 vs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row"
+              },
+              "comparison": {
+                "excerpt": "Study participants were grouped into quintiles of overall LCD score, animal‐based LCD score, and plant‐based LCD score.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Statistical analysis, paragraph 1"
+              },
+              "design": {
+                "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Follow-up and case identification, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "DISCUSSION, paragraph 2"
+              },
+              "ethnicity": {
+                "excerpt": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Abstract"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Statistical analysis, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "The LCD score was calculated as the total score of carbohydrate, protein, and fat, ranging from 0 to 30 points.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "099b2920d1e76f75031be624fc7cec023aecaa662f96da3a90d77ab5314bd861",
+            "estimate_bundle_digest": "5ac90910a12dab43cc5d5c5e49677a7f17402bde1fbb4e15bb4587c29122191e",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.16,
+            "effect_type": "HR",
+            "ci_lower": 1.0,
+            "ci_upper": 1.34,
+            "p_value": 0.042,
+            "total_n": 90171,
+            "cases": 434,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (score 25-28)",
+            "reference_group": "Q1 (score 1-5)",
+            "unit": "score quintiles",
+            "scale": "ordinal",
+            "adjusted_model": "Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption",
+            "subgroup": "Animal-based LCD score",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "Japan",
+            "population": "Japan Public Health Center-based prospective study (JPHC)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Animal-based LCD score Q5 vs Q1",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 90 171 participants were included in the present study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Study population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "434",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "A higher overall LCD score was associated with increased overall cancer risk (HR = 1.08 [CI: 1.02‐1.14], P ‐trend = .012), while it was associated with decreased gastric cancer (GC) risk (0.81 [0.71‐0.93], P ‐trend = .006). A higher animal‐based LCD score was associated with higher risk of overall cancer (1.08 [1.02‐1.14], P ‐trend = .003), colorectal cancer (CRC) (1.11 [0.98‐1.25], P ‐trend = .018), rectal cancer (RC) (1.24 [1.00‐1.54], P ‐trend = .025), lung cancer (LC) (1.16 [1.00‐1.34], P ‐trend = .042), and lower risk of GC (0.90 [0.79‐1.01], P ‐trend = .033).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row (Animal-based LCD score)"
+              },
+              "confidence_interval": {
+                "excerpt": "A higher overall LCD score was associated with increased overall cancer risk (HR = 1.08 [CI: 1.02‐1.14], P ‐trend = .012), while it was associated with decreased gastric cancer (GC) risk (0.81 [0.71‐0.93], P ‐trend = .006). A higher animal‐based LCD score was associated with higher risk of overall cancer (1.08 [1.02‐1.14], P ‐trend = .003), colorectal cancer (CRC) (1.11 [0.98‐1.25], P ‐trend = .018), rectal cancer (RC) (1.24 [1.00‐1.54], P ‐trend = .025), lung cancer (LC) (1.16 [1.00‐1.34], P ‐trend = .042), and lower risk of GC (0.90 [0.79‐1.01], P ‐trend = .033).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row (Animal-based LCD score)"
+              },
+              "p_value": {
+                "excerpt": "Furthermore, a higher animal‐based LCD score was associated with higher risk of overall cancer (1.08 [1.02‐1.14], P ‐trend = .003), CRC (1.11 [0.98‐1.25], P ‐trend = .018), RC (1.24 [1.00‐1.54], P ‐trend = .025), and LC (1.16 [1.00‐1.34], P ‐trend = .042), and lower risk of GC (0.90 [0.79‐1.01], P ‐trend = .033).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row (Animal-based LCD score)"
+              },
+              "comparison": {
+                "excerpt": "Similarly, the animal‐based LCD score was defined as the total score of carbohydrate, animal protein, and animal fat.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+              },
+              "design": {
+                "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Follow-up and case identification, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "DISCUSSION, paragraph 2"
+              },
+              "ethnicity": {
+                "excerpt": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Abstract"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Statistical analysis, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Similarly, the animal‐based LCD score was defined as the total score of carbohydrate, animal protein, and animal fat.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "af2a11321af1b21d673b3aac1136a19f8515d373b062b4b3d034cf360ef8b948",
+            "estimate_bundle_digest": "2c0ecef83a61dc838dec7bebf5507f10ac00aebb464816147ebc8045ab9841d8",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.92,
+            "effect_type": "HR",
+            "ci_lower": 0.8,
+            "ci_upper": 1.07,
+            "p_value": 0.379,
+            "total_n": 90171,
+            "cases": 373,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (score 21-24)",
+            "reference_group": "Q1 (score 6-9)",
+            "unit": "score quintiles",
+            "scale": "ordinal",
+            "adjusted_model": "Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption",
+            "subgroup": "Plant-based LCD score",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "Japan",
+            "population": "Japan Public Health Center-based prospective study (JPHC)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Plant-based LCD score Q5 vs Q1",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 90 171 participants were included in the present study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Study population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "373",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "0.92 (0.80‐1.07)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row (Plant-based LCD score)"
+              },
+              "confidence_interval": {
+                "excerpt": "0.92 (0.80‐1.07)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row (Plant-based LCD score)"
+              },
+              "p_value": {
+                "excerpt": ".379",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 2, Lung cancer row (Plant-based LCD score)"
+              },
+              "comparison": {
+                "excerpt": "The plant‐based LCD score was the total score of carbohydrate, plant protein, and plant fat.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+              },
+              "design": {
+                "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Follow-up and case identification, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "DISCUSSION, paragraph 2"
+              },
+              "ethnicity": {
+                "excerpt": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Abstract"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Statistical analysis, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "The plant‐based LCD score was the total score of carbohydrate, plant protein, and plant fat.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                "location": "MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "91d668977bd8344bc65aa2bfc05b8551b0172c440ff566cafc43b85cc47022b0",
+            "estimate_bundle_digest": "9d55e01519b00a8715cf9c5d93d188357cc598004759d79a26d180051bb0e524",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "54df4aff0e97d309e2dffed312961524cdd0b49a5d72c6dc084519233cf06dbb",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "34821435|Low-carbohydrate diet|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting risk of lung cancer incidence across quintiles of low-carbohydrate diet score.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.14,
+          "effect_type": "HR",
+          "ci_lower": 0.98,
+          "ci_upper": 1.33,
+          "p_value": 0.17,
+          "total_n": 90171,
+          "cases": 404,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q5 (score 24-28)",
+          "reference_group": "Q1 (score 2-5)",
+          "unit": "score quintiles",
+          "scale": "ordinal",
+          "adjusted_model": "Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "Japan",
+          "population": "Japan Public Health Center-based prospective study (JPHC)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Overall LCD score Q5 vs Q1",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Finally, 90 171 participants were included in the present study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "MATERIALS AND METHODS, Study population, paragraph 2"
+            },
+            "cases": {
+              "excerpt": "Lung cancer, cases 368 [Q1] 390 [Q3] 404 [Q5]",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "Table 2"
+            },
+            "effect_size": {
+              "excerpt": "Model 2 1.00 1.05 (0.91-1.22) 1.14 (0.98-1.33) .170",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "Table 2, Lung cancer row"
+            },
+            "confidence_interval": {
+              "excerpt": "1.14 (0.98-1.33)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "Table 2, Lung cancer row"
+            },
+            "p_value": {
+              "excerpt": "P -trend a .170",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "Table 2, Lung cancer row"
+            },
+            "comparison": {
+              "excerpt": "Study participants were grouped into quintiles of overall LCD score, animal‐based LCD score, and plant‐based LCD score.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "MATERIALS AND METHODS, Statistical analysis, paragraph 1"
+            },
+            "design": {
+              "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "MATERIALS AND METHODS, Follow-up and case identification, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "DISCUSSION, paragraph 2"
+            },
+            "ethnicity": {
+              "excerpt": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "Abstract"
+            },
+            "gender": {
+              "excerpt": "Sex (men, %) 44.7 [Q1] 50.4 [Q3] 46.3 [Q5]",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "MATERIALS AND METHODS, Statistical analysis, paragraph 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "The LCD score was calculated as the total score of carbohydrate, protein, and fat, ranging from 0 to 30 points.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+              "location": "MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.16,
+              "effect_type": "HR",
+              "ci_lower": 1.0,
+              "ci_upper": 1.34,
+              "p_value": 0.042,
+              "total_n": 90171,
+              "cases": 434,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5 (score 25-28)",
+              "reference_group": "Q1 (score 1-5)",
+              "unit": "score quintiles",
+              "scale": "ordinal",
+              "adjusted_model": "Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption",
+              "subgroup": "Animal-based LCD score",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "Japan",
+              "population": "Japan Public Health Center-based prospective study (JPHC)",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Animal-based LCD score Q5 vs Q1",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Finally, 90 171 participants were included in the present study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Study population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "Lung cancer, cases 400 [Q1] 373 [Q3] 434 [Q5]",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "Model 2 1.00 1.11 (0.96-1.28) 1.16 (1.00-1.34) .042",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 2, Lung cancer row (Animal-based LCD score)"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.16 (1.00-1.34)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 2, Lung cancer row (Animal-based LCD score)"
+                },
+                "p_value": {
+                  "excerpt": "P -trend a .042",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 2, Lung cancer row (Animal-based LCD score)"
+                },
+                "comparison": {
+                  "excerpt": "Similarly, the animal‐based LCD score was defined as the total score of carbohydrate, animal protein, and animal fat.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Follow-up and case identification, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "DISCUSSION, paragraph 2"
+                },
+                "ethnicity": {
+                  "excerpt": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Abstract"
+                },
+                "gender": {
+                  "excerpt": "Sex (men, %) 46.0 [Q1] 49.5 [Q3] 46.8 [Q5]",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Statistical analysis, paragraph 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Similarly, the animal‐based LCD score was defined as the total score of carbohydrate, animal protein, and animal fat.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.92,
+              "effect_type": "HR",
+              "ci_lower": 0.8,
+              "ci_upper": 1.07,
+              "p_value": 0.379,
+              "total_n": 90171,
+              "cases": 373,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5 (score 21-24)",
+              "reference_group": "Q1 (score 6-9)",
+              "unit": "score quintiles",
+              "scale": "ordinal",
+              "adjusted_model": "Model 2: adjusted for age, sex, area, smoking status, alcohol consumption, BMI, history of diabetes mellitus, total physical activity levels, total energy intake, green tea consumption, and coffee consumption",
+              "subgroup": "Plant-based LCD score",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "Japan",
+              "population": "Japan Public Health Center-based prospective study (JPHC)",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Plant-based LCD score Q5 vs Q1",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Finally, 90 171 participants were included in the present study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Study population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "Lung cancer, cases 415 [Q1] 351 [Q3] 373 [Q5]",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "Model 2 1.00 0.99 (0.85-1.14) 0.92 (0.80-1.07) .379",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 2, Lung cancer row (Plant-based LCD score)"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.92 (0.80-1.07)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 2, Lung cancer row (Plant-based LCD score)"
+                },
+                "p_value": {
+                  "excerpt": "P -trend a .379",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 2, Lung cancer row (Plant-based LCD score)"
+                },
+                "comparison": {
+                  "excerpt": "The plant‐based LCD score was the total score of carbohydrate, plant protein, and plant fat.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "We investigate the association between LCD and the risk of overall and specific cancer site incidence in a Japanese population‐based prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "We followed the study participants from the date of the 5‐y follow‐up questionnaire survey until the date of moving out of the study area, date of death, date of diagnosis with cancer, or the end of follow‐up",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Follow-up and case identification, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Our study is the first prospective study to evaluate the association between LCD and subsequent cancer incidence in Asia.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "DISCUSSION, paragraph 2"
+                },
+                "ethnicity": {
+                  "excerpt": "Japanese population‐based prospective cohort study among 90 171 participants aged 45‐74.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Abstract"
+                },
+                "gender": {
+                  "excerpt": "Sex (men, %) 50.2 [Q1] 48.9 [Q3] 49.7 [Q5]",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "smoking status (never, past, current with <20 cigarettes, 20‐40 cigarettes, ≥40 cigarettes)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Statistical analysis, paragraph 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "The plant‐based LCD score was the total score of carbohydrate, plant protein, and plant fat.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Assessment of LCD score, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The FFQ included 138 food items, and 9 beverage items, and was used to assess the average dietary food and beverage intake.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819285/",
+                  "location": "MATERIALS AND METHODS, Food frequency questionnaire, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 45132,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "f621bd18bc13d34515bd70bfab238a7883a6ff3bc2bf59a5e432b3e23d47fd6c",
+      "pmc_source_receipt_digest": "9108ebc76ff9de0ed94bd92286c4f567742c1fe9963d34f52d27ad387198dc84",
+      "pmc_source_raw_sha256": "4cf83836606b06fb773eaee6a0e32cdbfeb2d868c8c55c4f290c44dbeb9f64f0",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "6413694100bae73abe37a57ff96acfcf52c63ae3faead447116347929a8e288e"
+    }
+  ]
+}

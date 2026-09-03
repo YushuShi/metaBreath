@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3226c505e23278221554d1f1933b958a926c44861c2e43dadaed3a5f38e88b4d",
+  "requested_at": "2026-09-03T15:07:14.120925-04:00",
+  "received_at": "2026-09-03T15:08:20.140517-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "875a6a5fe22f5c1c0b17add4e5aaae188797386c9a6c9ed1ea18607e81e15aeb",
+  "attempt": 1,
+  "context_ids": [
+    "1816749|Alcohol|Laryngeal cancer",
+    "1829318|Alcohol|Laryngeal cancer",
+    "1844268|Beta-carotene|Lung and bronchus cancer",
+    "1844268|Vitamin A|Lung and bronchus cancer",
+    "1844873|Isoleucine|Lung and bronchus cancer",
+    "1845471|Eggs|Lung and bronchus cancer",
+    "1873429|Beta-carotene|Lung and bronchus cancer",
+    "1873431|Alcohol|Laryngeal cancer",
+    "1873448|Beta-carotene|Lung and bronchus cancer",
+    "1873448|Selenium|Lung and bronchus cancer",
+    "1873448|Vitamin A|Lung and bronchus cancer",
+    "1873448|Vitamin E|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 3,
+    "Beta-carotene": 3,
+    "Eggs": 1,
+    "Isoleucine": 1,
+    "Selenium": 1,
+    "Vitamin A": 2,
+    "Vitamin E": 1
+  },
+  "input_digest": "f3454c5ba09d7ea27f1e54a0d27a38de9e126fb8938db73730bd9df7b28cb5be",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13493,
+    "cached_input_tokens": 0,
+    "output_tokens": 6359,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.22644000000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "535c7178-8e23-4554-90a6-b5614b693ab1",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.22644000000000003"
+  },
+  "output_sha256": "7756aed58d930cdc24567aa657a92d3fc85d35e9a47a6a1485569f8c27baee14",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "Invalid quantitative direction/inversion contract: explicit comparison_group and reference_group are required",
+  "output_text": "{\"results\":[{\"context_id\":\"1816749|Alcohol|Laryngeal cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"This is a non-comparative descriptive hospital case series of laryngeal cancer patients reporting only the proportion who abused alcohol, with no comparison group or exposure-specific incidence estimate.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1829318|Alcohol|Laryngeal cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-REVIEW\",\"reason\":\"The article is a narrative clinical review of laryngeal cancer diagnosis, treatment, and speech rehabilitation rather than an original study of alcohol and laryngeal cancer incidence.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1844268|Beta-carotene|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"This is a trial design/protocol description of CARET with no original efficacy results reported (\\\"Efficacy results are expected in 1998\\\").\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1844268|Vitamin A|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"This is a trial design/protocol description of CARET with no original efficacy results reported for retinyl palmitate and lung cancer incidence.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1844873|Isoleucine|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"\\\"Isoleucine\\\" appears only as a valine-to-isoleucine amino-acid substitution in CYP1A1, which is a genetic variant rather than a nutritional exposure.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1845471|Eggs|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NO-TARGET-ESTIMATE\",\"reason\":\"The only reported estimate is for a 500 mg/day increment in dietary cholesterol, with eggs mentioned only as a suggested source and no separable egg-intake incidence estimate.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1873429|Beta-carotene|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-CANCER-MISMATCH\",\"reason\":\"The study relates beta-carotene intake to environmental tobacco smoke exposure in nonsmokers and reports no lung cancer incidence results.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1873431|Alcohol|Laryngeal cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Population-based case-control study reporting a relative risk for regular long-term vodka drinking and newly diagnosed laryngeal cancer incidence.\",\"extraction\":{\"effect_size\":10.4,\"effect_type\":\"RR\",\"ci_lower\":4.0,\"ci_upper\":27.2,\"p_value\":null,\"total_n\":1214,\"cases\":249,\"comparison_type\":\"regular vodka drinking for more than 30 years versus lower/no such drinking\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"drinking vodka regularly for more than 30 years\",\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":null,\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"case_control\",\"timing\":\"1986 to 1987\",\"continent\":\"Europe\",\"country\":\"Poland\",\"population\":\"people under 65 years of age in Lower Silesia, Polish males\",\"gender\":\"Male\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"drinking vodka regularly for more than 30 years\",\"exposure_subtype\":\"whole_food\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"with 249 newly-diagnosed cancer cases and 965 controls\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, methods sentence\"},\"cases\":{\"excerpt\":\"249 newly-diagnosed cancer cases\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, methods sentence\"},\"effect_size\":{\"excerpt\":\"for drinking vodka regularly for more than 30 years, RR = 10.4\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, results sentence\"},\"confidence_interval\":{\"excerpt\":\"RR = 10.4 (95 percent CI: 4.0-27.2)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, results sentence\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"for drinking vodka regularly for more than 30 years, RR = 10.4 (95 percent CI: 4.0-27.2)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, results sentence\"},\"design\":{\"excerpt\":\"A population-based case-control study of laryngeal cancer among people under 65 years of age was conducted\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, methods sentence\"},\"timing\":{\"excerpt\":\"conducted in Lower Silesia, a province in Southwest Poland, from 1986 to 1987\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, methods sentence\"},\"continent\":{\"excerpt\":\"Lower Silesia, a province in Southwest Poland\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, methods sentence\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"Cancer of the larynx constitutes an increasingly important problem in Polish males during the last 25 years.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, first sentence\"},\"smoking_status\":null,\"exposure_quantification\":{\"excerpt\":\"drinking vodka regularly for more than 30 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"abstract, results sentence\"},\"exposure_measurement\":{\"excerpt\":\"Tobacco, alcohol, and diet in the etiology of laryngeal cancer\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/1873431/\",\"location\":\"title\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Unclear\",\"q3\":\"Yes\",\"q4\":\"Unclear\",\"q5\":\"Unclear\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"1873448|Beta-carotene|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-CANCER-MISMATCH\",\"reason\":\"This six-month feasibility study reports recruitment and adherence outcomes only, with no lung cancer incidence results for beta-carotene.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1873448|Selenium|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-CANCER-MISMATCH\",\"reason\":\"This six-month feasibility study reports recruitment and adherence outcomes only, with no lung cancer incidence results for selenium.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1873448|Vitamin A|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-CANCER-MISMATCH\",\"reason\":\"This six-month feasibility study reports recruitment and adherence outcomes only, with no lung cancer incidence results for vitamin A.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"1873448|Vitamin E|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-CANCER-MISMATCH\",\"reason\":\"This six-month feasibility study reports recruitment and adherence outcomes only, with no lung cancer incidence results for vitamin E.\",\"extraction\":null,\"jbi\":null}]}"
+}

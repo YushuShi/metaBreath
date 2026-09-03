@@ -1,0 +1,2100 @@
+{
+  "schema_version": 1,
+  "receipt_id": "c65244c43a84a70b3a28d299cea327f0212bcc669a962f66ea84d7097859d27a",
+  "requested_at": "2026-09-03T17:43:23.221264-04:00",
+  "received_at": "2026-09-03T17:44:20.674190-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "4c3e50b19db743193eab9d9d40db9ee85e43e6bd1ec5a89c274fbb313f3c6e26",
+  "attempt": 1,
+  "context_ids": [
+    "36291941|Beta-carotene|Lung and bronchus cancer",
+    "36291941|Vitamin A|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Beta-carotene": 1,
+    "Vitamin A": 1
+  },
+  "input_digest": "87c74200cad95b82b825713a4cba2be9a98dc62a289a998a6a204513239dcc9d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 20273,
+    "cached_input_tokens": 0,
+    "output_tokens": 11854,
+    "reasoning_tokens": 1353
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.05965725000000001",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "60836109-2c4c-4575-ac75-c7a68342cf85",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.05965725000000001"
+  },
+  "output_sha256": "8f652d1e80c011aa5616ea88009a1b3d3b6167432d3f8aae999d89d0257736e4",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"36291941|Beta-carotene|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study provides fully adjusted hazard ratios for dietary beta-carotene intake and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.09,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.92,\n        \"ci_upper\": 1.28,\n        \"p_value\": 0.55,\n        \"total_n\": 65550,\n        \"cases\": 1204,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4\",\n        \"reference_group\": \"Quartile 1\",\n        \"unit\": \"µg/1000 Kcal\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Model 3: age, race, sex, smoking status, packyears, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"predominantly low-income African American and European American adults in the Southern Community Cohort Study\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"sex- and race-specific quartiles (µg/1000 Kcal)\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"β-carotene ... 4 [Case: 303] ... 1.09 (0.92–1.28)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.09 (0.92–1.28)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P trend ... 0.55\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Carotenoids Quartiles ... 4 ... ref [Quartile 1]\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The SCCS is a population-based, prospective cohort study of nearly 86,000 English-speaking participants ages 40–79 enrolled from 2002 to 2009\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"across 12 southeastern states (Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, and West Virginia)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Predominantly low-income AA and European American (EA) population\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 1. Introduction, paragraph 4\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex (%) Female 59.6 Male 40.4\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Current smokers 41.1 Former smokers 21.7 Never smokers 37.2\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"All carotenoids and vitamin A dietary intakes were adjusted for total energy intake and expressed as µg/1000 Kcal. Given the different intake levels between females and males, and AAs and EAs, we used sex- and race-specific quartiles cutoff\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods, including 13 food groups, energy, and 18 nutrients\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 3\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.14,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.9,\n            \"ci_upper\": 1.44,\n            \"p_value\": 0.29,\n            \"total_n\": null,\n            \"cases\": 594,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Quartile 4\",\n            \"reference_group\": \"Quartile 1\",\n            \"unit\": \"µg/1000 Kcal\",\n            \"scale\": \"quartiles\",\n            \"adjusted_model\": \"fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI\",\n            \"subgroup\": \"Women\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"predominantly low-income African American and European American adults in the Southern Community Cohort Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"sex- and race-specific quartiles (µg/1000 Kcal)\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Sex Women ... β-Carotene Quartile 1 Case 156 ... 2 Case 147 ... 3 Case 141 ... 4 Case 150\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Sex Women ... β-Carotene Quartile 4 ... 1.14 (0.90–1.44)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.14 (0.90–1.44)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P trend 0.29\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Sex Women ... β-Carotene Quartile 4 vs Quartile 1 ref\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"The SCCS is a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The SCCS is a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"across 12 southeastern states\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Predominantly low-income AA and European American (EA) population\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 1. Introduction, paragraph 4\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex Women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusting for age, race, sex, smoking status, pack years\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"sex- and race-specific quartiles cutoff for dietary intake variables\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 3\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.03,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.81,\n            \"ci_upper\": 1.3,\n            \"p_value\": 0.84,\n            \"total_n\": null,\n            \"cases\": 610,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Quartile 4\",\n            \"reference_group\": \"Quartile 1\",\n            \"unit\": \"µg/1000 Kcal\",\n            \"scale\": \"quartiles\",\n            \"adjusted_model\": \"fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI\",\n            \"subgroup\": \"Men\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"predominantly low-income African American and European American adults in the Southern Community Cohort Study\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"sex- and race-specific quartiles (µg/1000 Kcal)\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Men ... β-Carotene Quartile 1 Case 161 ... 2 Case 162 ... 3 Case 134 ... 4 Case 153\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Men ... β-Carotene Quartile 4 ... 1.03 (0.81–1.30)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.03 (0.81–1.30)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P trend 0.84\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Men ... β-Carotene Quartile 4 vs Quartile 1 ref\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"The SCCS is a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The SCCS is a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"across 12 southeastern states\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Predominantly low-income AA and European American (EA) population\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 1. Introduction, paragraph 4\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusting for age, race, sex, smoking status, pack years\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"sex- and race-specific quartiles cutoff for dietary intake variables\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 3\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"36291941|Vitamin A|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study reports fully adjusted hazard ratios for dietary vitamin A intake and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.14,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.96,\n        \"ci_upper\": 1.35,\n        \"p_value\": 0.08,\n        \"total_n\": 65550,\n        \"cases\": 1204,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4\",\n        \"reference_group\": \"Quartile 1\",\n        \"unit\": \"µg/1000 Kcal\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Model 3: age, race, sex, smoking status, packyears, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"predominantly low-income African American and European American adults in the Southern Community Cohort Study\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"sex- and race-specific quartiles (RAE µg/1000 Kcal)\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Vitamin A, RAE ... 4 [Case: 318] ... 1.14 (0.96–1.35)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.14 (0.96–1.35)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P trend ... 0.08\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Vitamin A, RAE Quartiles ... 4 ... ref [Quartile 1]\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The SCCS is a population-based, prospective cohort study of nearly 86,000 English-speaking participants ages 40–79 enrolled from 2002 to 2009\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"across 12 southeastern states (Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, and West Virginia)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Predominantly low-income AA and European American (EA) population\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 1. Introduction, paragraph 4\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex (%) Female 49.3 Male 50.7 [among cases]\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status (%) Current smokers 41.1 Former smokers 21.7 Never smokers 37.2\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"All carotenoids and vitamin A dietary intakes were adjusted for total energy intake and expressed as µg/1000 Kcal. Given the different intake levels between females and males, and AAs and EAs, we used sex- and race-specific quartiles cutoff\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods, including 13 food groups, energy, and 18 nutrients\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n            \"location\": \"Section 2. Materials and Methods, paragraph 3\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.22,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.96,\n            \"ci_upper\": 1.54,\n            \"p_value\": 0.06,\n            \"total_n\": null,\n            \"cases\": 594,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Quartile 4\",\n            \"reference_group\": \"Quartile 1\",\n            \"unit\": \"µg/1000 Kcal\",\n            \"scale\": \"quartiles\",\n            \"adjusted_model\": \"fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI\",\n            \"subgroup\": \"Women\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"predominantly low-income African American and European American adults in the Southern Community Cohort Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"sex- and race-specific quartiles (RAE µg/1000 Kcal)\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Sex Women ... Vitamin A Quartile 1 Case 149 ... 2 Case 140 ... 3 Case 151 ... 4 Case 154\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Sex Women ... Vitamin A Quartile 4 ... 1.22 (0.96–1.54)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.22 (0.96–1.54)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P trend 0.06\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Sex Women ... Vitamin A Quartile 4 vs Quartile 1 ref\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"The SCCS is a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The SCCS is a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"across 12 southeastern states\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Predominantly low-income AA and European American (EA) population\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 1. Introduction, paragraph 4\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex Women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusting for age, race, sex, smoking status, pack years\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"sex- and race-specific quartiles cutoff for dietary intake variables\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 3\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.06,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.83,\n            \"ci_upper\": 1.35,\n            \"p_value\": 0.58,\n            \"total_n\": null,\n            \"cases\": 610,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Quartile 4\",\n            \"reference_group\": \"Quartile 1\",\n            \"unit\": \"µg/1000 Kcal\",\n            \"scale\": \"quartiles\",\n            \"adjusted_model\": \"fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI\",\n            \"subgroup\": \"Men\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"predominantly low-income African American and European American adults in the Southern Community Cohort Study\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"sex- and race-specific quartiles (RAE µg/1000 Kcal)\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Men ... Vitamin A Quartile 1 Case 162 ... 2 Case 145 ... 3 Case 139 ... 4 Case 164\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Men ... Vitamin A Quartile 4 ... 1.06 (0.83–1.35)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.06 (0.83–1.35)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P trend 0.58\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Men ... Vitamin A Quartile 4 vs Quartile 1 ref\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"The SCCS is a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The SCCS is a population-based, prospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"across 12 southeastern states\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Predominantly low-income AA and European American (EA) population\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 1. Introduction, paragraph 4\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusting for age, race, sex, smoking status, pack years\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Table 3 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"sex- and race-specific quartiles cutoff for dietary intake variables\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/\",\n                \"location\": \"Section 2. Materials and Methods, paragraph 3\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "36291941|Beta-carotene|Lung and bronchus cancer",
+      "pmid": "36291941",
+      "pmcid": "PMC9600198",
+      "published_date": "2022-10-21",
+      "title": "Associations of Dietary Intakes of Carotenoids and Vitamin A with Lung Cancer Risk in a Low-Income Population in the Southeastern United States.",
+      "authors": [
+        "Sun Y",
+        "Wu J",
+        "Yoon HS",
+        "Buchowski MS",
+        "Cai H",
+        "Deppen SA",
+        "Steinwandel MD",
+        "Zheng W",
+        "Shu XO",
+        "Blot WJ",
+        "Cai Q"
+      ],
+      "journal": "Cancers",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+      "exposure": "Beta-carotene",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study provides fully adjusted hazard ratios for dietary beta-carotene intake and incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 65550,
+        "cases": 1204,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prediagnostic",
+        "continent": "North America",
+        "country": "United States",
+        "population": null,
+        "gender": "NA",
+        "smoking_status": "NA",
+        "exposure_quantification": "energy-adjusted dietary intake of carotenoids",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study, including 65,550 participants with 1204 incident lung cancer cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "cases": {
+            "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study, including 65,550 participants with 1204 incident lung cancer cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "timing": {
+            "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "continent": {
+            "excerpt": "in the Southern Community Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "ethnicity": {
+            "excerpt": "vitamin A intake was associated with an increased risk of adenocarcinoma among African Americans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          },
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Lung cancer cases had lower energy-adjusted dietary intakes of all carotenoids and vitamin A than non-cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "dietary intakes of carotenoids and vitamin A were not associated with overall lung cancer risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "adec061c26af857c3474d05ec23afdd2bd65110c3fdb7240b427ccef923bae7a",
+        "estimate_bundle_digest": "c28b53098ba52943bcf5faf26a03062231bfe71226680f9e5ab317f401c11138",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "8f7387335b930293014df93728adbc89d4f2ca33f5d7b7d3f255d316ed1ce798",
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "vitamin A intake was associated with an increased risk of adenocarcinoma among African Americans",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.09,
+            "effect_type": "HR",
+            "ci_lower": 0.92,
+            "ci_upper": 1.28,
+            "p_value": 0.55,
+            "total_n": 65550,
+            "cases": 1204,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4",
+            "reference_group": "Quartile 1",
+            "unit": "µg/1000 Kcal",
+            "scale": "quartiles",
+            "adjusted_model": "Model 3: age, race, sex, smoking status, packyears, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "sex- and race-specific quartiles (µg/1000 Kcal)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study, including 65,550 participants with 1204 incident lung cancer cases.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "1.09 (0.92–1.28)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "1.09 (0.92–1.28)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.55",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study of nearly 86,000 English-speaking participants ages 40–79 enrolled from 2002 to 2009",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "across 12 southeastern states (Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, and West Virginia)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Predominantly low-income AA and European American (EA) population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 1. Introduction, paragraph 4"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "All carotenoids and vitamin A dietary intakes were adjusted for total energy intake and expressed as µg/1000 Kcal. Given the different intake levels between females and males, and AAs and EAs, we used sex- and race-specific quartiles cutoff",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods, including 13 food groups, energy, and 18 nutrients",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "828e78dfd85210f7aa03abdcbb1db5d19b015a2e0cf01c21c6f4dc6d6d16349a",
+            "estimate_bundle_digest": "5b6d98f6e89fe8a9f081bd51ef4a8d04c19da2fcac1159a10bad6cb7b9d66bf7",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Black",
+            "ethnicity_basis": "Population imputation: stated Black/African population -> Black",
+            "ethnicity_supporting_text": "Predominantly low-income AA and European American (EA) population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.14,
+            "effect_type": "HR",
+            "ci_lower": 0.9,
+            "ci_upper": 1.44,
+            "p_value": 0.29,
+            "total_n": null,
+            "cases": 594,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4",
+            "reference_group": "Quartile 1",
+            "unit": "µg/1000 Kcal",
+            "scale": "quartiles",
+            "adjusted_model": "fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+            "subgroup": "Women",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "sex- and race-specific quartiles (µg/1000 Kcal)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "1.14 (0.90–1.44)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.14 (0.90–1.44)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.29",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "across 12 southeastern states",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Predominantly low-income AA and European American (EA) population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 1. Introduction, paragraph 4"
+              },
+              "gender": {
+                "excerpt": "Sex Women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusting for age, race, sex, smoking status, pack years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "sex- and race-specific quartiles cutoff for dietary intake variables",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "586c3b79610848a2eb598f833a131e1ce5be9110c8b18bd0b25139fe5ed5e7fe",
+            "estimate_bundle_digest": "217a53d4dcbb5f526f4938da77aea401195043f462bf209310bb213b3d778561",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Black",
+            "ethnicity_basis": "Population imputation: stated Black/African population -> Black",
+            "ethnicity_supporting_text": "Predominantly low-income AA and European American (EA) population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.03,
+            "effect_type": "HR",
+            "ci_lower": 0.81,
+            "ci_upper": 1.3,
+            "p_value": 0.84,
+            "total_n": null,
+            "cases": 610,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4",
+            "reference_group": "Quartile 1",
+            "unit": "µg/1000 Kcal",
+            "scale": "quartiles",
+            "adjusted_model": "fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+            "subgroup": "Men",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "sex- and race-specific quartiles (µg/1000 Kcal)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "1.03 (0.81–1.30)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.03 (0.81–1.30)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.84",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "across 12 southeastern states",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Predominantly low-income AA and European American (EA) population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 1. Introduction, paragraph 4"
+              },
+              "gender": {
+                "excerpt": "Men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusting for age, race, sex, smoking status, pack years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "sex- and race-specific quartiles cutoff for dietary intake variables",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "c6f67fc60fd93f05ffed453bb93394327e03f79cedfccd95964531f4d77db577",
+            "estimate_bundle_digest": "02d5c3a63d226632229a6cc44b0f34291bda80aba40d216474fe9c21a68db55c",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Black",
+            "ethnicity_basis": "Population imputation: stated Black/African population -> Black",
+            "ethnicity_supporting_text": "Predominantly low-income AA and European American (EA) population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "adec061c26af857c3474d05ec23afdd2bd65110c3fdb7240b427ccef923bae7a",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "36291941|Beta-carotene|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study provides fully adjusted hazard ratios for dietary beta-carotene intake and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.09,
+          "effect_type": "HR",
+          "ci_lower": 0.92,
+          "ci_upper": 1.28,
+          "p_value": 0.55,
+          "total_n": 65550,
+          "cases": 1204,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4",
+          "reference_group": "Quartile 1",
+          "unit": "µg/1000 Kcal",
+          "scale": "quartiles",
+          "adjusted_model": "Model 3: age, race, sex, smoking status, packyears, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "sex- and race-specific quartiles (µg/1000 Kcal)",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 2"
+            },
+            "cases": {
+              "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 2"
+            },
+            "effect_size": {
+              "excerpt": "β-carotene ... 4 [Case: 303] ... 1.09 (0.92–1.28)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "1.09 (0.92–1.28)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P trend ... 0.55",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Carotenoids Quartiles ... 4 ... ref [Quartile 1]",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "The SCCS is a population-based, prospective cohort study of nearly 86,000 English-speaking participants ages 40–79 enrolled from 2002 to 2009",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "across 12 southeastern states (Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, and West Virginia)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Predominantly low-income AA and European American (EA) population",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 1. Introduction, paragraph 4"
+            },
+            "gender": {
+              "excerpt": "Sex (%) Female 59.6 Male 40.4",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Current smokers 41.1 Former smokers 21.7 Never smokers 37.2",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "All carotenoids and vitamin A dietary intakes were adjusted for total energy intake and expressed as µg/1000 Kcal. Given the different intake levels between females and males, and AAs and EAs, we used sex- and race-specific quartiles cutoff",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods, including 13 food groups, energy, and 18 nutrients",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 3"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.14,
+              "effect_type": "HR",
+              "ci_lower": 0.9,
+              "ci_upper": 1.44,
+              "p_value": 0.29,
+              "total_n": null,
+              "cases": 594,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Quartile 4",
+              "reference_group": "Quartile 1",
+              "unit": "µg/1000 Kcal",
+              "scale": "quartiles",
+              "adjusted_model": "fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+              "subgroup": "Women",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "sex- and race-specific quartiles (µg/1000 Kcal)",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "Sex Women ... β-Carotene Quartile 1 Case 156 ... 2 Case 147 ... 3 Case 141 ... 4 Case 150",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "Sex Women ... β-Carotene Quartile 4 ... 1.14 (0.90–1.44)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.14 (0.90–1.44)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "P trend 0.29",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "Sex Women ... β-Carotene Quartile 4 vs Quartile 1 ref",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "The SCCS is a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "The SCCS is a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "across 12 southeastern states",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Predominantly low-income AA and European American (EA) population",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 1. Introduction, paragraph 4"
+                },
+                "gender": {
+                  "excerpt": "Sex Women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusting for age, race, sex, smoking status, pack years",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "sex- and race-specific quartiles cutoff for dietary intake variables",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 3"
+                }
+              }
+            },
+            {
+              "effect_size": 1.03,
+              "effect_type": "HR",
+              "ci_lower": 0.81,
+              "ci_upper": 1.3,
+              "p_value": 0.84,
+              "total_n": null,
+              "cases": 610,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Quartile 4",
+              "reference_group": "Quartile 1",
+              "unit": "µg/1000 Kcal",
+              "scale": "quartiles",
+              "adjusted_model": "fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+              "subgroup": "Men",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "sex- and race-specific quartiles (µg/1000 Kcal)",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "Men ... β-Carotene Quartile 1 Case 161 ... 2 Case 162 ... 3 Case 134 ... 4 Case 153",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "Men ... β-Carotene Quartile 4 ... 1.03 (0.81–1.30)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.03 (0.81–1.30)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "P trend 0.84",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "Men ... β-Carotene Quartile 4 vs Quartile 1 ref",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "The SCCS is a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "The SCCS is a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "across 12 southeastern states",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Predominantly low-income AA and European American (EA) population",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 1. Introduction, paragraph 4"
+                },
+                "gender": {
+                  "excerpt": "Men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusting for age, race, sex, smoking status, pack years",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "sex- and race-specific quartiles cutoff for dietary intake variables",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 3"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42929,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "281c91ed3bc938aaf72d9e94985ddc02fb6697a7e992a3f45cf3e8ebf8414451",
+      "pmc_source_receipt_digest": "a535b97b27b894198ad585b1bd51b76be690e2e5c7560a7e3039f64d5e309530",
+      "pmc_source_raw_sha256": "2e32534c5684178f558f5c269d5896c6157869b0331ff31ea87367d7c96ef98c",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "ad577228b851af1eb43581c35784007299f96eb9d015104686f91290750dfc66"
+    },
+    {
+      "context_id": "36291941|Vitamin A|Lung and bronchus cancer",
+      "pmid": "36291941",
+      "pmcid": "PMC9600198",
+      "published_date": "2022-10-21",
+      "title": "Associations of Dietary Intakes of Carotenoids and Vitamin A with Lung Cancer Risk in a Low-Income Population in the Southeastern United States.",
+      "authors": [
+        "Sun Y",
+        "Wu J",
+        "Yoon HS",
+        "Buchowski MS",
+        "Cai H",
+        "Deppen SA",
+        "Steinwandel MD",
+        "Zheng W",
+        "Shu XO",
+        "Blot WJ",
+        "Cai Q"
+      ],
+      "journal": "Cancers",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+      "exposure": "Vitamin A",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study reports fully adjusted hazard ratios for dietary vitamin A intake and incident lung cancer risk.",
+      "missing_key_fields": [
+        "total_n",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.23,
+        "effect_type": "HR",
+        "ci_lower": 1.02,
+        "ci_upper": 1.49,
+        "p_value": 0.032253108441077025,
+        "total_n": 65550,
+        "cases": 1204,
+        "comparison_type": "quartile 4 vs quartile 1",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile (Q4) of dietary vitamin A intake",
+        "reference_group": "lowest quartile (Q1) of dietary vitamin A intake",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": "current smokers",
+        "stratum": "current smokers",
+        "standard_error": 0.0966786878867374,
+        "design": "prospective cohort",
+        "timing": "prediagnostic",
+        "continent": "North America",
+        "country": "United States",
+        "population": null,
+        "gender": "NA",
+        "smoking_status": "current smoker",
+        "exposure_quantification": "quartiles of energy-adjusted dietary vitamin A intake",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study, including 65,550 participants with 1204 incident lung cancer cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "cases": {
+            "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study, including 65,550 participants with 1204 incident lung cancer cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "effect_size": {
+            "excerpt": "Q1</sub> = 1.23; 95% CI: 1.02-1.49; P<sub>trend</sub> = 0.01). In addition, vitamin A intake was associated with an increased risk of adenocarcinoma among African Americans (HR<sub>Q4 vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Q1</sub> = 1.23; 95% CI: 1.02-1.49; P<sub>trend</sub> = 0.01).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "timing": {
+            "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "continent": {
+            "excerpt": "in the Southern Community Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, methods sentence"
+          },
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": {
+            "excerpt": "among current smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          },
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "dietary intakes of carotenoids and vitamin A",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "a0866efb10cde2c75d1f576ab55fd64e0cdfcb802d8c4b86f0fa5951d1a41712",
+        "inversion_applied": false,
+        "estimate_identity_digest": "a0866efb10cde2c75d1f576ab55fd64e0cdfcb802d8c4b86f0fa5951d1a41712",
+        "estimate_bundle_digest": "af6df6f9e2add8185d2674613c28f549fd287aeaa08c70ca0c4087d5a0838250",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "c15a4d16390586c9c470ac38d7b2e54c5df3929e227448bab9b1e710e54a8de1",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.55,
+            "effect_type": "HR",
+            "ci_lower": 1.08,
+            "ci_upper": 2.21,
+            "p_value": 0.016429367772798405,
+            "total_n": 65550,
+            "cases": null,
+            "comparison_type": "quartile 4 vs quartile 1",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest quartile (Q4) of dietary vitamin A intake",
+            "reference_group": "lowest quartile (Q1) of dietary vitamin A intake",
+            "unit": null,
+            "scale": "ratio",
+            "adjusted_model": "Multivariate Cox regression",
+            "subgroup": "African Americans, lung adenocarcinoma",
+            "stratum": "African Americans",
+            "standard_error": 0.1826644469085907,
+            "design": "prospective cohort",
+            "timing": "prediagnostic",
+            "continent": "North America",
+            "country": "United States",
+            "population": null,
+            "gender": "NA",
+            "smoking_status": "NA",
+            "exposure_quantification": "quartiles of energy-adjusted dietary vitamin A intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study, including 65,550 participants with 1204 incident lung cancer cases.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, methods sentence"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "Q1</sub> = 1.55; 95%CI: 1.08-2.21; P<sub>trend</sub> = 0.03). Dietary lycopene intake was associated with an increased risk of lung cancer among former smokers (HR<sub>Q4 vs.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "Q1</sub> = 1.55; 95%CI: 1.08-2.21; P<sub>trend</sub> = 0.03).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, methods sentence"
+              },
+              "timing": {
+                "excerpt": "We prospectively examined the associations of lung cancer risk",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, methods sentence"
+              },
+              "continent": {
+                "excerpt": "in the Southern Community Cohort Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, methods sentence"
+              },
+              "ethnicity": {
+                "excerpt": "among African Americans",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, results"
+              },
+              "gender": null,
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "dietary intakes of carotenoids and vitamin A",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36291941/",
+                "location": "abstract, results"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "6fcec5a69aeb32116371a38a6fee4d577f78fce7bc619369f84acf043a4f558c",
+            "inversion_applied": false,
+            "estimate_identity_digest": "6fcec5a69aeb32116371a38a6fee4d577f78fce7bc619369f84acf043a4f558c",
+            "estimate_bundle_digest": "7622cf5c667f05a1de15126c3da6ae2c254510c7aa2c8871f7998e1f19a6b831",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "3c1c55133afd8e55e1fe4a68b58fc322ee1c9ac8d7037b400f32ff3ace3f67dc",
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "among African Americans",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.14,
+            "effect_type": "HR",
+            "ci_lower": 0.96,
+            "ci_upper": 1.35,
+            "p_value": 0.08,
+            "total_n": 65550,
+            "cases": 1204,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4",
+            "reference_group": "Quartile 1",
+            "unit": "µg/1000 Kcal",
+            "scale": "quartiles",
+            "adjusted_model": "Model 3: age, race, sex, smoking status, packyears, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "sex- and race-specific quartiles (RAE µg/1000 Kcal)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study, including 65,550 participants with 1204 incident lung cancer cases.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "There is a suggestive positive association of dietary vitamin A intake with lung cancer risk with the fully adjusted HR Q4 vs. Q1 of 1.14 (95% CI: 0.96–1.35; P trend = 0.08).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Q1 of 1.14 (95% CI: 0.96–1.35; P trend = 0.08).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "P trend 0.08",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study of nearly 86,000 English-speaking participants ages 40–79 enrolled from 2002 to 2009",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "across 12 southeastern states (Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, and West Virginia)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Predominantly low-income AA and European American (EA) population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 1. Introduction, paragraph 4"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "All carotenoids and vitamin A dietary intakes were adjusted for total energy intake and expressed as µg/1000 Kcal. Given the different intake levels between females and males, and AAs and EAs, we used sex- and race-specific quartiles cutoff",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods, including 13 food groups, energy, and 18 nutrients",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "633f25be540ebf8badffa44582315530efad77b022fd6a2f2ab2025a2f04ad2b",
+            "estimate_bundle_digest": "ade6684a2b96182ec021fc9f62cb01ee346f341150d271768b575932353624c2",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Black",
+            "ethnicity_basis": "Population imputation: stated Black/African population -> Black",
+            "ethnicity_supporting_text": "Predominantly low-income AA and European American (EA) population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.22,
+            "effect_type": "HR",
+            "ci_lower": 0.96,
+            "ci_upper": 1.54,
+            "p_value": 0.06,
+            "total_n": null,
+            "cases": 594,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4",
+            "reference_group": "Quartile 1",
+            "unit": "µg/1000 Kcal",
+            "scale": "quartiles",
+            "adjusted_model": "fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+            "subgroup": "Women",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "sex- and race-specific quartiles (RAE µg/1000 Kcal)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "1.22 (0.96–1.54)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.22 (0.96–1.54)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.06",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "across 12 southeastern states",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Predominantly low-income AA and European American (EA) population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 1. Introduction, paragraph 4"
+              },
+              "gender": {
+                "excerpt": "Sex Women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusting for age, race, sex, smoking status, pack years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "sex- and race-specific quartiles cutoff for dietary intake variables",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "7b8e31b1de8500cf5c04c32d6390b702ce5dc883cc17544237a3823575c862b2",
+            "estimate_bundle_digest": "c732249824607afb94e110489cea785254e3393e51b67e6899138d9c1f00c7d0",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Black",
+            "ethnicity_basis": "Population imputation: stated Black/African population -> Black",
+            "ethnicity_supporting_text": "Predominantly low-income AA and European American (EA) population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.06,
+            "effect_type": "HR",
+            "ci_lower": 0.83,
+            "ci_upper": 1.35,
+            "p_value": 0.58,
+            "total_n": null,
+            "cases": 610,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4",
+            "reference_group": "Quartile 1",
+            "unit": "µg/1000 Kcal",
+            "scale": "quartiles",
+            "adjusted_model": "fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+            "subgroup": "Men",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "sex- and race-specific quartiles (RAE µg/1000 Kcal)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "1.06 (0.83–1.35)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "Q1 of 1.14 (95% CI: 0.96–1.35; P trend = 0.08).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "Q1 (95% CI) were 0.68 (0.58–0.80; P trend < 0.001) for α-carotene, 0.74 (0.63–0.87; P trend < 0.001) for β-carotene, 0.61 (0.52–0.71; P trend < 0.001) for β-cryptoxanthin, 0.77 (0.65–0.90; P trend < 0.001) for lutein/zeaxanthin, 0.81 (0.70–0.95; P trend = 0.003) for lycopene, and 0.76 (0.64–0.89; P trend < 0.001) for vitamin A.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The SCCS is a population-based, prospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "across 12 southeastern states",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Predominantly low-income AA and European American (EA) population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 1. Introduction, paragraph 4"
+              },
+              "gender": {
+                "excerpt": "Men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusting for age, race, sex, smoking status, pack years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Table 3 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "sex- and race-specific quartiles cutoff for dietary intake variables",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                "location": "Section 2. Materials and Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "7df67c030ffe5bb1a1fb5ec25e4bcb49aa469a3f84713f93fb77a58d66d322a7",
+            "estimate_bundle_digest": "441964a656235d7b5c0f8b988f73ce4430e2859f3012d815368fb29b836e3735",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Black",
+            "ethnicity_basis": "Population imputation: stated Black/African population -> Black",
+            "ethnicity_supporting_text": "Predominantly low-income AA and European American (EA) population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "a0866efb10cde2c75d1f576ab55fd64e0cdfcb802d8c4b86f0fa5951d1a41712",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "36291941|Vitamin A|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study reports fully adjusted hazard ratios for dietary vitamin A intake and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.14,
+          "effect_type": "HR",
+          "ci_lower": 0.96,
+          "ci_upper": 1.35,
+          "p_value": 0.08,
+          "total_n": 65550,
+          "cases": 1204,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4",
+          "reference_group": "Quartile 1",
+          "unit": "µg/1000 Kcal",
+          "scale": "quartiles",
+          "adjusted_model": "Model 3: age, race, sex, smoking status, packyears, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "sex- and race-specific quartiles (RAE µg/1000 Kcal)",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 2"
+            },
+            "cases": {
+              "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 2"
+            },
+            "effect_size": {
+              "excerpt": "Vitamin A, RAE ... 4 [Case: 318] ... 1.14 (0.96–1.35)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "1.14 (0.96–1.35)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P trend ... 0.08",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Vitamin A, RAE Quartiles ... 4 ... ref [Quartile 1]",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "We prospectively examined the associations of lung cancer risk with dietary intakes of carotenoids and vitamin A in the Southern Community Cohort Study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "The SCCS is a population-based, prospective cohort study of nearly 86,000 English-speaking participants ages 40–79 enrolled from 2002 to 2009",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "across 12 southeastern states (Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, and West Virginia)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Predominantly low-income AA and European American (EA) population",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 1. Introduction, paragraph 4"
+            },
+            "gender": {
+              "excerpt": "Sex (%) Female 49.3 Male 50.7 [among cases]",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status (%) Current smokers 41.1 Former smokers 21.7 Never smokers 37.2",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "All carotenoids and vitamin A dietary intakes were adjusted for total energy intake and expressed as µg/1000 Kcal. Given the different intake levels between females and males, and AAs and EAs, we used sex- and race-specific quartiles cutoff",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods, including 13 food groups, energy, and 18 nutrients",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+              "location": "Section 2. Materials and Methods, paragraph 3"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.22,
+              "effect_type": "HR",
+              "ci_lower": 0.96,
+              "ci_upper": 1.54,
+              "p_value": 0.06,
+              "total_n": null,
+              "cases": 594,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Quartile 4",
+              "reference_group": "Quartile 1",
+              "unit": "µg/1000 Kcal",
+              "scale": "quartiles",
+              "adjusted_model": "fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+              "subgroup": "Women",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "sex- and race-specific quartiles (RAE µg/1000 Kcal)",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "Sex Women ... Vitamin A Quartile 1 Case 149 ... 2 Case 140 ... 3 Case 151 ... 4 Case 154",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "Sex Women ... Vitamin A Quartile 4 ... 1.22 (0.96–1.54)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.22 (0.96–1.54)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "P trend 0.06",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "Sex Women ... Vitamin A Quartile 4 vs Quartile 1 ref",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "The SCCS is a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "The SCCS is a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "across 12 southeastern states",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Predominantly low-income AA and European American (EA) population",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 1. Introduction, paragraph 4"
+                },
+                "gender": {
+                  "excerpt": "Sex Women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusting for age, race, sex, smoking status, pack years",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "sex- and race-specific quartiles cutoff for dietary intake variables",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 3"
+                }
+              }
+            },
+            {
+              "effect_size": 1.06,
+              "effect_type": "HR",
+              "ci_lower": 0.83,
+              "ci_upper": 1.35,
+              "p_value": 0.58,
+              "total_n": null,
+              "cases": 610,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Quartile 4",
+              "reference_group": "Quartile 1",
+              "unit": "µg/1000 Kcal",
+              "scale": "quartiles",
+              "adjusted_model": "fully adjusted model: adjusting for age, race, sex, smoking status, pack years, enrollment type, energy intake, COPD status, education level, income level, alcohol consumption, and BMI",
+              "subgroup": "Men",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "predominantly low-income African American and European American adults in the Southern Community Cohort Study",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "sex- and race-specific quartiles (RAE µg/1000 Kcal)",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Finally, 65,550 subjects with 1204 lung cancer cases were included in the analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "Men ... Vitamin A Quartile 1 Case 162 ... 2 Case 145 ... 3 Case 139 ... 4 Case 164",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "Men ... Vitamin A Quartile 4 ... 1.06 (0.83–1.35)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.06 (0.83–1.35)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "P trend 0.58",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "Men ... Vitamin A Quartile 4 vs Quartile 1 ref",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "The SCCS is a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "The SCCS is a population-based, prospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "across 12 southeastern states",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Predominantly low-income AA and European American (EA) population",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 1. Introduction, paragraph 4"
+                },
+                "gender": {
+                  "excerpt": "Men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusting for age, race, sex, smoking status, pack years",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Table 3 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "sex- and race-specific quartiles cutoff for dietary intake variables",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "At the baseline, the SCCS used the FFQ to obtain the intake frequency of 104 foods",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600198/",
+                  "location": "Section 2. Materials and Methods, paragraph 3"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42929,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "281c91ed3bc938aaf72d9e94985ddc02fb6697a7e992a3f45cf3e8ebf8414451",
+      "pmc_source_receipt_digest": "a535b97b27b894198ad585b1bd51b76be690e2e5c7560a7e3039f64d5e309530",
+      "pmc_source_raw_sha256": "2e32534c5684178f558f5c269d5896c6157869b0331ff31ea87367d7c96ef98c",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "98aa0dea2117ecd76f11e1f9442fb97d871ee2a552be857a94963b744ea1ccaf"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "receipt_id": "2fb6636a755ab509301686bf25b43fe08dee6f6bc6c871ffb9526d7e0dc097fb",
+  "requested_at": "2026-09-03T15:22:39.009732-04:00",
+  "received_at": "2026-09-03T15:23:39.538840-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "cf4d98d662d6c1f940e95b753381a05eaf90f9f0de45a247875af19466715a8b",
+  "attempt": 1,
+  "context_ids": [
+    "7723008|Alcohol|Laryngeal cancer",
+    "7750344|Glutathione|Lung and bronchus cancer",
+    "7767243|Beta-carotene|Lung and bronchus cancer",
+    "7783188|Alcohol|Laryngeal cancer",
+    "7791233|Erucic acid|Lung and bronchus cancer",
+    "7813698|Alcohol|Lung and bronchus cancer",
+    "7818644|Beta-carotene|Lung and bronchus cancer",
+    "7818644|Vitamin E|Lung and bronchus cancer",
+    "7818645|Beta-carotene|Lung and bronchus cancer",
+    "7818645|Vitamin E|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 3,
+    "Beta-carotene": 3,
+    "Erucic acid": 1,
+    "Glutathione": 1,
+    "Vitamin E": 2
+  },
+  "input_digest": "99da4ea14139fe7ebd7056d6154a429c29268b30e2bd4cd599635ccc9ee6cc53",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 11921,
+    "cached_input_tokens": 0,
+    "output_tokens": 6077,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.21153",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "9668bb83-0de6-444c-a303-9012e1aebde6",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.21153"
+  },
+  "output_sha256": "a03027a0dc14f1a0bb9063748c150546fd1e990e12fb1297cc2fb750e2a1610a",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "Expecting ',' delimiter: line 1 column 5448 (char 5447)",
+  "output_text": "{\"results\":[{\"context_id\":\"7723008|Alcohol|Laryngeal cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"The record supplies only a title and indexing terms on tobacco and alcohol use in laryngeal carcinoma with no abstract or original comparative results, indicating a non-primary commentary-type publication rather than an original human study of alcohol and laryngeal cancer incidence.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"7750344|Glutathione|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-REVIEW\",\"reason\":\"The article explicitly states that \\\"sites and mechanisms of the therapeutic action of NAC are reviewed\\\", making it a narrative review of N-acetylcysteine chemoprevention rather than an original study of glutathione and lung cancer incidence.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"7767243|Beta-carotene|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"This case-control analysis of 20 male smokers with lung cancer and 103 male smoking controls examined dietary and plasma beta-carotene in relation to lung cancer risk, matching the requested exposure and incident lung cancer outcome.\",\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":123,\"cases\":20,\"comparison_type\":null,\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":null,\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"case-control\",\"timing\":null,\"continent\":null,\"country\":null,\"population\":\"male smokers\",\"gender\":\"Male\",\"smoking_status\":\"current smoker\",\"exposure_quantification\":\"plasma beta-carotene level\",\"exposure_subtype\":\"human_biomarker\",\"exposure_measurement_type\":\"human_biospecimen\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"20 male smokers with lung cancer and 103 male smoking controls\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"cases\":{\"excerpt\":\"20 male smokers with lung cancer\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"effect_size\":null,\"confidence_interval\":null,\"p_value\":null,\"comparison\":null,\"design\":{\"excerpt\":\"a subsample taken from a larger case-control study on oxidant-antioxidant status\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"timing\":null,\"continent\":null,\"ethnicity\":null,\"gender\":{\"excerpt\":\"20 male smokers with lung cancer and 103 male smoking controls\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"smoking_status\":{\"excerpt\":\"Relationship of serum cholesterol, dietary and plasma beta-carotene with lung cancer in male smokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"title\"},\"exposure_quantification\":{\"excerpt\":\"we analysed dietary beta-carotene, plasma beta-carotene and serum cholesterol levels\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"exposure_measurement\":{\"excerpt\":\"A low serum cholesterol level tended to increase the risk associated with low plasma beta-carotene.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"}}},\"additional_records\":[{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":123,\"cases\":20,\"comparison_type\":null,\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":null,\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"case-control\",\"timing\":null,\"continent\":null,\"country\":null,\"population\":\"male smokers\",\"gender\":\"Male\",\"smoking_status\":\"current smoker\",\"exposure_quantification\":\"dietary beta-carotene intake\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"20 male smokers with lung cancer and 103 male smoking controls\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"cases\":{\"excerpt\":\"20 male smokers with lung cancer\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"effect_size\":null,\"confidence_interval\":null,\"p_value\":null,\"comparison\":null,\"design\":{\"excerpt\":\"a subsample taken from a larger case-control study on oxidant-antioxidant status\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"timing\":null,\"continent\":null,\"ethnicity\":null,\"gender\":{\"excerpt\":\"20 male smokers with lung cancer and 103 male smoking controls\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"smoking_status\":{\"excerpt\":\"103 male smoking controls\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"exposure_quantification\":{\"excerpt\":\"we analysed dietary beta-carotene, plasma beta-carotene and serum cholesterol levels\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"},\"exposure_measurement\":{\"excerpt\":\"It follows from this assumption that this association should be greater in population strata with a low intake of beta-carotene\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/7767243/\",\"location\":\"abstract\"}}}]},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"Unclear\",\"q3\":\"Unclear\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Unclear\",\"q9\":\"Unclear\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"7783188|Alcohol|Laryngeal cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"This record has no abstract and is indexed with health education and smoking prevention terms, indicating an educational/commentary piece without original comparative data on alcohol and laryngeal cancer incidence.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"7791233|Erucic acid|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"The study heated cooking oils and fatty acids and tested condensates \\\"in the Salmonella mutation assay\\\", so it is an exclusively preclinical in vitro mutagenicity experiment with no human incidence data for erucic acid and lung cancer.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"7813698|Alcohol|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-WRONG-OUTCOME\",\"reason\":\"The paper reports a questionnaire survey of expert opinion about lifestyle-disease links, so the endpoint is proportions of experts endorsing associations rather than any measured incidence of lung cancer in relation to alcohol consumption.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"7818644|Beta-carotene|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"The record contains only a title and indexing terms with no abstract or original results, consistent with a letter or commentary on beta carotene, vitamin E, and lung cancer rather than an original human study.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"7818644|Vitamin E|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"The record contains only a title and indexing terms with no abstract or original results, consistent with a letter or commentary on beta carotene, vitamin E, and lung cancer rather than an original human study.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"7818645|Beta-carotene|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"This correspondence-type record provides only a title and chemical indexing terms without any abstract or original comparative findings on beta carotene and lung cancer incidence.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"7818645|Vitamin E|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-NONPRIMARY\",\"reason\":\"This correspondence-type record provides only a title and chemical indexing terms without any abstract or original comparative findings on vitamin E and lung cancer incidence.\",\"extraction\":null,\"jbi\":null}]}"
+}

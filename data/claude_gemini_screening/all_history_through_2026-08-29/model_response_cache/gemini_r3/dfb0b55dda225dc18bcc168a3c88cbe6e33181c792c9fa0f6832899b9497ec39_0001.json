@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "receipt_id": "13311b6467e3f2ffdd969bb1e28007eb13b1b57a6c1d8786632cefd30718a415",
+  "requested_at": "2026-09-03T17:38:13.253537-04:00",
+  "received_at": "2026-09-03T17:38:42.690694-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "dfb0b55dda225dc18bcc168a3c88cbe6e33181c792c9fa0f6832899b9497ec39",
+  "attempt": 1,
+  "context_ids": [
+    "26018663|Garlic|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Garlic": 1
+  },
+  "input_digest": "2cac9b4c9dc8e9282918f130f3930e8f5d8b313f98ff3a8254eaaa774bd388bf",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13627,
+    "cached_input_tokens": 0,
+    "output_tokens": 5276,
+    "reasoning_tokens": 1186
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03000525",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "d7ea9a2e-1b8e-48ca-a0de-02800d3b92f6",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.03000525"
+  },
+  "output_sha256": "7d8890ed087b02c9a2d4dfe43fcb0853da9923d48a00ef66e01212f0c982720c",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"26018663|Garlic|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Includes pooled case-control analysis of garlic intake and laryngeal cancer risk within the INHANCE consortium.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.67,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.42,\n        \"ci_upper\": 1.06,\n        \"p_value\": 0.09,\n        \"total_n\": 5084,\n        \"cases\": 825,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"high use (>1 serving per day)\",\n        \"reference_group\": \"no or low use (<0.2 servings per day)\",\n        \"unit\": \"servings/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Adjusted for study center, age, gender, race/ethnicity, education level, cigarette smoking, duration of cigar smoking, duration of pipe smoking, alcohol drinking and body weight\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Italy, Switzerland, Germany, USA\",\n        \"population\": \"INHANCE consortium participants\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"high use (>1 serving per day) vs no/low use (<0.2 servings per day)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Cases:Controls 422:2235, 328:1522, 75:502\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"Table 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Cases:Controls 422:2235, 328:1522, 75:502\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"Table 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"3) Results, paragraph 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"3) Results, paragraph 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"3) Results, paragraph 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"2) Materials and methods, Studies and participants, paragraph 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"We analyzed pooled individual-level data from eight case-control studies, including 4590 cases and 7082 controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"Abstract, Methods and results\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The INHANCE consortium was established in 2004 and to date includes 35 HNC case-control studies providing data on 25,478 cases and 37,111 controls\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"2) Materials and methods, Studies and participants, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Five studies were conducted in Europe (65% of total cases and 75% of controls), 2 in North America (27% of total cases and 17% of controls) and 1 in Central America (8% of total cases and 8% of controls).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"3) Results, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"All models included terms for study center, age (5-year categories), gender, race/ethnicity (non-Hispanic white, black, Hispanic/Latino, other)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"2) Materials and methods, Statistical analysis, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Eighty-one percent of HNC cases were men and 95% were non-Hispanic whites.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"3) Results, paragraph 2\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"All models included terms for study center, age (5-year categories), gender, race/ethnicity... cigarette smoking\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"2) Materials and methods, Statistical analysis, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"2) Materials and methods, Studies and participants, paragraph 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Food frequency questionnaires (FFQ) were designed by each individual study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n            \"location\": \"2) Materials and methods, Studies and participants, paragraph 2\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.07,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.56,\n            \"ci_upper\": 2.05,\n            \"p_value\": null,\n            \"total_n\": 5084,\n            \"cases\": 825,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"intermediate use (0.2–1 serving per day)\",\n            \"reference_group\": \"no or low use (<0.2 servings per day)\",\n            \"unit\": \"servings/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for study center, age, gender, race/ethnicity, education level, cigarette smoking, duration of cigar smoking, duration of pipe smoking, alcohol drinking and body weight\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Italy, Switzerland, Germany, USA\",\n            \"population\": \"INHANCE consortium participants\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"intermediate use (0.2–1 serving per day) vs no/low use (<0.2 servings per day)\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Cases:Controls 422:2235, 328:1522, 75:502\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Cases:Controls 422:2235, 328:1522, 75:502\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Larynx Moderate 1.07 (0.56–2.05)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Larynx Moderate 1.07 (0.56–2.05)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p for trend 0.09\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"2) Materials and methods, Studies and participants, paragraph 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"We analyzed pooled individual-level data from eight case-control studies, including 4590 cases and 7082 controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"Abstract, Methods and results\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The INHANCE consortium was established in 2004 and to date includes 35 HNC case-control studies providing data on 25,478 cases and 37,111 controls\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"2) Materials and methods, Studies and participants, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Five studies were conducted in Europe (65% of total cases and 75% of controls), 2 in North America (27% of total cases and 17% of controls) and 1 in Central America (8% of total cases and 8% of controls).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"3) Results, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"All models included terms for study center, age (5-year categories), gender, race/ethnicity (non-Hispanic white, black, Hispanic/Latino, other)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"2) Materials and methods, Statistical analysis, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Eighty-one percent of HNC cases were men and 95% were non-Hispanic whites.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"3) Results, paragraph 2\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"All models included terms for study center, age (5-year categories), gender, race/ethnicity... cigarette smoking\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"2) Materials and methods, Statistical analysis, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"2) Materials and methods, Studies and participants, paragraph 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Food frequency questionnaires (FFQ) were designed by each individual study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/\",\n                \"location\": \"2) Materials and methods, Studies and participants, paragraph 2\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "26018663|Garlic|Laryngeal cancer",
+      "pmid": "26018663",
+      "pmcid": "PMC4579039",
+      "published_date": "2015-09-01",
+      "title": "Relation of allium vegetables intake with head and neck cancers: evidence from the INHANCE consortium.",
+      "authors": [
+        "Galeone C",
+        "Turati F",
+        "Zhang ZF",
+        "Guercio V",
+        "Tavani A",
+        "Serraino D",
+        "Brennan P",
+        "Fabianova E",
+        "Lissowska J",
+        "Mates D",
+        "Rudnai P",
+        "Shangina O",
+        "Szeszenia-Dabrowska N",
+        "Vaughan TL",
+        "Kelsey K",
+        "McClean M",
+        "Levi F",
+        "Hayes RB",
+        "Purdue MP",
+        "Bosetti C",
+        "Brenner H",
+        "Pelucchi C",
+        "Lee YC",
+        "Hashibe M",
+        "Boffetta P",
+        "La Vecchia C"
+      ],
+      "journal": "Molecular nutrition & food research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26018663/",
+      "exposure": "Garlic",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Includes pooled case-control analysis of garlic intake and laryngeal cancer risk within the INHANCE consortium.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 11672,
+        "cases": null,
+        "comparison_type": "high vs no or low garlic use",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "high garlic use",
+        "reference_group": "no or low garlic use",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "logistic regression",
+        "subgroup": "laryngeal cancer subsite",
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control (pooled individual-level data)",
+        "timing": "retrospective",
+        "continent": null,
+        "country": null,
+        "population": null,
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "categories of garlic use (no or low, intermediate, high)",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We analyzed pooled individual-level data from eight case-control studies, including 4590 cases and 7082 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26018663/",
+            "location": "abstract, methods; total_n derived from reported group counts 4590 + 7082 = 11672"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with no or low garlic use, the ORs of HNC were 0.95 (95% CI 0.71-1.27) for intermediate and 0.74 (95% CI 0.55-0.99) for high garlic use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26018663/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We analyzed pooled individual-level data from eight case-control studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26018663/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "eight case-control studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26018663/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "the ORs of HNC were 0.95 (95% CI 0.71-1.27) for intermediate and 0.74 (95% CI 0.55-0.99) for high garlic use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26018663/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "associations between garlic and onion intakes and HNC risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26018663/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d6473e415ee30b06b1c118807389c30b10c53775e10df3c1f1f87ee402669ca7",
+        "estimate_bundle_digest": "fc000418fd21f7bba4351436621734292a153147fbd03ff34fd4fc17a83f401b",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "cb9d15a1bf7d49d0191629f68210c02330867cf7236cee075f57d99c87d35e1e",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.67,
+            "effect_type": "OR",
+            "ci_lower": 0.42,
+            "ci_upper": 1.06,
+            "p_value": 0.09,
+            "total_n": 5084,
+            "cases": 825,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "high use (>1 serving per day)",
+            "reference_group": "no or low use (<0.2 servings per day)",
+            "unit": "servings/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for study center, age, gender, race/ethnicity, education level, cigarette smoking, duration of cigar smoking, duration of pipe smoking, alcohol drinking and body weight",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Italy, Switzerland, Germany, USA",
+            "population": "INHANCE consortium participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "high use (>1 serving per day) vs no/low use (<0.2 servings per day)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "3) Results, paragraph 3"
+              },
+              "confidence_interval": {
+                "excerpt": "For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "3) Results, paragraph 3"
+              },
+              "p_value": {
+                "excerpt": "For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "3) Results, paragraph 3"
+              },
+              "comparison": {
+                "excerpt": "scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Studies and participants, paragraph 3"
+              },
+              "design": {
+                "excerpt": "We analyzed pooled individual-level data from eight case-control studies, including 4590 cases and 7082 controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Abstract, Methods and results"
+              },
+              "timing": {
+                "excerpt": "The INHANCE consortium was established in 2004 and to date includes 35 HNC case-control studies providing data on 25,478 cases and 37,111 controls",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Studies and participants, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Five studies were conducted in Europe (65% of total cases and 75% of controls), 2 in North America (27% of total cases and 17% of controls) and 1 in Central America (8% of total cases and 8% of controls).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "3) Results, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "All models included terms for study center, age (5-year categories), gender, race/ethnicity (non-Hispanic white, black, Hispanic/Latino, other)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Statistical analysis, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Eighty-one percent of HNC cases were men and 95% were non-Hispanic whites.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "3) Results, paragraph 2"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Statistical analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Studies and participants, paragraph 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Food frequency questionnaires (FFQ) were designed by each individual study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Studies and participants, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "c6f2a044c8763c0ef9ab54bc1b048d0e8075978d46df5bd4b7296592f43a125a",
+            "estimate_bundle_digest": "d5afcb8244eba9fb47d223877c6a8ed0612a4f60c52346e511f9dc8b6510373d",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "All models included terms for study center, age (5-year categories), gender, race/ethnicity (non-Hispanic white, black, Hispanic/Latino, other)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.07,
+            "effect_type": "OR",
+            "ci_lower": 0.56,
+            "ci_upper": 2.05,
+            "p_value": 0.8380555779934789,
+            "total_n": 5084,
+            "cases": 825,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "intermediate use (0.2–1 serving per day)",
+            "reference_group": "no or low use (<0.2 servings per day)",
+            "unit": "servings/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for study center, age, gender, race/ethnicity, education level, cigarette smoking, duration of cigar smoking, duration of pipe smoking, alcohol drinking and body weight",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.33104136061657824,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Italy, Switzerland, Germany, USA",
+            "population": "INHANCE consortium participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "intermediate use (0.2–1 serving per day) vs no/low use (<0.2 servings per day)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "1.07 (0.56–2.05)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "1.07 (0.56–2.05)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "p for trend 0.09",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Studies and participants, paragraph 3"
+              },
+              "design": {
+                "excerpt": "We analyzed pooled individual-level data from eight case-control studies, including 4590 cases and 7082 controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "Abstract, Methods and results"
+              },
+              "timing": {
+                "excerpt": "The INHANCE consortium was established in 2004 and to date includes 35 HNC case-control studies providing data on 25,478 cases and 37,111 controls",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Studies and participants, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Five studies were conducted in Europe (65% of total cases and 75% of controls), 2 in North America (27% of total cases and 17% of controls) and 1 in Central America (8% of total cases and 8% of controls).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "3) Results, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "All models included terms for study center, age (5-year categories), gender, race/ethnicity (non-Hispanic white, black, Hispanic/Latino, other)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Statistical analysis, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Eighty-one percent of HNC cases were men and 95% were non-Hispanic whites.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "3) Results, paragraph 2"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Statistical analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Studies and participants, paragraph 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Food frequency questionnaires (FFQ) were designed by each individual study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                "location": "2) Materials and methods, Studies and participants, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "3c30896e88a5157fa7fd7e41b489505e43bd5a4d3125edda28c5990177107462",
+            "inversion_applied": false,
+            "estimate_identity_digest": "3c30896e88a5157fa7fd7e41b489505e43bd5a4d3125edda28c5990177107462",
+            "estimate_bundle_digest": "94e3c6d89e351b01c403cbd5e4ae51ca4536a8e2367534190a628ed40de930e1",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "All models included terms for study center, age (5-year categories), gender, race/ethnicity (non-Hispanic white, black, Hispanic/Latino, other)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "d6473e415ee30b06b1c118807389c30b10c53775e10df3c1f1f87ee402669ca7",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "26018663|Garlic|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Includes pooled case-control analysis of garlic intake and laryngeal cancer risk within the INHANCE consortium.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.67,
+          "effect_type": "OR",
+          "ci_lower": 0.42,
+          "ci_upper": 1.06,
+          "p_value": 0.09,
+          "total_n": 5084,
+          "cases": 825,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "high use (>1 serving per day)",
+          "reference_group": "no or low use (<0.2 servings per day)",
+          "unit": "servings/day",
+          "scale": "categorical",
+          "adjusted_model": "Adjusted for study center, age, gender, race/ethnicity, education level, cigarette smoking, duration of cigar smoking, duration of pipe smoking, alcohol drinking and body weight",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "Italy, Switzerland, Germany, USA",
+          "population": "INHANCE consortium participants",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "high use (>1 serving per day) vs no/low use (<0.2 servings per day)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Cases:Controls 422:2235, 328:1522, 75:502",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "Table 2"
+            },
+            "cases": {
+              "excerpt": "Cases:Controls 422:2235, 328:1522, 75:502",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "Table 2"
+            },
+            "effect_size": {
+              "excerpt": "For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "3) Results, paragraph 3"
+            },
+            "confidence_interval": {
+              "excerpt": "For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "3) Results, paragraph 3"
+            },
+            "p_value": {
+              "excerpt": "For laryngeal cancer, the corresponding OR for high garlic use, based on 5 studies, was 0.67 (95% CI 0.42–1.06, p for trend= 0.09).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "3) Results, paragraph 3"
+            },
+            "comparison": {
+              "excerpt": "scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "2) Materials and methods, Studies and participants, paragraph 3"
+            },
+            "design": {
+              "excerpt": "We analyzed pooled individual-level data from eight case-control studies, including 4590 cases and 7082 controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "Abstract, Methods and results"
+            },
+            "timing": {
+              "excerpt": "The INHANCE consortium was established in 2004 and to date includes 35 HNC case-control studies providing data on 25,478 cases and 37,111 controls",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "2) Materials and methods, Studies and participants, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Five studies were conducted in Europe (65% of total cases and 75% of controls), 2 in North America (27% of total cases and 17% of controls) and 1 in Central America (8% of total cases and 8% of controls).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "3) Results, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "All models included terms for study center, age (5-year categories), gender, race/ethnicity (non-Hispanic white, black, Hispanic/Latino, other)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "2) Materials and methods, Statistical analysis, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Eighty-one percent of HNC cases were men and 95% were non-Hispanic whites.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "3) Results, paragraph 2"
+            },
+            "smoking_status": {
+              "excerpt": "All models included terms for study center, age (5-year categories), gender, race/ethnicity... cigarette smoking",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "2) Materials and methods, Statistical analysis, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "2) Materials and methods, Studies and participants, paragraph 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "Food frequency questionnaires (FFQ) were designed by each individual study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+              "location": "2) Materials and methods, Studies and participants, paragraph 2"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.07,
+              "effect_type": "OR",
+              "ci_lower": 0.56,
+              "ci_upper": 2.05,
+              "p_value": null,
+              "total_n": 5084,
+              "cases": 825,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "intermediate use (0.2–1 serving per day)",
+              "reference_group": "no or low use (<0.2 servings per day)",
+              "unit": "servings/day",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for study center, age, gender, race/ethnicity, education level, cigarette smoking, duration of cigar smoking, duration of pipe smoking, alcohol drinking and body weight",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe",
+              "country": "Italy, Switzerland, Germany, USA",
+              "population": "INHANCE consortium participants",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "intermediate use (0.2–1 serving per day) vs no/low use (<0.2 servings per day)",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Cases:Controls 422:2235, 328:1522, 75:502",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "Table 2"
+                },
+                "cases": {
+                  "excerpt": "Cases:Controls 422:2235, 328:1522, 75:502",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "Larynx Moderate 1.07 (0.56–2.05)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "Larynx Moderate 1.07 (0.56–2.05)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "p for trend 0.09",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "2) Materials and methods, Studies and participants, paragraph 3"
+                },
+                "design": {
+                  "excerpt": "We analyzed pooled individual-level data from eight case-control studies, including 4590 cases and 7082 controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "Abstract, Methods and results"
+                },
+                "timing": {
+                  "excerpt": "The INHANCE consortium was established in 2004 and to date includes 35 HNC case-control studies providing data on 25,478 cases and 37,111 controls",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "2) Materials and methods, Studies and participants, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Five studies were conducted in Europe (65% of total cases and 75% of controls), 2 in North America (27% of total cases and 17% of controls) and 1 in Central America (8% of total cases and 8% of controls).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "3) Results, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "All models included terms for study center, age (5-year categories), gender, race/ethnicity (non-Hispanic white, black, Hispanic/Latino, other)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "2) Materials and methods, Statistical analysis, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Eighty-one percent of HNC cases were men and 95% were non-Hispanic whites.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "3) Results, paragraph 2"
+                },
+                "smoking_status": {
+                  "excerpt": "All models included terms for study center, age (5-year categories), gender, race/ethnicity... cigarette smoking",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "2) Materials and methods, Statistical analysis, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "scored as 1 for none or low use (corresponding to less than 0.2 servings per day), 2 for intermediate use (corresponding to 0.2–1 serving per day), and 3 for high use (corresponding to more than 1 serving per day).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "2) Materials and methods, Studies and participants, paragraph 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Food frequency questionnaires (FFQ) were designed by each individual study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579039/",
+                  "location": "2) Materials and methods, Studies and participants, paragraph 2"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 36150,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "ac69cb90d149275ee7276086424925f230af005e6bedcc2bc3782350f154e7a5",
+      "pmc_source_receipt_digest": "2189e7723f0c5e00b6e3b8c9d0f6073348c9358d83c5e09756932257a78dc0b9",
+      "pmc_source_raw_sha256": "3e8faab5d1b1c093bf0796691f016b4bffa2b296cdd2606f233ce994f60beee4",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "4d9126d1d744d9457b009b736b173285a1844bb69b49cc09e2b67390cafc304c"
+    }
+  ]
+}

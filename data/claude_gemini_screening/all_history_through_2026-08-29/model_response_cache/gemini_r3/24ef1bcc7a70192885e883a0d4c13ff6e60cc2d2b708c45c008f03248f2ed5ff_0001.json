@@ -1,0 +1,877 @@
+{
+  "schema_version": 1,
+  "receipt_id": "54792886170234d3465c84ca8c0312bf0608ac0396bc1183a0adb61e503a1ad1",
+  "requested_at": "2026-09-03T17:42:22.217882-04:00",
+  "received_at": "2026-09-03T17:43:19.066207-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "24ef1bcc7a70192885e883a0d4c13ff6e60cc2d2b708c45c008f03248f2ed5ff",
+  "attempt": 1,
+  "context_ids": [
+    "31329872|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "8962ce9e700e58c09bb0d95599fde922c3ad928fcb2890de597ee09c864ee713",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 22888,
+    "cached_input_tokens": 0,
+    "output_tokens": 10151,
+    "reasoning_tokens": 1098
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.055232250000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "0ac12bc9-31e6-4898-96bb-dcf16e86d47d",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.055232250000000004"
+  },
+  "output_sha256": "2d859cfdade58420c1fcad6c4a446913d288246297119b25909efddb3b88ee73",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"31329872|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective population-based cohort study provides cause-specific hazard ratios for incident lung cancer according to alcohol consumption levels in females and males.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"76bff1f6d1584578c78d2ee73137f2003a65be719bc0389dba114985f8c78a14\",\n      \"extraction\": {\n        \"effect_size\": 1.4,\n        \"effect_type\": \"csHR\",\n        \"ci_lower\": 0.65,\n        \"ci_upper\": 3.02,\n        \"p_value\": null,\n        \"total_n\": 63401,\n        \"cases\": null,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Heavy drinker (>14 drinks/week)\",\n        \"reference_group\": \"Light drinker (<=2 drinks/week)\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure\",\n        \"subgroup\": null,\n        \"stratum\": \"Females\",\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"Canada\",\n        \"population\": \"Ontario respondents from Canadian Community Health Survey (2000-2014)\",\n        \"gender\": \"Female\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">14 drinks in the past week\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Females n = 63 401\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Table 2\"\n          },\n          \"cases\": null,\n          \"effect_size\": {\n            \"excerpt\": \"Heavy drinker ... Lung cancer: 1.40\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Table 4a\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Heavy drinker ... Lung cancer: 0.65, 3.02\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Table 4a\"\n          },\n          \"p_value\": null,\n          \"comparison\": {\n            \"excerpt\": \"Heavy drinker ... Drinks at least once per week, and had more than 14 drinks (females) ... Reference group: Light drinker\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Table 1, Table 4a\"\n          },\n          \"design\": {\n            \"excerpt\": \"A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Methods, Cohort\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The study period was 1 January 2000 to 31 December 2014.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Visible minority, n (%) 13 958 (12.4%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Table 2\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Associations of the modifiable lifestyle risk factors with age to first chronic disease among females, by chronic disease type\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Table 4a\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Cigarette smoking status, n (%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Drinks at least once per week, and had more than 14 drinks (females), or more than 21 drinks (males)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n            \"location\": \"Methods, Modifiable lifestyle risk factors\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.9,\n            \"effect_type\": \"csHR\",\n            \"ci_lower\": 0.53,\n            \"ci_upper\": 1.53,\n            \"p_value\": null,\n            \"total_n\": 63401,\n            \"cases\": null,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Moderate drinker (3-14 drinks/week)\",\n            \"reference_group\": \"Light drinker (<=2 drinks/week)\",\n            \"unit\": null,\n            \"scale\": null,\n            \"adjusted_model\": \"Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure\",\n            \"subgroup\": null,\n            \"stratum\": \"Females\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"Canada\",\n            \"population\": \"Ontario respondents from Canadian Community Health Survey (2000-2014)\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"3 to 14 drinks in the past week\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Females n = 63 401\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": null,\n              \"effect_size\": {\n                \"excerpt\": \"Moderate drinker ... Lung cancer: 0.90\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4a\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Moderate drinker ... Lung cancer: 0.53, 1.53\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4a\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"Moderate drinker ... Drinks at least once per week, and had between 3 and 14 drinks in the past week (females) ... Reference group: Light drinker\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1, Table 4a\"\n              },\n              \"design\": {\n                \"excerpt\": \"A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Cohort\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study period was 1 January 2000 to 31 December 2014.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Visible minority, n (%) 13 958 (12.4%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Associations of the modifiable lifestyle risk factors with age to first chronic disease among females, by chronic disease type\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4a\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status, n (%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Drinks at least once per week, and had between 3 and 14 drinks in the past week (females)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Modifiable lifestyle risk factors\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.93,\n            \"effect_type\": \"csHR\",\n            \"ci_lower\": 0.58,\n            \"ci_upper\": 1.5,\n            \"p_value\": null,\n            \"total_n\": 63401,\n            \"cases\": null,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"lower_vs_higher\",\n            \"comparison_group\": \"Non-drinker\",\n            \"reference_group\": \"Light drinker (<=2 drinks/week)\",\n            \"unit\": null,\n            \"scale\": null,\n            \"adjusted_model\": \"Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure\",\n            \"subgroup\": null,\n            \"stratum\": \"Females\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"Canada\",\n            \"population\": \"Ontario respondents from Canadian Community Health Survey (2000-2014)\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Did not drink in the past 12 months or drinking frequency is less than weekly\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Females n = 63 401\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": null,\n              \"effect_size\": {\n                \"excerpt\": \"Non-drinker ... Lung cancer: 0.93\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4a\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Non-drinker ... Lung cancer: 0.58, 1.50\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4a\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"Non-drinker ... Did not drink in the past 12 months or drinking frequency is less than weekly ... Reference group: Light drinker\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1, Table 4a\"\n              },\n              \"design\": {\n                \"excerpt\": \"A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Cohort\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study period was 1 January 2000 to 31 December 2014.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Visible minority, n (%) 13 958 (12.4%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Associations of the modifiable lifestyle risk factors with age to first chronic disease among females, by chronic disease type\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4a\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status, n (%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Did not drink in the past 12 months or drinking frequency is less than weekly\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Modifiable lifestyle risk factors\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.1,\n            \"effect_type\": \"csHR\",\n            \"ci_lower\": 0.59,\n            \"ci_upper\": 2.02,\n            \"p_value\": null,\n            \"total_n\": 49469,\n            \"cases\": null,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Heavy drinker (>21 drinks/week)\",\n            \"reference_group\": \"Light drinker (<=3 drinks/week)\",\n            \"unit\": null,\n            \"scale\": null,\n            \"adjusted_model\": \"Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure\",\n            \"subgroup\": null,\n            \"stratum\": \"Males\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"Canada\",\n            \"population\": \"Ontario respondents from Canadian Community Health Survey (2000-2014)\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">21 drinks in the past week\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Males n = 49 469\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": null,\n              \"effect_size\": {\n                \"excerpt\": \"Heavy drinker ... Lung cancer: 1.10\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Heavy drinker ... Lung cancer: 0.59, 2.02\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"Heavy drinker ... Drinks at least once per week, and had more than ... 21 drinks (males) ... Reference group: Light drinker\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1, Table 4b\"\n              },\n              \"design\": {\n                \"excerpt\": \"A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Cohort\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study period was 1 January 2000 to 31 December 2014.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Visible minority, n (%) 13 958 (12.4%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Associations of the modifiable lifestyle risk factors with age to first chronic disease among males, by chronic disease type\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status, n (%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Drinks at least once per week, and had more than 14 drinks (females), or more than 21 drinks (males)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Modifiable lifestyle risk factors\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.0,\n            \"effect_type\": \"csHR\",\n            \"ci_lower\": 0.59,\n            \"ci_upper\": 1.68,\n            \"p_value\": null,\n            \"total_n\": 49469,\n            \"cases\": null,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Moderate drinker (4-21 drinks/week)\",\n            \"reference_group\": \"Light drinker (<=3 drinks/week)\",\n            \"unit\": null,\n            \"scale\": null,\n            \"adjusted_model\": \"Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure\",\n            \"subgroup\": null,\n            \"stratum\": \"Males\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"Canada\",\n            \"population\": \"Ontario respondents from Canadian Community Health Survey (2000-2014)\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"4 to 21 drinks in the past week\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Males n = 49 469\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": null,\n              \"effect_size\": {\n                \"excerpt\": \"Moderate drinker ... Lung cancer: 1.00\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Moderate drinker ... Lung cancer: 0.59, 1.68\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"Moderate drinker ... Drinks at least once per week, and had ... between 4 and 21 drinks in the paast week (males) ... Reference group: Light drinker\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1, Table 4b\"\n              },\n              \"design\": {\n                \"excerpt\": \"A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Cohort\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study period was 1 January 2000 to 31 December 2014.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Visible minority, n (%) 13 958 (12.4%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Associations of the modifiable lifestyle risk factors with age to first chronic disease among males, by chronic disease type\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status, n (%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Drinks at least once per week, and had ... between 4 and 21 drinks in the paast week (males)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Modifiable lifestyle risk factors\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.1,\n            \"effect_type\": \"csHR\",\n            \"ci_lower\": 0.67,\n            \"ci_upper\": 1.8,\n            \"p_value\": null,\n            \"total_n\": 49469,\n            \"cases\": null,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"lower_vs_higher\",\n            \"comparison_group\": \"Non-drinker\",\n            \"reference_group\": \"Light drinker (<=3 drinks/week)\",\n            \"unit\": null,\n            \"scale\": null,\n            \"adjusted_model\": \"Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure\",\n            \"subgroup\": null,\n            \"stratum\": \"Males\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"Canada\",\n            \"population\": \"Ontario respondents from Canadian Community Health Survey (2000-2014)\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Did not drink in the past 12 months or drinking frequency is less than weekly\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Males n = 49 469\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": null,\n              \"effect_size\": {\n                \"excerpt\": \"Non-drinker ... Lung cancer: 1.10\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Non-drinker ... Lung cancer: 0.67, 1.80\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"Non-drinker ... Did not drink in the past 12 months or drinking frequency is less than weekly ... Reference group: Light drinker\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1, Table 4b\"\n              },\n              \"design\": {\n                \"excerpt\": \"A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Cohort\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study period was 1 January 2000 to 31 December 2014.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Visible minority, n (%) 13 958 (12.4%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Associations of the modifiable lifestyle risk factors with age to first chronic disease among males, by chronic disease type\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 4b\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status, n (%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Did not drink in the past 12 months or drinking frequency is less than weekly\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/\",\n                \"location\": \"Methods, Modifiable lifestyle risk factors\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"NA\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "31329872|Alcohol|Lung and bronchus cancer",
+      "pmid": "31329872",
+      "pmcid": "PMC7124486",
+      "published_date": "2020-02-01",
+      "title": "Smoking, drinking, diet and physical activity-modifiable lifestyle risk factors and their associations with age to first chronic disease.",
+      "authors": [
+        "Ng R",
+        "Sutradhar R",
+        "Yao Z",
+        "Wodchis WP",
+        "Rosella LC"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31329872/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full text reports an effect measure outside the supported OR, RR, IRR, or HR set, so the article is eligible but not poolable.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n",
+        "cases",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "cause-specific Cox proportional hazards models and Fine-Gray competing risk models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "Canada",
+        "population": "Ontario respondents of the Canadian Community Health Survey",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": null,
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey were followed up with administrative data until 2014 for congestive heart failure, chronic obstructive respiratory disease, diabetes, lung cancer, myocardial infarction and stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31329872/",
+            "location": "abstract, methods sentence"
+          },
+          "timing": {
+            "excerpt": "respondents from 2001 to 2010 of the Canadian Community Health Survey were followed up with administrative data until 2014",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31329872/",
+            "location": "abstract, methods sentence"
+          },
+          "continent": {
+            "excerpt": "Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31329872/",
+            "location": "abstract, methods sentence"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "By age 70.5 years (2015 world life expectancy), 50.9% of females and 58.1% of males had at least one disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31329872/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": null,
+          "exposure_measurement": {
+            "excerpt": "The associations between modifiable lifestyle risk factors (alcohol, body mass index, smoking, diet, physical inactivity) and age to first chronic disease were estimated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31329872/",
+            "location": "abstract, methods sentence"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "76bff1f6d1584578c78d2ee73137f2003a65be719bc0389dba114985f8c78a14",
+        "estimate_bundle_digest": "dc16bc6d4114c8aaf94cad99afc5c8b315334383835a945ab0dba48ce5882422",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "6cec11555d458f16b3dbd6dac16905d3130b8de0d49c411c0641cb5a72b3a93b",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "NA",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.9,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "76bff1f6d1584578c78d2ee73137f2003a65be719bc0389dba114985f8c78a14",
+      "r3_estimate_source": null,
+      "r3_model_result": {
+        "context_id": "31329872|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective population-based cohort study provides cause-specific hazard ratios for incident lung cancer according to alcohol consumption levels in females and males.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "76bff1f6d1584578c78d2ee73137f2003a65be719bc0389dba114985f8c78a14",
+        "extraction": {
+          "effect_size": 1.4,
+          "effect_type": "csHR",
+          "ci_lower": 0.65,
+          "ci_upper": 3.02,
+          "p_value": null,
+          "total_n": 63401,
+          "cases": null,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Heavy drinker (>14 drinks/week)",
+          "reference_group": "Light drinker (<=2 drinks/week)",
+          "unit": null,
+          "scale": null,
+          "adjusted_model": "Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure",
+          "subgroup": null,
+          "stratum": "Females",
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "Canada",
+          "population": "Ontario respondents from Canadian Community Health Survey (2000-2014)",
+          "gender": "Female",
+          "smoking_status": "NA",
+          "exposure_quantification": ">14 drinks in the past week",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Females n = 63 401",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Table 2"
+            },
+            "cases": null,
+            "effect_size": {
+              "excerpt": "Heavy drinker ... Lung cancer: 1.40",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Table 4a"
+            },
+            "confidence_interval": {
+              "excerpt": "Heavy drinker ... Lung cancer: 0.65, 3.02",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Table 4a"
+            },
+            "p_value": null,
+            "comparison": {
+              "excerpt": "Heavy drinker ... Drinks at least once per week, and had more than 14 drinks (females) ... Reference group: Light drinker",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Table 1, Table 4a"
+            },
+            "design": {
+              "excerpt": "A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Methods, Cohort"
+            },
+            "timing": {
+              "excerpt": "The study period was 1 January 2000 to 31 December 2014.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Methods"
+            },
+            "continent": {
+              "excerpt": "Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Abstract, Methods"
+            },
+            "ethnicity": {
+              "excerpt": "Visible minority, n (%) 13 958 (12.4%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Table 2"
+            },
+            "gender": {
+              "excerpt": "Associations of the modifiable lifestyle risk factors with age to first chronic disease among females, by chronic disease type",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Table 4a"
+            },
+            "smoking_status": {
+              "excerpt": "Cigarette smoking status, n (%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Table 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "Drinks at least once per week, and had more than 14 drinks (females), or more than 21 drinks (males)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+              "location": "Methods, Modifiable lifestyle risk factors"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.9,
+              "effect_type": "csHR",
+              "ci_lower": 0.53,
+              "ci_upper": 1.53,
+              "p_value": null,
+              "total_n": 63401,
+              "cases": null,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Moderate drinker (3-14 drinks/week)",
+              "reference_group": "Light drinker (<=2 drinks/week)",
+              "unit": null,
+              "scale": null,
+              "adjusted_model": "Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure",
+              "subgroup": null,
+              "stratum": "Females",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "Canada",
+              "population": "Ontario respondents from Canadian Community Health Survey (2000-2014)",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "3 to 14 drinks in the past week",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Females n = 63 401",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "Moderate drinker ... Lung cancer: 0.90",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4a"
+                },
+                "confidence_interval": {
+                  "excerpt": "Moderate drinker ... Lung cancer: 0.53, 1.53",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4a"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "Moderate drinker ... Drinks at least once per week, and had between 3 and 14 drinks in the past week (females) ... Reference group: Light drinker",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1, Table 4a"
+                },
+                "design": {
+                  "excerpt": "A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Cohort"
+                },
+                "timing": {
+                  "excerpt": "The study period was 1 January 2000 to 31 December 2014.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods"
+                },
+                "continent": {
+                  "excerpt": "Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Abstract, Methods"
+                },
+                "ethnicity": {
+                  "excerpt": "Visible minority, n (%) 13 958 (12.4%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Associations of the modifiable lifestyle risk factors with age to first chronic disease among females, by chronic disease type",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4a"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status, n (%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Drinks at least once per week, and had between 3 and 14 drinks in the past week (females)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Modifiable lifestyle risk factors"
+                }
+              }
+            },
+            {
+              "effect_size": 0.93,
+              "effect_type": "csHR",
+              "ci_lower": 0.58,
+              "ci_upper": 1.5,
+              "p_value": null,
+              "total_n": 63401,
+              "cases": null,
+              "comparison_type": "categorical",
+              "comparison_direction": "lower_vs_higher",
+              "comparison_group": "Non-drinker",
+              "reference_group": "Light drinker (<=2 drinks/week)",
+              "unit": null,
+              "scale": null,
+              "adjusted_model": "Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure",
+              "subgroup": null,
+              "stratum": "Females",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "Canada",
+              "population": "Ontario respondents from Canadian Community Health Survey (2000-2014)",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "Did not drink in the past 12 months or drinking frequency is less than weekly",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Females n = 63 401",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "Non-drinker ... Lung cancer: 0.93",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4a"
+                },
+                "confidence_interval": {
+                  "excerpt": "Non-drinker ... Lung cancer: 0.58, 1.50",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4a"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "Non-drinker ... Did not drink in the past 12 months or drinking frequency is less than weekly ... Reference group: Light drinker",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1, Table 4a"
+                },
+                "design": {
+                  "excerpt": "A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Cohort"
+                },
+                "timing": {
+                  "excerpt": "The study period was 1 January 2000 to 31 December 2014.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods"
+                },
+                "continent": {
+                  "excerpt": "Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Abstract, Methods"
+                },
+                "ethnicity": {
+                  "excerpt": "Visible minority, n (%) 13 958 (12.4%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Associations of the modifiable lifestyle risk factors with age to first chronic disease among females, by chronic disease type",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4a"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status, n (%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Did not drink in the past 12 months or drinking frequency is less than weekly",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Modifiable lifestyle risk factors"
+                }
+              }
+            },
+            {
+              "effect_size": 1.1,
+              "effect_type": "csHR",
+              "ci_lower": 0.59,
+              "ci_upper": 2.02,
+              "p_value": null,
+              "total_n": 49469,
+              "cases": null,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Heavy drinker (>21 drinks/week)",
+              "reference_group": "Light drinker (<=3 drinks/week)",
+              "unit": null,
+              "scale": null,
+              "adjusted_model": "Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure",
+              "subgroup": null,
+              "stratum": "Males",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "Canada",
+              "population": "Ontario respondents from Canadian Community Health Survey (2000-2014)",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": ">21 drinks in the past week",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Males n = 49 469",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "Heavy drinker ... Lung cancer: 1.10",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "confidence_interval": {
+                  "excerpt": "Heavy drinker ... Lung cancer: 0.59, 2.02",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "Heavy drinker ... Drinks at least once per week, and had more than ... 21 drinks (males) ... Reference group: Light drinker",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1, Table 4b"
+                },
+                "design": {
+                  "excerpt": "A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Cohort"
+                },
+                "timing": {
+                  "excerpt": "The study period was 1 January 2000 to 31 December 2014.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods"
+                },
+                "continent": {
+                  "excerpt": "Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Abstract, Methods"
+                },
+                "ethnicity": {
+                  "excerpt": "Visible minority, n (%) 13 958 (12.4%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Associations of the modifiable lifestyle risk factors with age to first chronic disease among males, by chronic disease type",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status, n (%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Drinks at least once per week, and had more than 14 drinks (females), or more than 21 drinks (males)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Modifiable lifestyle risk factors"
+                }
+              }
+            },
+            {
+              "effect_size": 1.0,
+              "effect_type": "csHR",
+              "ci_lower": 0.59,
+              "ci_upper": 1.68,
+              "p_value": null,
+              "total_n": 49469,
+              "cases": null,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Moderate drinker (4-21 drinks/week)",
+              "reference_group": "Light drinker (<=3 drinks/week)",
+              "unit": null,
+              "scale": null,
+              "adjusted_model": "Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure",
+              "subgroup": null,
+              "stratum": "Males",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "Canada",
+              "population": "Ontario respondents from Canadian Community Health Survey (2000-2014)",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "4 to 21 drinks in the past week",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Males n = 49 469",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "Moderate drinker ... Lung cancer: 1.00",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "confidence_interval": {
+                  "excerpt": "Moderate drinker ... Lung cancer: 0.59, 1.68",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "Moderate drinker ... Drinks at least once per week, and had ... between 4 and 21 drinks in the paast week (males) ... Reference group: Light drinker",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1, Table 4b"
+                },
+                "design": {
+                  "excerpt": "A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Cohort"
+                },
+                "timing": {
+                  "excerpt": "The study period was 1 January 2000 to 31 December 2014.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods"
+                },
+                "continent": {
+                  "excerpt": "Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Abstract, Methods"
+                },
+                "ethnicity": {
+                  "excerpt": "Visible minority, n (%) 13 958 (12.4%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Associations of the modifiable lifestyle risk factors with age to first chronic disease among males, by chronic disease type",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status, n (%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Drinks at least once per week, and had ... between 4 and 21 drinks in the paast week (males)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Modifiable lifestyle risk factors"
+                }
+              }
+            },
+            {
+              "effect_size": 1.1,
+              "effect_type": "csHR",
+              "ci_lower": 0.67,
+              "ci_upper": 1.8,
+              "p_value": null,
+              "total_n": 49469,
+              "cases": null,
+              "comparison_type": "categorical",
+              "comparison_direction": "lower_vs_higher",
+              "comparison_group": "Non-drinker",
+              "reference_group": "Light drinker (<=3 drinks/week)",
+              "unit": null,
+              "scale": null,
+              "adjusted_model": "Adjusted for BMI, smoking, fruit/vegetable consumption, physical activity, ethnicity, immigrant status, rural residence, education level, income, marital status, self-rated health, life stress, asthma and high blood pressure",
+              "subgroup": null,
+              "stratum": "Males",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "Canada",
+              "population": "Ontario respondents from Canadian Community Health Survey (2000-2014)",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "Did not drink in the past 12 months or drinking frequency is less than weekly",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Males n = 49 469",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "Non-drinker ... Lung cancer: 1.10",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "confidence_interval": {
+                  "excerpt": "Non-drinker ... Lung cancer: 0.67, 1.80",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "Non-drinker ... Did not drink in the past 12 months or drinking frequency is less than weekly ... Reference group: Light drinker",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1, Table 4b"
+                },
+                "design": {
+                  "excerpt": "A cohort study was conducted in Ontario using survey data from the Canadian Community Health Survey (CCHS) linked to administrative data",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Cohort"
+                },
+                "timing": {
+                  "excerpt": "The study period was 1 January 2000 to 31 December 2014.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods"
+                },
+                "continent": {
+                  "excerpt": "Ontario respondents from 2001 to 2010 of the Canadian Community Health Survey",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Abstract, Methods"
+                },
+                "ethnicity": {
+                  "excerpt": "Visible minority, n (%) 13 958 (12.4%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Associations of the modifiable lifestyle risk factors with age to first chronic disease among males, by chronic disease type",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 4b"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status, n (%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Did not drink in the past 12 months or drinking frequency is less than weekly",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Table 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The modifiable lifestyle risk factors were: alcohol consumption ... All factors were defined using the CCHS and were only collected once upon study entry.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124486/",
+                  "location": "Methods, Modifiable lifestyle risk factors"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "NA",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": true,
+      "full_text_pooling_block": "unsupported_effect_measure",
+      "full_text_characters_reviewed": 51507,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "59d8171dae7bd479c982b615c4c9cb99f77964335b63ffcc4c0e280156aa67dc",
+      "pmc_source_receipt_digest": "b29eab2492193d8b456f06f94301361514a8a65df9ba00a450da06725bd4585a",
+      "pmc_source_raw_sha256": "f24af9aeb8c3d933a8b38b8665f94a05bae61e24d2d5419d17357ff5800fd707",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "fe843ca6d2c0f23f5c54617a6cfe12a459660f2d795bb8f5eafb001340b317f3"
+    }
+  ]
+}

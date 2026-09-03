@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "receipt_id": "bae0073e3debe6bfc1ee87adb276db2597d4c63cfb25332b40c67955215a2da9",
+  "requested_at": "2026-09-03T17:32:03.972164-04:00",
+  "received_at": "2026-09-03T17:32:32.923897-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "4ac72a6f5630135638932e0dce88e088a20af78e39210ced88ad8c6d46b84909",
+  "attempt": 1,
+  "context_ids": [
+    "20494999|Alcohol|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "092b95dd241424306c4da09445382cb7deec77e6fe536fd62c680be067ffa5ed",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 16901,
+    "cached_input_tokens": 0,
+    "output_tokens": 5370,
+    "reasoning_tokens": 1449
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03281325",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "f81d9be0-7be1-451e-84e2-70da55d805b3",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.03281325"
+  },
+  "output_sha256": "719a30b27f2e85bf83258394b3d525e357860a3a20fc52c5fffdc0e36c433b71",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"20494999|Alcohol|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Large pooled case-control study from the INHANCE Consortium reporting multivariable-adjusted odds ratios for alcohol consumption and risk of laryngeal cancer.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.64,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.0,\n        \"ci_upper\": 2.6,\n        \"p_value\": \"<0.01\",\n        \"total_n\": 12668,\n        \"cases\": 1972,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"5.0–10.0 drinks/day\",\n        \"reference_group\": \"0.01–0.9 drinks/day\",\n        \"unit\": \"drinks/day\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for study/center, education, age, sex, BMI, pack-years of smoking, cigarettes/day, and drink-years\",\n        \"subgroup\": null,\n        \"stratum\": \"Never drinkers and consumers of ≤10 drinks/day\",\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Global/Multi-continental\",\n        \"country\": \"International Consortium (USA, Italy, Switzerland, Brazil, Cuba, Costa Rica, Slovakia, Poland, Romania, Argentina, Russia)\",\n        \"population\": \"INHANCE Consortium pooled case-control studies\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"5.0-10.0 vs 0.01-0.9 drinks/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer. Controls numbered 14,794 for cases of oral cavity and pharynx cancer and 10,696 for cases of larynx cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"RESULTS, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"RESULTS, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"5.0–10.0 ... 1.64\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"Table 1 (Drinks/day, Larynx)\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.0, 2.6\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"Table 1 (Drinks/day, Larynx)\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P for linear trend ... <0.01\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"Table 1 (Drinks/day, Larynx)\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"5.0–10.0 vs 0.01–0.9\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"Table 1 (Drinks/day)\"\n          },\n          \"design\": {\n            \"excerpt\": \"We used pooled data from the International Head and Neck Cancer Epidemiology (INHANCE) Consortium ( http://inhance.iarc.fr/ ), a consortium of molecular epidemiologic studies of head and neck cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"MATERIALS AND METHODS, Study data, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The analyses included 15 case-control studies\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"MATERIALS AND METHODS, Study data, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The majority of the studies (Milan (Italy), Aviano (Italy), Italy Multicenter, Switzerland, New York (New York), Tampa (Florida), Los Angeles (California), Houston (Texas), Boston (Massachusetts), US Multicenter, Puerto Rico, Latin America, and International Multicenter)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"MATERIALS AND METHODS, Study data, paragraph 4\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Adjusted for study/center, education, age, and sex.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"Table 1, footnote c\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Adjusted for study/center, education, age, and sex.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"Table 1, footnote c\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Never drinkers and consumers of ≤10 drinks/day. ORs were additionally adjusted for BMI, pack-years of smoking, cigarettes/day, and drink-years.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"Table 1, footnote j\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Drinks/day: 0.01–0.9, 1–2.9, 3.0–4.9, 5.0–10.0\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"For analyses of BMI and alcohol consumption, we analyzed never drinkers and consumers of ≤10 drinks/day\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n            \"location\": \"MATERIALS AND METHODS, Study data, paragraph 3\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.8,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 1.1,\n            \"ci_upper\": 3.1,\n            \"p_value\": \"<0.01\",\n            \"total_n\": 12668,\n            \"cases\": 1972,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥200 drink-years\",\n            \"reference_group\": \"0 drink-years\",\n            \"unit\": \"drink-years\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Adjusted for study/center, education, age, sex, BMI, pack-years of smoking, cigarettes/day, and drinks/day\",\n            \"subgroup\": null,\n            \"stratum\": \"Never drinkers and consumers of ≤10 drinks/day\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Global/Multi-continental\",\n            \"country\": \"International Consortium (USA, Italy, Switzerland, Brazil, Cuba, Costa Rica, Slovakia, Poland, Romania, Argentina, Russia)\",\n            \"population\": \"INHANCE Consortium pooled case-control studies\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"≥200 vs 0 drink-years\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer. Controls numbered 14,794 for cases of oral cavity and pharynx cancer and 10,696 for cases of larynx cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"RESULTS, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"RESULTS, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"≥200 ... 1.80\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"Table 1 (Drink-years, Larynx)\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.1, 3.1\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"Table 1 (Drink-years, Larynx)\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P for linear trend ... <0.01\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"Table 1 (Drink-years, Larynx)\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"≥200 vs 0\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"Table 1 (Drink-years)\"\n              },\n              \"design\": {\n                \"excerpt\": \"We used pooled data from the International Head and Neck Cancer Epidemiology (INHANCE) Consortium ( http://inhance.iarc.fr/ ), a consortium of molecular epidemiologic studies of head and neck cancer\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"MATERIALS AND METHODS, Study data, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The analyses included 15 case-control studies\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"MATERIALS AND METHODS, Study data, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The majority of the studies (Milan (Italy), Aviano (Italy), Italy Multicenter, Switzerland, New York (New York), Tampa (Florida), Los Angeles (California), Houston (Texas), Boston (Massachusetts), US Multicenter, Puerto Rico, Latin America, and International Multicenter)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"MATERIALS AND METHODS, Study data, paragraph 4\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Adjusted for study/center, education, age, and sex.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"Table 1, footnote c\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Adjusted for study/center, education, age, and sex.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"Table 1, footnote c\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Never drinkers and consumers of ≤10 drinks/day. ORs were additionally adjusted for BMI, pack-years of smoking, cigarettes/day, and drinks/day.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"Table 1, footnote i\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Drink-years: 0, 1–49, 50–99, 100–149, 150–199, ≥200\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"For analyses of BMI and alcohol consumption, we analyzed never drinkers and consumers of ≤10 drinks/day\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/\",\n                \"location\": \"MATERIALS AND METHODS, Study data, paragraph 3\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "20494999|Alcohol|Laryngeal cancer",
+      "pmid": "20494999",
+      "pmcid": "PMC2915496",
+      "published_date": "2010-06-15",
+      "title": "Body mass index, cigarette smoking, and alcohol consumption and cancers of the oral cavity, pharynx, and larynx: modeling odds ratios in pooled case-control data.",
+      "authors": [
+        "Lubin JH",
+        "Gaudet MM",
+        "Olshan AF",
+        "Kelsey K",
+        "Boffetta P",
+        "Brennan P",
+        "Castellsague X",
+        "Chen C",
+        "Curado MP",
+        "Dal Maso L",
+        "Daudt AW",
+        "Fabianova E",
+        "Fernandez L",
+        "Wünsch-Filho V",
+        "Franceschi S",
+        "Herrero R",
+        "Koifman S",
+        "La Vecchia C",
+        "Lazarus P",
+        "Levi F",
+        "Lissowska J",
+        "Mates IN",
+        "Matos E",
+        "McClean M",
+        "Menezes A",
+        "Morgenstern H",
+        "Muscat J",
+        "Eluf Neto J",
+        "Purdue MP",
+        "Rudnai P",
+        "Schwartz SM",
+        "Shangina O",
+        "Sturgis EM",
+        "Szeszenia-Dabrowska N",
+        "Talamini R",
+        "Wei Q",
+        "Winn D",
+        "Zhang ZF",
+        "Hashibe M",
+        "Hayes RB"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20494999/",
+      "exposure": "Alcohol",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Large pooled case-control study from the INHANCE Consortium reporting multivariable-adjusted odds ratios for alcohol consumption and risk of laryngeal cancer.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "never drinkers versus consumers of ≤10 drinks/day",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "polytomous regression adjusted analyses",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "population": "International Head and Neck Cancer Epidemiology Consortium pooled case-control participants",
+        "gender": "NA",
+        "smoking_status": "NA",
+        "exposure_quantification": "never drinkers and consumers of ≤10 drinks/day",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Odds ratios for all sites increased with lower BMI, greater smoking, and greater drinking.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20494999/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Analysis of never drinkers and consumers of < or =10 drinks/day included 8,452 cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20494999/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "Using data from the International Head and Neck Cancer Epidemiology Consortium, the authors conducted a formal analysis of BMI as a modifier of smoking- and alcohol-related effects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20494999/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Analysis of never drinkers and consumers of < or =10 drinks/day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20494999/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "analysis of BMI as a modifier of smoking- and alcohol-related effects",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20494999/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d0bb3867f1f88a998e5d9f8b52cf528cfc750470ae19cccb8e4ef5d395a8f8dc",
+        "estimate_bundle_digest": "d60854167f13fb32ddb08e54d5d5f3f017d180535613769d0cc1112517cde1ad",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "0bf257624e0e367bf467ad93068aca964318403b4649fd00eddca33415d895f9",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.64,
+            "effect_type": "OR",
+            "ci_lower": 1.0,
+            "ci_upper": 2.6,
+            "p_value": 0.04241131250905449,
+            "total_n": 12668,
+            "cases": 1972,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "5.0–10.0 drinks/day",
+            "reference_group": "0.01–0.9 drinks/day",
+            "unit": "drinks/day",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for study/center, education, age, sex, BMI, pack-years of smoking, cigarettes/day, and drink-years",
+            "subgroup": null,
+            "stratum": "Never drinkers and consumers of ≤10 drinks/day",
+            "standard_error": 0.24375739874925995,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Global/Multi-continental",
+            "country": "International Consortium (USA, Italy, Switzerland, Brazil, Cuba, Costa Rica, Slovakia, Poland, Romania, Argentina, Russia)",
+            "population": "INHANCE Consortium pooled case-control studies",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "5.0-10.0 vs 0.01-0.9 drinks/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer. Controls numbered 14,794 for cases of oral cavity and pharynx cancer and 10,696 for cases of larynx cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "RESULTS, paragraph 1; total_n derived from reported group counts 1972 + 10696 = 12668"
+              },
+              "cases": {
+                "excerpt": "For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "RESULTS, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "1.64 1.0, 2.6",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1 (Drinks/day, Larynx)"
+              },
+              "confidence_interval": {
+                "excerpt": "1.64 1.0, 2.6",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1 (Drinks/day, Larynx)"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1 (Drinks/day)"
+              },
+              "design": {
+                "excerpt": "We used pooled data from the International Head and Neck Cancer Epidemiology (INHANCE) Consortium ( http://inhance.iarc.fr/ ), a consortium of molecular epidemiologic studies of head and neck cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "MATERIALS AND METHODS, Study data, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The analyses included 15 case-control studies",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "MATERIALS AND METHODS, Study data, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The majority of the studies (Milan (Italy), Aviano (Italy), Italy Multicenter, Switzerland, New York (New York), Tampa (Florida), Los Angeles (California), Houston (Texas), Boston (Massachusetts), US Multicenter, Puerto Rico, Latin America, and International Multicenter)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "MATERIALS AND METHODS, Study data, paragraph 4"
+              },
+              "ethnicity": {
+                "excerpt": "Adjusted for study/center, education, age, and sex.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1, footnote c"
+              },
+              "gender": {
+                "excerpt": "Adjusted for study/center, education, age, and sex.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1, footnote c"
+              },
+              "smoking_status": {
+                "excerpt": "Never drinkers and consumers of ≤10 drinks/day. ORs were additionally adjusted for BMI, pack-years of smoking, cigarettes/day, and drink-years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1, footnote j"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "For analyses of BMI and alcohol consumption, we analyzed never drinkers and consumers of ≤10 drinks/day",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "MATERIALS AND METHODS, Study data, paragraph 3"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "d87091f8fb269c417ca6660f4fc5c922a47700b3d5599435dba591a0b9cc9d83",
+            "inversion_applied": false,
+            "estimate_identity_digest": "d87091f8fb269c417ca6660f4fc5c922a47700b3d5599435dba591a0b9cc9d83",
+            "estimate_bundle_digest": "1f4445a74901f83cd0d8d6dfd57501f54c5f5565ce083bc5ce730478303626e6",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Adjusted for study/center, education, age, and sex.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.8,
+            "effect_type": "OR",
+            "ci_lower": 1.1,
+            "ci_upper": 3.1,
+            "p_value": 0.0261605943781433,
+            "total_n": 12668,
+            "cases": 1972,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥200 drink-years",
+            "reference_group": "0 drink-years",
+            "unit": "drink-years",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for study/center, education, age, sex, BMI, pack-years of smoking, cigarettes/day, and drinks/day",
+            "subgroup": null,
+            "stratum": "Never drinkers and consumers of ≤10 drinks/day",
+            "standard_error": 0.2643140230788262,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Global/Multi-continental",
+            "country": "International Consortium (USA, Italy, Switzerland, Brazil, Cuba, Costa Rica, Slovakia, Poland, Romania, Argentina, Russia)",
+            "population": "INHANCE Consortium pooled case-control studies",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥200 vs 0 drink-years",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer. Controls numbered 14,794 for cases of oral cavity and pharynx cancer and 10,696 for cases of larynx cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "RESULTS, paragraph 1; total_n derived from reported group counts 1972 + 10696 = 12668"
+              },
+              "cases": {
+                "excerpt": "For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "RESULTS, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "1.80 1.1, 3.1",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1 (Drink-years, Larynx)"
+              },
+              "confidence_interval": {
+                "excerpt": "1.80 1.1, 3.1",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1 (Drink-years, Larynx)"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1 (Drink-years)"
+              },
+              "design": {
+                "excerpt": "We used pooled data from the International Head and Neck Cancer Epidemiology (INHANCE) Consortium ( http://inhance.iarc.fr/ ), a consortium of molecular epidemiologic studies of head and neck cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "MATERIALS AND METHODS, Study data, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "The analyses included 15 case-control studies",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "MATERIALS AND METHODS, Study data, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The majority of the studies (Milan (Italy), Aviano (Italy), Italy Multicenter, Switzerland, New York (New York), Tampa (Florida), Los Angeles (California), Houston (Texas), Boston (Massachusetts), US Multicenter, Puerto Rico, Latin America, and International Multicenter)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "MATERIALS AND METHODS, Study data, paragraph 4"
+              },
+              "ethnicity": {
+                "excerpt": "Adjusted for study/center, education, age, and sex.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1, footnote c"
+              },
+              "gender": {
+                "excerpt": "Adjusted for study/center, education, age, and sex.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1, footnote c"
+              },
+              "smoking_status": {
+                "excerpt": "Never drinkers and consumers of ≤10 drinks/day. ORs were additionally adjusted for BMI, pack-years of smoking, cigarettes/day, and drinks/day.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1, footnote i"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "Table 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "For analyses of BMI and alcohol consumption, we analyzed never drinkers and consumers of ≤10 drinks/day",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                "location": "MATERIALS AND METHODS, Study data, paragraph 3"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "42ce34fbf8bf7cc9a529a1f255041d417def569b80023dc7667bf17a5257abbe",
+            "inversion_applied": false,
+            "estimate_identity_digest": "42ce34fbf8bf7cc9a529a1f255041d417def569b80023dc7667bf17a5257abbe",
+            "estimate_bundle_digest": "be063489e537ac46f61f1e25af27b265fff8571eb1a925245ab6b8e107adb9b0",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Adjusted for study/center, education, age, and sex.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, effect_size, p_value, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "d0bb3867f1f88a998e5d9f8b52cf528cfc750470ae19cccb8e4ef5d395a8f8dc",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "20494999|Alcohol|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Large pooled case-control study from the INHANCE Consortium reporting multivariable-adjusted odds ratios for alcohol consumption and risk of laryngeal cancer.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.64,
+          "effect_type": "OR",
+          "ci_lower": 1.0,
+          "ci_upper": 2.6,
+          "p_value": "<0.01",
+          "total_n": 12668,
+          "cases": 1972,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "5.0–10.0 drinks/day",
+          "reference_group": "0.01–0.9 drinks/day",
+          "unit": "drinks/day",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for study/center, education, age, sex, BMI, pack-years of smoking, cigarettes/day, and drink-years",
+          "subgroup": null,
+          "stratum": "Never drinkers and consumers of ≤10 drinks/day",
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Global/Multi-continental",
+          "country": "International Consortium (USA, Italy, Switzerland, Brazil, Cuba, Costa Rica, Slovakia, Poland, Romania, Argentina, Russia)",
+          "population": "INHANCE Consortium pooled case-control studies",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "5.0-10.0 vs 0.01-0.9 drinks/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer. Controls numbered 14,794 for cases of oral cavity and pharynx cancer and 10,696 for cases of larynx cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "RESULTS, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "RESULTS, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "5.0–10.0 ... 1.64",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "Table 1 (Drinks/day, Larynx)"
+            },
+            "confidence_interval": {
+              "excerpt": "1.0, 2.6",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "Table 1 (Drinks/day, Larynx)"
+            },
+            "p_value": {
+              "excerpt": "P for linear trend ... <0.01",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "Table 1 (Drinks/day, Larynx)"
+            },
+            "comparison": {
+              "excerpt": "5.0–10.0 vs 0.01–0.9",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "Table 1 (Drinks/day)"
+            },
+            "design": {
+              "excerpt": "We used pooled data from the International Head and Neck Cancer Epidemiology (INHANCE) Consortium ( http://inhance.iarc.fr/ ), a consortium of molecular epidemiologic studies of head and neck cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "MATERIALS AND METHODS, Study data, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "The analyses included 15 case-control studies",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "MATERIALS AND METHODS, Study data, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The majority of the studies (Milan (Italy), Aviano (Italy), Italy Multicenter, Switzerland, New York (New York), Tampa (Florida), Los Angeles (California), Houston (Texas), Boston (Massachusetts), US Multicenter, Puerto Rico, Latin America, and International Multicenter)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "MATERIALS AND METHODS, Study data, paragraph 4"
+            },
+            "ethnicity": {
+              "excerpt": "Adjusted for study/center, education, age, and sex.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "Table 1, footnote c"
+            },
+            "gender": {
+              "excerpt": "Adjusted for study/center, education, age, and sex.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "Table 1, footnote c"
+            },
+            "smoking_status": {
+              "excerpt": "Never drinkers and consumers of ≤10 drinks/day. ORs were additionally adjusted for BMI, pack-years of smoking, cigarettes/day, and drink-years.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "Table 1, footnote j"
+            },
+            "exposure_quantification": {
+              "excerpt": "Drinks/day: 0.01–0.9, 1–2.9, 3.0–4.9, 5.0–10.0",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "For analyses of BMI and alcohol consumption, we analyzed never drinkers and consumers of ≤10 drinks/day",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+              "location": "MATERIALS AND METHODS, Study data, paragraph 3"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.8,
+              "effect_type": "OR",
+              "ci_lower": 1.1,
+              "ci_upper": 3.1,
+              "p_value": "<0.01",
+              "total_n": 12668,
+              "cases": 1972,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥200 drink-years",
+              "reference_group": "0 drink-years",
+              "unit": "drink-years",
+              "scale": "ordinal",
+              "adjusted_model": "Adjusted for study/center, education, age, sex, BMI, pack-years of smoking, cigarettes/day, and drinks/day",
+              "subgroup": null,
+              "stratum": "Never drinkers and consumers of ≤10 drinks/day",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Global/Multi-continental",
+              "country": "International Consortium (USA, Italy, Switzerland, Brazil, Cuba, Costa Rica, Slovakia, Poland, Romania, Argentina, Russia)",
+              "population": "INHANCE Consortium pooled case-control studies",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "≥200 vs 0 drink-years",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer. Controls numbered 14,794 for cases of oral cavity and pharynx cancer and 10,696 for cases of larynx cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "RESULTS, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "For analyses of BMI and alcohol consumption, there were 2,563 cases of oral cavity cancer, 3,089 cases of pharynx cancer, and 1,972 cases of larynx cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "RESULTS, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "≥200 ... 1.80",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "Table 1 (Drink-years, Larynx)"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.1, 3.1",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "Table 1 (Drink-years, Larynx)"
+                },
+                "p_value": {
+                  "excerpt": "P for linear trend ... <0.01",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "Table 1 (Drink-years, Larynx)"
+                },
+                "comparison": {
+                  "excerpt": "≥200 vs 0",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "Table 1 (Drink-years)"
+                },
+                "design": {
+                  "excerpt": "We used pooled data from the International Head and Neck Cancer Epidemiology (INHANCE) Consortium ( http://inhance.iarc.fr/ ), a consortium of molecular epidemiologic studies of head and neck cancer",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "MATERIALS AND METHODS, Study data, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "The analyses included 15 case-control studies",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "MATERIALS AND METHODS, Study data, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "The majority of the studies (Milan (Italy), Aviano (Italy), Italy Multicenter, Switzerland, New York (New York), Tampa (Florida), Los Angeles (California), Houston (Texas), Boston (Massachusetts), US Multicenter, Puerto Rico, Latin America, and International Multicenter)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "MATERIALS AND METHODS, Study data, paragraph 4"
+                },
+                "ethnicity": {
+                  "excerpt": "Adjusted for study/center, education, age, and sex.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "Table 1, footnote c"
+                },
+                "gender": {
+                  "excerpt": "Adjusted for study/center, education, age, and sex.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "Table 1, footnote c"
+                },
+                "smoking_status": {
+                  "excerpt": "Never drinkers and consumers of ≤10 drinks/day. ORs were additionally adjusted for BMI, pack-years of smoking, cigarettes/day, and drinks/day.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "Table 1, footnote i"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Drink-years: 0, 1–49, 50–99, 100–149, 150–199, ≥200",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "Table 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "For analyses of BMI and alcohol consumption, we analyzed never drinkers and consumers of ≤10 drinks/day",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915496/",
+                  "location": "MATERIALS AND METHODS, Study data, paragraph 3"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41407,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "d119c5f7e87dedda5e88fe652c7a23c083c32b3a7a3c5c8a69becfa6f44fb84d",
+      "pmc_source_receipt_digest": "c5317a7dd83167e2481f52e36f76c9c1c6165bc4889b6e98093f7c498b6e061f",
+      "pmc_source_raw_sha256": "91f711944c95dba7f8164bbe5bca36f380f17039841ec9bd0c77ddad4fac340b",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "b3b70980095a2bc823ec410727dbd3fedc523b8bc526e2879219e573cd6a30dc"
+    }
+  ]
+}

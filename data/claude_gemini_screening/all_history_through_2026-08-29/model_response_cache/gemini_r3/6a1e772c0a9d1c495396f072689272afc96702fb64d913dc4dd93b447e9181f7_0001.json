@@ -1,0 +1,955 @@
+{
+  "schema_version": 1,
+  "receipt_id": "26872d930ed88154c51d830585e019d1bf697a9597223154880c22de6522da0a",
+  "requested_at": "2026-09-03T17:26:40.863145-04:00",
+  "received_at": "2026-09-03T17:27:09.621085-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "6a1e772c0a9d1c495396f072689272afc96702fb64d913dc4dd93b447e9181f7",
+  "attempt": 1,
+  "context_ids": [
+    "39891747|Plant-based diet|Non-small cell lung cancer",
+    "39891747|Plant-based diet|Small cell lung cancer"
+  ],
+  "exposure_weights": {
+    "Plant-based diet": 2
+  },
+  "input_digest": "5f63ae9241b8652bfa6baa1e9a16fbb8c0e9631d641597e238db293abd255c17",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 25289,
+    "cached_input_tokens": 0,
+    "output_tokens": 5945,
+    "reasoning_tokens": 1704
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.041260500000000006",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "a1867d3c-baf3-46b0-8590-615b636a8f09",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.041260500000000006"
+  },
+  "output_sha256": "09f1cafb8d47bc037949d32c15ebe2434d6dd846d228869e169b43864000d2ed",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39891747|Plant-based diet|Non-small cell lung cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for non-small cell lung cancer risk by plant-based diet index quartiles.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.76,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.65,\n        \"ci_upper\": 0.88,\n        \"p_value\": \"< 0.001\",\n        \"total_n\": 98225,\n        \"cases\": 1408,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (≥ 58)\",\n        \"reference_group\": \"Quartile 1 (≤ 49)\",\n        \"unit\": \"score\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Model 2: adjusted for age, sex, race, educational level, body mass index, family history of lung cancer, smoker, alcohol consumption, aspirin use, history of emphysema, history of diabetes, physical activity, and energy intake from diet\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"PLCO Cancer Screening Trial participants\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Quartile 4 (≥ 58) vs Quartile 1 (≤ 49)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Non–small cell lung cancer 98,225\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"we identified 1,642 lung cancer cases, including 1,408 cases (85.75%) of non-small cell lung cancer (NSCLC)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Results, Plant-based diets and lung cancer risk, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Non–small cell lung cancer ... Quartile 4 (≥ 58) ... Model 2b: 0.76 (0.65, 0.88)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Non–small cell lung cancer ... Quartile 4 (≥ 58) ... Model 2b: 0.76 (0.65, 0.88)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Non–small cell lung cancer ... P for trend ... < 0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartile 1 (≤ 49) ... 1.00 (reference) ... Quartile 4 (≥ 58)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"The Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial, a randomized controlled study of screening exams or tests for PLCO cancers, was conducted by the National Cancer Institute (NCI)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Study design and population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Follow-up time was defined from DHQ completion to lung cancer occurrence, death, loss to follow-up, or the study’s end (December 31, 2009).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Study design and population, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"From November 1993 to July 2001, 154,887 participants were recruited from ten centers across the United States\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Study design and population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Race: Non-Hispanic White 89,811 (91.22%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"including 47,218 males (47.96%).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Results, Characteristics of the study population, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoker: Never 47,233 (47.97%), Current or Former 51,226 (52.03%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"The resulting PDI scores ranged from 18 to 90, with higher scores indicating a healthier plant-based diet\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Assessment of PDI score, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary assessment in this study was performed using the DHQ (version 1.0, NCI, 2007).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Assessment of PDI score, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Unclear\",\n          \"q10\": \"Unclear\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"39891747|Plant-based diet|Small cell lung cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for small cell lung cancer risk across plant-based diet index quartiles.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.73,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.49,\n        \"ci_upper\": 1.09,\n        \"p_value\": 0.046,\n        \"total_n\": 97051,\n        \"cases\": 234,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (≥ 58)\",\n        \"reference_group\": \"Quartile 1 (≤ 49)\",\n        \"unit\": \"score\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Model 2: adjusted for age, sex, race, educational level, body mass index, family history of lung cancer, smoker, alcohol consumption, aspirin use, history of emphysema, history of diabetes, physical activity, and energy intake from diet\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"PLCO Cancer Screening Trial participants\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Quartile 4 (≥ 58) vs Quartile 1 (≤ 49)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Small cell lung cancer 97,051\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"we identified 1,642 lung cancer cases, including 1,408 cases (85.75%) of non-small cell lung cancer (NSCLC) and 234 cases (14.25%) of small cell lung cancer (SCLC).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Results, Plant-based diets and lung cancer risk, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Small cell lung cancer ... Quartile 4 (≥ 58) ... Model 2b: 0.73 (0.49, 1.09)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Small cell lung cancer ... Quartile 4 (≥ 58) ... Model 2b: 0.73 (0.49, 1.09)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Small cell lung cancer ... P for trend ... 0.046\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartile 1 (≤ 49) ... 1.00 (reference) ... Quartile 4 (≥ 58)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"The Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial, a randomized controlled study of screening exams or tests for PLCO cancers, was conducted by the National Cancer Institute (NCI)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Study design and population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Follow-up time was defined from DHQ completion to lung cancer occurrence, death, loss to follow-up, or the study’s end (December 31, 2009).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Study design and population, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"From November 1993 to July 2001, 154,887 participants were recruited from ten centers across the United States\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Study design and population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Race: Non-Hispanic White 89,811 (91.22%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"including 47,218 males (47.96%).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Results, Characteristics of the study population, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoker: Never 47,233 (47.97%), Current or Former 51,226 (52.03%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"The resulting PDI scores ranged from 18 to 90, with higher scores indicating a healthier plant-based diet\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Assessment of PDI score, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary assessment in this study was performed using the DHQ (version 1.0, NCI, 2007).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/\",\n            \"location\": \"Methods, Assessment of PDI score, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Unclear\",\n          \"q10\": \"Unclear\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "39891747|Plant-based diet|Non-small cell lung cancer",
+      "pmid": "39891747",
+      "pmcid": "PMC11787154",
+      "published_date": "2025-02-01",
+      "title": "Plant-based diets and the risk of lung cancer: a large prospective cohort study.",
+      "authors": [
+        "Wei W",
+        "Wang S",
+        "Yuan Z",
+        "Ren Y",
+        "Wu J",
+        "Gao X",
+        "Wang R",
+        "Li J"
+      ],
+      "journal": "European journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+      "exposure": "Plant-based diet",
+      "cancer": "Non-small cell lung cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for non-small cell lung cancer risk by plant-based diet index quartiles.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.76,
+        "effect_type": "HR",
+        "ci_lower": 0.65,
+        "ci_upper": 0.88,
+        "p_value": 0.00038377602717779344,
+        "total_n": 98459,
+        "cases": null,
+        "comparison_type": "quartile 4 vs quartile 1",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "quartile 4 of plant-based diet index",
+        "reference_group": "quartile 1 of plant-based diet index",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "multivariable Cox regression model",
+        "subgroup": "non-small cell lung cancer",
+        "stratum": null,
+        "standard_error": 0.07728446720761116,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": "Prostate, Lung, Colorectal, and Ovarian cancer screening trial participants",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "plant-based diet index (PDI) quartiles",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Of the 98,459 participants included, 1,642 developed LC over an average follow-up of 8.83 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "1</sub>: 0.76, 95% CI: 0.65-0.88, P <sub>trend</sub> < 0.001) and small cell lung cancer (HR <sub>quartile 4 vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "1</sub>: 0.76, 95% CI: 0.65-0.88, P <sub>trend</sub> < 0.001) and small cell lung cancer (HR <sub>quartile 4 vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "Data from the Prostate, Lung, Colorectal, and Ovarian cancer screening trial were analyzed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "over an average follow-up of 8.83 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "The plant-based diet index (PDI) was developed to assess adherence to plant-based diets.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "The plant-based diet index (PDI) was developed to assess adherence to plant-based diets.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "0b127b100f02282782efbe555d91dd1308b42140bc87b6a8abb0f70217b860c9",
+        "inversion_applied": false,
+        "estimate_identity_digest": "0b127b100f02282782efbe555d91dd1308b42140bc87b6a8abb0f70217b860c9",
+        "estimate_bundle_digest": "faed32b6f5d645f22a77ca4e8079fb28aad172059b7d459e759fdc0bb824920b",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "bdab6cabf51f489db7ecbc0fe53cc9c0fd385cb3eba39d1152b7c810304913ad",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.76,
+            "effect_type": "HR",
+            "ci_lower": 0.65,
+            "ci_upper": 0.88,
+            "p_value": 0.00038377602717779344,
+            "total_n": 98225,
+            "cases": 1408,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4 (≥ 58)",
+            "reference_group": "Quartile 1 (≤ 49)",
+            "unit": "score",
+            "scale": "ordinal",
+            "adjusted_model": "Model 2: adjusted for age, sex, race, educational level, body mass index, family history of lung cancer, smoker, alcohol consumption, aspirin use, history of emphysema, history of diabetes, physical activity, and energy intake from diet",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.07728446720761116,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "PLCO Cancer Screening Trial participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Quartile 4 (≥ 58) vs Quartile 1 (≤ 49)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "98,225",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "Over the average follow-up period of 8.84 years (SD: 1.93), equivalent to 869,807.9 person-years, we identified 1,642 lung cancer cases, including 1,408 cases (85.75%) of non-small cell lung cancer (NSCLC) and 234 cases (14.25%) of small cell lung cancer (SCLC).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Results, Plant-based diets and lung cancer risk, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "of Hazard ratio (95% confidence interval) Quartiles of PDI score Participants Cases Person-years Unadjusted Model 1 a Model 2 b Lung Cancer 98,459 1642 869807.9 Quartile 1 (≤ 49) 25,356 491 220880.4 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (50–54) 28,005 494 247217.9 0.90 (0.79, 1.02) 0.87 (0.76, 0.98) 0.91 (0.80, 1.03) Quartile 3 (55–57) 21,370 315 189623.8 0.75 (0.65, 0.86) 0.71 (0.61, 0.81) 0.77 (0.67, 0.89) Quartile 4 (≥ 58) 23,728 342 212085.7 0.72 (0.63, 0.83) 0.66 (0.58, 0.76) 0.75 (0.65, 0.87) P for trend < 0.001 < 0.001 < 0.001 Non–small cell lung cancer 98,225 1408 868661.9 Quartile 1 (≤ 49) 25,295 430 220567.8 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (50–54) 27,917 406 246788.6 0.84 (0.74, 0.96) 0.81 (0.71, 0.93) 0.86 (0.75, 0.98) Quartile 3 (55–57) 21,327 272 189419.5 0.73 (0.63, 0.86) 0.69 (0.60, 0.81) 0.76 (0.65, 0.89) Quartile 4 (≥ 58) 23,686 300 211886.0 0.72 (0.62, 0.84) 0.66 (0.57, 0.77) 0.76 (0.65, 0.88) P for trend < 0.001 < 0.001 < 0.001 Small cell lung cancer 97,051 234 862666.0 Quartile 1 (≤ 49) 24,926 61 218677.4 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (50–54) 27,599 88 245229.3 1.28 (0.93, 1.78) 1.24 (0.89, 1.72) 1.28 (0.92, 1.77) Quartile 3 (55–57) 21,098 43 188157.6 0.82 (0.55, 1.21) 0.78 (0.53, 1.15) 0.82 (0.56, 1.22) Quartile 4 (≥ 58) 23,428 42 210601.7 0.71 (0.48, 1.05) 0.66 (0.45, 0.98) 0.73 (0.49, 1.09) P for trend 0.028 0.01 0.046 Abbreviations: PDI, plant-based diet index a : Adjusted for age (years), sex (male, female) and race (non-Hispanic White, non-Hispanic Black, Hispanic, and other race/ethnicity) b : Adjusted for model 1 plus educational level (college below, college graduate, postgraduate), body mass index (kg/m2), family history of lung cancer (no, yes, possibly), smoker (never, current or former), alcohol consumption (no, yes), aspirin use (no, yes), history of emphysema (no, yes), history of diabetes (no, yes), physical activity (min/week), and energy intake from diet (kcal/day) Association of PDI scores with the risk of lung cancer and its subtypes",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "1 : 0.76, 95% CI: 0.65–0.88, P trend < 0.001) and SCLC (HR quartile 4 vs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial, a randomized controlled study of screening exams or tests for PLCO cancers, was conducted by the National Cancer Institute (NCI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Study design and population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Follow-up time was defined from DHQ completion to lung cancer occurrence, death, loss to follow-up, or the study’s end (December 31, 2009).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Study design and population, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "From November 1993 to July 2001, 154,887 participants were recruited from ten centers across the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Study design and population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "including 47,218 males (47.96%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Results, Characteristics of the study population, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "The resulting PDI scores ranged from 18 to 90, with higher scores indicating a healthier plant-based diet",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Assessment of PDI score, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary assessment in this study was performed using the DHQ (version 1.0, NCI, 2007).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Assessment of PDI score, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "8716ea0e9cebbb1e57055da3b5fd2b553795c312478c88a6e6e0b036fa0b664a",
+            "inversion_applied": false,
+            "estimate_identity_digest": "8716ea0e9cebbb1e57055da3b5fd2b553795c312478c88a6e6e0b036fa0b664a",
+            "estimate_bundle_digest": "214cfe2fd91d99c645e2112a42fd6b4e8d11b45bfb25b00d9dd962f7048f824d",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "United States",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "0b127b100f02282782efbe555d91dd1308b42140bc87b6a8abb0f70217b860c9",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "39891747|Plant-based diet|Non-small cell lung cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for non-small cell lung cancer risk by plant-based diet index quartiles.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.76,
+          "effect_type": "HR",
+          "ci_lower": 0.65,
+          "ci_upper": 0.88,
+          "p_value": "< 0.001",
+          "total_n": 98225,
+          "cases": 1408,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (≥ 58)",
+          "reference_group": "Quartile 1 (≤ 49)",
+          "unit": "score",
+          "scale": "ordinal",
+          "adjusted_model": "Model 2: adjusted for age, sex, race, educational level, body mass index, family history of lung cancer, smoker, alcohol consumption, aspirin use, history of emphysema, history of diabetes, physical activity, and energy intake from diet",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "PLCO Cancer Screening Trial participants",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Quartile 4 (≥ 58) vs Quartile 1 (≤ 49)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Non–small cell lung cancer 98,225",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "cases": {
+              "excerpt": "we identified 1,642 lung cancer cases, including 1,408 cases (85.75%) of non-small cell lung cancer (NSCLC)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Results, Plant-based diets and lung cancer risk, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Non–small cell lung cancer ... Quartile 4 (≥ 58) ... Model 2b: 0.76 (0.65, 0.88)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "Non–small cell lung cancer ... Quartile 4 (≥ 58) ... Model 2b: 0.76 (0.65, 0.88)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Non–small cell lung cancer ... P for trend ... < 0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Quartile 1 (≤ 49) ... 1.00 (reference) ... Quartile 4 (≥ 58)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "The Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial, a randomized controlled study of screening exams or tests for PLCO cancers, was conducted by the National Cancer Institute (NCI)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Study design and population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Follow-up time was defined from DHQ completion to lung cancer occurrence, death, loss to follow-up, or the study’s end (December 31, 2009).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Study design and population, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "From November 1993 to July 2001, 154,887 participants were recruited from ten centers across the United States",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Study design and population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Race: Non-Hispanic White 89,811 (91.22%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "including 47,218 males (47.96%).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Results, Characteristics of the study population, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoker: Never 47,233 (47.97%), Current or Former 51,226 (52.03%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "The resulting PDI scores ranged from 18 to 90, with higher scores indicating a healthier plant-based diet",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Assessment of PDI score, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary assessment in this study was performed using the DHQ (version 1.0, NCI, 2007).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Assessment of PDI score, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Unclear",
+            "q10": "Unclear",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 52178,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "781b1d22d7048e04488cf85b5a3d002087c72775cfd2ba4d87a2607304ee7656",
+      "pmc_source_receipt_digest": "bce37d321c48c6a8be2cabb6b9fffab9415a141534bf44a9587ec472ec9cffd1",
+      "pmc_source_raw_sha256": "22c8f721a392a43bb3f9ede36a1620b1684235a29fcde16aa6bfae38bcb5986f",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "48452a14e15c358ca3c300782aab725892fca18db36f5da0c67490a74dc8b60d"
+    },
+    {
+      "context_id": "39891747|Plant-based diet|Small cell lung cancer",
+      "pmid": "39891747",
+      "pmcid": "PMC11787154",
+      "published_date": "2025-02-01",
+      "title": "Plant-based diets and the risk of lung cancer: a large prospective cohort study.",
+      "authors": [
+        "Wei W",
+        "Wang S",
+        "Yuan Z",
+        "Ren Y",
+        "Wu J",
+        "Gao X",
+        "Wang R",
+        "Li J"
+      ],
+      "journal": "European journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+      "exposure": "Plant-based diet",
+      "cancer": "Small cell lung cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for small cell lung cancer risk across plant-based diet index quartiles.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.73,
+        "effect_type": "HR",
+        "ci_lower": 0.49,
+        "ci_upper": 1.09,
+        "p_value": 0.1228391553058695,
+        "total_n": 98459,
+        "cases": null,
+        "comparison_type": "quartile 4 vs quartile 1",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "quartile 4 of plant-based diet index",
+        "reference_group": "quartile 1 of plant-based diet index",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "multivariable Cox regression model",
+        "subgroup": "small cell lung cancer",
+        "stratum": null,
+        "standard_error": 0.20396486629986293,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": "Prostate, Lung, Colorectal, and Ovarian cancer screening trial participants",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "plant-based diet index (PDI) quartiles",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Of the 98,459 participants included, 1,642 developed LC over an average follow-up of 8.83 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "1</sub>: 0.76, 95% CI: 0.65-0.88, P <sub>trend</sub> < 0.001) and small cell lung cancer (HR <sub>quartile 4 vs. 1</sub>: 0.73, 95% CI: 0.49-1.09, P <sub>trend</sub> = 0.046).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "1</sub>: 0.73, 95% CI: 0.49-1.09, P <sub>trend</sub> = 0.046).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "Data from the Prostate, Lung, Colorectal, and Ovarian cancer screening trial were analyzed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "over an average follow-up of 8.83 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "The plant-based diet index (PDI) was developed to assess adherence to plant-based diets.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "The plant-based diet index (PDI) was developed to assess adherence to plant-based diets.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39891747/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "2b6632c25d2ec7de000b3e90a1d34af93a967ec078f6879a5bde51c1ea1a321c",
+        "inversion_applied": false,
+        "estimate_identity_digest": "2b6632c25d2ec7de000b3e90a1d34af93a967ec078f6879a5bde51c1ea1a321c",
+        "estimate_bundle_digest": "128ded0e9e2a9b36511cf02c6c3b05c93cdc3621df60704f5bdf1c9954dffc99",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "1f2f2ca069888209ee9954e6e587c6a9a8881a69bba240863e091b92a9828f79",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.73,
+            "effect_type": "HR",
+            "ci_lower": 0.49,
+            "ci_upper": 1.09,
+            "p_value": 0.046,
+            "total_n": 97051,
+            "cases": 234,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4 (≥ 58)",
+            "reference_group": "Quartile 1 (≤ 49)",
+            "unit": "score",
+            "scale": "ordinal",
+            "adjusted_model": "Model 2: adjusted for age, sex, race, educational level, body mass index, family history of lung cancer, smoker, alcohol consumption, aspirin use, history of emphysema, history of diabetes, physical activity, and energy intake from diet",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "PLCO Cancer Screening Trial participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Quartile 4 (≥ 58) vs Quartile 1 (≤ 49)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "97,051",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "Over the average follow-up period of 8.84 years (SD: 1.93), equivalent to 869,807.9 person-years, we identified 1,642 lung cancer cases, including 1,408 cases (85.75%) of non-small cell lung cancer (NSCLC) and 234 cases (14.25%) of small cell lung cancer (SCLC).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Results, Plant-based diets and lung cancer risk, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "of Hazard ratio (95% confidence interval) Quartiles of PDI score Participants Cases Person-years Unadjusted Model 1 a Model 2 b Lung Cancer 98,459 1642 869807.9 Quartile 1 (≤ 49) 25,356 491 220880.4 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (50–54) 28,005 494 247217.9 0.90 (0.79, 1.02) 0.87 (0.76, 0.98) 0.91 (0.80, 1.03) Quartile 3 (55–57) 21,370 315 189623.8 0.75 (0.65, 0.86) 0.71 (0.61, 0.81) 0.77 (0.67, 0.89) Quartile 4 (≥ 58) 23,728 342 212085.7 0.72 (0.63, 0.83) 0.66 (0.58, 0.76) 0.75 (0.65, 0.87) P for trend < 0.001 < 0.001 < 0.001 Non–small cell lung cancer 98,225 1408 868661.9 Quartile 1 (≤ 49) 25,295 430 220567.8 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (50–54) 27,917 406 246788.6 0.84 (0.74, 0.96) 0.81 (0.71, 0.93) 0.86 (0.75, 0.98) Quartile 3 (55–57) 21,327 272 189419.5 0.73 (0.63, 0.86) 0.69 (0.60, 0.81) 0.76 (0.65, 0.89) Quartile 4 (≥ 58) 23,686 300 211886.0 0.72 (0.62, 0.84) 0.66 (0.57, 0.77) 0.76 (0.65, 0.88) P for trend < 0.001 < 0.001 < 0.001 Small cell lung cancer 97,051 234 862666.0 Quartile 1 (≤ 49) 24,926 61 218677.4 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (50–54) 27,599 88 245229.3 1.28 (0.93, 1.78) 1.24 (0.89, 1.72) 1.28 (0.92, 1.77) Quartile 3 (55–57) 21,098 43 188157.6 0.82 (0.55, 1.21) 0.78 (0.53, 1.15) 0.82 (0.56, 1.22) Quartile 4 (≥ 58) 23,428 42 210601.7 0.71 (0.48, 1.05) 0.66 (0.45, 0.98) 0.73 (0.49, 1.09) P for trend 0.028 0.01 0.046 Abbreviations: PDI, plant-based diet index a : Adjusted for age (years), sex (male, female) and race (non-Hispanic White, non-Hispanic Black, Hispanic, and other race/ethnicity) b : Adjusted for model 1 plus educational level (college below, college graduate, postgraduate), body mass index (kg/m2), family history of lung cancer (no, yes, possibly), smoker (never, current or former), alcohol consumption (no, yes), aspirin use (no, yes), history of emphysema (no, yes), history of diabetes (no, yes), physical activity (min/week), and energy intake from diet (kcal/day) Association of PDI scores with the risk of lung cancer and its subtypes",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "1 : 0.73, 95% CI: 0.49–1.09, P trend = 0.046).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "1 : 0.73, 95% CI: 0.49–1.09, P trend = 0.046).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "The Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial, a randomized controlled study of screening exams or tests for PLCO cancers, was conducted by the National Cancer Institute (NCI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Study design and population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Follow-up time was defined from DHQ completion to lung cancer occurrence, death, loss to follow-up, or the study’s end (December 31, 2009).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Study design and population, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "From November 1993 to July 2001, 154,887 participants were recruited from ten centers across the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Study design and population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "including 47,218 males (47.96%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Results, Characteristics of the study population, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "The resulting PDI scores ranged from 18 to 90, with higher scores indicating a healthier plant-based diet",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Assessment of PDI score, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary assessment in this study was performed using the DHQ (version 1.0, NCI, 2007).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+                "location": "Methods, Assessment of PDI score, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "6d94c90c147e2ce54305ea47d8229e7684ed362baba37df916a6779bef674b28",
+            "estimate_bundle_digest": "578caa3504584afdbb8c3c0c58c29cf153ba4067400f32222f7d925e481980ab",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "United States",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "2b6632c25d2ec7de000b3e90a1d34af93a967ec078f6879a5bde51c1ea1a321c",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "39891747|Plant-based diet|Small cell lung cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for small cell lung cancer risk across plant-based diet index quartiles.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.73,
+          "effect_type": "HR",
+          "ci_lower": 0.49,
+          "ci_upper": 1.09,
+          "p_value": 0.046,
+          "total_n": 97051,
+          "cases": 234,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (≥ 58)",
+          "reference_group": "Quartile 1 (≤ 49)",
+          "unit": "score",
+          "scale": "ordinal",
+          "adjusted_model": "Model 2: adjusted for age, sex, race, educational level, body mass index, family history of lung cancer, smoker, alcohol consumption, aspirin use, history of emphysema, history of diabetes, physical activity, and energy intake from diet",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "PLCO Cancer Screening Trial participants",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Quartile 4 (≥ 58) vs Quartile 1 (≤ 49)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Small cell lung cancer 97,051",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "cases": {
+              "excerpt": "we identified 1,642 lung cancer cases, including 1,408 cases (85.75%) of non-small cell lung cancer (NSCLC) and 234 cases (14.25%) of small cell lung cancer (SCLC).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Results, Plant-based diets and lung cancer risk, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Small cell lung cancer ... Quartile 4 (≥ 58) ... Model 2b: 0.73 (0.49, 1.09)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "Small cell lung cancer ... Quartile 4 (≥ 58) ... Model 2b: 0.73 (0.49, 1.09)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Small cell lung cancer ... P for trend ... 0.046",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Quartile 1 (≤ 49) ... 1.00 (reference) ... Quartile 4 (≥ 58)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "The Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial, a randomized controlled study of screening exams or tests for PLCO cancers, was conducted by the National Cancer Institute (NCI)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Study design and population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Follow-up time was defined from DHQ completion to lung cancer occurrence, death, loss to follow-up, or the study’s end (December 31, 2009).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Study design and population, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "From November 1993 to July 2001, 154,887 participants were recruited from ten centers across the United States",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Study design and population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Race: Non-Hispanic White 89,811 (91.22%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "including 47,218 males (47.96%).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Results, Characteristics of the study population, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoker: Never 47,233 (47.97%), Current or Former 51,226 (52.03%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "The resulting PDI scores ranged from 18 to 90, with higher scores indicating a healthier plant-based diet",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Assessment of PDI score, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary assessment in this study was performed using the DHQ (version 1.0, NCI, 2007).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787154/",
+              "location": "Methods, Assessment of PDI score, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Unclear",
+            "q10": "Unclear",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 52178,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "781b1d22d7048e04488cf85b5a3d002087c72775cfd2ba4d87a2607304ee7656",
+      "pmc_source_receipt_digest": "bce37d321c48c6a8be2cabb6b9fffab9415a141534bf44a9587ec472ec9cffd1",
+      "pmc_source_raw_sha256": "22c8f721a392a43bb3f9ede36a1620b1684235a29fcde16aa6bfae38bcb5986f",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "e64a89783bdd1b29cc289b2a12a9d160f7bd15c6c4cf0f217bc6d04d19b0ef0d"
+    }
+  ]
+}

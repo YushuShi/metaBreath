@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "receipt_id": "7689780b60b73e53ab32743b6ef0042a88f1d7f06ba8259b659e773aab443913",
+  "requested_at": "2026-09-03T17:37:08.619344-04:00",
+  "received_at": "2026-09-03T17:37:41.622972-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "784ae39070b7b3ccec067c4cd68132ddde75a90a601b5a3bc4b6652f8918e934",
+  "attempt": 1,
+  "context_ids": [
+    "24629046|Alcohol|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "a283df00bb769d9c0b59e34df039ddfd515233749388345a3fbd58ade9bdd96e",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 19832,
+    "cached_input_tokens": 0,
+    "output_tokens": 5799,
+    "reasoning_tokens": 1710
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03662025",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "8923e511-0ad5-4901-b5bb-a05ee17046f8",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.03662025"
+  },
+  "output_sha256": "7ad1bed146e2ac2edf819bd4e62d2123ebc49215594e2351e2063b4ed4c98401",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"24629046|Alcohol|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective case-cohort study evaluating the association between alcohol consumption and incident laryngeal cancer risk.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"ea6e888e149f2c823b7d3ba52074ff52acc490c05c44a3ea14a7f7fb52093ede\",\n      \"extraction\": {\n        \"effect_size\": 1.54,\n        \"effect_type\": \"RR\",\n        \"ci_lower\": 0.91,\n        \"ci_upper\": 2.6,\n        \"p_value\": null,\n        \"total_n\": 120852,\n        \"cases\": 199,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥30 g ethanol/day\",\n        \"reference_group\": \"abstainers\",\n        \"unit\": \"g/day\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered))\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Netherlands\",\n        \"population\": \"Netherlands Cohort Study (NLCS), aged 55-69 years at baseline\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"≥30 vs 0 g ethanol/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"120,852 participants completed a questionnaire on diet and other cancer risk factors in 1986.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"and 199 laryngeal cancer (C320-C329) cases, classified as proposed by Hashibe et al. [ 23 ], according to the International Classification of Diseases for Oncology (ICD-O-3)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Methods, Design and study population, paragraph 5\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"≥30 | 40 | 5 659 | 115 | 2.74 (1.85-4.06) | 32 | 6.39 (3.13-13.03) | 33 | 3.52 (1.69-7.36) | 48 | 1.54 (0.91-2.60)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"≥30 | 40 | 5 659 | 115 | 2.74 (1.85-4.06) | 32 | 6.39 (3.13-13.03) | 33 | 3.52 (1.69-7.36) | 48 | 1.54 (0.91-2.60)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": null,\n          \"comparison\": {\n            \"excerpt\": \"Alcohol consumption of ≥30 grams (g) per day compared with abstinence was associated with a statistically significantly increased risk of HNC overall (multivariate RR = 2.74, 95% CI 1.85-4.06), OCC (RR = 6.39, 95% CI 3.13-13.03), and OHPC (RR = 3.52, 95% CI 1.69-7.36), but not LC (RR = 1.54, 95% CI 0.91-2.60)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Results, Alcohol consumption, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"For data processing and analysis, the case-cohort design was used for reasons of efficiency [ 20 ]. Cases were derived from the total cohort, whereas the number of person-years at risk for the total cohort was estimated from a subcohort of 5000 persons, randomly sampled from the entire cohort at baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Methods, Design and study population, paragraph 2\"\n          },\n          \"timing\": {\n            \"excerpt\": \"After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The present study was conducted within the NLCS, which started in September 1986 with the inclusion of 120,852 participants, aged 55-69 years from 204 Dutch municipal population registries [ 19 ].\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Methods, Design and study population, paragraph 1\"\n          },\n          \"ethnicity\": null,\n          \"gender\": {\n            \"excerpt\": \"Characteristics of cases and subcohort members in the Netherlands Cohort Study ( NLCS ), 1986 - 2003 ... Sex: men (%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered)).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Table 2, footnote a\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Alcohol consumption (grams ethanol/day) | Abstainers | 0 ... ≥30 | 40\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"At baseline, all cohort members completed a self-administered questionnaire, which included a 150-item food frequency questionnaire (FFQ) with detailed questions on alcohol consumption, smoking habits, and other cancer risk factors.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n            \"location\": \"Methods, Exposure information, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.1,\n            \"effect_type\": \"RR\",\n            \"ci_lower\": 1.02,\n            \"ci_upper\": 1.18,\n            \"p_value\": null,\n            \"total_n\": 120852,\n            \"cases\": 199,\n            \"comparison_type\": \"continuous\",\n            \"comparison_direction\": \"per_unit_increase\",\n            \"comparison_group\": \"per 10 g ethanol/day increment\",\n            \"reference_group\": null,\n            \"unit\": \"10 g/day\",\n            \"scale\": \"continuous\",\n            \"adjusted_model\": \"Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered))\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Netherlands\",\n            \"population\": \"Netherlands Cohort Study (NLCS), aged 55-69 years at baseline\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"per 10 g ethanol/day increment\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"120,852 participants completed a questionnaire on diet and other cancer risk factors in 1986.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Continuous, 10 gram ethanol/day increments | Overall | 64 352 | 395 | 1.20 (1.12-1.27) | 110 | 1.28 (1.18-1.39) | 83 | 1.27 (1.16-1.38) | 199 | 1.10 (1.02-1.18)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Continuous, 10 gram ethanol/day increments | Overall | 64 352 | 395 | 1.20 (1.12-1.27) | 110 | 1.28 (1.18-1.39) | 83 | 1.27 (1.16-1.38) | 199 | 1.10 (1.02-1.18)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Continuous, 10 gram ethanol/day increments | Overall | 64 352 | 395 | 1.20 (1.12-1.27) | 110 | 1.28 (1.18-1.39) | 83 | 1.27 (1.16-1.38) | 199 | 1.10 (1.02-1.18)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"Continuous, 10 gram ethanol/day increments\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"For data processing and analysis, the case-cohort design was used for reasons of efficiency [ 20 ].\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Methods, Design and study population, paragraph 2\"\n              },\n              \"timing\": {\n                \"excerpt\": \"After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The present study was conducted within the NLCS, which started in September 1986 with the inclusion of 120,852 participants, aged 55-69 years from 204 Dutch municipal population registries [ 19 ].\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Methods, Design and study population, paragraph 1\"\n              },\n              \"ethnicity\": null,\n              \"gender\": {\n                \"excerpt\": \"Continuous, 10 gram ethanol/day increments | Overall\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Table 2\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered)).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Table 2, footnote a\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Continuous, 10 gram ethanol/day increments\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"At baseline, all cohort members completed a self-administered questionnaire, which included a 150-item food frequency questionnaire (FFQ) with detailed questions on alcohol consumption, smoking habits, and other cancer risk factors.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/\",\n                \"location\": \"Methods, Exposure information, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "24629046|Alcohol|Laryngeal cancer",
+      "pmid": "24629046",
+      "pmcid": "PMC4004328",
+      "published_date": "2014-03-14",
+      "title": "Alcohol consumption, cigarette smoking and the risk of subtypes of head-neck cancer: results from the Netherlands Cohort Study.",
+      "authors": [
+        "Maasland DH",
+        "van den Brandt PA",
+        "Kremer B",
+        "Goldbohm RA",
+        "Schouten LJ"
+      ],
+      "journal": "BMC cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+      "exposure": "Alcohol",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective case-cohort study evaluating the association between alcohol consumption and incident laryngeal cancer risk.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.54,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 120852,
+        "cases": 199,
+        "comparison_type": "≥30 g ethanol/day vs abstainers",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "drinkers of ≥30 g ethanol/day",
+        "reference_group": "abstainers",
+        "unit": "g ethanol/day",
+        "scale": "ratio",
+        "adjusted_model": "multivariable adjusted Cox proportional hazards model",
+        "subgroup": "laryngeal cancer subtype",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort (case-cohort analysis)",
+        "timing": "17.3 years of follow-up",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "population": "general population cohort participants who completed a diet and cancer risk factor questionnaire in 1986",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "≥30 g ethanol/day compared with abstainers",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "120,852 participants completed a questionnaire on diet and other cancer risk factors in 1986. After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "For total HNC, the multivariable adjusted incidence rate ratio (RR) was 2.74 (95% confidence interval (CI) 1.85-4.06) for those drinking ≥30 g ethanol/day compared with abstainers; in subtypes, RRs were 6.39 for OCC, 3.52 for OHPC, and 1.54 for LC.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for those drinking ≥30 g ethanol/day compared with abstainers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the second largest prospective study on this topic so far, the Netherlands Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "After 17.3 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "the Netherlands Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "MeSH terms"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "≥30 g ethanol/day compared with abstainers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "completed a questionnaire on diet and other cancer risk factors in 1986",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24629046/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ea6e888e149f2c823b7d3ba52074ff52acc490c05c44a3ea14a7f7fb52093ede",
+        "estimate_bundle_digest": "4f534a3294d23641ca0cc4c0cde50fa327748a37e383d12e241a873bcdad3209",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "df3bda5cdc8cf5b23132a2b845640354a475e287f80fc281dbc8368b38a26dd3",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.54,
+            "effect_type": "RR",
+            "ci_lower": 0.91,
+            "ci_upper": 2.6,
+            "p_value": 0.10691164096483254,
+            "total_n": 120852,
+            "cases": 199,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥30 g ethanol/day",
+            "reference_group": "abstainers",
+            "unit": "g/day",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered))",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.26781668764822747,
+            "design": "cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "Netherlands",
+            "population": "Netherlands Cohort Study (NLCS), aged 55-69 years at baseline",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥30 vs 0 g ethanol/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "120,852 participants completed a questionnaire on diet and other cancer risk factors in 1986. After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "In total, 395 incident HNC cases and 4288 subcohort members were available for analysis (Figure 1 ). Of these cases, 110 were oral cavity cancer (ICD-O-3 C003-009, C020-C023, C030-C031, C039-C041, C048-C050, C060-C062, C068-C069), 83 oro-/hypopharyngeal cancer (C019, C024, C051-C052, C090-C091, C098-C104, C108-C109, C129-C132, C138-C139); 3 oral cavity, pharynx unspecified, or overlapping (C028-C029, C058-C059, C140-C142, C148), and 199 laryngeal cancer (C320-C329) cases, classified as proposed by Hashibe et al.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, Design and study population, paragraph 5"
+              },
+              "effect_size": {
+                "excerpt": "Alcohol consumption of ≥30 grams (g) per day compared with abstinence was associated with a statistically significantly increased risk of HNC overall (multivariate RR = 2.74, 95% CI 1.85-4.06), OCC (RR = 6.39, 95% CI 3.13-13.03), and OHPC (RR = 3.52, 95% CI 1.69-7.36), but not LC (RR = 1.54, 95% CI 0.91-2.60) (Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Alcohol consumption of ≥30 grams (g) per day compared with abstinence was associated with a statistically significantly increased risk of HNC overall (multivariate RR = 2.74, 95% CI 1.85-4.06), OCC (RR = 6.39, 95% CI 3.13-13.03), and OHPC (RR = 3.52, 95% CI 1.69-7.36), but not LC (RR = 1.54, 95% CI 0.91-2.60) (Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Alcohol consumption of ≥30 grams (g) per day compared with abstinence was associated with a statistically significantly increased risk of HNC overall (multivariate RR = 2.74, 95% CI 1.85-4.06), OCC (RR = 6.39, 95% CI 3.13-13.03), and OHPC (RR = 3.52, 95% CI 1.69-7.36), but not LC (RR = 1.54, 95% CI 0.91-2.60)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Results, Alcohol consumption, paragraph 1"
+              },
+              "design": {
+                "excerpt": "For data processing and analysis, the case-cohort design was used for reasons of efficiency [ 20 ]. Cases were derived from the total cohort, whereas the number of person-years at risk for the total cohort was estimated from a subcohort of 5000 persons, randomly sampled from the entire cohort at baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, Design and study population, paragraph 2"
+              },
+              "timing": {
+                "excerpt": "After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The present study was conducted within the NLCS, which started in September 1986 with the inclusion of 120,852 participants, aged 55-69 years from 204 Dutch municipal population registries [ 19 ].",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, Design and study population, paragraph 1"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered)).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2, footnote a"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "At baseline, all cohort members completed a self-administered questionnaire, which included a 150-item food frequency questionnaire (FFQ) with detailed questions on alcohol consumption, smoking habits, and other cancer risk factors.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, Exposure information, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "0809c917ec62510a2ba4882da3f0dd90f6baabd521794502d28dacded4918a5c",
+            "inversion_applied": false,
+            "estimate_identity_digest": "0809c917ec62510a2ba4882da3f0dd90f6baabd521794502d28dacded4918a5c",
+            "estimate_bundle_digest": "2929193ba4bf9fb1e6b50efa4293927adcd7b24b271267c778138e7271823f82",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.1,
+            "effect_type": "RR",
+            "ci_lower": 1.02,
+            "ci_upper": 1.18,
+            "p_value": 0.01034654516560804,
+            "total_n": 120852,
+            "cases": 199,
+            "comparison_type": "continuous",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "per 10 g ethanol/day increment",
+            "reference_group": null,
+            "unit": "10 g/day",
+            "scale": "continuous",
+            "adjusted_model": "Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered))",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.03717206344880565,
+            "design": "cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "Netherlands",
+            "population": "Netherlands Cohort Study (NLCS), aged 55-69 years at baseline",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "per 10 g ethanol/day increment",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "120,852 participants completed a questionnaire on diet and other cancer risk factors in 1986. After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "In total, 395 incident HNC cases and 4288 subcohort members were available for analysis (Figure 1 ). Of these cases, 110 were oral cavity cancer (ICD-O-3 C003-009, C020-C023, C030-C031, C039-C041, C048-C050, C060-C062, C068-C069), 83 oro-/hypopharyngeal cancer (C019, C024, C051-C052, C090-C091, C098-C104, C108-C109, C129-C132, C138-C139); 3 oral cavity, pharynx unspecified, or overlapping (C028-C029, C058-C059, C140-C142, C148), and 199 laryngeal cancer (C320-C329) cases, classified as proposed by Hashibe et al.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "1.10 (1.02-1.18)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "95% CI 1.18 – 6.54",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Continuous, 10 gram ethanol/day increments",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "For data processing and analysis, the case-cohort design was used for reasons of efficiency [ 20 ].",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, Design and study population, paragraph 2"
+              },
+              "timing": {
+                "excerpt": "After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The present study was conducted within the NLCS, which started in September 1986 with the inclusion of 120,852 participants, aged 55-69 years from 204 Dutch municipal population registries [ 19 ].",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, Design and study population, paragraph 1"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered)).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2, footnote a"
+              },
+              "exposure_quantification": {
+                "excerpt": "Continuous, 10 gram ethanol/day increments",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "At baseline, all cohort members completed a self-administered questionnaire, which included a 150-item food frequency questionnaire (FFQ) with detailed questions on alcohol consumption, smoking habits, and other cancer risk factors.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                "location": "Methods, Exposure information, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "2af993af60ca1fe13a8d0d1e354508c740e87df33eb2145a9eaf37704340323c",
+            "inversion_applied": false,
+            "estimate_identity_digest": "2af993af60ca1fe13a8d0d1e354508c740e87df33eb2145a9eaf37704340323c",
+            "estimate_bundle_digest": "bb0f7f6a0a22c5d1e1585ed74265ae7dd98b52d9ed84aef2d168afe0917b4433",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": true,
+      "r2_estimate_identity_digest": "ea6e888e149f2c823b7d3ba52074ff52acc490c05c44a3ea14a7f7fb52093ede",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "24629046|Alcohol|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective case-cohort study evaluating the association between alcohol consumption and incident laryngeal cancer risk.",
+        "reaffirms_r2_estimate": true,
+        "r2_estimate_identity_digest": "ea6e888e149f2c823b7d3ba52074ff52acc490c05c44a3ea14a7f7fb52093ede",
+        "extraction": {
+          "effect_size": 1.54,
+          "effect_type": "RR",
+          "ci_lower": 0.91,
+          "ci_upper": 2.6,
+          "p_value": null,
+          "total_n": 120852,
+          "cases": 199,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "≥30 g ethanol/day",
+          "reference_group": "abstainers",
+          "unit": "g/day",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered))",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "Netherlands",
+          "population": "Netherlands Cohort Study (NLCS), aged 55-69 years at baseline",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "≥30 vs 0 g ethanol/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "120,852 participants completed a questionnaire on diet and other cancer risk factors in 1986.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Methods, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "and 199 laryngeal cancer (C320-C329) cases, classified as proposed by Hashibe et al. [ 23 ], according to the International Classification of Diseases for Oncology (ICD-O-3)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Methods, Design and study population, paragraph 5"
+            },
+            "effect_size": {
+              "excerpt": "≥30 | 40 | 5 659 | 115 | 2.74 (1.85-4.06) | 32 | 6.39 (3.13-13.03) | 33 | 3.52 (1.69-7.36) | 48 | 1.54 (0.91-2.60)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "≥30 | 40 | 5 659 | 115 | 2.74 (1.85-4.06) | 32 | 6.39 (3.13-13.03) | 33 | 3.52 (1.69-7.36) | 48 | 1.54 (0.91-2.60)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Table 2"
+            },
+            "p_value": null,
+            "comparison": {
+              "excerpt": "Alcohol consumption of ≥30 grams (g) per day compared with abstinence was associated with a statistically significantly increased risk of HNC overall (multivariate RR = 2.74, 95% CI 1.85-4.06), OCC (RR = 6.39, 95% CI 3.13-13.03), and OHPC (RR = 3.52, 95% CI 1.69-7.36), but not LC (RR = 1.54, 95% CI 0.91-2.60)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Results, Alcohol consumption, paragraph 1"
+            },
+            "design": {
+              "excerpt": "For data processing and analysis, the case-cohort design was used for reasons of efficiency [ 20 ]. Cases were derived from the total cohort, whereas the number of person-years at risk for the total cohort was estimated from a subcohort of 5000 persons, randomly sampled from the entire cohort at baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Methods, Design and study population, paragraph 2"
+            },
+            "timing": {
+              "excerpt": "After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The present study was conducted within the NLCS, which started in September 1986 with the inclusion of 120,852 participants, aged 55-69 years from 204 Dutch municipal population registries [ 19 ].",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Methods, Design and study population, paragraph 1"
+            },
+            "ethnicity": null,
+            "gender": {
+              "excerpt": "Characteristics of cases and subcohort members in the Netherlands Cohort Study ( NLCS ), 1986 - 2003 ... Sex: men (%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered)).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Table 2, footnote a"
+            },
+            "exposure_quantification": {
+              "excerpt": "Alcohol consumption (grams ethanol/day) | Abstainers | 0 ... ≥30 | 40",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "At baseline, all cohort members completed a self-administered questionnaire, which included a 150-item food frequency questionnaire (FFQ) with detailed questions on alcohol consumption, smoking habits, and other cancer risk factors.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+              "location": "Methods, Exposure information, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.1,
+              "effect_type": "RR",
+              "ci_lower": 1.02,
+              "ci_upper": 1.18,
+              "p_value": null,
+              "total_n": 120852,
+              "cases": 199,
+              "comparison_type": "continuous",
+              "comparison_direction": "per_unit_increase",
+              "comparison_group": "per 10 g ethanol/day increment",
+              "reference_group": null,
+              "unit": "10 g/day",
+              "scale": "continuous",
+              "adjusted_model": "Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered))",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "cohort",
+              "timing": "prospective",
+              "continent": "Europe",
+              "country": "Netherlands",
+              "population": "Netherlands Cohort Study (NLCS), aged 55-69 years at baseline",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "per 10 g ethanol/day increment",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "120,852 participants completed a questionnaire on diet and other cancer risk factors in 1986.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Methods, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Continuous, 10 gram ethanol/day increments | Overall | 64 352 | 395 | 1.20 (1.12-1.27) | 110 | 1.28 (1.18-1.39) | 83 | 1.27 (1.16-1.38) | 199 | 1.10 (1.02-1.18)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "Continuous, 10 gram ethanol/day increments | Overall | 64 352 | 395 | 1.20 (1.12-1.27) | 110 | 1.28 (1.18-1.39) | 83 | 1.27 (1.16-1.38) | 199 | 1.10 (1.02-1.18)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "Continuous, 10 gram ethanol/day increments | Overall | 64 352 | 395 | 1.20 (1.12-1.27) | 110 | 1.28 (1.18-1.39) | 83 | 1.27 (1.16-1.38) | 199 | 1.10 (1.02-1.18)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Table 2"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "Continuous, 10 gram ethanol/day increments",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "For data processing and analysis, the case-cohort design was used for reasons of efficiency [ 20 ].",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Methods, Design and study population, paragraph 2"
+                },
+                "timing": {
+                  "excerpt": "After 17.3 years of follow-up, 395 HNC (110 OCC, 83 OHPC, and 199 LC) cases and 4288 subcohort members were available for case-cohort analysis using Cox proportional hazards models.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "The present study was conducted within the NLCS, which started in September 1986 with the inclusion of 120,852 participants, aged 55-69 years from 204 Dutch municipal population registries [ 19 ].",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Methods, Design and study population, paragraph 1"
+                },
+                "ethnicity": null,
+                "gender": {
+                  "excerpt": "Continuous, 10 gram ethanol/day increments | Overall",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Table 2"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusted for age (years), sex, cigarette smoking (status (never/former/current), frequency (continuous; centered), and duration (continuous; centered)).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Table 2, footnote a"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Continuous, 10 gram ethanol/day increments",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "At baseline, all cohort members completed a self-administered questionnaire, which included a 150-item food frequency questionnaire (FFQ) with detailed questions on alcohol consumption, smoking habits, and other cancer risk factors.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4004328/",
+                  "location": "Methods, Exposure information, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 46326,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "293119fbc91ec5670fbbb8e4713d9db82534489fd25961d4d10eefe418ff79ce",
+      "pmc_source_receipt_digest": "175f0b9b3f1b7e661b37c490a3b981bce11fa0d686fcf844ce68e2ba6e49986d",
+      "pmc_source_raw_sha256": "17a24495cbf2f602e9b4fd91e98fb5fe263b9b7b07b7d12d90fff4c11407db32",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "380cf1025a99251a7f749d4de78d196dd22616b5e8655889d98159c6ed8fa2a0"
+    }
+  ]
+}

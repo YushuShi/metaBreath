@@ -1,0 +1,1492 @@
+{
+  "schema_version": 1,
+  "receipt_id": "1599a944082e91e9f4c1c7f48ca96541f541cbea2961c23de930b4ec3b1344c5",
+  "requested_at": "2026-09-03T17:49:09.012076-04:00",
+  "received_at": "2026-09-03T17:50:07.012797-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "f4f5c5494d2dd3eb776990bca8aa081e40a8812dd68e18ca250cbf21e404084e",
+  "attempt": 1,
+  "context_ids": [
+    "23704839|Alcohol|Lung adenocarcinoma"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "65ea06b1c47b27dc907bd151df6c87c1d9f659f19d1cbe1532f14654388c530a",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13810,
+    "cached_input_tokens": 0,
+    "output_tokens": 11861,
+    "reasoning_tokens": 1929
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.054836249999999996",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "cf392c6a-8537-4cfe-9867-cc4bf6a88e2a",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.054836249999999996"
+  },
+  "output_sha256": "e64474bdaf51d2e4664db0018395e7837405b118304ae38ef66d4d7dd8a7d9bb",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"23704839|Alcohol|Lung adenocarcinoma\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting fully adjusted hazard ratios for alcohol consumption and risk of incident lung adenocarcinoma.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.5,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.2,\n        \"ci_upper\": 1.9,\n        \"p_value\": \"<0.01\",\n        \"total_n\": 129987,\n        \"cases\": 631,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥ 3 drinks per day\",\n        \"reference_group\": \"nondrinker\",\n        \"unit\": \"drinks/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort study\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Kaiser Permanente Medical Care Program members in Northern California\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"≥ 3 drinks per day vs nondrinker\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"We studied a multiracial and multiethnic cohort of 129,987 persons who were members of a comprehensive prepaid health care program in Northern California.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Study Population and Data, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Subjects with Lung Cancer, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"≥ 3 drinks per day | 1.5 (1.2–1.9) c\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"≥ 3 drinks per day | 1.5 (1.2–1.9) c\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"c p < 0.01\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Table 3, Footnotes\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Analytic Methods, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"Cohort study of 126,293 persons with 1852 subjects with incident cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008, lung cancer diagnosis, or termination of their Health Plan membership.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Kaiser Permanente Medical Care Program, Oakland, CA.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Study Population and Data, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Study Population and Data, paragraph 2\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Men 57,272 (44.1) | Women 72,715 (55.9)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Study Population and Data, paragraph 3\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Study Population and Data, paragraph 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985. The examination included health measurements; self-classified race/ethnicity; and checksheet queries about sociodemographic status, habits, medical history, and symptoms.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n            \"location\": \"Methods, Study Population and Data, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.0,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.8,\n            \"ci_upper\": 1.3,\n            \"p_value\": null,\n            \"total_n\": 129987,\n            \"cases\": 631,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"1–2 drinks per day\",\n            \"reference_group\": \"nondrinker\",\n            \"unit\": \"drinks/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort study\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Kaiser Permanente Medical Care Program members in Northern California\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"1–2 drinks per day vs nondrinker\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"We studied a multiracial and multiethnic cohort of 129,987 persons who were members of a comprehensive prepaid health care program in Northern California.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Subjects with Lung Cancer, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"1–2 drinks per day | 1.0 (0.8–1.3)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1–2 drinks per day | 1.0 (0.8–1.3)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Alcohol intake of fewer than 3 drinks per day was unrelated to the risk of any tumor cell type\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Results, Alcohol Drinking, paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Analytic Methods, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Cohort study of 126,293 persons with 1852 subjects with incident cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Kaiser Permanente Medical Care Program, Oakland, CA.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Men 57,272 (44.1) | Women 72,715 (55.9)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 3\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.0,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.8,\n            \"ci_upper\": 1.2,\n            \"p_value\": null,\n            \"total_n\": 129987,\n            \"cases\": 631,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"< 1 drink per day\",\n            \"reference_group\": \"nondrinker\",\n            \"unit\": \"drinks/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort study\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Kaiser Permanente Medical Care Program members in Northern California\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"< 1 drink per day vs nondrinker\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"We studied a multiracial and multiethnic cohort of 129,987 persons who were members of a comprehensive prepaid health care program in Northern California.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Subjects with Lung Cancer, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"< 1 drink per day | 1.0 (0.8–1.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"< 1 drink per day | 1.0 (0.8–1.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Alcohol intake of fewer than 3 drinks per day was unrelated to the risk of any tumor cell type\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Results, Alcohol Drinking, paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Analytic Methods, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Cohort study of 126,293 persons with 1852 subjects with incident cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Kaiser Permanente Medical Care Program, Oakland, CA.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Men 57,272 (44.1) | Women 72,715 (55.9)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 3\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 2.1,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 1.4,\n            \"ci_upper\": 3.1,\n            \"p_value\": \"< 0.001\",\n            \"total_n\": 72715,\n            \"cases\": 327,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥ 3 drinks per day\",\n            \"reference_group\": \"never drinkers\",\n            \"unit\": \"drinks/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Separate Cox models with 8 covariates; referent is never drinkers.\",\n            \"subgroup\": \"women\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort study\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Kaiser Permanente Medical Care Program female members in Northern California\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"≥ 3 drinks per day vs never drinkers\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Women 72,715 (55.9)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"All women | 327\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"All women | 327 | 2.1 (1.4–3.1) | < 0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"All women | 327 | 2.1 (1.4–3.1) | < 0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"All women | 327 | 2.1 (1.4–3.1) | < 0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Separate Cox models with 8 covariates; referent is never drinkers.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 4, Footnote a\"\n              },\n              \"design\": {\n                \"excerpt\": \"Cohort study of 126,293 persons with 1852 subjects with incident cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Kaiser Permanente Medical Care Program, Oakland, CA.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Adjusted hazard ratio for adenocarcinoma for daily drinkers in women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 4, Title\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 3\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"≥ 3 drinks per day | HR (95% CI) | p value\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.0,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.7,\n            \"ci_upper\": 1.5,\n            \"p_value\": null,\n            \"total_n\": 57272,\n            \"cases\": 304,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥ 3 drinks per day\",\n            \"reference_group\": \"nondrinker\",\n            \"unit\": \"drinks/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status\",\n            \"subgroup\": \"men\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort study\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Kaiser Permanente Medical Care Program male members in Northern California\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"≥ 3 drinks per day vs nondrinker\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Men 57,272 (44.1)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Men | 304 (48.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Table 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"compared with men whose HR was 1.0 (95% CI = 0.7–1.5).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Results, Alcohol Drinking, paragraph 1\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"compared with men whose HR was 1.0 (95% CI = 0.7–1.5).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Results, Alcohol Drinking, paragraph 1\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"compared with men whose HR was 1.0 (95% CI = 0.7–1.5).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Results, Alcohol Drinking, paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Analytic Methods, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Cohort study of 126,293 persons with 1852 subjects with incident cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Kaiser Permanente Medical Care Program, Oakland, CA.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"compared with men whose HR was 1.0 (95% CI = 0.7–1.5).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Results, Alcohol Drinking, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 3\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"intake of 3 or more drinks per day carried an increased risk of adenocarcinoma (see Table 3 ). This was concentrated in women with an HR of 2.1 (95% CI = 1.4–3.1, p = 0.0002), compared with men whose HR was 1.0 (95% CI = 0.7–1.5).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Results, Alcohol Drinking, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/\",\n                \"location\": \"Methods, Study Population and Data, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "23704839|Alcohol|Lung adenocarcinoma",
+      "pmid": "23704839",
+      "pmcid": "PMC3662274",
+      "published_date": "2013",
+      "title": "Predictors of lung cancer: noteworthy cell type differences.",
+      "authors": [
+        "Tran HN",
+        "Li Y",
+        "Siu S",
+        "Baer D",
+        "Friedman GD",
+        "Udaltsova N",
+        "Klatsky AL"
+      ],
+      "journal": "The Permanente journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+      "exposure": "Alcohol",
+      "cancer": "Lung adenocarcinoma",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting fully adjusted hazard ratios for alcohol consumption and risk of incident lung adenocarcinoma.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.5,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 126293,
+        "cases": null,
+        "comparison_type": "category",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "alcohol intake of 3 or more drinks per day",
+        "reference_group": "lower alcohol intake (fewer than 3 drinks per day)",
+        "unit": "drinks per day",
+        "scale": "ratio",
+        "adjusted_model": "Cox proportional hazards models (8 covariates)",
+        "subgroup": "adenocarcinoma cell type",
+        "stratum": null,
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": null,
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "3 or more drinks per day",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Other hazard ratio ranges included male/female from 0.6 (bronchioloalveolar, p < 0.05) to 2.0 (squamous, p < 0.001); black/white from 0.8 (small cell, p < 0.05) to 1.7 (squamous, p < 0.001); Asian/white from 0.8 (small cell) to 1.9 (bronchioloalveolar); and alcohol intake of 3 or more drinks per day from 1.0 (squamous) to 1.5 (adenocarcinoma, p < 0.01). College graduation and increasing body mass index were inversely related to risk of several cell types.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "alcohol intake of 3 or more drinks per day from 1.0 (squamous) to 1.5 (adenocarcinoma, p < 0.01)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "We performed Cox proportional hazards models (8 covariates) to estimate risk of the 4 most numerous specific cell types",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Other hazard ratio ranges included male/female from 0.6 (bronchioloalveolar, p < 0.05) to 2.0 (squamous, p < 0.001)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "alcohol intake of 3 or more drinks per day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "alcohol intake of 3 or more drinks per day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23704839/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "33dbfcb2ccb0b4abd526f1d4db48ea4157fbdf1be92435d76d98e9fbf961b255",
+        "estimate_bundle_digest": "335d915608e8805695e33f4e2090e43aeddb61477653bdde19c76f760b7de761",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "c46405a2230ecee7997659bd87c05e24662b57e5b38f576c52d6f309da0b88d6",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.5,
+            "effect_type": "HR",
+            "ci_lower": 1.2,
+            "ci_upper": 1.9,
+            "p_value": 0.0005427472398615467,
+            "total_n": 129987,
+            "cases": 631,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥ 3 drinks per day",
+            "reference_group": "nondrinker",
+            "unit": "drinks/day",
+            "scale": "categorical",
+            "adjusted_model": "Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.11722978917040637,
+            "design": "prospective cohort study",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Medical Care Program members in Northern California",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥ 3 drinks per day vs nondrinker",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "129,987 (100) 631 (100)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%), 455 with squamous cell carcinoma (25.0%), 256 with small cell carcinoma (13.8%), and 73 with bronchioloalveolar carcinoma (3.9%). Of the remaining 437 cancer-affected subjects, 114 consisted of small numbers with other specific cell types (30 carcinoid tumors were the most numerous) and 323 had cancer of unspecified cell type.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Subjects with Lung Cancer, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Other hazard ratio ranges included male/female from 0.6 (bronchioloalveolar, p < 0.05) to 2.0 (squamous, p < 0.001); black/white from 0.8 (small cell, p < 0.05) to 1.7 (squamous, p < 0.001); Asian/white from 0.8 (small cell) to 1.9 (bronchioloalveolar); and alcohol intake of 3 or more drinks per day from 1.0 (squamous) to 1.5 (adenocarcinoma, p < 0.01). College graduation and increasing body mass index were inversely related to risk of several cell types.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.5 (1.2–1.9) c",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Analytic Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 3"
+              },
+              "exposure_quantification": {
+                "excerpt": "Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985. The examination included health measurements; self-classified race/ethnicity; and checksheet queries about sociodemographic status, habits, medical history, and symptoms.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "be29ef42e2640f594b538a53f8561cea6cda8639e908d9c25112fcf97cfe70a1",
+            "inversion_applied": false,
+            "estimate_identity_digest": "be29ef42e2640f594b538a53f8561cea6cda8639e908d9c25112fcf97cfe70a1",
+            "estimate_bundle_digest": "0d121fd393df7d3cb0c5f2b61685233786dd1e31ccf0e9ee01495ec316da3e05",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.0,
+            "effect_type": "HR",
+            "ci_lower": 0.8,
+            "ci_upper": 1.3,
+            "p_value": 1.0,
+            "total_n": 129987,
+            "cases": 631,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "1–2 drinks per day",
+            "reference_group": "nondrinker",
+            "unit": "drinks/day",
+            "scale": "categorical",
+            "adjusted_model": "Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.12385631052695985,
+            "design": "prospective cohort study",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Medical Care Program members in Northern California",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "1–2 drinks per day vs nondrinker",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "129,987 (100) 631 (100)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%), 455 with squamous cell carcinoma (25.0%), 256 with small cell carcinoma (13.8%), and 73 with bronchioloalveolar carcinoma (3.9%). Of the remaining 437 cancer-affected subjects, 114 consisted of small numbers with other specific cell types (30 carcinoid tumors were the most numerous) and 323 had cancer of unspecified cell type.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Subjects with Lung Cancer, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Other hazard ratio ranges included male/female from 0.6 (bronchioloalveolar, p < 0.05) to 2.0 (squamous, p < 0.001); black/white from 0.8 (small cell, p < 0.05) to 1.7 (squamous, p < 0.001); Asian/white from 0.8 (small cell) to 1.9 (bronchioloalveolar); and alcohol intake of 3 or more drinks per day from 1.0 (squamous) to 1.5 (adenocarcinoma, p < 0.01). College graduation and increasing body mass index were inversely related to risk of several cell types.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.0 (0.8–1.3)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "Alcohol intake of fewer than 3 drinks per day was unrelated to the risk of any tumor cell type",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Results, Alcohol Drinking, paragraph 1"
+              },
+              "comparison": {
+                "excerpt": "total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Analytic Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 3"
+              },
+              "exposure_quantification": {
+                "excerpt": "Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "93035caa2855d4be6197db24cca853c682c05fe1a3b91c15436c7c2b076ded51",
+            "inversion_applied": false,
+            "estimate_identity_digest": "93035caa2855d4be6197db24cca853c682c05fe1a3b91c15436c7c2b076ded51",
+            "estimate_bundle_digest": "d0e1c1b320e57d9c2e619fedfceb87daec99e05c5053ddb45b08f1e499fd85a6",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.0,
+            "effect_type": "HR",
+            "ci_lower": 0.8,
+            "ci_upper": 1.2,
+            "p_value": 1.0,
+            "total_n": 129987,
+            "cases": 631,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "< 1 drink per day",
+            "reference_group": "nondrinker",
+            "unit": "drinks/day",
+            "scale": "categorical",
+            "adjusted_model": "Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.10343687723509755,
+            "design": "prospective cohort study",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Medical Care Program members in Northern California",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "< 1 drink per day vs nondrinker",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "129,987 (100) 631 (100)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%), 455 with squamous cell carcinoma (25.0%), 256 with small cell carcinoma (13.8%), and 73 with bronchioloalveolar carcinoma (3.9%). Of the remaining 437 cancer-affected subjects, 114 consisted of small numbers with other specific cell types (30 carcinoid tumors were the most numerous) and 323 had cancer of unspecified cell type.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Subjects with Lung Cancer, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "The risk of alcohol-associated adenocarcinoma in women was concentrated in white women and in heavy smokers, and among the latter it was of borderline significance at 1 to 2 drinks per day ( Table 4 ). The HR for squamous cell carcinoma among women reporting 3 or more drinks per day was 1.2 (95% CI = 0.7–2.0, p = 0.6), and there was no significant relationship in any stratum (data not shown).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "The risk of alcohol-associated adenocarcinoma in women was concentrated in white women and in heavy smokers, and among the latter it was of borderline significance at 1 to 2 drinks per day ( Table 4 ). The HR for squamous cell carcinoma among women reporting 3 or more drinks per day was 1.2 (95% CI = 0.7–2.0, p = 0.6), and there was no significant relationship in any stratum (data not shown).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "Alcohol intake of fewer than 3 drinks per day was unrelated to the risk of any tumor cell type",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Results, Alcohol Drinking, paragraph 1"
+              },
+              "comparison": {
+                "excerpt": "total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Analytic Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 3"
+              },
+              "exposure_quantification": {
+                "excerpt": "Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "489d6d4fdc922fb5531096e38c34f04ad64d054ac28b311a5c6e2676e7ef0955",
+            "inversion_applied": false,
+            "estimate_identity_digest": "489d6d4fdc922fb5531096e38c34f04ad64d054ac28b311a5c6e2676e7ef0955",
+            "estimate_bundle_digest": "401f147c4d0fb42b1b7960034d0f96fb6f61639a791d28e11f9846874ebc28c9",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 2.1,
+            "effect_type": "HR",
+            "ci_lower": 1.4,
+            "ci_upper": 3.1,
+            "p_value": 0.000253583709943366,
+            "total_n": 72715,
+            "cases": 327,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥ 3 drinks per day",
+            "reference_group": "never drinkers",
+            "unit": "drinks/day",
+            "scale": "categorical",
+            "adjusted_model": "Separate Cox models with 8 covariates; referent is never drinkers.",
+            "subgroup": "women",
+            "stratum": null,
+            "standard_error": 0.20279195973502406,
+            "design": "prospective cohort study",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Medical Care Program female members in Northern California",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥ 3 drinks per day vs never drinkers",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Women 72,715 (55.9)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 1"
+              },
+              "cases": {
+                "excerpt": "327",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 4"
+              },
+              "effect_size": {
+                "excerpt": "Alcohol intake of fewer than 3 drinks per day was unrelated to the risk of any tumor cell type, but intake of 3 or more drinks per day carried an increased risk of adenocarcinoma (see Table 3 ). This was concentrated in women with an HR of 2.1 (95% CI = 1.4–3.1, p = 0.0002), compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "This was concentrated in women with an HR of 2.1 (95% CI = 1.4–3.1, p = 0.0002), compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 4"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Separate Cox models with 8 covariates; referent is never drinkers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 4, Footnote a"
+              },
+              "design": {
+                "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "Adjusted hazard ratio for adenocarcinoma for daily drinkers in women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 4, Title"
+              },
+              "smoking_status": {
+                "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 3"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "f4d9aecfef634fff7b8fde6f0e8f692f6cc4de0117cd1b207515c5619fc1b524",
+            "inversion_applied": false,
+            "estimate_identity_digest": "f4d9aecfef634fff7b8fde6f0e8f692f6cc4de0117cd1b207515c5619fc1b524",
+            "estimate_bundle_digest": "cd84ca5147601e2b914e52de18b520460b5a7da628d4a4d1a7dff8b65c1edc3f",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.0,
+            "effect_type": "HR",
+            "ci_lower": 0.7,
+            "ci_upper": 1.5,
+            "p_value": 1.0,
+            "total_n": 57272,
+            "cases": 304,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥ 3 drinks per day",
+            "reference_group": "nondrinker",
+            "unit": "drinks/day",
+            "scale": "categorical",
+            "adjusted_model": "Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status",
+            "subgroup": "men",
+            "stratum": null,
+            "standard_error": 0.19442705530779153,
+            "design": "prospective cohort study",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Medical Care Program male members in Northern California",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥ 3 drinks per day vs nondrinker",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Men 57,272 (44.1)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 1"
+              },
+              "cases": {
+                "excerpt": "304 (48.2)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Table 1"
+              },
+              "effect_size": {
+                "excerpt": "Alcohol intake of fewer than 3 drinks per day was unrelated to the risk of any tumor cell type, but intake of 3 or more drinks per day carried an increased risk of adenocarcinoma (see Table 3 ). This was concentrated in women with an HR of 2.1 (95% CI = 1.4–3.1, p = 0.0002), compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Results, Alcohol Drinking, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "This was concentrated in women with an HR of 2.1 (95% CI = 1.4–3.1, p = 0.0002), compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Results, Alcohol Drinking, paragraph 1"
+              },
+              "p_value": {
+                "excerpt": "compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Results, Alcohol Drinking, paragraph 1"
+              },
+              "comparison": {
+                "excerpt": "total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Analytic Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Results, Alcohol Drinking, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 3"
+              },
+              "exposure_quantification": {
+                "excerpt": "intake of 3 or more drinks per day carried an increased risk of adenocarcinoma (see Table 3 ). This was concentrated in women with an HR of 2.1 (95% CI = 1.4–3.1, p = 0.0002), compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Results, Alcohol Drinking, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                "location": "Methods, Study Population and Data, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "83b88da0cac5ef6b813b32ee9abb5b5a3b9851fdd08f6e0072bb8f3e9fc2e9b5",
+            "inversion_applied": false,
+            "estimate_identity_digest": "83b88da0cac5ef6b813b32ee9abb5b5a3b9851fdd08f6e0072bb8f3e9fc2e9b5",
+            "estimate_bundle_digest": "6dbf2777d4891b29ff65f012dcba0568e50eca16a4aa12e85f167548129a066c",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "33dbfcb2ccb0b4abd526f1d4db48ea4157fbdf1be92435d76d98e9fbf961b255",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "23704839|Alcohol|Lung adenocarcinoma",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting fully adjusted hazard ratios for alcohol consumption and risk of incident lung adenocarcinoma.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.5,
+          "effect_type": "HR",
+          "ci_lower": 1.2,
+          "ci_upper": 1.9,
+          "p_value": "<0.01",
+          "total_n": 129987,
+          "cases": 631,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "≥ 3 drinks per day",
+          "reference_group": "nondrinker",
+          "unit": "drinks/day",
+          "scale": "categorical",
+          "adjusted_model": "Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort study",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Kaiser Permanente Medical Care Program members in Northern California",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "≥ 3 drinks per day vs nondrinker",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "We studied a multiracial and multiethnic cohort of 129,987 persons who were members of a comprehensive prepaid health care program in Northern California.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Study Population and Data, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Subjects with Lung Cancer, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "≥ 3 drinks per day | 1.5 (1.2–1.9) c",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "≥ 3 drinks per day | 1.5 (1.2–1.9) c",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "c p < 0.01",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Table 3, Footnotes"
+            },
+            "comparison": {
+              "excerpt": "total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Analytic Methods, paragraph 1"
+            },
+            "design": {
+              "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008, lung cancer diagnosis, or termination of their Health Plan membership.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Study Population and Data, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Study Population and Data, paragraph 2"
+            },
+            "gender": {
+              "excerpt": "Men 57,272 (44.1) | Women 72,715 (55.9)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Study Population and Data, paragraph 3"
+            },
+            "exposure_quantification": {
+              "excerpt": "Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Study Population and Data, paragraph 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985. The examination included health measurements; self-classified race/ethnicity; and checksheet queries about sociodemographic status, habits, medical history, and symptoms.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+              "location": "Methods, Study Population and Data, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.0,
+              "effect_type": "HR",
+              "ci_lower": 0.8,
+              "ci_upper": 1.3,
+              "p_value": null,
+              "total_n": 129987,
+              "cases": 631,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "1–2 drinks per day",
+              "reference_group": "nondrinker",
+              "unit": "drinks/day",
+              "scale": "categorical",
+              "adjusted_model": "Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort study",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Kaiser Permanente Medical Care Program members in Northern California",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "1–2 drinks per day vs nondrinker",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "We studied a multiracial and multiethnic cohort of 129,987 persons who were members of a comprehensive prepaid health care program in Northern California.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Subjects with Lung Cancer, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "1–2 drinks per day | 1.0 (0.8–1.3)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "1–2 drinks per day | 1.0 (0.8–1.3)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "Alcohol intake of fewer than 3 drinks per day was unrelated to the risk of any tumor cell type",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Results, Alcohol Drinking, paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Analytic Methods, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "Men 57,272 (44.1) | Women 72,715 (55.9)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 3"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 1.0,
+              "effect_type": "HR",
+              "ci_lower": 0.8,
+              "ci_upper": 1.2,
+              "p_value": null,
+              "total_n": 129987,
+              "cases": 631,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "< 1 drink per day",
+              "reference_group": "nondrinker",
+              "unit": "drinks/day",
+              "scale": "categorical",
+              "adjusted_model": "Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort study",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Kaiser Permanente Medical Care Program members in Northern California",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "< 1 drink per day vs nondrinker",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "We studied a multiracial and multiethnic cohort of 129,987 persons who were members of a comprehensive prepaid health care program in Northern California.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "We present data about the 4 most numerous specific cell types: 631 subjects with adenocarcinoma (34.1%)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Subjects with Lung Cancer, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "< 1 drink per day | 1.0 (0.8–1.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "< 1 drink per day | 1.0 (0.8–1.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "Alcohol intake of fewer than 3 drinks per day was unrelated to the risk of any tumor cell type",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Results, Alcohol Drinking, paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Analytic Methods, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "Men 57,272 (44.1) | Women 72,715 (55.9)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 3"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Baseline alcohol drinking was categorized as nondrinkers (abstainers plus those who consumed less than 1 alcoholic drink per month (42,788; 32.9%); drinkers of less than 1 drink per day (47,805; 33.0%), 1 to 2 drinks per day (23,342; 18.0%), or 3 or more drinks per day (10,489; 8.1%); and unknown (1402, 1.1%).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 2.1,
+              "effect_type": "HR",
+              "ci_lower": 1.4,
+              "ci_upper": 3.1,
+              "p_value": "< 0.001",
+              "total_n": 72715,
+              "cases": 327,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥ 3 drinks per day",
+              "reference_group": "never drinkers",
+              "unit": "drinks/day",
+              "scale": "categorical",
+              "adjusted_model": "Separate Cox models with 8 covariates; referent is never drinkers.",
+              "subgroup": "women",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort study",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Kaiser Permanente Medical Care Program female members in Northern California",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "≥ 3 drinks per day vs never drinkers",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Women 72,715 (55.9)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 1"
+                },
+                "cases": {
+                  "excerpt": "All women | 327",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 4"
+                },
+                "effect_size": {
+                  "excerpt": "All women | 327 | 2.1 (1.4–3.1) | < 0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "All women | 327 | 2.1 (1.4–3.1) | < 0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "All women | 327 | 2.1 (1.4–3.1) | < 0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Separate Cox models with 8 covariates; referent is never drinkers.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 4, Footnote a"
+                },
+                "design": {
+                  "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "Adjusted hazard ratio for adenocarcinoma for daily drinkers in women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 4, Title"
+                },
+                "smoking_status": {
+                  "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 3"
+                },
+                "exposure_quantification": {
+                  "excerpt": "≥ 3 drinks per day | HR (95% CI) | p value",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 1.0,
+              "effect_type": "HR",
+              "ci_lower": 0.7,
+              "ci_upper": 1.5,
+              "p_value": null,
+              "total_n": 57272,
+              "cases": 304,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥ 3 drinks per day",
+              "reference_group": "nondrinker",
+              "unit": "drinks/day",
+              "scale": "categorical",
+              "adjusted_model": "Controlled for age, sex, ethnicity, smoking, alcohol, body mass index, education, and marital status",
+              "subgroup": "men",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort study",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Kaiser Permanente Medical Care Program male members in Northern California",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "≥ 3 drinks per day vs nondrinker",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Men 57,272 (44.1)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 1"
+                },
+                "cases": {
+                  "excerpt": "Men | 304 (48.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Table 1"
+                },
+                "effect_size": {
+                  "excerpt": "compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Results, Alcohol Drinking, paragraph 1"
+                },
+                "confidence_interval": {
+                  "excerpt": "compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Results, Alcohol Drinking, paragraph 1"
+                },
+                "p_value": {
+                  "excerpt": "compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Results, Alcohol Drinking, paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "total alcohol (abstainers referent, ex-drinkers, < 1 drink per day, 1 to 2 drinks per day, ≥ 3 drinks per day, unknown)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Analytic Methods, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Cohort study of 126,293 persons with 1852 subjects with incident cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985... Subjects were followed up through 2008",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1; Analytic Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Kaiser Permanente Medical Care Program, Oakland, CA.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The item “What is your race?” identified white persons as comprising 55.7% of the population (n = 72,345); blacks, 26.9% (n = 34,938); Asian Americans (Asians), 10.6% (n = 13,719); Hispanics, 4.5% (n = 5834); and other races, 2.2% (n = 2908).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Results, Alcohol Drinking, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Baseline smoking was categorized in most models as “never smokers” (62,258; 47.9%), ex-smokers (28,822; 22.2%), current smokers of less than 1 pack per day of cigarettes (21,783; 16.8%), current smokers of 1 or more packs per day (11,935; 9.2%), and unknown (5189; 4.0%).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 3"
+                },
+                "exposure_quantification": {
+                  "excerpt": "intake of 3 or more drinks per day carried an increased risk of adenocarcinoma (see Table 3 ). This was concentrated in women with an HR of 2.1 (95% CI = 1.4–3.1, p = 0.0002), compared with men whose HR was 1.0 (95% CI = 0.7–1.5).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Results, Alcohol Drinking, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Baseline data were from questionnaires at voluntary routine health examinations performed from 1978 through 1985.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662274/",
+                  "location": "Methods, Study Population and Data, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 29828,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "6809d7471b1f95bda7e58266c767ae4a8e16dad27184bd720800b594bda91b8e",
+      "pmc_source_receipt_digest": "75a39ce405827ec69b0a8913a0b4a98ff8d5495d76676c2fcaa5966fdf7d2e71",
+      "pmc_source_raw_sha256": "a60452e0586f92a8261e444826b664a1c569abb4632fb3c6b657701fb40ab79f",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "5302a59c21c5cea1e4855b7e837ceb4a2d0b42da7774e92ade52bde184f73ea7"
+    }
+  ]
+}

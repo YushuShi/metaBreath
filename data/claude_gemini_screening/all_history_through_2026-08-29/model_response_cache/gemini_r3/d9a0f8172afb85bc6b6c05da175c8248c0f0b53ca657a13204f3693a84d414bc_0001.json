@@ -1,0 +1,1895 @@
+{
+  "schema_version": 1,
+  "receipt_id": "08cb6c6d9fdc846af4a4170fd706c27393c37e19cb7eb5411c6596b026d4bb35",
+  "requested_at": "2026-09-03T17:31:10.464219-04:00",
+  "received_at": "2026-09-03T17:32:01.628863-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "d9a0f8172afb85bc6b6c05da175c8248c0f0b53ca657a13204f3693a84d414bc",
+  "attempt": 1,
+  "context_ids": [
+    "19423520|Chondroitin|Lung and bronchus cancer",
+    "19423520|Fish oil|Lung and bronchus cancer",
+    "19423520|Garlic|Lung and bronchus cancer",
+    "19423520|Glucosamine|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Chondroitin": 1,
+    "Fish oil": 1,
+    "Garlic": 1,
+    "Glucosamine": 1
+  },
+  "input_digest": "6f000efecb4051edf0bbfb615d3882aa26a95f7ceb57f2b741642ba20dc96b8b",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18342,
+    "cached_input_tokens": 0,
+    "output_tokens": 9914,
+    "reasoning_tokens": 1531
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.050934",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "b5edd272-d880-4962-8632-5205df62d822",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.050934"
+  },
+  "output_sha256": "ccf9d2cbbaae0293bd9e7a035cbea1883673934370d9720349069e66ffec8e39",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"19423520|Chondroitin|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study evaluated the association between chondroitin supplement use and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.72,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.54,\n        \"ci_upper\": 0.96,\n        \"p_value\": 0.02,\n        \"total_n\": 77125,\n        \"cases\": 665,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Any pills per day during the previous 10 years\",\n        \"reference_group\": \"No use\",\n        \"unit\": \"pills/day\",\n        \"scale\": \"binary\",\n        \"adjusted_model\": \"Adjusted for age, gender, education, years smoked, packyears, packyears squared, NSAID use, history of arthritis, and multivitamin use. Also, glucosamine, chondroitin, and MSM were adjusted for each of the other two supplements.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"VITamins And Lifestyle (VITAL) study cohort\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Any use during the previous 10 years vs no use\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Associations of lung cancer risk with use of various herbal and specialty supplements during the previous 10 years, the VITAL Study (n=77,125)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, title\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Six hundred and sixty-five participants developed lung cancer, of which 391 (75%) were non-small cell lung cancer (NSCLC).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Chondroitin ‡ Any pills per day during the previous 10 years 55 (8) 10,368 (14) 0.72 (0.54, 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Chondroitin row\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Chondroitin ‡ Any pills per day during the previous 10 years 55 (8) 10,368 (14) 0.72 (0.54, 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Chondroitin row\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"User v Non-User p 0.02\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Chondroitin p-value row\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Abstract\"\n          },\n          \"design\": {\n            \"excerpt\": \"The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Discussion, paragraph 10\"\n          },\n          \"continent\": {\n            \"excerpt\": \"living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 609 (94) 70,009 (93)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 1, Race row\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 1, Gender row\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 6\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Any pills per day during the previous 10 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Exposure row\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 4\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"19423520|Fish oil|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study evaluated the association between fish oil supplement use and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.09,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.83,\n        \"ci_upper\": 1.44,\n        \"p_value\": 0.52,\n        \"total_n\": 77125,\n        \"cases\": 665,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Any pills per day during the previous 10 years\",\n        \"reference_group\": \"No use\",\n        \"unit\": \"pills/day\",\n        \"scale\": \"binary\",\n        \"adjusted_model\": \"Adjusted for age, gender, education, years smoked, packyears, and packyears squared\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"VITamins And Lifestyle (VITAL) study cohort\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Any use during the previous 10 years vs no use\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Associations of lung cancer risk with use of various herbal and specialty supplements during the previous 10 years, the VITAL Study (n=77,125)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, title\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Six hundred and sixty-five participants developed lung cancer, of which 391 (75%) were non-small cell lung cancer (NSCLC).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Fish oil Any pills per day during the previous 10 years 57 (9) 7,453 (10) 1.09 (0.83, 1.44)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Fish oil row\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Fish oil Any pills per day during the previous 10 years 57 (9) 7,453 (10) 1.09 (0.83, 1.44)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Fish oil row\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"User v Non-User p 0.52\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Fish oil p-value row\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Abstract\"\n          },\n          \"design\": {\n            \"excerpt\": \"The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Discussion, paragraph 10\"\n          },\n          \"continent\": {\n            \"excerpt\": \"living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 609 (94) 70,009 (93)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 1, Race row\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 1, Gender row\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 6\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Any pills per day during the previous 10 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Exposure row\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 4\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"19423520|Garlic|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study evaluated the association between garlic pill use and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.05,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.83,\n        \"ci_upper\": 1.34,\n        \"p_value\": 0.66,\n        \"total_n\": 77125,\n        \"cases\": 665,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Any pills per day during the previous 10 years\",\n        \"reference_group\": \"No use\",\n        \"unit\": \"pills/day\",\n        \"scale\": \"binary\",\n        \"adjusted_model\": \"Adjusted for age, gender, education, years smoked, packyears, and packyears squared\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"VITamins And Lifestyle (VITAL) study cohort\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Any use during the previous 10 years vs no use\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Associations of lung cancer risk with use of various herbal and specialty supplements during the previous 10 years, the VITAL Study (n=77,125)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, title\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Six hundred and sixty-five participants developed lung cancer, of which 391 (75%) were non-small cell lung cancer (NSCLC).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Garlic pills Any pills per day during the previous 10 years 80 (12) 8,950 (12) 1.05 (0.83, 1.34)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Garlic pills row\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Garlic pills Any pills per day during the previous 10 years 80 (12) 8,950 (12) 1.05 (0.83, 1.34)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Garlic pills row\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"User v Non-User p 0.66\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Garlic pills p-value row\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Abstract\"\n          },\n          \"design\": {\n            \"excerpt\": \"The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Discussion, paragraph 10\"\n          },\n          \"continent\": {\n            \"excerpt\": \"living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 609 (94) 70,009 (93)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 1, Race row\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 1, Gender row\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 6\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Any pills per day during the previous 10 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Exposure row\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 4\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"19423520|Glucosamine|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study evaluated the association between glucosamine supplement use and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.74,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.58,\n        \"ci_upper\": 0.94,\n        \"p_value\": 0.01,\n        \"total_n\": 77125,\n        \"cases\": 665,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Any pills per day during the previous 10 years\",\n        \"reference_group\": \"No use\",\n        \"unit\": \"pills/day\",\n        \"scale\": \"binary\",\n        \"adjusted_model\": \"Adjusted for age, gender, education, years smoked, packyears, packyears squared, NSAID use, history of arthritis, and multivitamin use. Also, glucosamine, chondroitin, and MSM were adjusted for each of the other two supplements.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"VITamins And Lifestyle (VITAL) study cohort\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Any use during the previous 10 years vs no use\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Associations of lung cancer risk with use of various herbal and specialty supplements during the previous 10 years, the VITAL Study (n=77,125)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, title\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Six hundred and sixty-five participants developed lung cancer, of which 391 (75%) were non-small cell lung cancer (NSCLC).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Glucosamine ‡ Any pills per day during the previous 10 years 88 (13) 15,458 (20) 0.74 (0.58, 0.94)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Glucosamine row\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Glucosamine ‡ Any pills per day during the previous 10 years 88 (13) 15,458 (20) 0.74 (0.58, 0.94)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Glucosamine row\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"User v Non-User p 0.01\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Glucosamine p-value row\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Abstract\"\n          },\n          \"design\": {\n            \"excerpt\": \"The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Discussion, paragraph 10\"\n          },\n          \"continent\": {\n            \"excerpt\": \"living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 609 (94) 70,009 (93)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 1, Race row\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 1, Gender row\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 6\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Any pills per day during the previous 10 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Table 3, Exposure row\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/\",\n            \"location\": \"Materials and Methods, paragraph 4\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "19423520|Chondroitin|Lung and bronchus cancer",
+      "pmid": "19423520",
+      "pmcid": "PMC2814533",
+      "published_date": "2009-05-01",
+      "title": "Associations of herbal and specialty supplements with lung and colorectal cancer risk in the VITamins and Lifestyle study.",
+      "authors": [
+        "Satia JA",
+        "Littman A",
+        "Slatore CG",
+        "Galanko JA",
+        "White E"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+      "exposure": "Chondroitin",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study evaluated the association between chondroitin supplement use and incident lung cancer risk.",
+      "missing_key_fields": [
+        "total_n"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.72,
+        "effect_type": "HR",
+        "ci_lower": 0.54,
+        "ci_upper": 0.96,
+        "p_value": 0.02521569193184286,
+        "total_n": null,
+        "cases": 665,
+        "comparison_type": "any use vs no use over previous 10 years",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "any chondroitin use over previous 10 years",
+        "reference_group": "no chondroitin use",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariate Cox regression models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.14677926468087193,
+        "design": "prospective cohort",
+        "timing": "prediagnostic baseline questionnaire with follow-up for incident cancer",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": {
+            "excerpt": "Incident lung (n = 665) and colorectal cancers (n = 428) were obtained from the Surveillance, Epidemiology, and End Results cancer registry.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods/results"
+          },
+          "effect_size": {
+            "excerpt": "Any use of glucosamine and chondroitin, which have anti-inflammatory properties, over the previous 10 years, was associated with significantly lower lung cancer risk: HR 0.74 [95% confidence interval (95% CI), 0.58-0.94] and HR 0.72 (95% CI, 0.54-0.96) and colorectal cancer risk: HR 0.73 (95% CI, 0.54-0.98) and HR 0.65 (95% CI, 0.45-0.93), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "Any use of glucosamine and chondroitin, which have anti-inflammatory properties, over the previous 10 years, was associated with significantly lower lung cancer risk: HR 0.74 [95% confidence interval (95% CI), 0.58-0.94] and HR 0.72 (95% CI, 0.54-0.96) and colorectal cancer risk: HR 0.73 (95% CI, 0.54-0.98) and HR 0.65 (95% CI, 0.45-0.93), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "design": {
+            "excerpt": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort completed a 24-page baseline questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "completed a 24-page baseline questionnaire that captured duration (years) and frequency (days per week) of use of commonly used herbal/specialty supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "Millions of Americans use dietary supplements with little knowledge about their benefits or risks.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Dose was not assessed due to the lack of accurate potency information. Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "baseline questionnaire that captured duration (years) and frequency (days per week) of use of commonly used herbal/specialty supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "96fe8330591ded8e405a1ed0b4267cca3926d866b2b2c6d5d7b5dd2a7c86b6d7",
+        "inversion_applied": false,
+        "estimate_identity_digest": "96fe8330591ded8e405a1ed0b4267cca3926d866b2b2c6d5d7b5dd2a7c86b6d7",
+        "estimate_bundle_digest": "9f7e79bac008927ac4b99670eeb7830c8f1070579eb56560af074877ebb6e8b2",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "2d9d0aecbba123405c84952b732e38afeacd83c8a757333cb0553f7ba1f0f163",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.72,
+            "effect_type": "HR",
+            "ci_lower": 0.54,
+            "ci_upper": 0.96,
+            "p_value": 0.02,
+            "total_n": 77125,
+            "cases": 665,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Any pills per day during the previous 10 years",
+            "reference_group": "No use",
+            "unit": "pills/day",
+            "scale": "binary",
+            "adjusted_model": "Adjusted for age, gender, education, years smoked, packyears, packyears squared, NSAID use, history of arthritis, and multivitamin use. Also, glucosamine, chondroitin, and MSM were adjusted for each of the other two supplements.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "VITamins And Lifestyle (VITAL) study cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Any use during the previous 10 years vs no use",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Over 77,000 VITAL cohort participants (n=77,125 for lung cancer and n=77,512 for colorectal cancer) met the inclusion criteria for these analyses, and were followed for a mean of 5.0 years (SD 1.01 years).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, title"
+              },
+              "cases": {
+                "excerpt": "Incident lung (n=665) and CRC cancers (n=428) were obtained from the SEER cancer registry.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "John's wort (HR: 0.35, 95% CI: 0.14, 0.85, p=0.02) and methylsulfonylmethane or MSM (HR: 0.46, 95% CI: 0.23, 0.93, p=0.03) with colorectal risk. Associations were also statistically significant for fish oil (HR: 0.65, 95% CI: 0.42, 0.99, p=0.05), glucosamine (HR: 0.72, 95% CI: 0.54, 0.98, p=0.03), and chondroitin (HR: 0.65, 95% CI: 0.45, 0.93, p=0.02) supplements.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Chondroitin row"
+              },
+              "confidence_interval": {
+                "excerpt": "Any use of glucosamine and chondroitin during the previous 10 years was statistically significantly inversely associated with lung cancer risk: HR: 0.74 (95% CI: 0.58, 0.94, p=0.01) and HR: 0.72 (95% CI: 0.54, 0.96, p=0.02), respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Chondroitin row"
+              },
+              "p_value": {
+                "excerpt": "User v Non-User p 0.02",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Chondroitin p-value row"
+              },
+              "comparison": {
+                "excerpt": "Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Abstract"
+              },
+              "design": {
+                "excerpt": "The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Discussion, paragraph 10"
+              },
+              "continent": {
+                "excerpt": "living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "White 609 (94) 70,009 (93)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 1, Race row"
+              },
+              "gender": {
+                "excerpt": "Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 1, Gender row"
+              },
+              "smoking_status": {
+                "excerpt": "Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 6"
+              },
+              "exposure_quantification": {
+                "excerpt": "Any pills per day during the previous 10 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Exposure row"
+              },
+              "exposure_measurement": {
+                "excerpt": "Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 4"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "d2e0eca08fb6e7beba7a9e7e013a3400e87f1b650fc31d34756cb13aa273bccf",
+            "estimate_bundle_digest": "a1abb55817de00f27e7bd0ec30013911a46050131101946d9037388199582fa5",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White 609 (94) 70,009 (93)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "96fe8330591ded8e405a1ed0b4267cca3926d866b2b2c6d5d7b5dd2a7c86b6d7",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19423520|Chondroitin|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study evaluated the association between chondroitin supplement use and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.72,
+          "effect_type": "HR",
+          "ci_lower": 0.54,
+          "ci_upper": 0.96,
+          "p_value": 0.02,
+          "total_n": 77125,
+          "cases": 665,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Any pills per day during the previous 10 years",
+          "reference_group": "No use",
+          "unit": "pills/day",
+          "scale": "binary",
+          "adjusted_model": "Adjusted for age, gender, education, years smoked, packyears, packyears squared, NSAID use, history of arthritis, and multivitamin use. Also, glucosamine, chondroitin, and MSM were adjusted for each of the other two supplements.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "VITamins And Lifestyle (VITAL) study cohort",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Any use during the previous 10 years vs no use",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Associations of lung cancer risk with use of various herbal and specialty supplements during the previous 10 years, the VITAL Study (n=77,125)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, title"
+            },
+            "cases": {
+              "excerpt": "Six hundred and sixty-five participants developed lung cancer, of which 391 (75%) were non-small cell lung cancer (NSCLC).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Chondroitin ‡ Any pills per day during the previous 10 years 55 (8) 10,368 (14) 0.72 (0.54, 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Chondroitin row"
+            },
+            "confidence_interval": {
+              "excerpt": "Chondroitin ‡ Any pills per day during the previous 10 years 55 (8) 10,368 (14) 0.72 (0.54, 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Chondroitin row"
+            },
+            "p_value": {
+              "excerpt": "User v Non-User p 0.02",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Chondroitin p-value row"
+            },
+            "comparison": {
+              "excerpt": "Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Abstract"
+            },
+            "design": {
+              "excerpt": "The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Discussion, paragraph 10"
+            },
+            "continent": {
+              "excerpt": "living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "White 609 (94) 70,009 (93)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 1, Race row"
+            },
+            "gender": {
+              "excerpt": "Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 1, Gender row"
+            },
+            "smoking_status": {
+              "excerpt": "Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 6"
+            },
+            "exposure_quantification": {
+              "excerpt": "Any pills per day during the previous 10 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Exposure row"
+            },
+            "exposure_measurement": {
+              "excerpt": "Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 4"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 44296,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "a557d5ce0dc64736c2879cbd65cbd00f1a3de7da3dbcaa7b88a922806b468d78",
+      "pmc_source_receipt_digest": "5218f409c3c9995feb7d7e3d5c79c20f095b5af864b33987129a50dd3d8dc787",
+      "pmc_source_raw_sha256": "1e399f6681c870f20503df352fbed0249de6108fe07aa3ccb088d6b88f90eda9",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "83ef829e5a325a8b5c81bc499424dfa1a273f6d18e7e53f82b2a7c33f2a53ea8"
+    },
+    {
+      "context_id": "19423520|Fish oil|Lung and bronchus cancer",
+      "pmid": "19423520",
+      "pmcid": "PMC2814533",
+      "published_date": "2009-05-01",
+      "title": "Associations of herbal and specialty supplements with lung and colorectal cancer risk in the VITamins and Lifestyle study.",
+      "authors": [
+        "Satia JA",
+        "Littman A",
+        "Slatore CG",
+        "Galanko JA",
+        "White E"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+      "exposure": "Fish oil",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study evaluated the association between fish oil supplement use and incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": 665,
+        "comparison_type": "any use vs no use over previous 10 years",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "any fish oil use over previous 10 years",
+        "reference_group": "no fish oil use",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariate Cox regression models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prediagnostic baseline questionnaire with follow-up for incident cancer",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": {
+            "excerpt": "Incident lung (n = 665) and colorectal cancers (n = 428) were obtained from the Surveillance, Epidemiology, and End Results cancer registry.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods/results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "design": {
+            "excerpt": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort completed a 24-page baseline questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "We examined associations of various herbal/specialty supplements with lung and colorectal cancer risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract objective"
+          },
+          "continent": {
+            "excerpt": "Millions of Americans use dietary supplements with little knowledge about their benefits or risks.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Dose was not assessed due to the lack of accurate potency information. Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "baseline questionnaire that captured duration (years) and frequency (days per week) of use of commonly used herbal/specialty supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "818a6ff40e1f0e31f679b19702f65334f258c9c018eeb308c80d8e98bdf90f19",
+        "estimate_bundle_digest": "0efcb781c940d7dc82cd327f05c411c1b84d1135d5333e8bd34ec60ab897fd2f",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "3acc2b80b06bccee2c498dbba92e47d7880f6b03841bbbd5618b2822ad8cab8e",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.09,
+            "effect_type": "HR",
+            "ci_lower": 0.83,
+            "ci_upper": 1.44,
+            "p_value": 0.52,
+            "total_n": 77125,
+            "cases": 665,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Any pills per day during the previous 10 years",
+            "reference_group": "No use",
+            "unit": "pills/day",
+            "scale": "binary",
+            "adjusted_model": "Adjusted for age, gender, education, years smoked, packyears, and packyears squared",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "VITamins And Lifestyle (VITAL) study cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Any use during the previous 10 years vs no use",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Over 77,000 VITAL cohort participants (n=77,125 for lung cancer and n=77,512 for colorectal cancer) met the inclusion criteria for these analyses, and were followed for a mean of 5.0 years (SD 1.01 years).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, title"
+              },
+              "cases": {
+                "excerpt": "Incident lung (n=665) and CRC cancers (n=428) were obtained from the SEER cancer registry.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "1.09 (0.83, 1.44)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Fish oil row"
+              },
+              "confidence_interval": {
+                "excerpt": "1.09 (0.83, 1.44)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Fish oil row"
+              },
+              "p_value": {
+                "excerpt": "User v Non-User p 0.52",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Fish oil p-value row"
+              },
+              "comparison": {
+                "excerpt": "Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Abstract"
+              },
+              "design": {
+                "excerpt": "The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Discussion, paragraph 10"
+              },
+              "continent": {
+                "excerpt": "living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "White 609 (94) 70,009 (93)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 1, Race row"
+              },
+              "gender": {
+                "excerpt": "Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 1, Gender row"
+              },
+              "smoking_status": {
+                "excerpt": "Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 6"
+              },
+              "exposure_quantification": {
+                "excerpt": "Any pills per day during the previous 10 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Exposure row"
+              },
+              "exposure_measurement": {
+                "excerpt": "Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 4"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "110f1fb7da8fcdf2cd9f536769bb2374a835ab4233a98169188111e0d895e2bc",
+            "estimate_bundle_digest": "88d3258e52e93839662fddeebe35e04e9eb0608411e87a1e93873026ffd0869e",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White 609 (94) 70,009 (93)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "818a6ff40e1f0e31f679b19702f65334f258c9c018eeb308c80d8e98bdf90f19",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19423520|Fish oil|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study evaluated the association between fish oil supplement use and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.09,
+          "effect_type": "HR",
+          "ci_lower": 0.83,
+          "ci_upper": 1.44,
+          "p_value": 0.52,
+          "total_n": 77125,
+          "cases": 665,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Any pills per day during the previous 10 years",
+          "reference_group": "No use",
+          "unit": "pills/day",
+          "scale": "binary",
+          "adjusted_model": "Adjusted for age, gender, education, years smoked, packyears, and packyears squared",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "VITamins And Lifestyle (VITAL) study cohort",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Any use during the previous 10 years vs no use",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Associations of lung cancer risk with use of various herbal and specialty supplements during the previous 10 years, the VITAL Study (n=77,125)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, title"
+            },
+            "cases": {
+              "excerpt": "Six hundred and sixty-five participants developed lung cancer, of which 391 (75%) were non-small cell lung cancer (NSCLC).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Fish oil Any pills per day during the previous 10 years 57 (9) 7,453 (10) 1.09 (0.83, 1.44)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Fish oil row"
+            },
+            "confidence_interval": {
+              "excerpt": "Fish oil Any pills per day during the previous 10 years 57 (9) 7,453 (10) 1.09 (0.83, 1.44)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Fish oil row"
+            },
+            "p_value": {
+              "excerpt": "User v Non-User p 0.52",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Fish oil p-value row"
+            },
+            "comparison": {
+              "excerpt": "Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Abstract"
+            },
+            "design": {
+              "excerpt": "The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Discussion, paragraph 10"
+            },
+            "continent": {
+              "excerpt": "living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "White 609 (94) 70,009 (93)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 1, Race row"
+            },
+            "gender": {
+              "excerpt": "Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 1, Gender row"
+            },
+            "smoking_status": {
+              "excerpt": "Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 6"
+            },
+            "exposure_quantification": {
+              "excerpt": "Any pills per day during the previous 10 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Exposure row"
+            },
+            "exposure_measurement": {
+              "excerpt": "Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 4"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 44296,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "a557d5ce0dc64736c2879cbd65cbd00f1a3de7da3dbcaa7b88a922806b468d78",
+      "pmc_source_receipt_digest": "5218f409c3c9995feb7d7e3d5c79c20f095b5af864b33987129a50dd3d8dc787",
+      "pmc_source_raw_sha256": "1e399f6681c870f20503df352fbed0249de6108fe07aa3ccb088d6b88f90eda9",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "616f2e20751ee6904b5423f2681a83f0a8db5786075f774aba70a5a1be212627"
+    },
+    {
+      "context_id": "19423520|Garlic|Lung and bronchus cancer",
+      "pmid": "19423520",
+      "pmcid": "PMC2814533",
+      "published_date": "2009-05-01",
+      "title": "Associations of herbal and specialty supplements with lung and colorectal cancer risk in the VITamins and Lifestyle study.",
+      "authors": [
+        "Satia JA",
+        "Littman A",
+        "Slatore CG",
+        "Galanko JA",
+        "White E"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+      "exposure": "Garlic",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study evaluated the association between garlic pill use and incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": 665,
+        "comparison_type": "any use vs no use over previous 10 years",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "any garlic pill use over previous 10 years",
+        "reference_group": "no garlic pill use",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariate Cox regression models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prediagnostic baseline questionnaire with follow-up for incident cancer",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": {
+            "excerpt": "Incident lung (n = 665) and colorectal cancers (n = 428) were obtained from the Surveillance, Epidemiology, and End Results cancer registry.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods/results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "design": {
+            "excerpt": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort completed a 24-page baseline questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "We examined associations of various herbal/specialty supplements with lung and colorectal cancer risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract objective"
+          },
+          "continent": {
+            "excerpt": "Millions of Americans use dietary supplements with little knowledge about their benefits or risks.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Dose was not assessed due to the lack of accurate potency information. Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "garlic pills were associated with a statistically significant 35% elevated colorectal cancer risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "789e8a0e39419a00f0a65eec9db082e88670848bf337855b73d384542ab6a72e",
+        "estimate_bundle_digest": "7d56e4bcd29bda6607c0e8a59e2290a04e511834a251ead088bdcedbcf91a76c",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "ce38352a375ca8bf78cd32da10152b9e4bc94784c3e7560535d14992a1c6f3e5",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.05,
+            "effect_type": "HR",
+            "ci_lower": 0.83,
+            "ci_upper": 1.34,
+            "p_value": 0.66,
+            "total_n": 77125,
+            "cases": 665,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Any pills per day during the previous 10 years",
+            "reference_group": "No use",
+            "unit": "pills/day",
+            "scale": "binary",
+            "adjusted_model": "Adjusted for age, gender, education, years smoked, packyears, and packyears squared",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "VITamins And Lifestyle (VITAL) study cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Any use during the previous 10 years vs no use",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Over 77,000 VITAL cohort participants (n=77,125 for lung cancer and n=77,512 for colorectal cancer) met the inclusion criteria for these analyses, and were followed for a mean of 5.0 years (SD 1.01 years).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, title"
+              },
+              "cases": {
+                "excerpt": "Incident lung (n=665) and CRC cancers (n=428) were obtained from the SEER cancer registry.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "1.05 (0.83, 1.34)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Garlic pills row"
+              },
+              "confidence_interval": {
+                "excerpt": "1.05 (0.83, 1.34)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Garlic pills row"
+              },
+              "p_value": {
+                "excerpt": "User v Non-User p 0.66",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Garlic pills p-value row"
+              },
+              "comparison": {
+                "excerpt": "Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Abstract"
+              },
+              "design": {
+                "excerpt": "The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Discussion, paragraph 10"
+              },
+              "continent": {
+                "excerpt": "living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "White 609 (94) 70,009 (93)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 1, Race row"
+              },
+              "gender": {
+                "excerpt": "Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 1, Gender row"
+              },
+              "smoking_status": {
+                "excerpt": "Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 6"
+              },
+              "exposure_quantification": {
+                "excerpt": "Any pills per day during the previous 10 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Exposure row"
+              },
+              "exposure_measurement": {
+                "excerpt": "Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 4"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "f71a25393cb945aa4df2d0c5d77640563880c085fccfb34050c385d5100ae73d",
+            "estimate_bundle_digest": "282568661e369d3df70d8bad0f86bb06a4b870d0aee3d498b8e0d8aa79624467",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White 609 (94) 70,009 (93)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "789e8a0e39419a00f0a65eec9db082e88670848bf337855b73d384542ab6a72e",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19423520|Garlic|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study evaluated the association between garlic pill use and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.05,
+          "effect_type": "HR",
+          "ci_lower": 0.83,
+          "ci_upper": 1.34,
+          "p_value": 0.66,
+          "total_n": 77125,
+          "cases": 665,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Any pills per day during the previous 10 years",
+          "reference_group": "No use",
+          "unit": "pills/day",
+          "scale": "binary",
+          "adjusted_model": "Adjusted for age, gender, education, years smoked, packyears, and packyears squared",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "VITamins And Lifestyle (VITAL) study cohort",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Any use during the previous 10 years vs no use",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Associations of lung cancer risk with use of various herbal and specialty supplements during the previous 10 years, the VITAL Study (n=77,125)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, title"
+            },
+            "cases": {
+              "excerpt": "Six hundred and sixty-five participants developed lung cancer, of which 391 (75%) were non-small cell lung cancer (NSCLC).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Garlic pills Any pills per day during the previous 10 years 80 (12) 8,950 (12) 1.05 (0.83, 1.34)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Garlic pills row"
+            },
+            "confidence_interval": {
+              "excerpt": "Garlic pills Any pills per day during the previous 10 years 80 (12) 8,950 (12) 1.05 (0.83, 1.34)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Garlic pills row"
+            },
+            "p_value": {
+              "excerpt": "User v Non-User p 0.66",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Garlic pills p-value row"
+            },
+            "comparison": {
+              "excerpt": "Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Abstract"
+            },
+            "design": {
+              "excerpt": "The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Discussion, paragraph 10"
+            },
+            "continent": {
+              "excerpt": "living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "White 609 (94) 70,009 (93)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 1, Race row"
+            },
+            "gender": {
+              "excerpt": "Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 1, Gender row"
+            },
+            "smoking_status": {
+              "excerpt": "Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 6"
+            },
+            "exposure_quantification": {
+              "excerpt": "Any pills per day during the previous 10 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Exposure row"
+            },
+            "exposure_measurement": {
+              "excerpt": "Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 4"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 44296,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "a557d5ce0dc64736c2879cbd65cbd00f1a3de7da3dbcaa7b88a922806b468d78",
+      "pmc_source_receipt_digest": "5218f409c3c9995feb7d7e3d5c79c20f095b5af864b33987129a50dd3d8dc787",
+      "pmc_source_raw_sha256": "1e399f6681c870f20503df352fbed0249de6108fe07aa3ccb088d6b88f90eda9",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "b8cdb3cdbefb2e0b05538bbeab38ba0e7ac20ea2cd68185766e4e31d09ffadcc"
+    },
+    {
+      "context_id": "19423520|Glucosamine|Lung and bronchus cancer",
+      "pmid": "19423520",
+      "pmcid": "PMC2814533",
+      "published_date": "2009-05-01",
+      "title": "Associations of herbal and specialty supplements with lung and colorectal cancer risk in the VITamins and Lifestyle study.",
+      "authors": [
+        "Satia JA",
+        "Littman A",
+        "Slatore CG",
+        "Galanko JA",
+        "White E"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+      "exposure": "Glucosamine",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study evaluated the association between glucosamine supplement use and incident lung cancer risk.",
+      "missing_key_fields": [
+        "total_n"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.74,
+        "effect_type": "HR",
+        "ci_lower": 0.58,
+        "ci_upper": 0.94,
+        "p_value": 0.014507047171859744,
+        "total_n": null,
+        "cases": 665,
+        "comparison_type": "any use vs no use over previous 10 years",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "any glucosamine use over previous 10 years",
+        "reference_group": "no glucosamine use",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariate Cox regression models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.12317873581664203,
+        "design": "prospective cohort",
+        "timing": "prediagnostic baseline questionnaire with follow-up for incident cancer",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": {
+            "excerpt": "Incident lung (n = 665) and colorectal cancers (n = 428) were obtained from the Surveillance, Epidemiology, and End Results cancer registry.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods/results"
+          },
+          "effect_size": {
+            "excerpt": "Any use of glucosamine and chondroitin, which have anti-inflammatory properties, over the previous 10 years, was associated with significantly lower lung cancer risk: HR 0.74 [95% confidence interval (95% CI), 0.58-0.94] and HR 0.72 (95% CI, 0.54-0.96) and colorectal cancer risk: HR 0.73 (95% CI, 0.54-0.98) and HR 0.65 (95% CI, 0.45-0.93), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "Any use of glucosamine and chondroitin, which have anti-inflammatory properties, over the previous 10 years, was associated with significantly lower lung cancer risk: HR 0.74 [95% confidence interval (95% CI), 0.58-0.94] and HR 0.72 (95% CI, 0.54-0.96) and colorectal cancer risk: HR 0.73 (95% CI, 0.54-0.98) and HR 0.65 (95% CI, 0.45-0.93), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "design": {
+            "excerpt": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort completed a 24-page baseline questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "Hazard ratios (HR) were estimated by multivariate Cox regression models. Incident lung (n = 665) and colorectal cancers (n = 428) were obtained from the Surveillance, Epidemiology, and End Results cancer registry.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "Millions of Americans use dietary supplements with little knowledge about their benefits or risks.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Men and women, 50 to 76 years, in the VITamins And Lifestyle cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Dose was not assessed due to the lack of accurate potency information. Supplement exposure was categorized as \"no use\" or \"any use\" over the previous 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "baseline questionnaire that captured duration (years) and frequency (days per week) of use of commonly used herbal/specialty supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19423520/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "4b55f7b2b7814c65fe8d0621a271ba50c4a0ae12cde3e8f69f73c9e3f1646d26",
+        "inversion_applied": false,
+        "estimate_identity_digest": "4b55f7b2b7814c65fe8d0621a271ba50c4a0ae12cde3e8f69f73c9e3f1646d26",
+        "estimate_bundle_digest": "ce1253b38997c01683381d5acd59e9d68b301b170a82571ff91792ddfb1d4681",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "06b8770bf7f4112befb385d8df1e45c95ab56f669da5718ee9ac13639ed62204",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.74,
+            "effect_type": "HR",
+            "ci_lower": 0.58,
+            "ci_upper": 0.94,
+            "p_value": 0.01,
+            "total_n": 77125,
+            "cases": 665,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Any pills per day during the previous 10 years",
+            "reference_group": "No use",
+            "unit": "pills/day",
+            "scale": "binary",
+            "adjusted_model": "Adjusted for age, gender, education, years smoked, packyears, packyears squared, NSAID use, history of arthritis, and multivitamin use. Also, glucosamine, chondroitin, and MSM were adjusted for each of the other two supplements.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "VITamins And Lifestyle (VITAL) study cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Any use during the previous 10 years vs no use",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Over 77,000 VITAL cohort participants (n=77,125 for lung cancer and n=77,512 for colorectal cancer) met the inclusion criteria for these analyses, and were followed for a mean of 5.0 years (SD 1.01 years).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, title"
+              },
+              "cases": {
+                "excerpt": "Incident lung (n=665) and CRC cancers (n=428) were obtained from the SEER cancer registry.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Any use of glucosamine and chondroitin during the previous 10 years was statistically significantly inversely associated with lung cancer risk: HR: 0.74 (95% CI: 0.58, 0.94, p=0.01) and HR: 0.72 (95% CI: 0.54, 0.96, p=0.02), respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Glucosamine row"
+              },
+              "confidence_interval": {
+                "excerpt": "Any use of glucosamine and chondroitin during the previous 10 years was statistically significantly inversely associated with lung cancer risk: HR: 0.74 (95% CI: 0.58, 0.94, p=0.01) and HR: 0.72 (95% CI: 0.54, 0.96, p=0.02), respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Glucosamine row"
+              },
+              "p_value": {
+                "excerpt": "User v Non-User p 0.01",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Glucosamine p-value row"
+              },
+              "comparison": {
+                "excerpt": "Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Abstract"
+              },
+              "design": {
+                "excerpt": "The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Discussion, paragraph 10"
+              },
+              "continent": {
+                "excerpt": "living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "White 609 (94) 70,009 (93)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 1, Race row"
+              },
+              "gender": {
+                "excerpt": "Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 1, Gender row"
+              },
+              "smoking_status": {
+                "excerpt": "Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 6"
+              },
+              "exposure_quantification": {
+                "excerpt": "Any pills per day during the previous 10 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Table 3, Exposure row"
+              },
+              "exposure_measurement": {
+                "excerpt": "Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+                "location": "Materials and Methods, paragraph 4"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "58fd1e54f117a49b38efbd360c8b15c24e898fc56ef8ecee2f45faa8e37b68d6",
+            "estimate_bundle_digest": "5ac4731f891532912d14a0179ebc28c1d05753efa0dffa7b6c79e3e1d0f986f2",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White 609 (94) 70,009 (93)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "4b55f7b2b7814c65fe8d0621a271ba50c4a0ae12cde3e8f69f73c9e3f1646d26",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19423520|Glucosamine|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study evaluated the association between glucosamine supplement use and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.74,
+          "effect_type": "HR",
+          "ci_lower": 0.58,
+          "ci_upper": 0.94,
+          "p_value": 0.01,
+          "total_n": 77125,
+          "cases": 665,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Any pills per day during the previous 10 years",
+          "reference_group": "No use",
+          "unit": "pills/day",
+          "scale": "binary",
+          "adjusted_model": "Adjusted for age, gender, education, years smoked, packyears, packyears squared, NSAID use, history of arthritis, and multivitamin use. Also, glucosamine, chondroitin, and MSM were adjusted for each of the other two supplements.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "VITamins And Lifestyle (VITAL) study cohort",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Any use during the previous 10 years vs no use",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Associations of lung cancer risk with use of various herbal and specialty supplements during the previous 10 years, the VITAL Study (n=77,125)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, title"
+            },
+            "cases": {
+              "excerpt": "Six hundred and sixty-five participants developed lung cancer, of which 391 (75%) were non-small cell lung cancer (NSCLC).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Glucosamine ‡ Any pills per day during the previous 10 years 88 (13) 15,458 (20) 0.74 (0.58, 0.94)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Glucosamine row"
+            },
+            "confidence_interval": {
+              "excerpt": "Glucosamine ‡ Any pills per day during the previous 10 years 88 (13) 15,458 (20) 0.74 (0.58, 0.94)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Glucosamine row"
+            },
+            "p_value": {
+              "excerpt": "User v Non-User p 0.01",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Glucosamine p-value row"
+            },
+            "comparison": {
+              "excerpt": "Supplement exposure was categorized as “no use” or “any use” over the previous 10 years.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Abstract"
+            },
+            "design": {
+              "excerpt": "The VITAL study aimed to investigate associations of dietary supplement use with cancer risk. Details of the study design and methods have been published ( 28 ). Cohort members were men and women age 50-76 at entry",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Exposure and risk factor ascertainment were obtained prior to the diagnosis of cancer and this prospective approach reduced the likelihood of selection bias",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Discussion, paragraph 10"
+            },
+            "continent": {
+              "excerpt": "living in a 13-county area in western Washington State, the catchment area of the Seattle-Puget Sound Surveillance and End Results (SEER) cancer registry",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "White 609 (94) 70,009 (93)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 1, Race row"
+            },
+            "gender": {
+              "excerpt": "Female 296 (45) 39,777 (52) Male 369 (55) 36,683 (48)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 1, Gender row"
+            },
+            "smoking_status": {
+              "excerpt": "Smokers were defined as individuals who smoked at least one cigarette per day for at least a year and smoking status was defined as never, current, quit 10 years or more or quit less than 10 years ago",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 6"
+            },
+            "exposure_quantification": {
+              "excerpt": "Any pills per day during the previous 10 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Table 3, Exposure row"
+            },
+            "exposure_measurement": {
+              "excerpt": "Respondents were asked about use (duration in years, frequency in days per week, and usual dose) of various supplements, including multivitamins, individual vitamin and mineral supplements, other mixtures, and herbal and specialty products) during the 10 years prior to baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814533/",
+              "location": "Materials and Methods, paragraph 4"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 44296,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "a557d5ce0dc64736c2879cbd65cbd00f1a3de7da3dbcaa7b88a922806b468d78",
+      "pmc_source_receipt_digest": "5218f409c3c9995feb7d7e3d5c79c20f095b5af864b33987129a50dd3d8dc787",
+      "pmc_source_raw_sha256": "1e399f6681c870f20503df352fbed0249de6108fe07aa3ccb088d6b88f90eda9",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "b5e10d348a808012db8c3d407c20172136b4dca73e499f239ec347712ed47391"
+    }
+  ]
+}

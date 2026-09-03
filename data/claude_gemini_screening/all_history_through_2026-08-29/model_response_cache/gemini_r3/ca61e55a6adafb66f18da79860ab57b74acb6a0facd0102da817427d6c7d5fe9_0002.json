@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "receipt_id": "27ced46324e733c98e933d6146efc87f0a134c300ae9a0f4b15dfec20e4ef71b",
+  "requested_at": "2026-09-03T17:36:57.991135-04:00",
+  "received_at": "2026-09-03T17:37:17.329897-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "ca61e55a6adafb66f18da79860ab57b74acb6a0facd0102da817427d6c7d5fe9",
+  "attempt": 2,
+  "context_ids": [
+    "23368913|Folic acid|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Folic acid": 1
+  },
+  "input_digest": "07248c76c098de4f71ee1b2e90d5c386d6def377657c8fbca90b316847b54d00",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 16514,
+    "cached_input_tokens": 0,
+    "output_tokens": 3518,
+    "reasoning_tokens": 1352
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.025578",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "1f60ad93-6bfa-4810-bef0-eb7cbeabfb5f",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.025578"
+  },
+  "output_sha256": "6cf4dc5e6e919a27ed6b19ea59b541c740f726c7778ea9909cf1b93852f6ece3",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"23368913|Folic acid|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study evaluating dietary folate intake and risk of lung cancer in adult men.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.99,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.7,\n        \"ci_upper\": 1.4,\n        \"p_value\": 0.92,\n        \"total_n\": 61092,\n        \"cases\": 359,\n        \"comparison_type\": \"quartile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (median 474.4 μg/day)\",\n        \"reference_group\": \"Quartile 1 (median 217.9 μg/day)\",\n        \"unit\": \"μg/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Adjusted for age, years of smoking, the number of cigarettes smoked per day, current smoking status, total caloric intake, education, BMI category, ever consumption of tea, history of chronic bronchitis, and family history of lung cancer among first-degree relatives\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Men's Health Study\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Dietary folate intake in μg/day assessed via validated FFQ\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Hence, 61,092 participants were included in the current analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Materials and methods, Statistical analyses, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"During the median follow-up of 5.5 years, 359 lung cancer cases were documented after the first year of follow-up.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"No association was observed with vitamin C (HR = 0.84; 95% CI = 0.61–1.16; P-trend = 0.17) or folate intake (HR = 0.99; 95% CI = 0.70–1.40; P-trend = 0.92).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Folate (μg/day) 4 474.4 76 0.99 0.70, 1.40\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Table 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"or folate intake (HR = 0.99; 95% CI = 0.70–1.40; P-trend = 0.92).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartiles of intake of each dietary variable were created according to the distribution of the intake at baseline in the entire cohort. Hazard ratio (HR) and 95% confidence intervals (CI) for each quartile were calculated using the first quartile as reference.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Materials and methods, Statistical analyses, paragraph 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"the Shanghai Men's Health Study (SMHS), a population-based, prospective cohort study of 61,491 middle-aged and elderly men.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Introduction, paragraph 2\"\n          },\n          \"timing\": {\n            \"excerpt\": \"the Shanghai Men's Health Study (SMHS), a population-based, prospective cohort study of 61,491 middle-aged and elderly men.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Introduction, paragraph 2\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The SMHS included 61,491 men who lived in eight communities of urban Shanghai and were aged 40 to 74 years at baseline between 2002 and 2006\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Materials and methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"We investigated the association of intakes of fruits, vegetables, dietary vitamins A and C, and folate with lung cancer risk among 61,491 Chinese adult men who were recruited to the Shanghai Men's Health Study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Abstract\"\n          },\n          \"gender\": {\n            \"excerpt\": \"We investigated the association of intakes of fruits, vegetables, dietary vitamins A and C, and folate with lung cancer risk among 61,491 Chinese adult men\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Abstract\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Subgroup analyses were conducted by smoking status (never, former, or current smokers at baseline), pack-years of smoking\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Materials and methods, Statistical analyses, paragraph 4\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Nutrient intakes were calculated using the Chinese Food Composition Tables ( 19 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Materials and methods, Dietary assessment, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Baseline dietary intake was assessed through a validated food frequency questionnaire during in-home visits.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/\",\n            \"location\": \"Abstract\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "23368913|Folic acid|Lung and bronchus cancer",
+      "pmid": "23368913",
+      "pmcid": "PMC3787870",
+      "published_date": "2013",
+      "title": "Intakes of fruits, vegetables, and related vitamins and lung cancer risk: results from the Shanghai Men's Health Study (2002-2009).",
+      "authors": [
+        "Takata Y",
+        "Xiang YB",
+        "Yang G",
+        "Li H",
+        "Gao J",
+        "Cai H",
+        "Gao YT",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "Nutrition and cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23368913/",
+      "exposure": "Folic acid",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study evaluating dietary folate intake and risk of lung cancer in adult men.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Shanghai Men's Health Study",
+        "gender": "Male",
+        "smoking_status": "NA",
+        "exposure_quantification": "Dietary folate intake in μg/day assessed via validated FFQ",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Hence, 61,092 participants were included in the current analysis. Body mass index (BMI) values were missing for 37 participants and they were categorized into the most frequent category in the cohort (23 ≤ BMI< 25 kg/m 2 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Materials and methods, Statistical analyses, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 5.5 years, 359 incident lung cancer cases accrued after the first year of follow-up and 68.8% of them were current smokers.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Results, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "No association was observed with vitamin C (HR = 0.84; 95% CI = 0.61–1.16; P -trend = 0.17) or folate intake (HR = 0.99; 95% CI = 0.70–1.40; P -trend = 0.92).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Results, paragraph 4"
+          },
+          "confidence_interval": {
+            "excerpt": "No association was observed with vitamin C (HR = 0.84; 95% CI = 0.61–1.16; P -trend = 0.17) or folate intake (HR = 0.99; 95% CI = 0.70–1.40; P -trend = 0.92).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Table 4"
+          },
+          "p_value": {
+            "excerpt": "No association was observed with vitamin C (HR = 0.84; 95% CI = 0.61–1.16; P -trend = 0.17) or folate intake (HR = 0.99; 95% CI = 0.70–1.40; P -trend = 0.92).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Results, paragraph 4"
+          },
+          "comparison": {
+            "excerpt": "Quartiles of intake of each dietary variable were created according to the distribution of the intake at baseline in the entire cohort. Hazard ratio (HR) and 95% confidence intervals (CI) for each quartile were calculated using the first quartile as reference.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Materials and methods, Statistical analyses, paragraph 3"
+          },
+          "design": {
+            "excerpt": "the Shanghai Men's Health Study (SMHS), a population-based, prospective cohort study of 61,491 middle-aged and elderly men.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Introduction, paragraph 2"
+          },
+          "timing": {
+            "excerpt": "the Shanghai Men's Health Study (SMHS), a population-based, prospective cohort study of 61,491 middle-aged and elderly men.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Introduction, paragraph 2"
+          },
+          "continent": {
+            "excerpt": "The SMHS included 61,491 men who lived in eight communities of urban Shanghai and were aged 40 to 74 years at baseline between 2002 and 2006",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Materials and methods, Study population, paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "We investigated the association of intakes of fruits, vegetables, dietary vitamins A and C, and folate with lung cancer risk among 61,491 Chinese adult men who were recruited to the Shanghai Men's Health Study",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Abstract"
+          },
+          "gender": {
+            "excerpt": "We investigated the association of intakes of fruits, vegetables, dietary vitamins A and C, and folate with lung cancer risk among 61,491 Chinese adult men",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Abstract"
+          },
+          "smoking_status": {
+            "excerpt": "Subgroup analyses were conducted by smoking status (never, former, or current smokers at baseline), pack-years of smoking",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Materials and methods, Statistical analyses, paragraph 4"
+          },
+          "exposure_quantification": {
+            "excerpt": "Nutrient intakes were calculated using the Chinese Food Composition Tables ( 19 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Materials and methods, Dietary assessment, paragraph 1"
+          },
+          "exposure_measurement": {
+            "excerpt": "Baseline dietary intake was assessed through a validated food frequency questionnaire during in-home visits.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+            "location": "Abstract"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "3247003ca87e042e6542e0fdbfcd0b706a61c722a1ca6ffb05b4c95a7e15aa47",
+        "estimate_bundle_digest": "281c2496dfade8f04ea2820a481f8483ebc1086034846a05c3b0f43f69bfadb4",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "We investigated the association of intakes of fruits, vegetables, dietary vitamins A and C, and folate with lung cancer risk among 61,491 Chinese adult men who were recruited to the Shanghai Men's Health Study",
+        "effect_type": "HR",
+        "effect_size": 0.99,
+        "comparison_type": "quartile",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Quartile 4 (median 474.4 μg/day)",
+        "reference_group": "Quartile 1 (median 217.9 μg/day)",
+        "unit": "μg/day",
+        "scale": "categorical",
+        "adjusted_model": "Adjusted for age, years of smoking, the number of cigarettes smoked per day, current smoking status, total caloric intake, education, BMI category, ever consumption of tea, history of chronic bronchitis, and family history of lung cancer among first-degree relatives",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 61092,
+        "cases": 359,
+        "ci_lower": 0.7,
+        "ci_upper": 1.4,
+        "standard_error": null,
+        "p_value": 0.92,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "e2ce6b82d366942cb073d1f705ca551b236c9f9c5a33d7cdb31431f3a36fa755",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "e2ce6b82d366942cb073d1f705ca551b236c9f9c5a33d7cdb31431f3a36fa755",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "23368913|Folic acid|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study evaluating dietary folate intake and risk of lung cancer in adult men.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.99,
+          "effect_type": "HR",
+          "ci_lower": 0.7,
+          "ci_upper": 1.4,
+          "p_value": 0.92,
+          "total_n": 61092,
+          "cases": 359,
+          "comparison_type": "quartile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (median 474.4 μg/day)",
+          "reference_group": "Quartile 1 (median 217.9 μg/day)",
+          "unit": "μg/day",
+          "scale": "categorical",
+          "adjusted_model": "Adjusted for age, years of smoking, the number of cigarettes smoked per day, current smoking status, total caloric intake, education, BMI category, ever consumption of tea, history of chronic bronchitis, and family history of lung cancer among first-degree relatives",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Men's Health Study",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": "Dietary folate intake in μg/day assessed via validated FFQ",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Hence, 61,092 participants were included in the current analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Materials and methods, Statistical analyses, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "During the median follow-up of 5.5 years, 359 lung cancer cases were documented after the first year of follow-up.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "No association was observed with vitamin C (HR = 0.84; 95% CI = 0.61–1.16; P-trend = 0.17) or folate intake (HR = 0.99; 95% CI = 0.70–1.40; P-trend = 0.92).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Results, paragraph 4"
+            },
+            "confidence_interval": {
+              "excerpt": "Folate (μg/day) 4 474.4 76 0.99 0.70, 1.40",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Table 4"
+            },
+            "p_value": {
+              "excerpt": "or folate intake (HR = 0.99; 95% CI = 0.70–1.40; P-trend = 0.92).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Results, paragraph 4"
+            },
+            "comparison": {
+              "excerpt": "Quartiles of intake of each dietary variable were created according to the distribution of the intake at baseline in the entire cohort. Hazard ratio (HR) and 95% confidence intervals (CI) for each quartile were calculated using the first quartile as reference.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Materials and methods, Statistical analyses, paragraph 3"
+            },
+            "design": {
+              "excerpt": "the Shanghai Men's Health Study (SMHS), a population-based, prospective cohort study of 61,491 middle-aged and elderly men.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Introduction, paragraph 2"
+            },
+            "timing": {
+              "excerpt": "the Shanghai Men's Health Study (SMHS), a population-based, prospective cohort study of 61,491 middle-aged and elderly men.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Introduction, paragraph 2"
+            },
+            "continent": {
+              "excerpt": "The SMHS included 61,491 men who lived in eight communities of urban Shanghai and were aged 40 to 74 years at baseline between 2002 and 2006",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Materials and methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "We investigated the association of intakes of fruits, vegetables, dietary vitamins A and C, and folate with lung cancer risk among 61,491 Chinese adult men who were recruited to the Shanghai Men's Health Study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Abstract"
+            },
+            "gender": {
+              "excerpt": "We investigated the association of intakes of fruits, vegetables, dietary vitamins A and C, and folate with lung cancer risk among 61,491 Chinese adult men",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Abstract"
+            },
+            "smoking_status": {
+              "excerpt": "Subgroup analyses were conducted by smoking status (never, former, or current smokers at baseline), pack-years of smoking",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Materials and methods, Statistical analyses, paragraph 4"
+            },
+            "exposure_quantification": {
+              "excerpt": "Nutrient intakes were calculated using the Chinese Food Composition Tables ( 19 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Materials and methods, Dietary assessment, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Baseline dietary intake was assessed through a validated food frequency questionnaire during in-home visits.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3787870/",
+              "location": "Abstract"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 39133,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "1419cbcd298d5264fc031b0e23ffd24a9a18109260846a1d6dbae022299ac902",
+      "pmc_source_receipt_digest": "be7e232e15be1d630416d5bb232f1bfe62010c0eab7a66dbccda3a3316268757",
+      "pmc_source_raw_sha256": "97431f116efb8b1403761c692472b33604b715a3f91b2b4f5ac02a60972ce9cd",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "6707c287f6dd2523325866986aceb53fdd8fe0d68271f7ceb75e3cd3a93f07af"
+    }
+  ]
+}

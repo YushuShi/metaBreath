@@ -1,0 +1,954 @@
+{
+  "schema_version": 1,
+  "receipt_id": "22424e089f4eaec1c734cd5b48f2fed8b23a744087a33070c796989acfdd7fa8",
+  "requested_at": "2026-09-03T17:29:29.151385-04:00",
+  "received_at": "2026-09-03T17:30:08.928850-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "12356a9ca85b89631dda7da8997a77c7f69f1549cb8bbef514041f581e3d4239",
+  "attempt": 2,
+  "context_ids": [
+    "42459800|Vitamin D|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Vitamin D": 1
+  },
+  "input_digest": "470f5773fc9b547edfb52026d00008aa57d4027c4aeaa8da15d854da1d78a4bf",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18634,
+    "cached_input_tokens": 0,
+    "output_tokens": 8241,
+    "reasoning_tokens": 3077
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.04487925",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "d6fd2157-ef2d-4547-874d-4776823b5292",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.04487925"
+  },
+  "output_sha256": "efc23065947f953dcab98660b7687cab1e8031f50a32743e643bde7f0b65c726",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"42459800|Vitamin D|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This retrospective cohort study evaluated the longitudinal association between serum vitamin D levels and incident laryngeal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.72,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.43,\n        \"ci_upper\": 2.06,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 216020,\n        \"cases\": 503,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"lower_vs_higher\",\n        \"comparison_group\": \"<20 ng/mL\",\n        \"reference_group\": \">=30 ng/mL\",\n        \"unit\": \"ng/mL\",\n        \"scale\": null,\n        \"adjusted_model\": \"1:1 propensity score matched for age, sex, race, BMI, comorbidities, and medications\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"retrospective cohort\",\n        \"timing\": \"retrospective\",\n        \"continent\": null,\n        \"country\": null,\n        \"population\": \"Adult patients from TriNetX Global Collaborative Network with documented serum 25-hydroxyvitamin D measurements\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"<20 vs >=30 ng/mL\",\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"After applying the exclusion criteria and 1:1 propensity score matching, 108,010 patients per group were retained.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Methods / Abstract\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Laryngeal cancer 321 (0.30) 182 (0.17)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Table 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Consistent associations were observed across anatomical subtypes: laryngeal cancer (HR 1.72, p < 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Results / Abstract\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.72 (1.43–2.06)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"<0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Methods / Inclusion and exclusion criteria\"\n          },\n          \"design\": {\n            \"excerpt\": \"Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Methods / Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Methods / Data sources\"\n          },\n          \"continent\": {\n            \"excerpt\": \"TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Methods / Data sources\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 70,656 (65.4) 70,705 (65.5)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 83,209 (77.0) 82,650 (76.5)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Nicotine dependence 11,710 (10.8) 11,824 (10.9)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"comparing adults with laboratory-confirmed VDD (25-hydroxyvitamin D < 20 ng/mL) against controls (≥30 ng/mL)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Methods / Abstract\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement between January 1, 2014, and December 31, 2023\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n            \"location\": \"Methods / Inclusion and exclusion criteria\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 2.17,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 1.58,\n            \"ci_upper\": 2.97,\n            \"p_value\": \"<0.001\",\n            \"total_n\": 165488,\n            \"cases\": null,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"lower_vs_higher\",\n            \"comparison_group\": \"<20 ng/mL\",\n            \"reference_group\": \">=30 ng/mL\",\n            \"unit\": \"ng/mL\",\n            \"scale\": null,\n            \"adjusted_model\": \"1:1 propensity score matched\",\n            \"subgroup\": \"Female\",\n            \"stratum\": \"Female\",\n            \"standard_error\": null,\n            \"design\": \"retrospective cohort\",\n            \"timing\": \"retrospective\",\n            \"continent\": null,\n            \"country\": null,\n            \"population\": \"Female adult patients from TriNetX Global Collaborative Network\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"<20 vs >=30 ng/mL\",\n            \"exposure_subtype\": \"human_biomarker\",\n            \"exposure_measurement_type\": \"human_biospecimen\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Female subgroup: n = 82,744 per group\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4 footnote\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Laryngeal cancer 2.17 (1.58–2.97) <0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"2.17 (1.58–2.97)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"2.17 (1.58–2.97)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"<0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Inclusion and exclusion criteria\"\n              },\n              \"design\": {\n                \"excerpt\": \"Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Data sources\"\n              },\n              \"continent\": {\n                \"excerpt\": \"TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Data sources\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White 70,656 (65.4) 70,705 (65.5)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Female subgroup: n = 82,744 per group\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4 footnote\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Nicotine dependence 11,710 (10.8) 11,824 (10.9)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Inclusion and exclusion criteria\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Inclusion and exclusion criteria\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.45,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 1.17,\n            \"ci_upper\": 1.80,\n            \"p_value\": 0.001,\n            \"total_n\": 50326,\n            \"cases\": null,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"lower_vs_higher\",\n            \"comparison_group\": \"<20 ng/mL\",\n            \"reference_group\": \">=30 ng/mL\",\n            \"unit\": \"ng/mL\",\n            \"scale\": null,\n            \"adjusted_model\": \"1:1 propensity score matched\",\n            \"subgroup\": \"Male\",\n            \"stratum\": \"Male\",\n            \"standard_error\": null,\n            \"design\": \"retrospective cohort\",\n            \"timing\": \"retrospective\",\n            \"continent\": null,\n            \"country\": null,\n            \"population\": \"Male adult patients from TriNetX Global Collaborative Network\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"<20 vs >=30 ng/mL\",\n            \"exposure_subtype\": \"human_biomarker\",\n            \"exposure_measurement_type\": \"human_biospecimen\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"male subgroup: n = 25,163 per group\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4 footnote\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Laryngeal cancer 1.45 (1.17–1.80) 0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"1.45 (1.17–1.80)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.45 (1.17–1.80)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Inclusion and exclusion criteria\"\n              },\n              \"design\": {\n                \"excerpt\": \"Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Data sources\"\n              },\n              \"continent\": {\n                \"excerpt\": \"TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Data sources\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White 70,656 (65.4) 70,705 (65.5)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"male subgroup: n = 25,163 per group\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 4 footnote\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Nicotine dependence 11,710 (10.8) 11,824 (10.9)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Inclusion and exclusion criteria\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/\",\n                \"location\": \"Methods / Inclusion and exclusion criteria\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "42459800|Vitamin D|Laryngeal cancer",
+      "pmid": "42459800",
+      "pmcid": "PMC13368471",
+      "published_date": "2026",
+      "title": "Association between vitamin D deficiency and longitudinal risk of head and neck cancer: a multi-institutional retrospective study.",
+      "authors": [
+        "Chen IW",
+        "Weng HL",
+        "Pang YL",
+        "Lin CM",
+        "Lai YC",
+        "Hung KC"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42459800/",
+      "exposure": "Vitamin D",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort study evaluated the longitudinal association between serum vitamin D levels and incident laryngeal cancer risk.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "retrospective cohort",
+        "timing": "retrospective",
+        "continent": null,
+        "country": null,
+        "population": "Adult patients from TriNetX Global Collaborative Network with documented serum 25-hydroxyvitamin D measurements",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "<20 vs >=30 ng/mL",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "VDD group ( n = 108,010) Control group ( n = 108,010)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Methods / Abstract; total_n derived from reported group counts 108010 + 108010 = 216020"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Table 2"
+          },
+          "effect_size": {
+            "excerpt": "Notably, laryngeal cancer demonstrated the strongest magnitude of association (HR: 1.72), which may reflect site-specific differences in vitamin D metabolism or receptor expression.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Results / Abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "1.72 (1.43–2.06)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Table 2"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Methods / Inclusion and exclusion criteria"
+          },
+          "design": {
+            "excerpt": "Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Methods / Abstract"
+          },
+          "timing": {
+            "excerpt": "This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Methods / Data sources"
+          },
+          "continent": {
+            "excerpt": "TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Methods / Data sources"
+          },
+          "ethnicity": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Table 1"
+          },
+          "gender": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Table 1"
+          },
+          "smoking_status": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Table 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "comparing adults with laboratory-confirmed VDD (25-hydroxyvitamin D < 20 ng/mL) against controls (≥30 ng/mL)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Methods / Abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement between January 1, 2014, and December 31, 2023",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+            "location": "Methods / Inclusion and exclusion criteria"
+          }
+        },
+        "needs_inversion_original": true,
+        "inversion_applied": false,
+        "inversion_provenance": {
+          "method": "reciprocal_ratio_and_swap_contrast",
+          "applied_once": true,
+          "original": {
+            "effect_type": "HR",
+            "effect_size": 1.72,
+            "comparison_type": "vitamin D deficiency (<20 ng/mL) versus sufficiency (≥30 ng/mL)",
+            "comparison_direction": "lower_vs_higher",
+            "comparison_group": "vitamin D deficiency (25-hydroxyvitamin D < 20 ng/mL)",
+            "reference_group": "vitamin D sufficiency (≥30 ng/mL)",
+            "unit": "ng/mL",
+            "scale": null,
+            "adjusted_model": "1:1 propensity score matched",
+            "subgroup": null,
+            "stratum": null,
+            "total_n": 216020,
+            "cases": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "standard_error": null,
+            "p_value": null,
+            "p_value_relation": null,
+            "ci_provenance": null,
+            "p_value_provenance": null,
+            "ci_method": null,
+            "ci_source_p_value": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null
+          },
+          "transformed": {
+            "effect_type": "HR",
+            "effect_size": 0.5813953488372093,
+            "comparison_type": "vitamin D deficiency (<20 ng/mL) versus sufficiency (≥30 ng/mL)",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "vitamin D sufficiency (≥30 ng/mL)",
+            "reference_group": "vitamin D deficiency (25-hydroxyvitamin D < 20 ng/mL)",
+            "unit": "ng/mL",
+            "scale": null,
+            "adjusted_model": "1:1 propensity score matched",
+            "subgroup": null,
+            "stratum": null,
+            "total_n": 216020,
+            "cases": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "standard_error": null,
+            "p_value": null,
+            "p_value_relation": null,
+            "ci_provenance": null,
+            "p_value_provenance": null,
+            "ci_method": null,
+            "ci_source_p_value": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null
+          },
+          "p_value_invariant": true
+        },
+        "estimate_identity_digest": "59e8bbf579cf58d4d3ebbebfd4b14652131c7fe4974ffc1d7b0ed5f2c5f0d033",
+        "estimate_bundle_digest": "8c133a8b274bc4bc964586687c745dbea3b0584f56be6acd1307bfcac3296db3",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "Adult patients from TriNetX Global Collaborative Network with documented serum 25-hydroxyvitamin D measurements",
+        "effect_type": "HR",
+        "effect_size": 1.72,
+        "comparison_type": "categorical",
+        "comparison_direction": "lower_vs_higher",
+        "comparison_group": "<20 ng/mL",
+        "reference_group": ">=30 ng/mL",
+        "unit": "ng/mL",
+        "scale": null,
+        "adjusted_model": "1:1 propensity score matched for age, sex, race, BMI, comorbidities, and medications",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 216020,
+        "cases": 503,
+        "ci_lower": 1.43,
+        "ci_upper": 2.06,
+        "standard_error": 0.093122001579875,
+        "p_value": 5.752301317202273e-09,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_wald_source_estimate_identity_digest": "59e8bbf579cf58d4d3ebbebfd4b14652131c7fe4974ffc1d7b0ed5f2c5f0d033",
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "de38b7fdaf8c40516c65b7f163d1cdbb7983540974364a4eea53e2f92b39d439",
+        "additional_records": [
+          {
+            "effect_size": 2.17,
+            "effect_type": "HR",
+            "ci_lower": 1.58,
+            "ci_upper": 2.97,
+            "p_value": 1.4961357302002608e-06,
+            "total_n": 165488,
+            "cases": null,
+            "comparison_type": "categorical",
+            "comparison_direction": "lower_vs_higher",
+            "comparison_group": "<20 ng/mL",
+            "reference_group": ">=30 ng/mL",
+            "unit": "ng/mL",
+            "scale": null,
+            "adjusted_model": "1:1 propensity score matched",
+            "subgroup": "Female",
+            "stratum": "Female",
+            "standard_error": 0.16100732226562883,
+            "design": "retrospective cohort",
+            "timing": "retrospective",
+            "continent": null,
+            "country": null,
+            "population": "Female adult patients from TriNetX Global Collaborative Network",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "<20 vs >=30 ng/mL",
+            "exposure_subtype": "human_biomarker",
+            "exposure_measurement_type": "human_biospecimen",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4 footnote"
+              },
+              "cases": {
+                "excerpt": "Laryngeal cancer 2.17 (1.58–2.97) <0.001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4"
+              },
+              "effect_size": {
+                "excerpt": "2.17 (1.58–2.97)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "2.17 (1.58–2.97)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Inclusion and exclusion criteria"
+              },
+              "design": {
+                "excerpt": "Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Abstract"
+              },
+              "timing": {
+                "excerpt": "This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Data sources"
+              },
+              "continent": {
+                "excerpt": "TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Data sources"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "Female subgroup: n = 82,744 per group",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4 footnote"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Inclusion and exclusion criteria"
+              },
+              "exposure_measurement": {
+                "excerpt": "Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Inclusion and exclusion criteria"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "0d16066c6b95c165694fcb578920364317a426277ae63fd35dfbdcf68d879be2",
+            "inversion_applied": false,
+            "estimate_identity_digest": "0d16066c6b95c165694fcb578920364317a426277ae63fd35dfbdcf68d879be2",
+            "estimate_bundle_digest": "2d30bcf64a721c2a9aebef7787b8863ab36e7ac8725ec00c68e0dcd146d10dc4",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Female adult patients from TriNetX Global Collaborative Network",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.45,
+            "effect_type": "HR",
+            "ci_lower": 1.17,
+            "ci_upper": 1.8,
+            "p_value": 0.001,
+            "total_n": 50326,
+            "cases": null,
+            "comparison_type": "categorical",
+            "comparison_direction": "lower_vs_higher",
+            "comparison_group": "<20 ng/mL",
+            "reference_group": ">=30 ng/mL",
+            "unit": "ng/mL",
+            "scale": null,
+            "adjusted_model": "1:1 propensity score matched",
+            "subgroup": "Male",
+            "stratum": "Male",
+            "standard_error": null,
+            "design": "retrospective cohort",
+            "timing": "retrospective",
+            "continent": null,
+            "country": null,
+            "population": "Male adult patients from TriNetX Global Collaborative Network",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "<20 vs >=30 ng/mL",
+            "exposure_subtype": "human_biomarker",
+            "exposure_measurement_type": "human_biospecimen",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4 footnote"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4"
+              },
+              "effect_size": {
+                "excerpt": "1.45 (1.17–1.80)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "1.45 (1.17–1.80)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "0.001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Inclusion and exclusion criteria"
+              },
+              "design": {
+                "excerpt": "Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Abstract"
+              },
+              "timing": {
+                "excerpt": "This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Data sources"
+              },
+              "continent": {
+                "excerpt": "TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Data sources"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "male subgroup: n = 25,163 per group",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 4 footnote"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Inclusion and exclusion criteria"
+              },
+              "exposure_measurement": {
+                "excerpt": "Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                "location": "Methods / Inclusion and exclusion criteria"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "882f830b90a2da0ecc036a8518bae89dae7f9a64b001142cb7d4b61fb36d5c09",
+            "estimate_bundle_digest": "f29546bc9cc3ffa24892ed9576699fe3fa524bff02bd3b6c9cf912f022d77e41",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Male adult patients from TriNetX Global Collaborative Network",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "de38b7fdaf8c40516c65b7f163d1cdbb7983540974364a4eea53e2f92b39d439",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "42459800|Vitamin D|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This retrospective cohort study evaluated the longitudinal association between serum vitamin D levels and incident laryngeal cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.72,
+          "effect_type": "HR",
+          "ci_lower": 1.43,
+          "ci_upper": 2.06,
+          "p_value": "<0.001",
+          "total_n": 216020,
+          "cases": 503,
+          "comparison_type": "categorical",
+          "comparison_direction": "lower_vs_higher",
+          "comparison_group": "<20 ng/mL",
+          "reference_group": ">=30 ng/mL",
+          "unit": "ng/mL",
+          "scale": null,
+          "adjusted_model": "1:1 propensity score matched for age, sex, race, BMI, comorbidities, and medications",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "retrospective cohort",
+          "timing": "retrospective",
+          "continent": null,
+          "country": null,
+          "population": "Adult patients from TriNetX Global Collaborative Network with documented serum 25-hydroxyvitamin D measurements",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "<20 vs >=30 ng/mL",
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "After applying the exclusion criteria and 1:1 propensity score matching, 108,010 patients per group were retained.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Methods / Abstract"
+            },
+            "cases": {
+              "excerpt": "Laryngeal cancer 321 (0.30) 182 (0.17)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Table 2"
+            },
+            "effect_size": {
+              "excerpt": "Consistent associations were observed across anatomical subtypes: laryngeal cancer (HR 1.72, p < 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Results / Abstract"
+            },
+            "confidence_interval": {
+              "excerpt": "1.72 (1.43–2.06)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "<0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Methods / Inclusion and exclusion criteria"
+            },
+            "design": {
+              "excerpt": "Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Methods / Abstract"
+            },
+            "timing": {
+              "excerpt": "This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Methods / Data sources"
+            },
+            "continent": {
+              "excerpt": "TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Methods / Data sources"
+            },
+            "ethnicity": {
+              "excerpt": "White 70,656 (65.4) 70,705 (65.5)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "Female 83,209 (77.0) 82,650 (76.5)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Nicotine dependence 11,710 (10.8) 11,824 (10.9)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "comparing adults with laboratory-confirmed VDD (25-hydroxyvitamin D < 20 ng/mL) against controls (≥30 ng/mL)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Methods / Abstract"
+            },
+            "exposure_measurement": {
+              "excerpt": "Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement between January 1, 2014, and December 31, 2023",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+              "location": "Methods / Inclusion and exclusion criteria"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 2.17,
+              "effect_type": "HR",
+              "ci_lower": 1.58,
+              "ci_upper": 2.97,
+              "p_value": "<0.001",
+              "total_n": 165488,
+              "cases": null,
+              "comparison_type": "categorical",
+              "comparison_direction": "lower_vs_higher",
+              "comparison_group": "<20 ng/mL",
+              "reference_group": ">=30 ng/mL",
+              "unit": "ng/mL",
+              "scale": null,
+              "adjusted_model": "1:1 propensity score matched",
+              "subgroup": "Female",
+              "stratum": "Female",
+              "standard_error": null,
+              "design": "retrospective cohort",
+              "timing": "retrospective",
+              "continent": null,
+              "country": null,
+              "population": "Female adult patients from TriNetX Global Collaborative Network",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "<20 vs >=30 ng/mL",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Female subgroup: n = 82,744 per group",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4 footnote"
+                },
+                "cases": {
+                  "excerpt": "Laryngeal cancer 2.17 (1.58–2.97) <0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4"
+                },
+                "effect_size": {
+                  "excerpt": "2.17 (1.58–2.97)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "2.17 (1.58–2.97)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "<0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Inclusion and exclusion criteria"
+                },
+                "design": {
+                  "excerpt": "Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Abstract"
+                },
+                "timing": {
+                  "excerpt": "This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Data sources"
+                },
+                "continent": {
+                  "excerpt": "TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Data sources"
+                },
+                "ethnicity": {
+                  "excerpt": "White 70,656 (65.4) 70,705 (65.5)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "Female subgroup: n = 82,744 per group",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4 footnote"
+                },
+                "smoking_status": {
+                  "excerpt": "Nicotine dependence 11,710 (10.8) 11,824 (10.9)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Inclusion and exclusion criteria"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Inclusion and exclusion criteria"
+                }
+              }
+            },
+            {
+              "effect_size": 1.45,
+              "effect_type": "HR",
+              "ci_lower": 1.17,
+              "ci_upper": 1.8,
+              "p_value": 0.001,
+              "total_n": 50326,
+              "cases": null,
+              "comparison_type": "categorical",
+              "comparison_direction": "lower_vs_higher",
+              "comparison_group": "<20 ng/mL",
+              "reference_group": ">=30 ng/mL",
+              "unit": "ng/mL",
+              "scale": null,
+              "adjusted_model": "1:1 propensity score matched",
+              "subgroup": "Male",
+              "stratum": "Male",
+              "standard_error": null,
+              "design": "retrospective cohort",
+              "timing": "retrospective",
+              "continent": null,
+              "country": null,
+              "population": "Male adult patients from TriNetX Global Collaborative Network",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "<20 vs >=30 ng/mL",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "male subgroup: n = 25,163 per group",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4 footnote"
+                },
+                "cases": {
+                  "excerpt": "Laryngeal cancer 1.45 (1.17–1.80) 0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4"
+                },
+                "effect_size": {
+                  "excerpt": "1.45 (1.17–1.80)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.45 (1.17–1.80)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "The VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL ( 30 , 31 ), whereas the control cohort included patients with levels ≥30 ng/mL.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Inclusion and exclusion criteria"
+                },
+                "design": {
+                  "excerpt": "Using the TriNetX Global Collaborative Network, we conducted a retrospective cohort study",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Abstract"
+                },
+                "timing": {
+                  "excerpt": "This retrospective cohort study was conducted using data from the TriNetX Global Collaborative Network",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Data sources"
+                },
+                "continent": {
+                  "excerpt": "TriNetX Global Collaborative Network, a federated research platform that aggregates de-identified electronic health records from multiple healthcare organizations across different countries.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Data sources"
+                },
+                "ethnicity": {
+                  "excerpt": "White 70,656 (65.4) 70,705 (65.5)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "male subgroup: n = 25,163 per group",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 4 footnote"
+                },
+                "smoking_status": {
+                  "excerpt": "Nicotine dependence 11,710 (10.8) 11,824 (10.9)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "VDD cohort consisted of individuals with a first qualifying serum 25-hydroxyvitamin D level <20 ng/mL",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Inclusion and exclusion criteria"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Adult patients (≥18 years) with at least one recorded serum 25-hydroxyvitamin D measurement",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13368471/",
+                  "location": "Methods / Inclusion and exclusion criteria"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 51533,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "4da4a93e27f0d57ecce7f8305addbe47b78ba0de0efd546ca690ade5a690d4db",
+      "pmc_source_receipt_digest": "6df618e766fee373b0e4613a44a14269a289ac03a2451aa3f3939f0b8a1433cc",
+      "pmc_source_raw_sha256": "bf738265f722676b2935e521313f532ca3e034ebca62c023034d5d0703e01ad3",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "73e5884ffa9e8d0a35945d68627bd40354258bd485a796ddd68e14e7301a2f7f"
+    }
+  ]
+}

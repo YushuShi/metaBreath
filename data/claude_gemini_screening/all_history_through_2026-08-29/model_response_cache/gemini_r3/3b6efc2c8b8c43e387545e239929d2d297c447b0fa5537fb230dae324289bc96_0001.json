@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "receipt_id": "62a4bf14817f7806afce90fef0364c7f058213f233e6e91d6c119e35fde899a0",
+  "requested_at": "2026-09-03T17:38:52.408550-04:00",
+  "received_at": "2026-09-03T17:39:13.875453-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3b6efc2c8b8c43e387545e239929d2d297c447b0fa5537fb230dae324289bc96",
+  "attempt": 1,
+  "context_ids": [
+    "28293540|Lutein|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Lutein": 1
+  },
+  "input_digest": "b207298b5718720838534bbac6620a71bd54e687e442e04b3ac18902a7918e3f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 20055,
+    "cached_input_tokens": 0,
+    "output_tokens": 3644,
+    "reasoning_tokens": 1474
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.028706250000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "f0580a8c-26a0-4dd2-993c-57cbe29868b1",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.028706250000000003"
+  },
+  "output_sha256": "270d787c9fee603d09af7c73a44104455011e06be920f304d1713042e1e37f70",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"28293540|Lutein|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Full text provides fully adjusted odds ratios and 95% confidence intervals for dietary intake of lutein/zeaxanthin and lung cancer risk in a population-based case-control study.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"7a6cb736a9f1b38d631da8cec5e391dc9cd9e6d84fef9ac43af57738be461c5c\",\n      \"extraction\": {\n        \"effect_size\": 1.01,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.78,\n        \"ci_upper\": 1.31,\n        \"p_value\": 0.38,\n        \"total_n\": 2554,\n        \"cases\": 1105,\n        \"comparison_type\": \"tertile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"T3: >2,827 μg/day\",\n        \"reference_group\": \"T1: <1,249 μg/day\",\n        \"unit\": \"μg/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Adjusted for age, sex, respondent status, ethnic background, education, ever smoked, natural log of cigarette-years, years since quitting smoking, energy intake, and body mass index\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"North America\",\n        \"country\": \"Canada\",\n        \"population\": \"Population-based case-control study in Montreal, QC, Canada\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"dietary intake\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The final sample for analysis thus consisted of 2,554 subjects, i.e., 1,105 lung cancer cases and 1,449 population controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Materials and Methods / Dietary Intake / Paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The final sample for analysis thus consisted of 2,554 subjects, i.e., 1,105 lung cancer cases and 1,449 population controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Materials and Methods / Dietary Intake / Paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Lutein/zeaxanthin (μg/day) ... T3: >2,827 ... 1.01\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Lutein/zeaxanthin (μg/day) ... T3: >2,827 ... 0.78, 1.31\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Lutein/zeaxanthin (μg/day) ... P for trend c ... 0.38\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Lutein/zeaxanthin (μg/day) ... T1: <1,249 ... (ref.) ... T3: >2,827\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Table 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"Data from a population-based case–control study conducted in Montreal, Québec (QC), Canada, were used.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Materials and Methods / Study Population and Data Collection / Paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Frequency of intake 2 years prior to diagnosis or interview, in terms of a typical portion size specified for each question, was reported\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Materials and Methods / Dietary Intake / Paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Data from a case–control study of lung cancer (Montreal, QC, Canada, 1996–2002) were used\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Abstract\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy), ethnic background (French ancestry, English/Irish/Scottish ancestry, other)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Table 3 Footnote b\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Table 3 Footnote b\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy), ethnic background (French ancestry, English/Irish/Scottish ancestry, other), education (primary, secondary, post-secondary), ever smoked (yes or no), natural log of cigarette-years (continuous), years since quitting smoking (continuous)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Table 3 Footnote b\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Energy-adjusted micronutrient tertile a ... Lutein/zeaxanthin (μg/day)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Diet was assessed using a semiquantitative food frequency questionnaire (FFQ) adapted from the instrument developed by the Canadian Cancer Registries Epidemiology Research Group\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/\",\n            \"location\": \"Materials and Methods / Dietary Intake / Paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "28293540|Lutein|Lung and bronchus cancer",
+      "pmid": "28293540",
+      "pmcid": "PMC5328985",
+      "published_date": "2017",
+      "title": "Inverse Association between Dietary Intake of Selected Carotenoids and Vitamin C and Risk of Lung Cancer.",
+      "authors": [
+        "Shareck M",
+        "Rousseau MC",
+        "Koushik A",
+        "Siemiatycki J",
+        "Parent ME"
+      ],
+      "journal": "Frontiers in oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+      "exposure": "Lutein",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Full text provides fully adjusted odds ratios and 95% confidence intervals for dietary intake of lutein/zeaxanthin and lung cancer risk in a population-based case-control study.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 2554,
+        "cases": 1105,
+        "comparison_type": "tertile comparison",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "logistic regression adjusting for potential confounding factors including a detailed smoking history",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": "1996-2002",
+        "continent": "North America",
+        "country": "Canada",
+        "population": "incident lung cancer cases and population controls in Montreal",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "dietary intake of lutein/zeaxanthin",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In-person interviews elicited dietary information from 1,105 incident cases and 1,449 population controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, methods; total_n derived from reported group counts 1105 + 1449 = 2554"
+          },
+          "cases": {
+            "excerpt": "In-person interviews elicited dietary information from 1,105 incident cases and 1,449 population controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "ORs associated with upper versus lower tertiles of intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Data from a case-control study of lung cancer (Montreal, QC, Canada, 1996-2002)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "(Montreal, QC, Canada, 1996-2002)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Montreal, QC, Canada",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "in male heavy smokers and of vitamin C in female heavy smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "dietary intakes of β-carotene, α-carotene, β-cryptoxanthin, lutein/zeaxanthin, lycopene, and vitamin C",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "In-person interviews elicited dietary information",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28293540/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "7a6cb736a9f1b38d631da8cec5e391dc9cd9e6d84fef9ac43af57738be461c5c",
+        "estimate_bundle_digest": "78686566be1485503891d764216bfcd1b9b6e4f4d9acaeb88d0b660970c57074",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "a7225101e9cb32cc121c7a9e3566a95fc4925eaef2f56e863269151eb7aef928",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.01,
+            "effect_type": "OR",
+            "ci_lower": 0.78,
+            "ci_upper": 1.31,
+            "p_value": 0.38,
+            "total_n": 2554,
+            "cases": 1105,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "T3: >2,827 μg/day",
+            "reference_group": "T1: <1,249 μg/day",
+            "unit": "μg/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, sex, respondent status, ethnic background, education, ever smoked, natural log of cigarette-years, years since quitting smoking, energy intake, and body mass index",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "North America",
+            "country": "Canada",
+            "population": "Population-based case-control study in Montreal, QC, Canada",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "dietary intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The final sample for analysis thus consisted of 2,554 subjects, i.e., 1,105 lung cancer cases and 1,449 population controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Materials and Methods / Dietary Intake / Paragraph 1"
+              },
+              "cases": {
+                "excerpt": "In-person interviews elicited dietary information from 1,105 incident cases and 1,449 population controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Materials and Methods / Dietary Intake / Paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "1.01 0.78, 1.31",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.01 0.78, 1.31",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "P for trend 0.38",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "Data from a population-based case–control study conducted in Montreal, Québec (QC), Canada, were used.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Materials and Methods / Study Population and Data Collection / Paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Frequency of intake 2 years prior to diagnosis or interview, in terms of a typical portion size specified for each question, was reported",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Materials and Methods / Dietary Intake / Paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Data from a case–control study of lung cancer (Montreal, QC, Canada, 1996–2002) were used",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Abstract"
+              },
+              "ethnicity": {
+                "excerpt": "Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy), ethnic background (French ancestry, English/Irish/Scottish ancestry, other)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Table 3 Footnote b"
+              },
+              "gender": {
+                "excerpt": "Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Table 3 Footnote b"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy), ethnic background (French ancestry, English/Irish/Scottish ancestry, other), education (primary, secondary, post-secondary), ever smoked (yes or no), natural log of cigarette-years (continuous), years since quitting smoking (continuous)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Table 3 Footnote b"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed using a semiquantitative food frequency questionnaire (FFQ) adapted from the instrument developed by the Canadian Cancer Registries Epidemiology Research Group",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+                "location": "Materials and Methods / Dietary Intake / Paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "fbfca0c582230199c40ab22885211072f2b01b2f40ec7cf1ec44763321612675",
+            "estimate_bundle_digest": "7a3df9d092be26c319ec665b7e5ec116a858b9d49dd1cca234b9a88926beb971",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy), ethnic background (French ancestry, English/Irish/Scottish ancestry, other)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "7a6cb736a9f1b38d631da8cec5e391dc9cd9e6d84fef9ac43af57738be461c5c",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "28293540|Lutein|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Full text provides fully adjusted odds ratios and 95% confidence intervals for dietary intake of lutein/zeaxanthin and lung cancer risk in a population-based case-control study.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "7a6cb736a9f1b38d631da8cec5e391dc9cd9e6d84fef9ac43af57738be461c5c",
+        "extraction": {
+          "effect_size": 1.01,
+          "effect_type": "OR",
+          "ci_lower": 0.78,
+          "ci_upper": 1.31,
+          "p_value": 0.38,
+          "total_n": 2554,
+          "cases": 1105,
+          "comparison_type": "tertile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "T3: >2,827 μg/day",
+          "reference_group": "T1: <1,249 μg/day",
+          "unit": "μg/day",
+          "scale": "categorical",
+          "adjusted_model": "Adjusted for age, sex, respondent status, ethnic background, education, ever smoked, natural log of cigarette-years, years since quitting smoking, energy intake, and body mass index",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "North America",
+          "country": "Canada",
+          "population": "Population-based case-control study in Montreal, QC, Canada",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "dietary intake",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The final sample for analysis thus consisted of 2,554 subjects, i.e., 1,105 lung cancer cases and 1,449 population controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Materials and Methods / Dietary Intake / Paragraph 1"
+            },
+            "cases": {
+              "excerpt": "The final sample for analysis thus consisted of 2,554 subjects, i.e., 1,105 lung cancer cases and 1,449 population controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Materials and Methods / Dietary Intake / Paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Lutein/zeaxanthin (μg/day) ... T3: >2,827 ... 1.01",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "Lutein/zeaxanthin (μg/day) ... T3: >2,827 ... 0.78, 1.31",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "Lutein/zeaxanthin (μg/day) ... P for trend c ... 0.38",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Lutein/zeaxanthin (μg/day) ... T1: <1,249 ... (ref.) ... T3: >2,827",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Table 3"
+            },
+            "design": {
+              "excerpt": "Data from a population-based case–control study conducted in Montreal, Québec (QC), Canada, were used.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Materials and Methods / Study Population and Data Collection / Paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Frequency of intake 2 years prior to diagnosis or interview, in terms of a typical portion size specified for each question, was reported",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Materials and Methods / Dietary Intake / Paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Data from a case–control study of lung cancer (Montreal, QC, Canada, 1996–2002) were used",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Abstract"
+            },
+            "ethnicity": {
+              "excerpt": "Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy), ethnic background (French ancestry, English/Irish/Scottish ancestry, other)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Table 3 Footnote b"
+            },
+            "gender": {
+              "excerpt": "Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Table 3 Footnote b"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusted for age (continuous), sex (man or woman), respondent status (self or proxy), ethnic background (French ancestry, English/Irish/Scottish ancestry, other), education (primary, secondary, post-secondary), ever smoked (yes or no), natural log of cigarette-years (continuous), years since quitting smoking (continuous)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Table 3 Footnote b"
+            },
+            "exposure_quantification": {
+              "excerpt": "Energy-adjusted micronutrient tertile a ... Lutein/zeaxanthin (μg/day)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "Diet was assessed using a semiquantitative food frequency questionnaire (FFQ) adapted from the instrument developed by the Canadian Cancer Registries Epidemiology Research Group",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5328985/",
+              "location": "Materials and Methods / Dietary Intake / Paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 54512,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "9112a251d067aba736864e9ec68f00c46bba03d0d5acc39cae4e01b710bb2506",
+      "pmc_source_receipt_digest": "041e1c02918aaba77d34edfd6201de0bee37471c174ad9340e5a3c64bf8efe26",
+      "pmc_source_raw_sha256": "4306bb73d77703b9b9cbb31badf88accdb5ae2f9ec03ee5d67e2ae47bbabfe4f",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "3d871bc3fe762efd73e3dde9d303272387e3d66b651b3be37a4f30075dcc3e86"
+    }
+  ]
+}

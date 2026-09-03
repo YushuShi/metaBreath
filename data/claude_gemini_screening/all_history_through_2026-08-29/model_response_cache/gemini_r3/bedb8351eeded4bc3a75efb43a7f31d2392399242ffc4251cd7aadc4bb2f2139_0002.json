@@ -1,0 +1,813 @@
+{
+  "schema_version": 1,
+  "receipt_id": "da12c2c29bbe8db16967792c8d7c9a236737ba14cb58953387ad5301d7311b04",
+  "requested_at": "2026-09-03T17:33:28.923023-04:00",
+  "received_at": "2026-09-03T17:34:18.554056-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "bedb8351eeded4bc3a75efb43a7f31d2392399242ffc4251cd7aadc4bb2f2139",
+  "attempt": 2,
+  "context_ids": [
+    "22347413|Green tea|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Green tea": 1
+  },
+  "input_digest": "0398cf698e77f187948da503be9e153e9bde695d710feeed8c2fb000d262a2b8",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15227,
+    "cached_input_tokens": 0,
+    "output_tokens": 8091,
+    "reasoning_tokens": 4363
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0417615",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "8e5ff5cb-12f9-47d0-95b2-085c535c3c6a",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0417615"
+  },
+  "output_sha256": "c09de456e428e7d47eb270ad24acda624fec88cf169799c5e6377c56afa79eb5",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"22347413|Green tea|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Hospital-based case-control study evaluating the association between green tea consumption and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"90a7b08872a9c890de5cd2c0e253d18334a901175cee23338b506345189a12ee\",\n      \"extraction\": {\n        \"effect_size\": 13.16,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 2.96,\n        \"ci_upper\": 58.51,\n        \"p_value\": null,\n        \"total_n\": 184,\n        \"cases\": 74,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"lower_vs_higher\",\n        \"comparison_group\": \"0 cups/day\",\n        \"reference_group\": \">=1 cup/day\",\n        \"unit\": \"cups/day\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Matched for age and gender; adjusted for exposure to cooking fumes and family history of lung cancer\",\n        \"subgroup\": \"Current and ever smokers\",\n        \"stratum\": \"Current and ever smokers\",\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"Taiwan\",\n        \"population\": \"Hospital-based lung cancer patients and health check-up controls\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"0 cups/day vs >=1 cup/day\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Questionnaires were administered to obtain the subjects' characteristics, including smoking habits and green tea consumption from 170 primary lung cancer cases and 340 healthy controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"74\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Table 3, row Green tea consumption 0 cups/day, Current and ever smokers CA column\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"smokers who never drank green tea had a 13.16-fold (95% CI = 2.96–58.51) greater risk of lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Results, paragraph 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"95% CI = 2.96–58.51\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Results, paragraph 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P for trend <0.0001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Table 3, row P for trend\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"smokers who drank green tea more than one cup per day (odds ratio (OR) = 13.16, 95% confidence interval (CI) = 2.96–58.51)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"For this case-control study, two controls were selected for each lung cancer case, matched by gender and age (±5 years).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Materials and Methods, Study design, paragraph 2\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The period of exposure was assessed from birth to the day when lung cancer was first diagnosed (for cases) or when the interview was performed (for controls).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Materials and Methods, Epidemiological information, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"recruited from Changhwa Christian Hospital (Changhwa County, Taiwan)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Materials and Methods, Study design, paragraph 2\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The present study revealed that the (CA) 19 allele frequency for IGF1 is 37.8% in the Taiwanese population\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Discussion, paragraph 6\"\n          },\n          \"gender\": {\n            \"excerpt\": \"In total, 510 study subjects (306 males and 204 females) participated in this study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Current and ever smokers\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Table 3, column heading\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Green tea consumption (cups/day) 0 vs ≥1\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Table 3, row Green tea consumption\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Subjects who reported drinking green tea were further asked the length (number of years) and frequency of green tea consumption: every day (≥1 cup per day), 3–4 cups per week, 1–2 cups per week, 1–2 cups per month and seldom.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n            \"location\": \"Materials and Methods, Epidemiological information, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 13.32,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 2.79,\n            \"ci_upper\": 63.61,\n            \"p_value\": null,\n            \"total_n\": 184,\n            \"cases\": 15,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"lower_vs_higher\",\n            \"comparison_group\": \"<1 cup/day\",\n            \"reference_group\": \">=1 cup/day\",\n            \"unit\": \"cups/day\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Matched for age and gender; adjusted for exposure to cooking fumes and family history of lung cancer\",\n            \"subgroup\": \"Current and ever smokers\",\n            \"stratum\": \"Current and ever smokers\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"Taiwan\",\n            \"population\": \"Hospital-based lung cancer patients and health check-up controls\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"<1 cup/day vs >=1 cup/day\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"from 170 primary lung cancer cases and 340 healthy controls\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Abstract, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"15\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Table 3, row Green tea consumption <1 cup/day, Current and ever smokers CA column\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"13.32\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Table 3, row Green tea consumption <1 cup/day, Current and ever smokers OR column\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"2.79–63.61\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Table 3, row Green tea consumption <1 cup/day, Current and ever smokers 95% CI column\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P<0.01\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Table 3, footnote 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"smokers who drank <1 cup per day of green tea had an OR of 13.32 (95% CI = 2.79–63.61) for lung cancer\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Results, paragraph 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"For this case-control study, two controls were selected for each lung cancer case, matched by gender and age (±5 years).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Materials and Methods, Study design, paragraph 2\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The period of exposure was assessed from birth to the day when lung cancer was first diagnosed (for cases) or when the interview was performed (for controls).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Materials and Methods, Epidemiological information, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"recruited from Changhwa Christian Hospital (Changhwa County, Taiwan)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Materials and Methods, Study design, paragraph 2\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The present study revealed that the (CA) 19 allele frequency for IGF1 is 37.8% in the Taiwanese population\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Discussion, paragraph 6\"\n              },\n              \"gender\": {\n                \"excerpt\": \"In total, 510 study subjects (306 males and 204 females) participated in this study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Current and ever smokers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Table 3, column heading\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"<1 cup per day of green tea\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Results, paragraph 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Those who consumed tea every day were asked the number of cups drunk: <1, 1–2, 3–4, 5–9, or 10+ per day, based on a previous study [10] .\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/\",\n                \"location\": \"Materials and Methods, Epidemiological information, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "22347413|Green tea|Lung and bronchus cancer",
+      "pmid": "22347413",
+      "pmcid": "PMC3274549",
+      "published_date": "2012",
+      "title": "Smoking, green tea consumption, genetic polymorphisms in the insulin-like growth factors and lung cancer risk.",
+      "authors": [
+        "Lin IH",
+        "Ho ML",
+        "Chen HY",
+        "Lee HS",
+        "Huang CC",
+        "Chu YH",
+        "Lin SY",
+        "Deng YR",
+        "He YH",
+        "Lien YH",
+        "Hsu CW",
+        "Wong RH"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+      "exposure": "Green tea",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Hospital-based case-control study evaluating the association between green tea consumption and incident lung cancer risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.07598784194528875,
+        "effect_type": "OR",
+        "ci_lower": 0.017091095539224065,
+        "ci_upper": 0.33783783783783783,
+        "p_value": 0.000710480991598513,
+        "total_n": 510,
+        "cases": 170,
+        "comparison_type": "never drinkers versus >1 cup/day drinkers of green tea among smokers",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "smokers who drank green tea more than one cup per day",
+        "reference_group": "smokers who never drank green tea",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "adjusted for confounding effect",
+        "subgroup": "smokers",
+        "stratum": "smokers",
+        "standard_error": 0.7612406235526914,
+        "design": "case-control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "population": "primary lung cancer cases and healthy controls",
+        "gender": "Mixed",
+        "smoking_status": "current smoker",
+        "exposure_quantification": "never drank green tea vs more than one cup per day",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Questionnaires were administered to obtain the subjects' characteristics, including smoking habits and green tea consumption from 170 primary lung cancer cases and 340 healthy controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, methods; total_n derived from reported group counts 170 + 340 = 510"
+          },
+          "cases": {
+            "excerpt": "Questionnaires were administered to obtain the subjects' characteristics, including smoking habits and green tea consumption from 170 primary lung cancer cases and 340 healthy controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "After adjusting the confounding effect, an elevated risk was observed in smokers who never drank green tea, as compared to smokers who drank green tea more than one cup per day (odds ratio (OR) = 13.16, 95% confidence interval (CI) = 2.96-58.51).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjusting the confounding effect, an elevated risk was observed in smokers who never drank green tea, as compared to smokers who drank green tea more than one cup per day (odds ratio (OR) = 13.16, 95% confidence interval (CI) = 2.96-58.51).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "an elevated risk was observed in smokers who never drank green tea, as compared to smokers who drank green tea more than one cup per day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": {
+            "excerpt": "an elevated risk was observed in smokers who never drank green tea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, results"
+          },
+          "exposure_quantification": {
+            "excerpt": "green tea consumption of less than one cup per day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Questionnaires were administered to obtain the subjects' characteristics, including smoking habits and green tea consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22347413/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "90a7b08872a9c890de5cd2c0e253d18334a901175cee23338b506345189a12ee",
+        "needs_inversion_original": true,
+        "inversion_applied": true,
+        "inversion_provenance": {
+          "method": "reciprocal_ratio_and_swap_contrast",
+          "applied_once": true,
+          "original": {
+            "effect_type": "OR",
+            "effect_size": 13.16,
+            "comparison_type": "never drinkers versus >1 cup/day drinkers of green tea among smokers",
+            "comparison_direction": "lower_vs_higher",
+            "comparison_group": "smokers who never drank green tea",
+            "reference_group": "smokers who drank green tea more than one cup per day",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "adjusted for confounding effect",
+            "subgroup": "smokers",
+            "stratum": "smokers",
+            "total_n": 510,
+            "cases": 170,
+            "ci_lower": 2.96,
+            "ci_upper": 58.51,
+            "standard_error": 0.7612406235526914,
+            "p_value": 0.000710480991598513,
+            "p_value_relation": null,
+            "ci_provenance": null,
+            "p_value_provenance": null,
+            "ci_method": null,
+            "ci_source_p_value": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_wald_source_estimate_identity_digest": null
+          },
+          "transformed": {
+            "effect_type": "OR",
+            "effect_size": 0.07598784194528875,
+            "comparison_type": "never drinkers versus >1 cup/day drinkers of green tea among smokers",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "smokers who drank green tea more than one cup per day",
+            "reference_group": "smokers who never drank green tea",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "adjusted for confounding effect",
+            "subgroup": "smokers",
+            "stratum": "smokers",
+            "total_n": 510,
+            "cases": 170,
+            "ci_lower": 0.017091095539224065,
+            "ci_upper": 0.33783783783783783,
+            "standard_error": 0.7612406235526914,
+            "p_value": 0.000710480991598513,
+            "p_value_relation": null,
+            "ci_provenance": null,
+            "p_value_provenance": null,
+            "ci_method": null,
+            "ci_source_p_value": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_wald_source_estimate_identity_digest": "90a7b08872a9c890de5cd2c0e253d18334a901175cee23338b506345189a12ee"
+          },
+          "p_value_invariant": true
+        },
+        "estimate_identity_digest": "90a7b08872a9c890de5cd2c0e253d18334a901175cee23338b506345189a12ee",
+        "estimate_bundle_digest": "25b3fdf46725c98aa57756b8c55c70c2b69a55fe27c8b2f369d934bf3932b3c3",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "eff7f5582c4dc7def3b103e1a416b160fd28e62833e94716e9fbf5b4e663ae6c",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 13.16,
+            "effect_type": "OR",
+            "ci_lower": 2.96,
+            "ci_upper": 58.51,
+            "p_value": 0.000710480991598513,
+            "total_n": 184,
+            "cases": 74,
+            "comparison_type": "categorical",
+            "comparison_direction": "lower_vs_higher",
+            "comparison_group": "0 cups/day",
+            "reference_group": ">=1 cup/day",
+            "unit": "cups/day",
+            "scale": "ordinal",
+            "adjusted_model": "Matched for age and gender; adjusted for exposure to cooking fumes and family history of lung cancer",
+            "subgroup": "Current and ever smokers",
+            "stratum": "Current and ever smokers",
+            "standard_error": 0.7612406235526914,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "Taiwan",
+            "population": "Hospital-based lung cancer patients and health check-up controls",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "0 cups/day vs >=1 cup/day",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Abstract, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "74",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Table 3, row Green tea consumption 0 cups/day, Current and ever smokers CA column"
+              },
+              "effect_size": {
+                "excerpt": "Compared with the reference group, smokers who drank <1 cup per day of green tea had an OR of 13.32 (95% CI = 2.79–63.61) for lung cancer; smokers who never drank green tea had a 13.16-fold (95% CI = 2.96–58.51) greater risk of lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Results, paragraph 3"
+              },
+              "confidence_interval": {
+                "excerpt": "Compared with the reference group, smokers who drank <1 cup per day of green tea had an OR of 13.32 (95% CI = 2.79–63.61) for lung cancer; smokers who never drank green tea had a 13.16-fold (95% CI = 2.96–58.51) greater risk of lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Results, paragraph 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "smokers who drank green tea more than one cup per day (odds ratio (OR) = 13.16, 95% confidence interval (CI) = 2.96–58.51)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Abstract, paragraph 1"
+              },
+              "design": {
+                "excerpt": "For this case-control study, two controls were selected for each lung cancer case, matched by gender and age (±5 years).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Materials and Methods, Study design, paragraph 2"
+              },
+              "timing": {
+                "excerpt": "The period of exposure was assessed from birth to the day when lung cancer was first diagnosed (for cases) or when the interview was performed (for controls).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Materials and Methods, Epidemiological information, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "recruited from Changhwa Christian Hospital (Changhwa County, Taiwan)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Materials and Methods, Study design, paragraph 2"
+              },
+              "ethnicity": {
+                "excerpt": "The present study revealed that the (CA) 19 allele frequency for IGF1 is 37.8% in the Taiwanese population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Discussion, paragraph 6"
+              },
+              "gender": {
+                "excerpt": "In total, 510 study subjects (306 males and 204 females) participated in this study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Results, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Current and ever smokers",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Table 3, column heading"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Table 3, row Green tea consumption"
+              },
+              "exposure_measurement": {
+                "excerpt": "Subjects who reported drinking green tea were further asked the length (number of years) and frequency of green tea consumption: every day (≥1 cup per day), 3–4 cups per week, 1–2 cups per week, 1–2 cups per month and seldom.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Materials and Methods, Epidemiological information, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "3ff5c41b80958f9c6ae6c40d5c7e18479f000491eede2f2901a16fb7eb0727ec",
+            "inversion_applied": false,
+            "estimate_identity_digest": "3ff5c41b80958f9c6ae6c40d5c7e18479f000491eede2f2901a16fb7eb0727ec",
+            "estimate_bundle_digest": "566d710e9fb3cb1196079e6ca6f752c6c79ebe5e1a9aecbbe49ae4cdf026fab7",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "The present study revealed that the (CA) 19 allele frequency for IGF1 is 37.8% in the Taiwanese population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 13.32,
+            "effect_type": "OR",
+            "ci_lower": 2.79,
+            "ci_upper": 63.61,
+            "p_value": 0.0011698938755905924,
+            "total_n": 184,
+            "cases": 15,
+            "comparison_type": "categorical",
+            "comparison_direction": "lower_vs_higher",
+            "comparison_group": "<1 cup/day",
+            "reference_group": ">=1 cup/day",
+            "unit": "cups/day",
+            "scale": "ordinal",
+            "adjusted_model": "Matched for age and gender; adjusted for exposure to cooking fumes and family history of lung cancer",
+            "subgroup": "Current and ever smokers",
+            "stratum": "Current and ever smokers",
+            "standard_error": 0.7976496301770543,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "Taiwan",
+            "population": "Hospital-based lung cancer patients and health check-up controls",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "<1 cup/day vs >=1 cup/day",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Abstract, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "A case control study by Yu et al. [15] found no association between smoking status, pack-years of smoking, number of years smoking, total number of cigarettes currently smoked, and levels of IGF1 and IGFBP3 among control subjects.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Table 3, row Green tea consumption <1 cup/day, Current and ever smokers CA column"
+              },
+              "effect_size": {
+                "excerpt": "Compared with the reference group, smokers who drank <1 cup per day of green tea had an OR of 13.32 (95% CI = 2.79–63.61) for lung cancer; smokers who never drank green tea had a 13.16-fold (95% CI = 2.96–58.51) greater risk of lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Table 3, row Green tea consumption <1 cup/day, Current and ever smokers OR column"
+              },
+              "confidence_interval": {
+                "excerpt": "Compared with the reference group, smokers who drank <1 cup per day of green tea had an OR of 13.32 (95% CI = 2.79–63.61) for lung cancer; smokers who never drank green tea had a 13.16-fold (95% CI = 2.96–58.51) greater risk of lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Table 3, row Green tea consumption <1 cup/day, Current and ever smokers 95% CI column"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "smokers who drank <1 cup per day of green tea had an OR of 13.32 (95% CI = 2.79–63.61) for lung cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Results, paragraph 3"
+              },
+              "design": {
+                "excerpt": "For this case-control study, two controls were selected for each lung cancer case, matched by gender and age (±5 years).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Materials and Methods, Study design, paragraph 2"
+              },
+              "timing": {
+                "excerpt": "The period of exposure was assessed from birth to the day when lung cancer was first diagnosed (for cases) or when the interview was performed (for controls).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Materials and Methods, Epidemiological information, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "recruited from Changhwa Christian Hospital (Changhwa County, Taiwan)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Materials and Methods, Study design, paragraph 2"
+              },
+              "ethnicity": {
+                "excerpt": "The present study revealed that the (CA) 19 allele frequency for IGF1 is 37.8% in the Taiwanese population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Discussion, paragraph 6"
+              },
+              "gender": {
+                "excerpt": "In total, 510 study subjects (306 males and 204 females) participated in this study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Results, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Current and ever smokers",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Table 3, column heading"
+              },
+              "exposure_quantification": {
+                "excerpt": "<1 cup per day of green tea",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Results, paragraph 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Those who consumed tea every day were asked the number of cups drunk: <1, 1–2, 3–4, 5–9, or 10+ per day, based on a previous study [10] .",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                "location": "Materials and Methods, Epidemiological information, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "92de3cf6c1fd298098a50243786d93525e2184ffd09aaae14ac0db5ea1e7566d",
+            "inversion_applied": false,
+            "estimate_identity_digest": "92de3cf6c1fd298098a50243786d93525e2184ffd09aaae14ac0db5ea1e7566d",
+            "estimate_bundle_digest": "719582093a9e0507857dcd45820241d3310da1609111c310f20db78856ca15e5",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "The present study revealed that the (CA) 19 allele frequency for IGF1 is 37.8% in the Taiwanese population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": true,
+      "r2_estimate_identity_digest": "90a7b08872a9c890de5cd2c0e253d18334a901175cee23338b506345189a12ee",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "22347413|Green tea|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Hospital-based case-control study evaluating the association between green tea consumption and incident lung cancer risk.",
+        "reaffirms_r2_estimate": true,
+        "r2_estimate_identity_digest": "90a7b08872a9c890de5cd2c0e253d18334a901175cee23338b506345189a12ee",
+        "extraction": {
+          "effect_size": 13.16,
+          "effect_type": "OR",
+          "ci_lower": 2.96,
+          "ci_upper": 58.51,
+          "p_value": null,
+          "total_n": 184,
+          "cases": 74,
+          "comparison_type": "categorical",
+          "comparison_direction": "lower_vs_higher",
+          "comparison_group": "0 cups/day",
+          "reference_group": ">=1 cup/day",
+          "unit": "cups/day",
+          "scale": "ordinal",
+          "adjusted_model": "Matched for age and gender; adjusted for exposure to cooking fumes and family history of lung cancer",
+          "subgroup": "Current and ever smokers",
+          "stratum": "Current and ever smokers",
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Asia",
+          "country": "Taiwan",
+          "population": "Hospital-based lung cancer patients and health check-up controls",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "0 cups/day vs >=1 cup/day",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Questionnaires were administered to obtain the subjects' characteristics, including smoking habits and green tea consumption from 170 primary lung cancer cases and 340 healthy controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Abstract, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "74",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Table 3, row Green tea consumption 0 cups/day, Current and ever smokers CA column"
+            },
+            "effect_size": {
+              "excerpt": "smokers who never drank green tea had a 13.16-fold (95% CI = 2.96–58.51) greater risk of lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Results, paragraph 3"
+            },
+            "confidence_interval": {
+              "excerpt": "95% CI = 2.96–58.51",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Results, paragraph 3"
+            },
+            "p_value": {
+              "excerpt": "P for trend <0.0001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Table 3, row P for trend"
+            },
+            "comparison": {
+              "excerpt": "smokers who drank green tea more than one cup per day (odds ratio (OR) = 13.16, 95% confidence interval (CI) = 2.96–58.51)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Abstract, paragraph 1"
+            },
+            "design": {
+              "excerpt": "For this case-control study, two controls were selected for each lung cancer case, matched by gender and age (±5 years).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Materials and Methods, Study design, paragraph 2"
+            },
+            "timing": {
+              "excerpt": "The period of exposure was assessed from birth to the day when lung cancer was first diagnosed (for cases) or when the interview was performed (for controls).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Materials and Methods, Epidemiological information, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "recruited from Changhwa Christian Hospital (Changhwa County, Taiwan)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Materials and Methods, Study design, paragraph 2"
+            },
+            "ethnicity": {
+              "excerpt": "The present study revealed that the (CA) 19 allele frequency for IGF1 is 37.8% in the Taiwanese population",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Discussion, paragraph 6"
+            },
+            "gender": {
+              "excerpt": "In total, 510 study subjects (306 males and 204 females) participated in this study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Results, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Current and ever smokers",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Table 3, column heading"
+            },
+            "exposure_quantification": {
+              "excerpt": "Green tea consumption (cups/day) 0 vs ≥1",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Table 3, row Green tea consumption"
+            },
+            "exposure_measurement": {
+              "excerpt": "Subjects who reported drinking green tea were further asked the length (number of years) and frequency of green tea consumption: every day (≥1 cup per day), 3–4 cups per week, 1–2 cups per week, 1–2 cups per month and seldom.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+              "location": "Materials and Methods, Epidemiological information, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 13.32,
+              "effect_type": "OR",
+              "ci_lower": 2.79,
+              "ci_upper": 63.61,
+              "p_value": null,
+              "total_n": 184,
+              "cases": 15,
+              "comparison_type": "categorical",
+              "comparison_direction": "lower_vs_higher",
+              "comparison_group": "<1 cup/day",
+              "reference_group": ">=1 cup/day",
+              "unit": "cups/day",
+              "scale": "ordinal",
+              "adjusted_model": "Matched for age and gender; adjusted for exposure to cooking fumes and family history of lung cancer",
+              "subgroup": "Current and ever smokers",
+              "stratum": "Current and ever smokers",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "Taiwan",
+              "population": "Hospital-based lung cancer patients and health check-up controls",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "<1 cup/day vs >=1 cup/day",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "from 170 primary lung cancer cases and 340 healthy controls",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Abstract, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "15",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Table 3, row Green tea consumption <1 cup/day, Current and ever smokers CA column"
+                },
+                "effect_size": {
+                  "excerpt": "13.32",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Table 3, row Green tea consumption <1 cup/day, Current and ever smokers OR column"
+                },
+                "confidence_interval": {
+                  "excerpt": "2.79–63.61",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Table 3, row Green tea consumption <1 cup/day, Current and ever smokers 95% CI column"
+                },
+                "p_value": {
+                  "excerpt": "P<0.01",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Table 3, footnote 1"
+                },
+                "comparison": {
+                  "excerpt": "smokers who drank <1 cup per day of green tea had an OR of 13.32 (95% CI = 2.79–63.61) for lung cancer",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Results, paragraph 3"
+                },
+                "design": {
+                  "excerpt": "For this case-control study, two controls were selected for each lung cancer case, matched by gender and age (±5 years).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Materials and Methods, Study design, paragraph 2"
+                },
+                "timing": {
+                  "excerpt": "The period of exposure was assessed from birth to the day when lung cancer was first diagnosed (for cases) or when the interview was performed (for controls).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Materials and Methods, Epidemiological information, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "recruited from Changhwa Christian Hospital (Changhwa County, Taiwan)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Materials and Methods, Study design, paragraph 2"
+                },
+                "ethnicity": {
+                  "excerpt": "The present study revealed that the (CA) 19 allele frequency for IGF1 is 37.8% in the Taiwanese population",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Discussion, paragraph 6"
+                },
+                "gender": {
+                  "excerpt": "In total, 510 study subjects (306 males and 204 females) participated in this study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Results, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Current and ever smokers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Table 3, column heading"
+                },
+                "exposure_quantification": {
+                  "excerpt": "<1 cup per day of green tea",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Results, paragraph 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Those who consumed tea every day were asked the number of cups drunk: <1, 1–2, 3–4, 5–9, or 10+ per day, based on a previous study [10] .",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274549/",
+                  "location": "Materials and Methods, Epidemiological information, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 36918,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "73701386b92b048bfa6f56d48b95079a692280ff8ec05e82ff6e825aed51b5d8",
+      "pmc_source_receipt_digest": "3c01fb25571af6563ecba789c81fe255f748b9a5af74f9df6afd77b7a9a5865f",
+      "pmc_source_raw_sha256": "1e10f0cb1bf3a562a78a609e641a5feb67eed277230831d99b1544ae82716f23",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "60543a728a45ef16e70cf8144ebb61b1a6b5827019380e6098fcf97e903f2886"
+    }
+  ]
+}

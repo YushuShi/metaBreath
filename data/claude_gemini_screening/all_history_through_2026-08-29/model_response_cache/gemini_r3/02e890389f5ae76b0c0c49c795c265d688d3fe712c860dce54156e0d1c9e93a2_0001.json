@@ -1,0 +1,1007 @@
+{
+  "schema_version": 1,
+  "receipt_id": "99ecd53078df7bbe94d886be0fd64bcfc810e297d0a0d53619c5f2caf99f498b",
+  "requested_at": "2026-09-03T17:42:36.166360-04:00",
+  "received_at": "2026-09-03T17:43:15.937430-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "02e890389f5ae76b0c0c49c795c265d688d3fe712c860dce54156e0d1c9e93a2",
+  "attempt": 1,
+  "context_ids": [
+    "34065794|DASH diet|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "DASH diet": 1
+  },
+  "input_digest": "da00ccc586b9f25a0f4c4690e3e613b5dd73fb4495b9b762748031b75aedb264",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17647,
+    "cached_input_tokens": 0,
+    "output_tokens": 7376,
+    "reasoning_tokens": 1782
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.04089525",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "fb1c4fc2-7e1a-46a3-807b-1db3f532969b",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.04089525"
+  },
+  "output_sha256": "e2998b65ec102720adc37379aff5e5c48f14ee43997b1a66c31540f4658f2097",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"34065794|DASH diet|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating DASH diet score and risk of incident lung cancer in the Multiethnic Cohort.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"b6b37a986b2027b85237fd5c2bae9851d26d0cde28fb3dcb6ffa564c82f9a4d5\",\n      \"extraction\": {\n        \"effect_size\": 0.83,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.76,\n        \"ci_upper\": 0.91,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 179318,\n        \"cases\": 5350,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"28 to 40\",\n        \"reference_group\": \"8 to 20\",\n        \"unit\": \"score\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted by Cox regression with age as time metric for age at entry, sex, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model (smoking status, cigarettes/day, cigarettes/day squared, duration of smoking, years since quitting, and race interactions).\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Multiethnic Cohort (African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"quintiles (28 to 40 vs 8 to 20)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"As a result, a total of 179,318 participants were included in the current analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.1, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.4, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"28 to 40 ... 935 0.83 (0.76–0.91)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"28 to 40 ... 935 0.83 (0.76–0.91)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P for trend ... <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"8 to 20 ... 1528 1.00 (ref.) ... 28 to 40 ... 935 0.83 (0.76–0.91)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Table 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.1, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.4, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.1, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.1, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"In men and women combined, the inverse association was statistically significant for all five indexes, with a range of 10 to 17% decrease in risk across extreme quintiles.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 3, paragraph 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.5, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Dietary scores were divided into quintiles based on their distributions across the entire cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.5, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n            \"location\": \"Section 2.2, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.92,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.82,\n            \"ci_upper\": 1.04,\n            \"p_value\": \"0.078\",\n            \"total_n\": 81619,\n            \"cases\": 2934,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"28 to 40\",\n            \"reference_group\": \"8 to 20\",\n            \"unit\": \"score\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Adjusted by Cox regression with age as time metric for age at entry, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model.\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Multiethnic Cohort\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"quintiles (28 to 40 vs 8 to 20)\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Men (n = 81,619)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"cases\": {\n                \"excerpt\": \"850 ... 463 ... 713 ... 368 ... 535\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"28 to 40 ... 535 0.92 (0.82–1.04)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"28 to 40 ... 535 0.92 (0.82–1.04)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P for trend ... 0.078\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"8 to 20 ... 850 1.00 (ref.) ... 28 to 40 ... 535 0.92 (0.82–1.04)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.1, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.4, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.1, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.1, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Men (n = 81,619)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.5, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Dietary scores were divided into quintiles based on their distributions across the entire cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.5, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.2, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.73,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.64,\n            \"ci_upper\": 0.84,\n            \"p_value\": \"<0.001\",\n            \"total_n\": 97699,\n            \"cases\": 2421,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"28 to 40\",\n            \"reference_group\": \"8 to 20\",\n            \"unit\": \"score\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Adjusted by Cox regression with age as time metric for age at entry, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model.\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Multiethnic Cohort\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"quintiles (28 to 40 vs 8 to 20)\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Women (n = 97,699)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"cases\": {\n                \"excerpt\": \"678 ... 394 ... 586 ... 363 ... 400\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"28 to 40 ... 400 0.73 (0.64–0.84)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"28 to 40 ... 400 0.73 (0.64–0.84)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P for trend ... <0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"8 to 20 ... 678 1.00 (ref.) ... 28 to 40 ... 400 0.73 (0.64–0.84)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.1, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.4, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.1, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.1, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Women (n = 97,699)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.5, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Dietary scores were divided into quintiles based on their distributions across the entire cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.5, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/\",\n                \"location\": \"Section 2.2, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"NA\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "34065794|DASH diet|Lung and bronchus cancer",
+      "pmid": "34065794",
+      "pmcid": "PMC8151689",
+      "published_date": "2021-05-12",
+      "title": "Diet Quality and Risk of Lung Cancer in the Multiethnic Cohort Study.",
+      "authors": [
+        "Park SY",
+        "Boushey CJ",
+        "Shvetsov YB",
+        "Wirth MD",
+        "Shivappa N",
+        "Hébert JR",
+        "Haiman CA",
+        "Wilkens LR",
+        "Le Marchand L"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+      "exposure": "DASH diet",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating DASH diet score and risk of incident lung cancer in the Multiethnic Cohort.",
+      "missing_key_fields": [
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.83,
+        "effect_type": "HR",
+        "ci_lower": 0.73,
+        "ci_upper": 0.91,
+        "p_value": null,
+        "total_n": 179318,
+        "cases": 5350,
+        "comparison_type": "highest vs. lowest quality group based on quintiles",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest DASH score quintile",
+        "reference_group": "lowest DASH score quintile",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariable Cox models comprehensively adjusted for cigarette smoking",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "average follow-up of 17.5 ± 5.4 years",
+        "continent": null,
+        "country": null,
+        "population": "179,318 African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites aged 45-75 years",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quintiles of DASH score",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The analysis included 179,318 African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites aged 45-75 years, with 5350 incident lung cancer cases during an average follow-up of 17.5 ± 5.4 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "The analysis included 179,318 African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites aged 45-75 years, with 5350 incident lung cancer cases during an average follow-up of 17.5 ± 5.4 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "lowest quality group based on quintiles were as follows: 0.85 (0.77-0.93) for HEI-2015; 0.84 (0.77-0.92) for AHEI-2010; 0.83 (0.76-0.91) for aMED; 0.83 (0.73-0.91) for DASH; and 0.90 (0.82-0.99) for DII. In histological cell type-specific analyses, the inverse association was stronger for squamous cell carcinoma than for adeno-, small cell, and large cell carcinomas for all indexes.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "In multivariable Cox models comprehensively adjusted for cigarette smoking, the hazard ratios (95% confidence intervals) for the highest vs. lowest quality group based on quintiles were as follows: 0.85 (0.77-0.93) for HEI-2015; 0.84 (0.77-0.92) for AHEI-2010; 0.83 (0.76-0.91) for aMED; 0.83 (0.73-0.91) for DASH; and 0.90 (0.82-0.99) for DII.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the hazard ratios (95% confidence intervals) for the highest vs. lowest quality group based on quintiles were as follows",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "risk of lung cancer in the Multiethnic Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "during an average follow-up of 17.5 ± 5.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "There was no indication of differences in associations by sex, race/ethnicity, and smoking status",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "the highest vs. lowest quality group based on quintiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34065794/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "b6b37a986b2027b85237fd5c2bae9851d26d0cde28fb3dcb6ffa564c82f9a4d5",
+        "estimate_bundle_digest": "bf0a4c4c1e62a87adb5761621caa924346b26a3024dfc809409458a93af3baac",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "67129882672c55cea3ede20ef8278d1fa4f35751172a05818700e14ea17fc40f",
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+        "ethnicity_supporting_text": "African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.83,
+            "effect_type": "HR",
+            "ci_lower": 0.76,
+            "ci_upper": 0.91,
+            "p_value": 5.0149878420768074e-05,
+            "total_n": 179318,
+            "cases": 5350,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "28 to 40",
+            "reference_group": "8 to 20",
+            "unit": "score",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted by Cox regression with age as time metric for age at entry, sex, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model (smoking status, cigarettes/day, cigarettes/day squared, duration of smoking, years since quitting, and race interactions).",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.045951396977529,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort (African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles (28 to 40 vs 8 to 20)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "As a result, a total of 179,318 participants were included in the current analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "The analysis included 179,318 African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites aged 45–75 years, with 5350 incident lung cancer cases during an average follow-up of 17.5 ± 5.4 years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.4, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "lowest quality group based on quintiles were as follows: 0.85 (0.77–0.93) for HEI-2015; 0.84 (0.77–0.92) for AHEI-2010; 0.83 (0.76–0.91) for aMED; 0.83 (0.73–0.91) for DASH; and 0.90 (0.82–0.99) for DII. In histological cell type-specific analyses, the inverse association was stronger for squamous cell carcinoma than for adeno-, small cell, and large cell carcinomas for all indexes.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "In multivariable Cox models comprehensively adjusted for cigarette smoking, the hazard ratios (95% confidence intervals) for the highest vs. lowest quality group based on quintiles were as follows: 0.85 (0.77–0.93) for HEI-2015; 0.84 (0.77–0.92) for AHEI-2010; 0.83 (0.76–0.91) for aMED; 0.83 (0.73–0.91) for DASH; and 0.90 (0.82–0.99) for DII.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.4, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "In men and women combined, the inverse association was statistically significant for all five indexes, with a range of 10 to 17% decrease in risk across extreme quintiles.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 3, paragraph 3"
+              },
+              "smoking_status": {
+                "excerpt": "We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.5, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Dietary scores were divided into quintiles based on their distributions across the entire cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.5, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.2, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "6eac62cf6c1ba1b49a0847423e569aa87c0a80042502acbb4f07401fe745320a",
+            "inversion_applied": false,
+            "estimate_identity_digest": "6eac62cf6c1ba1b49a0847423e569aa87c0a80042502acbb4f07401fe745320a",
+            "estimate_bundle_digest": "eb3f5c4a3527e046bd78f244052ece9410c10b9be201d4a8422dfeb6c3c98c28",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.92,
+            "effect_type": "HR",
+            "ci_lower": 0.82,
+            "ci_upper": 1.04,
+            "p_value": 0.078,
+            "total_n": 81619,
+            "cases": 2934,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "28 to 40",
+            "reference_group": "8 to 20",
+            "unit": "score",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted by Cox regression with age as time metric for age at entry, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles (28 to 40 vs 8 to 20)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Diet quality indexes and lung cancer risk in the Multiethnic Cohort Study, 1993–2014. Men ( n = 81,619)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "0.92 (0.82–1.04)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "0.92 (0.82–1.04)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "P for trend 0.078",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.4, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.5, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Dietary scores were divided into quintiles based on their distributions across the entire cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.5, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.2, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "f8340d9338295c6172e881dfc63308dcbb362b1d7e80c03f5898190178c3970f",
+            "estimate_bundle_digest": "ea4d2e27c94e435a39c2ca62d342d0d5033671259d54b12b98663490faf287c2",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.73,
+            "effect_type": "HR",
+            "ci_lower": 0.64,
+            "ci_upper": 0.84,
+            "p_value": 5.717939220241488e-06,
+            "total_n": 97699,
+            "cases": 2421,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "28 to 40",
+            "reference_group": "8 to 20",
+            "unit": "score",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted by Cox regression with age as time metric for age at entry, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.06937212051563707,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles (28 to 40 vs 8 to 20)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Women ( n = 97,699)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "0.73 (0.64–0.84)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "In multivariable Cox models comprehensively adjusted for cigarette smoking, the hazard ratios (95% confidence intervals) for the highest vs. lowest quality group based on quintiles were as follows: 0.85 (0.77–0.93) for HEI-2015; 0.84 (0.77–0.92) for AHEI-2010; 0.83 (0.76–0.91) for aMED; 0.83 (0.73–0.91) for DASH; and 0.90 (0.82–0.99) for DII.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.4, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.5, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Dietary scores were divided into quintiles based on their distributions across the entire cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.5, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                "location": "Section 2.2, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "6057ed548d77d503188e351676276fe26380d221aa3c5ebc8d70318578480417",
+            "inversion_applied": false,
+            "estimate_identity_digest": "6057ed548d77d503188e351676276fe26380d221aa3c5ebc8d70318578480417",
+            "estimate_bundle_digest": "196a1b71d757839ac68d8a7f47a0b88e88eabd739e75ed7ccfa999fac99ded93",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "NA",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.9,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "b6b37a986b2027b85237fd5c2bae9851d26d0cde28fb3dcb6ffa564c82f9a4d5",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "34065794|DASH diet|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating DASH diet score and risk of incident lung cancer in the Multiethnic Cohort.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "b6b37a986b2027b85237fd5c2bae9851d26d0cde28fb3dcb6ffa564c82f9a4d5",
+        "extraction": {
+          "effect_size": 0.83,
+          "effect_type": "HR",
+          "ci_lower": 0.76,
+          "ci_upper": 0.91,
+          "p_value": "<0.001",
+          "total_n": 179318,
+          "cases": 5350,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "28 to 40",
+          "reference_group": "8 to 20",
+          "unit": "score",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted by Cox regression with age as time metric for age at entry, sex, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model (smoking status, cigarettes/day, cigarettes/day squared, duration of smoking, years since quitting, and race interactions).",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Multiethnic Cohort (African Americans, Native Hawaiians, Japanese Americans, Latinos, and Whites)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "quintiles (28 to 40 vs 8 to 20)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "As a result, a total of 179,318 participants were included in the current analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.1, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.4, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "28 to 40 ... 935 0.83 (0.76–0.91)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "28 to 40 ... 935 0.83 (0.76–0.91)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "P for trend ... <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "8 to 20 ... 1528 1.00 (ref.) ... 28 to 40 ... 935 0.83 (0.76–0.91)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Table 3"
+            },
+            "design": {
+              "excerpt": "The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.1, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.4, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.1, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.1, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "In men and women combined, the inverse association was statistically significant for all five indexes, with a range of 10 to 17% decrease in risk across extreme quintiles.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 3, paragraph 3"
+            },
+            "smoking_status": {
+              "excerpt": "We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.5, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Dietary scores were divided into quintiles based on their distributions across the entire cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.5, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+              "location": "Section 2.2, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.92,
+              "effect_type": "HR",
+              "ci_lower": 0.82,
+              "ci_upper": 1.04,
+              "p_value": "0.078",
+              "total_n": 81619,
+              "cases": 2934,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "28 to 40",
+              "reference_group": "8 to 20",
+              "unit": "score",
+              "scale": "ordinal",
+              "adjusted_model": "Adjusted by Cox regression with age as time metric for age at entry, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model.",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Multiethnic Cohort",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "quintiles (28 to 40 vs 8 to 20)",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Men (n = 81,619)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "cases": {
+                  "excerpt": "850 ... 463 ... 713 ... 368 ... 535",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "28 to 40 ... 535 0.92 (0.82–1.04)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "28 to 40 ... 535 0.92 (0.82–1.04)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "P for trend ... 0.078",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "8 to 20 ... 850 1.00 (ref.) ... 28 to 40 ... 535 0.92 (0.82–1.04)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.1, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.4, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.1, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.1, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Men (n = 81,619)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.5, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Dietary scores were divided into quintiles based on their distributions across the entire cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.5, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.2, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.73,
+              "effect_type": "HR",
+              "ci_lower": 0.64,
+              "ci_upper": 0.84,
+              "p_value": "<0.001",
+              "total_n": 97699,
+              "cases": 2421,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "28 to 40",
+              "reference_group": "8 to 20",
+              "unit": "score",
+              "scale": "ordinal",
+              "adjusted_model": "Adjusted by Cox regression with age as time metric for age at entry, race/ethnicity, family history of lung cancer, education, BMI, physical activity, total energy intake, alcohol intake, and comprehensive smoking model.",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Multiethnic Cohort",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "quintiles (28 to 40 vs 8 to 20)",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Women (n = 97,699)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "cases": {
+                  "excerpt": "678 ... 394 ... 586 ... 363 ... 400",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "28 to 40 ... 400 0.73 (0.64–0.84)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "28 to 40 ... 400 0.73 (0.64–0.84)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "P for trend ... <0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "8 to 20 ... 678 1.00 (ref.) ... 28 to 40 ... 400 0.73 (0.64–0.84)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "The MEC is a population-based, prospective cohort founded to study the relation of lifestyle, especially diet, and genetic factors to cancer and other chronic diseases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.1, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "During an average follow-up period of 17.5 years, 5350 lung cancer cases were identified among eligible participants.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.4, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.1, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Study participants were mostly African Americans (16%), Native Hawaiians (7%), Japanese Americans (26%), Latinos (22%), and Whites (23%) living in Hawaii or Southern California",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.1, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Women (n = 97,699)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "We used a comprehensive smoking model developed to investigate tobacco use and lung cancer incidence in the MEC",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.5, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Dietary scores were divided into quintiles based on their distributions across the entire cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.5, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "At cohort entry, dietary intake during the previous year was assessed by a quantitative food frequency questionnaire (QFFQ) containing over 180 food items.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151689/",
+                  "location": "Section 2.2, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "NA",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 35755,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "770e7c2a6b94483362222013a95165ed5514b1661542df31789115e39b654a85",
+      "pmc_source_receipt_digest": "405f21bcdae51effe393bb818278f331d1427a9298a275caae8efad74d572912",
+      "pmc_source_raw_sha256": "a1e1a3e6dd8cabd32c7be414bf382400263648c7d61688797e9b07677cdc6f87",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "ebdabaa4c9bd797ab04ed2cda1f41e7d50239537a125f8e6dcaa23018549620d"
+    }
+  ]
+}

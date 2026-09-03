@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "receipt_id": "e718289cd605760eef10992e501f15f3ef8962bd1f452c278fbb763dfdea6eca",
+  "requested_at": "2026-09-03T17:37:05.815057-04:00",
+  "received_at": "2026-09-03T17:37:30.727075-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "4c468e7e03fcef970ef145d2e379a5acc105024630bab12c538e374d541f4924",
+  "attempt": 1,
+  "context_ids": [
+    "24161349|Vitamin D|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Vitamin D": 1
+  },
+  "input_digest": "77eac81bd0d545a6af413523cdd6357ceb8291d8104d9a366d00ef538de8df60",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 11067,
+    "cached_input_tokens": 0,
+    "output_tokens": 4166,
+    "reasoning_tokens": 2125
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02392275",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "94f24603-f9b5-4409-9485-87ad2470918a",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02392275"
+  },
+  "output_sha256": "8f60c02189e0aa264e83baf7127d8c497a3ec6d5079235e6db240a0928d0b0f8",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"24161349|Vitamin D|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This retrospective cohort study reports the multivariable-adjusted odds ratio for incident lung cancer per 1 ng/mL increase in plasma 25-hydroxyvitamin D among patients with inflammatory bowel disease.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.95,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.9,\n        \"ci_upper\": 0.99,\n        \"p_value\": 0.02,\n        \"total_n\": 2809,\n        \"cases\": 19,\n        \"comparison_type\": \"continuous\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"per 1 ng/mL increase\",\n        \"reference_group\": \"per 1 ng/mL increase\",\n        \"unit\": \"ng/mL\",\n        \"scale\": \"continuous\",\n        \"adjusted_model\": \"Adjusted for age, gender, race, season of measurement, duration of follow up, immunosuppression use, and IBD type\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"retrospective cohort\",\n        \"timing\": \"longitudinal\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Patients with inflammatory bowel disease (Crohn's disease or ulcerative colitis)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"per 1 ng/mL increase\",\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Our cohort included 2,809 IBD patients with a median age of 46 years (IQR 32 – 60 years) ( Table 1 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Results / Study cohort / Paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Lung cancer | 19\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Table 4\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"A statistically significant inverse association was also identified for lung cancer (OR 0.95, 95% CI 0.90 – 0.99).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Results / Vitamin D and incidence of specific cancers / Paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"A statistically significant inverse association was also identified for lung cancer (OR 0.95, 95% CI 0.90 – 0.99).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Results / Vitamin D and incidence of specific cancers / Paragraph 1\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Lung cancer | 19 | 0.95 (0.90 – 0.99) | 0.02\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Table 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"For each 1ng/mL increase in plasma 25(OH)D\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Table 4 / Footnote\"\n          },\n          \"design\": {\n            \"excerpt\": \"From a multi-institutional cohort of patients with IBD, we identified those with at least 1 measurement of plasma 25(OH)D.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Abstract / Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"During a median follow-up of 11 years, 196 patients (7%) developed cancer excluding non-melanoma skin cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Results / Study cohort / Paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The EMR, initiated in 1986, covers two major teaching hospitals and affiliated community hospitals in the Greater Boston area and serves a population of over 4 million patients.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Methods / Study cohort / Paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Over half the cohort were women (61%) and a majority were white (87%).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Results / Study cohort / Paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Over half the cohort were women (61%) and a majority were white (87%).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Results / Study cohort / Paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Second, we did not have information on body mass index or smoking status, both of which have been associated with overall risk of malignancy, and colorectal cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Discussion / Paragraph 8\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"For each 1ng/mL increase in plasma 25(OH)D\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Table 4 / Footnote\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Plasma 25(OH)D was measured using radioimmunoassay prior to 2008 and high performance liquid chromatography since.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/\",\n            \"location\": \"Methods / Measurement of plasma 25(OH)D / Paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Unclear\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "24161349|Vitamin D|Lung and bronchus cancer",
+      "pmid": "24161349",
+      "pmcid": "PMC3995841",
+      "published_date": "2014-05-01",
+      "title": "Association between reduced plasma 25-hydroxy vitamin D and increased risk of cancer in patients with inflammatory bowel diseases.",
+      "authors": [
+        "Ananthakrishnan AN",
+        "Cheng SC",
+        "Cai T",
+        "Cagan A",
+        "Gainer VS",
+        "Szolovits P",
+        "Shaw SY",
+        "Churchill S",
+        "Karlson EW",
+        "Murphy SN",
+        "Kohane I",
+        "Liao KP"
+      ],
+      "journal": "Clinical gastroenterology and hepatology : the official clinical practice journal of the American Gastroenterological Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/24161349/",
+      "exposure": "Vitamin D",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort study reports the multivariable-adjusted odds ratio for incident lung cancer per 1 ng/mL increase in plasma 25-hydroxyvitamin D among patients with inflammatory bowel disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "retrospective cohort",
+        "timing": "longitudinal",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Patients with inflammatory bowel disease (Crohn's disease or ulcerative colitis)",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "per 1 ng/mL increase",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Our cohort included 2,809 IBD patients with a median age of 46 years (IQR 32 – 60 years) ( Table 1 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Results / Study cohort / Paragraph 1"
+          },
+          "cases": {
+            "excerpt": "Lung cancer 19",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Table 4"
+          },
+          "effect_size": {
+            "excerpt": "A statistically significant inverse association was also identified for lung cancer (OR 0.95, 95% CI 0.90 – 0.99).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Results / Vitamin D and incidence of specific cancers / Paragraph 1"
+          },
+          "confidence_interval": {
+            "excerpt": "A statistically significant inverse association was also identified for lung cancer (OR 0.95, 95% CI 0.90 – 0.99).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Results / Vitamin D and incidence of specific cancers / Paragraph 1"
+          },
+          "p_value": {
+            "excerpt": "0.02",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Table 4"
+          },
+          "comparison": {
+            "excerpt": "For each 1ng/mL increase in plasma 25(OH)D",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Table 4 / Footnote"
+          },
+          "design": {
+            "excerpt": "From a multi-institutional cohort of patients with IBD, we identified those with at least 1 measurement of plasma 25(OH)D.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Abstract / Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 11 years, 196 patients (7%) developed cancer excluding non-melanoma skin cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Results / Study cohort / Paragraph 1"
+          },
+          "continent": {
+            "excerpt": "The EMR, initiated in 1986, covers two major teaching hospitals and affiliated community hospitals in the Greater Boston area and serves a population of over 4 million patients.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Methods / Study cohort / Paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "Over half the cohort were women (61%) and a majority were white (87%).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Results / Study cohort / Paragraph 1"
+          },
+          "gender": {
+            "excerpt": "Over half the cohort were women (61%) and a majority were white (87%).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Results / Study cohort / Paragraph 1"
+          },
+          "smoking_status": {
+            "excerpt": "Second, we did not have information on body mass index or smoking status, both of which have been associated with overall risk of malignancy, and colorectal cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Discussion / Paragraph 8"
+          },
+          "exposure_quantification": {
+            "excerpt": "For each 1ng/mL increase in plasma 25(OH)D",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Table 4 / Footnote"
+          },
+          "exposure_measurement": {
+            "excerpt": "Plasma 25(OH)D was measured using radioimmunoassay prior to 2008 and high performance liquid chromatography since.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+            "location": "Methods / Measurement of plasma 25(OH)D / Paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "a1677c632a49632d80c1cb92a4e074c050397ebb325cdc603a8d82db72a3b0c2",
+        "estimate_bundle_digest": "4a3ab970bdab658fae7303c27545cf2eed242df707a71a6ea7f99ccfac266438",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "Over half the cohort were women (61%) and a majority were white (87%).",
+        "effect_type": "OR",
+        "effect_size": 0.95,
+        "comparison_type": "continuous",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "per 1 ng/mL increase",
+        "reference_group": "per 1 ng/mL increase",
+        "unit": "ng/mL",
+        "scale": "continuous",
+        "adjusted_model": "Adjusted for age, gender, race, season of measurement, duration of follow up, immunosuppression use, and IBD type",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 2809,
+        "cases": 19,
+        "ci_lower": 0.9,
+        "ci_upper": 0.99,
+        "standard_error": null,
+        "p_value": 0.02,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "a944a869f4dd9b40738aea88b67b250f13e373ebfafa1b640ecbe3dece6a2023",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.9,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "a944a869f4dd9b40738aea88b67b250f13e373ebfafa1b640ecbe3dece6a2023",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "24161349|Vitamin D|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This retrospective cohort study reports the multivariable-adjusted odds ratio for incident lung cancer per 1 ng/mL increase in plasma 25-hydroxyvitamin D among patients with inflammatory bowel disease.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.95,
+          "effect_type": "OR",
+          "ci_lower": 0.9,
+          "ci_upper": 0.99,
+          "p_value": 0.02,
+          "total_n": 2809,
+          "cases": 19,
+          "comparison_type": "continuous",
+          "comparison_direction": "per_unit_increase",
+          "comparison_group": "per 1 ng/mL increase",
+          "reference_group": "per 1 ng/mL increase",
+          "unit": "ng/mL",
+          "scale": "continuous",
+          "adjusted_model": "Adjusted for age, gender, race, season of measurement, duration of follow up, immunosuppression use, and IBD type",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "retrospective cohort",
+          "timing": "longitudinal",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Patients with inflammatory bowel disease (Crohn's disease or ulcerative colitis)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "per 1 ng/mL increase",
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Our cohort included 2,809 IBD patients with a median age of 46 years (IQR 32 – 60 years) ( Table 1 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Results / Study cohort / Paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Lung cancer | 19",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Table 4"
+            },
+            "effect_size": {
+              "excerpt": "A statistically significant inverse association was also identified for lung cancer (OR 0.95, 95% CI 0.90 – 0.99).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Results / Vitamin D and incidence of specific cancers / Paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "A statistically significant inverse association was also identified for lung cancer (OR 0.95, 95% CI 0.90 – 0.99).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Results / Vitamin D and incidence of specific cancers / Paragraph 1"
+            },
+            "p_value": {
+              "excerpt": "Lung cancer | 19 | 0.95 (0.90 – 0.99) | 0.02",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Table 4"
+            },
+            "comparison": {
+              "excerpt": "For each 1ng/mL increase in plasma 25(OH)D",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Table 4 / Footnote"
+            },
+            "design": {
+              "excerpt": "From a multi-institutional cohort of patients with IBD, we identified those with at least 1 measurement of plasma 25(OH)D.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Abstract / Methods"
+            },
+            "timing": {
+              "excerpt": "During a median follow-up of 11 years, 196 patients (7%) developed cancer excluding non-melanoma skin cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Results / Study cohort / Paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The EMR, initiated in 1986, covers two major teaching hospitals and affiliated community hospitals in the Greater Boston area and serves a population of over 4 million patients.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Methods / Study cohort / Paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Over half the cohort were women (61%) and a majority were white (87%).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Results / Study cohort / Paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Over half the cohort were women (61%) and a majority were white (87%).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Results / Study cohort / Paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Second, we did not have information on body mass index or smoking status, both of which have been associated with overall risk of malignancy, and colorectal cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Discussion / Paragraph 8"
+            },
+            "exposure_quantification": {
+              "excerpt": "For each 1ng/mL increase in plasma 25(OH)D",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Table 4 / Footnote"
+            },
+            "exposure_measurement": {
+              "excerpt": "Plasma 25(OH)D was measured using radioimmunoassay prior to 2008 and high performance liquid chromatography since.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995841/",
+              "location": "Methods / Measurement of plasma 25(OH)D / Paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Unclear",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 27643,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "7e46f21bb0cc421a672f9eea76e285b86b4fb1da7fd98a0b90d7bfbf3ad2a4b3",
+      "pmc_source_receipt_digest": "a851f254752f6592c9196ada8bc3b06ca2e1faf5da2651d98ec478170a70d9aa",
+      "pmc_source_raw_sha256": "3a0ee99df02f1854ea4826f28c509451e57a39083d0b52af40fb23cdde8eb709",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "600ed850410711f1a18651fa879c1e56b27e2a5a0ac783b6c439898329076e4f"
+    }
+  ]
+}

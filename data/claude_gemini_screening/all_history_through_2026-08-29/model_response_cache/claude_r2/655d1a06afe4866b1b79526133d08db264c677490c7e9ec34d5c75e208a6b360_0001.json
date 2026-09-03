@@ -1,0 +1,835 @@
+{
+  "schema_version": 1,
+  "receipt_id": "a2a52251bd7a736259b2b033cb622de27d0723cecb6a02372146f5453f09b8e0",
+  "requested_at": "2026-09-03T16:08:07.378907-04:00",
+  "received_at": "2026-09-03T16:09:35.399377-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "655d1a06afe4866b1b79526133d08db264c677490c7e9ec34d5c75e208a6b360",
+  "attempt": 1,
+  "context_ids": [
+    "18843011|Alcohol|Lung and bronchus cancer",
+    "18850183|Glutathione|Lung and bronchus cancer",
+    "18850183|Zinc|Lung and bronchus cancer",
+    "18924310|Chromium|Lung and bronchus cancer",
+    "18924310|Copper|Lung and bronchus cancer",
+    "18924310|Zinc|Lung and bronchus cancer",
+    "18928671|Alcohol|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 2,
+    "Chromium": 1,
+    "Copper": 1,
+    "Glutathione": 1,
+    "Zinc": 2
+  },
+  "input_digest": "214905003ce8c3d39f3ecdbd137df4d6389b26b333b43a7a887c5c379f69fd38",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10680,
+    "cached_input_tokens": 0,
+    "output_tokens": 9841,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.29942500000000005",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "4b41c14e-9faf-4926-b9d0-b252f2664039",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.29942500000000005"
+  },
+  "output_sha256": "08d6d05dbf9a2c66520e62ee55a9d9230eff821141209567e0c95e97200ec0aa",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "{\"results\":[{\"context_id\":\"18843011|Alcohol|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Prospective cohort of men reporting incident lung cancer hazard ratios for alcoholic beverage (red wine) consumption, matching the requested alcohol exposure and lung cancer incidence outcome.\",\"extraction\":{\"effect_size\":0.98,\"effect_type\":\"HR\",\"ci_lower\":0.96,\"ci_upper\":1.0,\"p_value\":null,\"total_n\":84170,\"cases\":210,\"comparison_type\":\"per 1 drink per month increase in red wine consumption\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"1 additional drink of red wine per month\",\"reference_group\":\"no additional drink of red wine per month (baseline intake)\",\"unit\":\"1 drink per month\",\"scale\":\"ratio\",\"adjusted_model\":\"adjusting for age, race/ethnicity, education, income, body mass index, history of chronic obstructive pulmonary disease/emphysema, and smoking history\",\"subgroup\":\"ever-smokers\",\"stratum\":\"ever-smokers\",\"standard_error\":null,\"design\":\"cohort\",\"timing\":\"prospective\",\"continent\":\"North America\",\"country\":\"United States\",\"population\":\"multiethnic cohort of men ages 45 to 69 years who are members of the Kaiser Permanente California health plans\",\"gender\":\"Male\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"increase of 1 drink of red wine per month\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"The California Men's Health Study is a multiethnic cohort of 84,170 men ages 45 to 69 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"Incident lung cancer cases were identified by health plan cancer registries through December 2006 (n=210).\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"effect_size\":{\"excerpt\":\"significant linear decrease in risk of lung cancer associated with consumption of red wine among ever-smokers: hazard ratio (HR), 0.98\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"confidence_interval\":{\"excerpt\":\"95% confidence interval (95% CI), 0.96-1.00 for increase of 1 drink per month\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"0.96-1.00 for increase of 1 drink per month\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"multiethnic cohort of 84,170 men\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"Demographics and detailed lifestyle characteristics were collected from surveys mailed between 2000 and 2003. Incident lung cancer cases were identified by health plan cancer registries through December 2006\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"continent\":{\"excerpt\":\"the California Men's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, title/methods\"},\"ethnicity\":{\"excerpt\":\"multiethnic cohort of 84,170 men\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"gender\":{\"excerpt\":\"cohort of 84,170 men ages 45 to 69 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"smoking_status\":{\"excerpt\":\"consumption of red wine among ever-smokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"exposure_quantification\":{\"excerpt\":\"for increase of 1 drink per month\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"Demographics and detailed lifestyle characteristics were collected from surveys mailed between 2000 and 2003\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"}},\"additional_records\":[{\"effect_size\":0.96,\"effect_type\":\"HR\",\"ci_lower\":0.93,\"ci_upper\":1.0,\"p_value\":null,\"total_n\":84170,\"cases\":210,\"comparison_type\":\"per 1 drink per month increase in red wine consumption among heavy smokers\",\"comparison_direction\":\"per_unit_increase\",\"comparison_group\":\"1 additional drink of red wine per month\",\"reference_group\":\"no additional drink of red wine per month (baseline intake)\",\"unit\":\"1 drink per month\",\"scale\":\"ratio\",\"adjusted_model\":\"adjusting for age, race/ethnicity, education, income, body mass index, history of chronic obstructive pulmonary disease/emphysema, and smoking history\",\"subgroup\":\"heavy smokers (>=20 pack-years)\",\"stratum\":\"heavy smokers (>=20 pack-years)\",\"standard_error\":null,\"design\":\"cohort\",\"timing\":\"prospective\",\"continent\":\"North America\",\"country\":\"United States\",\"population\":\"multiethnic cohort of men ages 45 to 69 years who are members of the Kaiser Permanente California health plans\",\"gender\":\"Male\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"increase of 1 drink of red wine per month\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"The California Men's Health Study is a multiethnic cohort of 84,170 men ages 45 to 69 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"Incident lung cancer cases were identified by health plan cancer registries through December 2006 (n=210).\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"effect_size\":{\"excerpt\":\"This relationship was slightly stronger among heavy smokers (>or=20 pack-years): HR, 0.96\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"confidence_interval\":{\"excerpt\":\"HR, 0.96; 95% CI, 0.93-1.00\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"for increase of 1 drink per month\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"multiethnic cohort of 84,170 men\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"Incident lung cancer cases were identified by health plan cancer registries through December 2006\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"continent\":{\"excerpt\":\"the California Men's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, title/methods\"},\"ethnicity\":{\"excerpt\":\"multiethnic cohort of 84,170 men\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"gender\":{\"excerpt\":\"cohort of 84,170 men ages 45 to 69 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"smoking_status\":{\"excerpt\":\"slightly stronger among heavy smokers (>or=20 pack-years)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"exposure_quantification\":{\"excerpt\":\"for increase of 1 drink per month\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"Demographics and detailed lifestyle characteristics were collected from surveys mailed between 2000 and 2003\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"}}},{\"effect_size\":0.39,\"effect_type\":\"HR\",\"ci_lower\":0.14,\"ci_upper\":1.08,\"p_value\":null,\"total_n\":84170,\"cases\":210,\"comparison_type\":\"frequency of intake: >=1 drink of red wine per day\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\">=1 drink of red wine per day\",\"reference_group\":\"lower/no red wine consumption\",\"unit\":\"drinks per day\",\"scale\":\"ratio\",\"adjusted_model\":\"adjusting for age, race/ethnicity, education, income, body mass index, history of chronic obstructive pulmonary disease/emphysema, and smoking history\",\"subgroup\":\"ever-smokers\",\"stratum\":\"ever-smokers\",\"standard_error\":null,\"design\":\"cohort\",\"timing\":\"prospective\",\"continent\":\"North America\",\"country\":\"United States\",\"population\":\"multiethnic cohort of men ages 45 to 69 years who are members of the Kaiser Permanente California health plans\",\"gender\":\"Male\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"consumption of >=1 drink of red wine per day\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"The California Men's Health Study is a multiethnic cohort of 84,170 men ages 45 to 69 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"Incident lung cancer cases were identified by health plan cancer registries through December 2006 (n=210).\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"effect_size\":{\"excerpt\":\"consumption of >or=1 drink of red wine per day was associated with an approximately 60% reduced lung cancer risk in ever-smokers: HR, 0.39\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"confidence_interval\":{\"excerpt\":\"HR, 0.39; 95% CI, 0.14-1.08\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"When alcoholic beverage consumption was examined by frequency of intake, consumption of >or=1 drink of red wine per day\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"multiethnic cohort of 84,170 men\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"Incident lung cancer cases were identified by health plan cancer registries through December 2006\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"continent\":{\"excerpt\":\"the California Men's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, title/methods\"},\"ethnicity\":{\"excerpt\":\"multiethnic cohort of 84,170 men\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"gender\":{\"excerpt\":\"cohort of 84,170 men ages 45 to 69 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"},\"smoking_status\":{\"excerpt\":\"reduced lung cancer risk in ever-smokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"exposure_quantification\":{\"excerpt\":\"consumption of >or=1 drink of red wine per day\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"Demographics and detailed lifestyle characteristics were collected from surveys mailed between 2000 and 2003\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18843011/\",\"location\":\"abstract, methods\"}}}]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Unclear\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"18850183|Glutathione|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"The study addresses glutathione S-transferase genetic polymorphisms and glutathione peroxidase enzyme activity rather than a nutritional glutathione exposure with a lung cancer incidence estimate.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"18850183|Zinc|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-GENOTYPE-INTERACTION\",\"reason\":\"Zinc levels are reported only as genotype-stratified comparisons across GST polymorphisms in cases and controls, with no population-wide zinc effect on lung cancer incidence.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"18924310|Chromium|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-REVIEW\",\"reason\":\"This is a meta-analysis of published studies on metallic element levels in lung tissue rather than an original human study.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"18924310|Copper|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-REVIEW\",\"reason\":\"This is a meta-analysis of published studies on metallic element levels in lung tissue rather than an original human study.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"18924310|Zinc|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-REVIEW\",\"reason\":\"This is a meta-analysis of published studies on metallic element levels in lung tissue rather than an original human study.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"18928671|Alcohol|Laryngeal cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Case-control study of laryngeal cancer patients versus healthy controls reporting an odds ratio for alcohol consumption, matching the requested exposure and cancer.\",\"extraction\":{\"effect_size\":3.04,\"effect_type\":\"OR\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":173,\"cases\":43,\"comparison_type\":\"alcohol consumption versus no alcohol consumption\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"alcohol consumers\",\"reference_group\":\"non-consumers of alcohol\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"univariate analysis (unadjusted)\",\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"case_control\",\"timing\":\"retrospective\",\"continent\":\"North America\",\"country\":\"Mexico\",\"population\":\"adult patients diagnosed with laryngeal cancer and healthy controls born in Spain but living in Mexico, at the Hospital Espanol in Mexico City\",\"gender\":\"Mixed\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"alcohol consumption (unspecified amount)\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"The present study involved 43 patients diagnosed with laryngeal cancer and 130 healthy control subjects.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"43 patients diagnosed with laryngeal cancer\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, methods\"},\"effect_size\":{\"excerpt\":\"Tobacco (OR=6.56) and alcohol consumption (OR=3.04) are significant risk factors\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, results\"},\"confidence_interval\":null,\"p_value\":null,\"comparison\":{\"excerpt\":\"Odds ratios (OR) for each risk factor were analyzed using univariate analysis.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, methods\"},\"design\":{\"excerpt\":\"The present study involved 43 patients diagnosed with laryngeal cancer and 130 healthy control subjects.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"Retrospective Studies\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"MeSH terms\"},\"continent\":{\"excerpt\":\"Risk factors for developing laryngeal cancer in adult population at the Hospital Español in Mexico City\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"title\"},\"ethnicity\":{\"excerpt\":\"identify the risk factors of those born in Spain but living in Mexico\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, methods\"},\"gender\":{\"excerpt\":\"A considerable predominance of laryngeal cancer was found in males (90.6%).\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, results\"},\"smoking_status\":null,\"exposure_quantification\":{\"excerpt\":\"alcohol consumption (OR=3.04)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"Numerous authors have documented exposure to tobacco and/or alcohol as the main risk factors for laryngeal cancer.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/18928671/\",\"location\":\"abstract, background\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"Unclear\",\"q2\":\"Unclear\",\"q3\":\"Unclear\",\"q4\":\"Unclear\",\"q5\":\"Unclear\",\"q6\":\"Yes\",\"q7\":\"No\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"No\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"}}}]}",
+  "validated_results": [
+    {
+      "context_id": "18843011|Alcohol|Lung and bronchus cancer",
+      "pmid": "18843011",
+      "pmcid": "",
+      "published_date": "2008-10-01",
+      "title": "Alcoholic beverage intake and risk of lung cancer: the California Men's Health Study.",
+      "authors": [
+        "Chao C",
+        "Slezak JM",
+        "Caan BJ",
+        "Quinn VP"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of men reporting incident lung cancer hazard ratios for alcoholic beverage (red wine) consumption, matching the requested alcohol exposure and lung cancer incidence outcome.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.98,
+        "effect_type": "HR",
+        "ci_lower": 0.96,
+        "ci_upper": 1.0,
+        "p_value": 0.05238419110219449,
+        "total_n": 84170,
+        "cases": 210,
+        "comparison_type": "per 1 drink per month increase in red wine consumption",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "1 additional drink of red wine per month",
+        "reference_group": "no additional drink of red wine per month (baseline intake)",
+        "unit": "1 drink per month",
+        "scale": "ratio",
+        "adjusted_model": "adjusting for age, race/ethnicity, education, income, body mass index, history of chronic obstructive pulmonary disease/emphysema, and smoking history",
+        "subgroup": "ever-smokers",
+        "stratum": "ever-smokers",
+        "standard_error": 0.010413965471369338,
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "population": "multiethnic cohort of men ages 45 to 69 years who are members of the Kaiser Permanente California health plans",
+        "gender": "Male",
+        "smoking_status": "NA",
+        "exposure_quantification": "increase of 1 drink of red wine per month",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The California Men's Health Study is a multiethnic cohort of 84,170 men ages 45 to 69 years who are members of the Kaiser Permanente California health plans.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Incident lung cancer cases were identified by health plan cancer registries through December 2006 (n=210).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "There was a significant linear decrease in risk of lung cancer associated with consumption of red wine among ever-smokers: hazard ratio (HR), 0.98; 95% confidence interval (95% CI), 0.96-1.00 for increase of 1 drink per month. This relationship was slightly stronger among heavy smokers (>or=20 pack-years): HR, 0.96; 95% CI, 0.93-1.00.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "There was a significant linear decrease in risk of lung cancer associated with consumption of red wine among ever-smokers: hazard ratio (HR), 0.98; 95% confidence interval (95% CI), 0.96-1.00 for increase of 1 drink per month.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "0.96-1.00 for increase of 1 drink per month",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "multiethnic cohort of 84,170 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Demographics and detailed lifestyle characteristics were collected from surveys mailed between 2000 and 2003. Incident lung cancer cases were identified by health plan cancer registries through December 2006",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "the California Men's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, title/methods"
+          },
+          "ethnicity": {
+            "excerpt": "multiethnic cohort of 84,170 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "cohort of 84,170 men ages 45 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": {
+            "excerpt": "consumption of red wine among ever-smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, results"
+          },
+          "exposure_quantification": {
+            "excerpt": "for increase of 1 drink per month",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Demographics and detailed lifestyle characteristics were collected from surveys mailed between 2000 and 2003",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "b2e12b66633100014d34fb24c789ed510ddf2457089b3faf103a327a91fc88cb",
+        "inversion_applied": false,
+        "estimate_identity_digest": "b2e12b66633100014d34fb24c789ed510ddf2457089b3faf103a327a91fc88cb",
+        "estimate_bundle_digest": "eeb3c391603aa3bb5cda210a0c6d34c481137cbfbcd107078bb8c4c2abde7a4f",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "5f6a0cb98a9de4269b65c7eba020c9e0360c43d43887d916892bcea1f6ff951d",
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "multiethnic cohort of 84,170 men",
+        "additional_records": [
+          {
+            "effect_size": 0.96,
+            "effect_type": "HR",
+            "ci_lower": 0.93,
+            "ci_upper": 1.0,
+            "p_value": 0.027453223930230336,
+            "total_n": 84170,
+            "cases": 210,
+            "comparison_type": "per 1 drink per month increase in red wine consumption among heavy smokers",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "1 additional drink of red wine per month",
+            "reference_group": "no additional drink of red wine per month (baseline intake)",
+            "unit": "1 drink per month",
+            "scale": "ratio",
+            "adjusted_model": "adjusting for age, race/ethnicity, education, income, body mass index, history of chronic obstructive pulmonary disease/emphysema, and smoking history",
+            "subgroup": "heavy smokers (>=20 pack-years)",
+            "stratum": "heavy smokers (>=20 pack-years)",
+            "standard_error": 0.018513272031339293,
+            "design": "cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "multiethnic cohort of men ages 45 to 69 years who are members of the Kaiser Permanente California health plans",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "increase of 1 drink of red wine per month",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The California Men's Health Study is a multiethnic cohort of 84,170 men ages 45 to 69 years who are members of the Kaiser Permanente California health plans.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "cases": {
+                "excerpt": "Incident lung cancer cases were identified by health plan cancer registries through December 2006 (n=210).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "effect_size": {
+                "excerpt": "There was a significant linear decrease in risk of lung cancer associated with consumption of red wine among ever-smokers: hazard ratio (HR), 0.98; 95% confidence interval (95% CI), 0.96-1.00 for increase of 1 drink per month. This relationship was slightly stronger among heavy smokers (>or=20 pack-years): HR, 0.96; 95% CI, 0.93-1.00.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "This relationship was slightly stronger among heavy smokers (>or=20 pack-years): HR, 0.96; 95% CI, 0.93-1.00.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "for increase of 1 drink per month",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "multiethnic cohort of 84,170 men",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "Incident lung cancer cases were identified by health plan cancer registries through December 2006",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "continent": {
+                "excerpt": "the California Men's Health Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, title/methods"
+              },
+              "ethnicity": {
+                "excerpt": "multiethnic cohort of 84,170 men",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "gender": {
+                "excerpt": "cohort of 84,170 men ages 45 to 69 years",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": {
+                "excerpt": "slightly stronger among heavy smokers (>or=20 pack-years)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "exposure_quantification": {
+                "excerpt": "for increase of 1 drink per month",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "Demographics and detailed lifestyle characteristics were collected from surveys mailed between 2000 and 2003",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "6a376cbfeb72caf8aca8b7bcbb8bcc536ff13e4e55d621e08271eeab3c91f207",
+            "inversion_applied": false,
+            "estimate_identity_digest": "6a376cbfeb72caf8aca8b7bcbb8bcc536ff13e4e55d621e08271eeab3c91f207",
+            "estimate_bundle_digest": "3f97e6a0f5ed7f3a30d210f26c6a472aa34a2b66b35228536aef0c846fcb6f0e",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "2c3c8a3389a584fb54198afbec419170a30c7f102ad063d655532e13bcfa9e95",
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "multiethnic cohort of 84,170 men",
+            "additional_records": []
+          },
+          {
+            "effect_size": 0.39,
+            "effect_type": "HR",
+            "ci_lower": 0.14,
+            "ci_upper": 1.08,
+            "p_value": 0.07082311552348995,
+            "total_n": 84170,
+            "cases": 210,
+            "comparison_type": "frequency of intake: >=1 drink of red wine per day",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": ">=1 drink of red wine per day",
+            "reference_group": "lower/no red wine consumption",
+            "unit": "drinks per day",
+            "scale": "ratio",
+            "adjusted_model": "adjusting for age, race/ethnicity, education, income, body mass index, history of chronic obstructive pulmonary disease/emphysema, and smoking history",
+            "subgroup": "ever-smokers",
+            "stratum": "ever-smokers",
+            "standard_error": 0.5212018980002867,
+            "design": "cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "multiethnic cohort of men ages 45 to 69 years who are members of the Kaiser Permanente California health plans",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "consumption of >=1 drink of red wine per day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The California Men's Health Study is a multiethnic cohort of 84,170 men ages 45 to 69 years who are members of the Kaiser Permanente California health plans.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "cases": {
+                "excerpt": "Incident lung cancer cases were identified by health plan cancer registries through December 2006 (n=210).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "effect_size": {
+                "excerpt": "When alcoholic beverage consumption was examined by frequency of intake, consumption of >or=1 drink of red wine per day was associated with an approximately 60% reduced lung cancer risk in ever-smokers: HR, 0.39; 95% CI, 0.14-1.08.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "When alcoholic beverage consumption was examined by frequency of intake, consumption of >or=1 drink of red wine per day was associated with an approximately 60% reduced lung cancer risk in ever-smokers: HR, 0.39; 95% CI, 0.14-1.08.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "When alcoholic beverage consumption was examined by frequency of intake, consumption of >or=1 drink of red wine per day",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "multiethnic cohort of 84,170 men",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "Incident lung cancer cases were identified by health plan cancer registries through December 2006",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "continent": {
+                "excerpt": "the California Men's Health Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, title/methods"
+              },
+              "ethnicity": {
+                "excerpt": "multiethnic cohort of 84,170 men",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "gender": {
+                "excerpt": "cohort of 84,170 men ages 45 to 69 years",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": {
+                "excerpt": "reduced lung cancer risk in ever-smokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "exposure_quantification": {
+                "excerpt": "consumption of >or=1 drink of red wine per day",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "Demographics and detailed lifestyle characteristics were collected from surveys mailed between 2000 and 2003",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18843011/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "1540d78e54ae0bb4f9dce07139570fd9d00cd0fb48acd474a2db9185665fe1e9",
+            "inversion_applied": false,
+            "estimate_identity_digest": "1540d78e54ae0bb4f9dce07139570fd9d00cd0fb48acd474a2db9185665fe1e9",
+            "estimate_bundle_digest": "0b263e809c4b76fc1ff636f2f7734e7be2485ed069dca4d84f55e30a5df363ac",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "4ae3e882b2998540880f7dd18a572f1cd807b1f042f92d0a3ff0dc32651bff9e",
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "multiethnic cohort of 84,170 men",
+            "additional_records": []
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "18850183|Glutathione|Lung and bronchus cancer",
+      "pmid": "18850183",
+      "pmcid": "PMC2474940",
+      "published_date": "2007-12-01",
+      "title": "Antioxidant defense markers modulated by glutathione S-transferase genetic polymorphism: results of lung cancer case-control study.",
+      "authors": [
+        "Reszka E",
+        "Wasowicz W",
+        "Gromadzinska J"
+      ],
+      "journal": "Genes & nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18850183/",
+      "exposure": "Glutathione",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study addresses glutathione S-transferase genetic polymorphisms and glutathione peroxidase enzyme activity rather than a nutritional glutathione exposure with a lung cancer incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null,
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "18850183|Zinc|Lung and bronchus cancer",
+      "pmid": "18850183",
+      "pmcid": "PMC2474940",
+      "published_date": "2007-12-01",
+      "title": "Antioxidant defense markers modulated by glutathione S-transferase genetic polymorphism: results of lung cancer case-control study.",
+      "authors": [
+        "Reszka E",
+        "Wasowicz W",
+        "Gromadzinska J"
+      ],
+      "journal": "Genes & nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18850183/",
+      "exposure": "Zinc",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "Zinc levels are reported only as genotype-stratified comparisons across GST polymorphisms in cases and controls, with no population-wide zinc effect on lung cancer incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null,
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "18924310|Chromium|Lung and bronchus cancer",
+      "pmid": "18924310",
+      "pmcid": "",
+      "published_date": "2008",
+      "title": "Metallic elements in lung tissues: results of a meta-analysis.",
+      "authors": [
+        "Catalani S",
+        "De Palma G",
+        "Mangili A",
+        "Apostoli P"
+      ],
+      "journal": "Acta bio-medica : Atenei Parmensis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18924310/",
+      "exposure": "Chromium",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a meta-analysis of published studies on metallic element levels in lung tissue rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null,
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "18924310|Copper|Lung and bronchus cancer",
+      "pmid": "18924310",
+      "pmcid": "",
+      "published_date": "2008",
+      "title": "Metallic elements in lung tissues: results of a meta-analysis.",
+      "authors": [
+        "Catalani S",
+        "De Palma G",
+        "Mangili A",
+        "Apostoli P"
+      ],
+      "journal": "Acta bio-medica : Atenei Parmensis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18924310/",
+      "exposure": "Copper",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a meta-analysis of published studies on metallic element levels in lung tissue rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null,
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "18924310|Zinc|Lung and bronchus cancer",
+      "pmid": "18924310",
+      "pmcid": "",
+      "published_date": "2008",
+      "title": "Metallic elements in lung tissues: results of a meta-analysis.",
+      "authors": [
+        "Catalani S",
+        "De Palma G",
+        "Mangili A",
+        "Apostoli P"
+      ],
+      "journal": "Acta bio-medica : Atenei Parmensis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18924310/",
+      "exposure": "Zinc",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a meta-analysis of published studies on metallic element levels in lung tissue rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null,
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "18928671|Alcohol|Laryngeal cancer",
+      "pmid": "18928671",
+      "pmcid": "",
+      "published_date": "2008-10-01",
+      "title": "[Risk factors for developing laryngeal cancer in adult population at the Hospital Español in Mexico City].",
+      "authors": [
+        "Durán de Alba LM",
+        "Roa Castro FM"
+      ],
+      "journal": "Acta otorrinolaringologica espanola",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+      "exposure": "Alcohol",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of laryngeal cancer patients versus healthy controls reporting an odds ratio for alcohol consumption, matching the requested exposure and cancer.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 3.04,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 173,
+        "cases": 43,
+        "comparison_type": "alcohol consumption versus no alcohol consumption",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "alcohol consumers",
+        "reference_group": "non-consumers of alcohol",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "univariate analysis (unadjusted)",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "North America",
+        "country": "Mexico",
+        "population": "adult patients diagnosed with laryngeal cancer and healthy controls born in Spain but living in Mexico, at the Hospital Espanol in Mexico City",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "alcohol consumption (unspecified amount)",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The present study involved 43 patients diagnosed with laryngeal cancer and 130 healthy control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, methods; total_n derived from reported group counts 43 + 130 = 173"
+          },
+          "cases": {
+            "excerpt": "The present study involved 43 patients diagnosed with laryngeal cancer and 130 healthy control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Tobacco (OR=6.56) and alcohol consumption (OR=3.04) are significant risk factors with a multiplier effect.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Odds ratios (OR) for each risk factor were analyzed using univariate analysis.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "The present study involved 43 patients diagnosed with laryngeal cancer and 130 healthy control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "MeSH terms"
+          },
+          "continent": {
+            "excerpt": "Risk factors for developing laryngeal cancer in adult population at the Hospital Español in Mexico City",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "title"
+          },
+          "ethnicity": {
+            "excerpt": "identify the risk factors of those born in Spain but living in Mexico",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "A considerable predominance of laryngeal cancer was found in males (90.6%).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "alcohol consumption (OR=3.04)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Numerous authors have documented exposure to tobacco and/or alcohol as the main risk factors for laryngeal cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18928671/",
+            "location": "abstract, background"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ae4024063f80e0d7c97d1ab099b7a53d45a839feef2fab61d63974f3a6088543",
+        "estimate_bundle_digest": "db471aa1a96ececdc93606a9689d8e790f832f885e8aa187d4a4fdd382feb8d7",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "8af6d2c66c7e5ff415753ccc744bcc4ab5242670a7eb944efdbdd7d2984d4cec",
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Mixed: the article explicitly indicates multiple mapped populations",
+        "ethnicity_supporting_text": "identify the risk factors of those born in Spain but living in Mexico",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "No",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "No",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 20.0,
+        "grade": "Fair"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true
+    }
+  ]
+}

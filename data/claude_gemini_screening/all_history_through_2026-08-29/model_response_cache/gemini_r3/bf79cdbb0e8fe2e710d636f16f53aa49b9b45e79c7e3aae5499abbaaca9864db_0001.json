@@ -1,0 +1,1442 @@
+{
+  "schema_version": 1,
+  "receipt_id": "f38b709e5ac4e58715e283a4bec325962a5b7aa0b28b1a23475985c3c9ee5ebd",
+  "requested_at": "2026-09-03T17:25:38.509970-04:00",
+  "received_at": "2026-09-03T17:26:29.862847-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "bf79cdbb0e8fe2e710d636f16f53aa49b9b45e79c7e3aae5499abbaaca9864db",
+  "attempt": 1,
+  "context_ids": [
+    "39376792|Docosahexaenoic acid|Non-small cell lung cancer",
+    "39376792|Linoleic acid|Non-small cell lung cancer",
+    "39376792|Omega-3 fatty acids|Lung and bronchus cancer",
+    "39376792|Omega-3 fatty acids|Non-small cell lung cancer"
+  ],
+  "exposure_weights": {
+    "Docosahexaenoic acid": 1,
+    "Linoleic acid": 1,
+    "Omega-3 fatty acids": 2
+  },
+  "input_digest": "d26158e254a5c8dfa4cc070734ab915fa016269c8825ae3eabf533abbaeec262",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 16705,
+    "cached_input_tokens": 0,
+    "output_tokens": 10442,
+    "reasoning_tokens": 2141
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.051686249999999996",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "015e9c28-caef-4af0-b9e4-14d923d8f03c",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.051686249999999996"
+  },
+  "output_sha256": "7cd90892e58aa5c3936c607e39ce41f2ebe9c67bac2be0e15bacbcf65a176626",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39376792|Docosahexaenoic acid|Non-small cell lung cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating circulating docosahexaenoic acid and non-small cell lung cancer risk with complete risk estimates and follow-up data.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.89,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.84,\n        \"ci_upper\": 0.95,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 249132,\n        \"cases\": 1460,\n        \"comparison_type\": \"continuous\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"Per 1-SD increase in plasma DHA\",\n        \"reference_group\": \"Baseline level\",\n        \"unit\": \"SD\",\n        \"scale\": \"continuous\",\n        \"adjusted_model\": \"Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"United Kingdom\",\n        \"population\": \"UK Biobank participants aged 37–73 years\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": null,\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Ultimately, the study cohort comprised 249,132 participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Selection criteria, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Results > Baseline characteristics, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"DHA | Model 3 HR (95% CI): 0.89 (0.84–0.95)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.89 (0.84–0.95)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"DHA | Model 3 P: <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Statistical analysis, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Abstract > Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Assessment of outcome, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"predominantly White (96.5% vs. 94.5%, p < 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Results > Baseline characteristics, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Male, N (%) | Total: 117,386 (47.1%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status, N (%) | Never: 100,633 (40.4%), Previous: 122,272 (49.1%), Current: 26,227 (10.5%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"DHA (mmol/l) | 0.2 (0.2–0.3)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Measurement of FAs, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"39376792|Linoleic acid|Non-small cell lung cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating circulating linoleic acid and non-small cell lung cancer risk with complete multivariable-adjusted hazard ratios.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.88,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.83,\n        \"ci_upper\": 0.93,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 249132,\n        \"cases\": 1460,\n        \"comparison_type\": \"continuous\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"Per 1-SD increase in plasma LA\",\n        \"reference_group\": \"Baseline level\",\n        \"unit\": \"SD\",\n        \"scale\": \"continuous\",\n        \"adjusted_model\": \"Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"United Kingdom\",\n        \"population\": \"UK Biobank participants aged 37–73 years\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": null,\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Ultimately, the study cohort comprised 249,132 participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Selection criteria, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Results > Baseline characteristics, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"LA | Model 3 HR (95% CI): 0.88 (0.83–0.93)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.88 (0.83–0.93)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"LA | Model 3 P: <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Statistical analysis, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Abstract > Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Assessment of outcome, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"predominantly White (96.5% vs. 94.5%, p < 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Results > Baseline characteristics, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Male, N (%) | Total: 117,386 (47.1%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status, N (%) | Never: 100,633 (40.4%), Previous: 122,272 (49.1%), Current: 26,227 (10.5%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"LA (mmol/l) | 3.4 (3.0–3.9)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Measurement of FAs, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"39376792|Omega-3 fatty acids|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study examining circulating omega-3 fatty acids and incident respiratory cancer risk with full multivariable-adjusted Cox regression models.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.91,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.86,\n        \"ci_upper\": 0.96,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 249132,\n        \"cases\": 1460,\n        \"comparison_type\": \"continuous\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"Per 1-SD increase in plasma omega-3 FAs\",\n        \"reference_group\": \"Baseline level\",\n        \"unit\": \"SD\",\n        \"scale\": \"continuous\",\n        \"adjusted_model\": \"Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"United Kingdom\",\n        \"population\": \"UK Biobank participants aged 37–73 years\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": null,\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Ultimately, the study cohort comprised 249,132 participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Selection criteria, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Results > Baseline characteristics, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Omega-3 | Model 3 HR (95% CI): 0.91 (0.86–0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.91 (0.86–0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Omega-3 | Model 3 P: <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Statistical analysis, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Abstract > Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Assessment of outcome, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"predominantly White (96.5% vs. 94.5%, p < 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Results > Baseline characteristics, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Male, N (%) | Total: 117,386 (47.1%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status, N (%) | Never: 100,633 (40.4%), Previous: 122,272 (49.1%), Current: 26,227 (10.5%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Omega.3 (mmol/l) | 0.5 (0.4–0.6)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Measurement of FAs, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"39376792|Omega-3 fatty acids|Non-small cell lung cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study analyzing the association between circulating omega-3 fatty acid levels and incident non-small cell lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.91,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.86,\n        \"ci_upper\": 0.96,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 249132,\n        \"cases\": 1460,\n        \"comparison_type\": \"continuous\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"Per 1-SD increase in plasma omega-3 FAs\",\n        \"reference_group\": \"Baseline level\",\n        \"unit\": \"SD\",\n        \"scale\": \"continuous\",\n        \"adjusted_model\": \"Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"United Kingdom\",\n        \"population\": \"UK Biobank participants aged 37–73 years\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": null,\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Ultimately, the study cohort comprised 249,132 participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Selection criteria, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Results > Baseline characteristics, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Omega-3 | Model 3 HR (95% CI): 0.91 (0.86–0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.91 (0.86–0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Omega-3 | Model 3 P: <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Statistical analysis, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Abstract > Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Assessment of outcome, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"predominantly White (96.5% vs. 94.5%, p < 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Results > Baseline characteristics, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Male, N (%) | Total: 117,386 (47.1%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status, N (%) | Never: 100,633 (40.4%), Previous: 122,272 (49.1%), Current: 26,227 (10.5%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Omega.3 (mmol/l) | 0.5 (0.4–0.6)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/\",\n            \"location\": \"Methods > Measurement of FAs, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "39376792|Docosahexaenoic acid|Non-small cell lung cancer",
+      "pmid": "39376792",
+      "pmcid": "PMC11457710",
+      "published_date": "2024",
+      "title": "Plasma fatty acid levels and risk of non-small cell lung cancer: a large-scale prospective cohort study.",
+      "authors": [
+        "Lin HL",
+        "Lin QY",
+        "Feng JN",
+        "Zheng WE",
+        "Yang C",
+        "Yuan SF"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39376792/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Non-small cell lung cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating circulating docosahexaenoic acid and non-small cell lung cancer risk with complete risk estimates and follow-up data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "population": "UK Biobank participants aged 37–73 years",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "plasma docosahexaenoic acid concentration (elevated vs lower levels)",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years ( Table 1 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Selection criteria, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During the follow-up period, 1,460 participants were diagnosed with NSCLC.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Results > Baseline characteristics, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "Across all three models, even after adjustments, DHA, LA, omega-3, and PUFA were consistently linked to a lower NSCLC risk ( Table 2 ). Notably, DHA exhibited a pronounced protective effect (HR = 0.89, 95% CI: 0.84–0.95, p < 0.001).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 2"
+          },
+          "confidence_interval": {
+            "excerpt": "Notably, DHA exhibited a pronounced protective effect (HR = 0.89, 95% CI: 0.84–0.95, p < 0.001).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 2"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Statistical analysis, paragraph 2"
+          },
+          "design": {
+            "excerpt": "This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Abstract > Methods"
+          },
+          "timing": {
+            "excerpt": "The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Assessment of outcome, paragraph 1"
+          },
+          "continent": {
+            "excerpt": "The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Study population, paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Results > Baseline characteristics, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "smoking_status": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "exposure_measurement": {
+            "excerpt": "Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Measurement of FAs, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "0d0b3c553e5e5954828bd43397bbbd916727b27b7ed9afb7785ec295ad1ed1d4",
+        "estimate_bundle_digest": "51fa44435d13c90cb9ca2e021a73c30120167d26ef7ebbb2c79e7541d543684f",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+        "effect_type": "HR",
+        "effect_size": 0.89,
+        "comparison_type": "continuous",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "Per 1-SD increase in plasma DHA",
+        "reference_group": "Baseline level",
+        "unit": "SD",
+        "scale": "continuous",
+        "adjusted_model": "Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 249132,
+        "cases": 1460,
+        "ci_lower": 0.84,
+        "ci_upper": 0.95,
+        "standard_error": 0.031393457667566745,
+        "p_value": 0.00020559430387373048,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_wald_source_estimate_identity_digest": "0d0b3c553e5e5954828bd43397bbbd916727b27b7ed9afb7785ec295ad1ed1d4",
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "a2339c300b5906187de014247e151abcf90f027d58038efddee5a8d3e2fc91e9",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "a2339c300b5906187de014247e151abcf90f027d58038efddee5a8d3e2fc91e9",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "39376792|Docosahexaenoic acid|Non-small cell lung cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating circulating docosahexaenoic acid and non-small cell lung cancer risk with complete risk estimates and follow-up data.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.89,
+          "effect_type": "HR",
+          "ci_lower": 0.84,
+          "ci_upper": 0.95,
+          "p_value": "<0.001",
+          "total_n": 249132,
+          "cases": 1460,
+          "comparison_type": "continuous",
+          "comparison_direction": "per_unit_increase",
+          "comparison_group": "Per 1-SD increase in plasma DHA",
+          "reference_group": "Baseline level",
+          "unit": "SD",
+          "scale": "continuous",
+          "adjusted_model": "Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "United Kingdom",
+          "population": "UK Biobank participants aged 37–73 years",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": null,
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Ultimately, the study cohort comprised 249,132 participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Selection criteria, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Results > Baseline characteristics, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "DHA | Model 3 HR (95% CI): 0.89 (0.84–0.95)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.89 (0.84–0.95)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "DHA | Model 3 P: <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Statistical analysis, paragraph 2"
+            },
+            "design": {
+              "excerpt": "This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Abstract > Methods"
+            },
+            "timing": {
+              "excerpt": "The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Assessment of outcome, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Results > Baseline characteristics, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Male, N (%) | Total: 117,386 (47.1%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status, N (%) | Never: 100,633 (40.4%), Previous: 122,272 (49.1%), Current: 26,227 (10.5%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "DHA (mmol/l) | 0.2 (0.2–0.3)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Measurement of FAs, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42219,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "81868f5335ea7cbb85435c2f0c4da2f9610f076dc3701e161dcefcf125c26b47",
+      "pmc_source_receipt_digest": "8ae9cc8a521253e66cb03b20da36404e81d15a19fe50b976206926fb5360e571",
+      "pmc_source_raw_sha256": "783e27926907f5190607da5c4f6227af2d7b53fadca5edcdfb5f447d4b431b35",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "a98d28cd630f9ee987a8258f76366be0a1f098f93e4a77b0164256c855184580"
+    },
+    {
+      "context_id": "39376792|Linoleic acid|Non-small cell lung cancer",
+      "pmid": "39376792",
+      "pmcid": "PMC11457710",
+      "published_date": "2024",
+      "title": "Plasma fatty acid levels and risk of non-small cell lung cancer: a large-scale prospective cohort study.",
+      "authors": [
+        "Lin HL",
+        "Lin QY",
+        "Feng JN",
+        "Zheng WE",
+        "Yang C",
+        "Yuan SF"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39376792/",
+      "exposure": "Linoleic acid",
+      "cancer": "Non-small cell lung cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating circulating linoleic acid and non-small cell lung cancer risk with complete multivariable-adjusted hazard ratios.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "population": "UK Biobank participants aged 37–73 years",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "plasma linoleic acid concentration (elevated vs lower levels)",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years ( Table 1 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Selection criteria, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During the follow-up period, 1,460 participants were diagnosed with NSCLC.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Results > Baseline characteristics, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "0.88 (0.83–0.93)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 2"
+          },
+          "confidence_interval": {
+            "excerpt": "0.88 (0.83–0.93)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 2"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Statistical analysis, paragraph 2"
+          },
+          "design": {
+            "excerpt": "This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Abstract > Methods"
+          },
+          "timing": {
+            "excerpt": "The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Assessment of outcome, paragraph 1"
+          },
+          "continent": {
+            "excerpt": "The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Study population, paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Results > Baseline characteristics, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "smoking_status": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "exposure_measurement": {
+            "excerpt": "Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Measurement of FAs, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "8dd77528174dfd675f491ef6d103835d316a0c3e7c424a3b5f9e51247e4f3f01",
+        "estimate_bundle_digest": "4eb2702f9228d62a77a69626db3e240df23513e6ade0947a5a7ff2be8c4bdb57",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+        "effect_type": "HR",
+        "effect_size": 0.88,
+        "comparison_type": "continuous",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "Per 1-SD increase in plasma LA",
+        "reference_group": "Baseline level",
+        "unit": "SD",
+        "scale": "continuous",
+        "adjusted_model": "Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 249132,
+        "cases": 1460,
+        "ci_lower": 0.83,
+        "ci_upper": 0.93,
+        "standard_error": 0.029020657076857977,
+        "p_value": 1.0582799149367635e-05,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_wald_source_estimate_identity_digest": "8dd77528174dfd675f491ef6d103835d316a0c3e7c424a3b5f9e51247e4f3f01",
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "a2339c300b5906187de014247e151abcf90f027d58038efddee5a8d3e2fc91e9",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "a2339c300b5906187de014247e151abcf90f027d58038efddee5a8d3e2fc91e9",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "39376792|Linoleic acid|Non-small cell lung cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating circulating linoleic acid and non-small cell lung cancer risk with complete multivariable-adjusted hazard ratios.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.88,
+          "effect_type": "HR",
+          "ci_lower": 0.83,
+          "ci_upper": 0.93,
+          "p_value": "<0.001",
+          "total_n": 249132,
+          "cases": 1460,
+          "comparison_type": "continuous",
+          "comparison_direction": "per_unit_increase",
+          "comparison_group": "Per 1-SD increase in plasma LA",
+          "reference_group": "Baseline level",
+          "unit": "SD",
+          "scale": "continuous",
+          "adjusted_model": "Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "United Kingdom",
+          "population": "UK Biobank participants aged 37–73 years",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": null,
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Ultimately, the study cohort comprised 249,132 participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Selection criteria, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Results > Baseline characteristics, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "LA | Model 3 HR (95% CI): 0.88 (0.83–0.93)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.88 (0.83–0.93)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "LA | Model 3 P: <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Statistical analysis, paragraph 2"
+            },
+            "design": {
+              "excerpt": "This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Abstract > Methods"
+            },
+            "timing": {
+              "excerpt": "The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Assessment of outcome, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Results > Baseline characteristics, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Male, N (%) | Total: 117,386 (47.1%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status, N (%) | Never: 100,633 (40.4%), Previous: 122,272 (49.1%), Current: 26,227 (10.5%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "LA (mmol/l) | 3.4 (3.0–3.9)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Measurement of FAs, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42219,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "81868f5335ea7cbb85435c2f0c4da2f9610f076dc3701e161dcefcf125c26b47",
+      "pmc_source_receipt_digest": "8ae9cc8a521253e66cb03b20da36404e81d15a19fe50b976206926fb5360e571",
+      "pmc_source_raw_sha256": "783e27926907f5190607da5c4f6227af2d7b53fadca5edcdfb5f447d4b431b35",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "e2566690ed838502f92685f79a0f72ffd7984ec64a0135868d5c5f9b819d9ec0"
+    },
+    {
+      "context_id": "39376792|Omega-3 fatty acids|Lung and bronchus cancer",
+      "pmid": "39376792",
+      "pmcid": "PMC11457710",
+      "published_date": "2024",
+      "title": "Plasma fatty acid levels and risk of non-small cell lung cancer: a large-scale prospective cohort study.",
+      "authors": [
+        "Lin HL",
+        "Lin QY",
+        "Feng JN",
+        "Zheng WE",
+        "Yang C",
+        "Yuan SF"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39376792/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study examining circulating omega-3 fatty acids and incident respiratory cancer risk with full multivariable-adjusted Cox regression models.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "population": "UK Biobank participants aged 37–73 years",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "plasma omega-3 concentration levels",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years ( Table 1 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Selection criteria, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During the follow-up period, 1,460 participants were diagnosed with NSCLC.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Results > Baseline characteristics, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "0.91 (0.86–0.96)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 2"
+          },
+          "confidence_interval": {
+            "excerpt": "When excluding NSCLC cases diagnosed within 2 years, both DHA (HR = 0.90, 95% CI: 0.85–0.96, p = 0.002) and omega-3 (HR = 0.92, 95% CI: 0.86–0.97, p = 0.005) remained associated with a lower NSCLC risk ( Supplementary Table S3 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 2"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Statistical analysis, paragraph 2"
+          },
+          "design": {
+            "excerpt": "This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Abstract > Methods"
+          },
+          "timing": {
+            "excerpt": "The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Assessment of outcome, paragraph 1"
+          },
+          "continent": {
+            "excerpt": "The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Study population, paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Results > Baseline characteristics, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "smoking_status": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "exposure_measurement": {
+            "excerpt": "Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Measurement of FAs, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "275cd71fc5a03b821b16b151c0fe96285c6725b0bcba104c2423f5fcb449545b",
+        "estimate_bundle_digest": "178ca18fa0a2a7789d8eefea31d4dad33f47228e2365c4e91e595267b37e898f",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+        "effect_type": "HR",
+        "effect_size": 0.91,
+        "comparison_type": "continuous",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "Per 1-SD increase in plasma omega-3 FAs",
+        "reference_group": "Baseline level",
+        "unit": "SD",
+        "scale": "continuous",
+        "adjusted_model": "Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 249132,
+        "cases": 1460,
+        "ci_lower": 0.86,
+        "ci_upper": 0.96,
+        "standard_error": 0.02806196850605459,
+        "p_value": 0.0007771692166652703,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_wald_source_estimate_identity_digest": "275cd71fc5a03b821b16b151c0fe96285c6725b0bcba104c2423f5fcb449545b",
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "7fa940615ff4b587ffcd9973c54b144e22e6ce289779406f8ea9e3a2bf04f9d1",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "7fa940615ff4b587ffcd9973c54b144e22e6ce289779406f8ea9e3a2bf04f9d1",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "39376792|Omega-3 fatty acids|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study examining circulating omega-3 fatty acids and incident respiratory cancer risk with full multivariable-adjusted Cox regression models.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.91,
+          "effect_type": "HR",
+          "ci_lower": 0.86,
+          "ci_upper": 0.96,
+          "p_value": "<0.001",
+          "total_n": 249132,
+          "cases": 1460,
+          "comparison_type": "continuous",
+          "comparison_direction": "per_unit_increase",
+          "comparison_group": "Per 1-SD increase in plasma omega-3 FAs",
+          "reference_group": "Baseline level",
+          "unit": "SD",
+          "scale": "continuous",
+          "adjusted_model": "Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "United Kingdom",
+          "population": "UK Biobank participants aged 37–73 years",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": null,
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Ultimately, the study cohort comprised 249,132 participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Selection criteria, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Results > Baseline characteristics, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Omega-3 | Model 3 HR (95% CI): 0.91 (0.86–0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.91 (0.86–0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Omega-3 | Model 3 P: <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Statistical analysis, paragraph 2"
+            },
+            "design": {
+              "excerpt": "This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Abstract > Methods"
+            },
+            "timing": {
+              "excerpt": "The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Assessment of outcome, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Results > Baseline characteristics, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Male, N (%) | Total: 117,386 (47.1%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status, N (%) | Never: 100,633 (40.4%), Previous: 122,272 (49.1%), Current: 26,227 (10.5%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Omega.3 (mmol/l) | 0.5 (0.4–0.6)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Measurement of FAs, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42219,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "81868f5335ea7cbb85435c2f0c4da2f9610f076dc3701e161dcefcf125c26b47",
+      "pmc_source_receipt_digest": "8ae9cc8a521253e66cb03b20da36404e81d15a19fe50b976206926fb5360e571",
+      "pmc_source_raw_sha256": "783e27926907f5190607da5c4f6227af2d7b53fadca5edcdfb5f447d4b431b35",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "440c92a2d6b2af063601c4b7252f338285b640b3a726ca4e5ad9c4423fc0ab9b"
+    },
+    {
+      "context_id": "39376792|Omega-3 fatty acids|Non-small cell lung cancer",
+      "pmid": "39376792",
+      "pmcid": "PMC11457710",
+      "published_date": "2024",
+      "title": "Plasma fatty acid levels and risk of non-small cell lung cancer: a large-scale prospective cohort study.",
+      "authors": [
+        "Lin HL",
+        "Lin QY",
+        "Feng JN",
+        "Zheng WE",
+        "Yang C",
+        "Yuan SF"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39376792/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Non-small cell lung cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study analyzing the association between circulating omega-3 fatty acid levels and incident non-small cell lung cancer risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "population": "UK Biobank participants aged 37–73 years",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "plasma omega-3 concentration levels",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years ( Table 1 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Selection criteria, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During the follow-up period, 1,460 participants were diagnosed with NSCLC.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Results > Baseline characteristics, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "0.91 (0.86–0.96)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 2"
+          },
+          "confidence_interval": {
+            "excerpt": "When excluding NSCLC cases diagnosed within 2 years, both DHA (HR = 0.90, 95% CI: 0.85–0.96, p = 0.002) and omega-3 (HR = 0.92, 95% CI: 0.86–0.97, p = 0.005) remained associated with a lower NSCLC risk ( Supplementary Table S3 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 2"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Statistical analysis, paragraph 2"
+          },
+          "design": {
+            "excerpt": "This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Abstract > Methods"
+          },
+          "timing": {
+            "excerpt": "The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Assessment of outcome, paragraph 1"
+          },
+          "continent": {
+            "excerpt": "The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Study population, paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Results > Baseline characteristics, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "smoking_status": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Table 1"
+          },
+          "exposure_measurement": {
+            "excerpt": "Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+            "location": "Methods > Measurement of FAs, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "275cd71fc5a03b821b16b151c0fe96285c6725b0bcba104c2423f5fcb449545b",
+        "estimate_bundle_digest": "178ca18fa0a2a7789d8eefea31d4dad33f47228e2365c4e91e595267b37e898f",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+        "effect_type": "HR",
+        "effect_size": 0.91,
+        "comparison_type": "continuous",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "Per 1-SD increase in plasma omega-3 FAs",
+        "reference_group": "Baseline level",
+        "unit": "SD",
+        "scale": "continuous",
+        "adjusted_model": "Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 249132,
+        "cases": 1460,
+        "ci_lower": 0.86,
+        "ci_upper": 0.96,
+        "standard_error": 0.02806196850605459,
+        "p_value": 0.0007771692166652703,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_wald_source_estimate_identity_digest": "275cd71fc5a03b821b16b151c0fe96285c6725b0bcba104c2423f5fcb449545b",
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "7fa940615ff4b587ffcd9973c54b144e22e6ce289779406f8ea9e3a2bf04f9d1",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "7fa940615ff4b587ffcd9973c54b144e22e6ce289779406f8ea9e3a2bf04f9d1",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "39376792|Omega-3 fatty acids|Non-small cell lung cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study analyzing the association between circulating omega-3 fatty acid levels and incident non-small cell lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.91,
+          "effect_type": "HR",
+          "ci_lower": 0.86,
+          "ci_upper": 0.96,
+          "p_value": "<0.001",
+          "total_n": 249132,
+          "cases": 1460,
+          "comparison_type": "continuous",
+          "comparison_direction": "per_unit_increase",
+          "comparison_group": "Per 1-SD increase in plasma omega-3 FAs",
+          "reference_group": "Baseline level",
+          "unit": "SD",
+          "scale": "continuous",
+          "adjusted_model": "Model 3: adjusted for age, sex, race, BMI, MET, TDI, smoking and drinking status, diet score, fasting time, family history of cancer, lipid-lowering drugs, insulin, and history of chronic diseases including DM and CVD",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "United Kingdom",
+          "population": "UK Biobank participants aged 37–73 years",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": null,
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Ultimately, the study cohort comprised 249,132 participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Selection criteria, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "The analysis cohort comprised 249,132 participants, among whom 1,460 were diagnosed with NSCLC during a mean follow-up of 12.0 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Results > Baseline characteristics, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Omega-3 | Model 3 HR (95% CI): 0.91 (0.86–0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.91 (0.86–0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Omega-3 | Model 3 P: <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Cox proportional hazard models were utilized to estimate hazard ratios (HRs) and 95% confidence intervals (CIs), examining the relationship between each FA’s standard deviation (SD) and NSCLC risk.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Statistical analysis, paragraph 2"
+            },
+            "design": {
+              "excerpt": "This study utilized a large-scale prospective cohort of 249,132 participants, observed over an average of 12 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Abstract > Methods"
+            },
+            "timing": {
+              "excerpt": "The follow-up commenced from the participants’ enrollment date and extended to the earliest of the following events: first NSCLC diagnosis, occurrence of other cancers, death, or the study’s cutoff date (June 01, 2022).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Assessment of outcome, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The UK Biobank (UKB) represents an extensive prospective cohort study designed to rigorously examine genetic and environmental factors influencing disease prevalence",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "predominantly White (96.5% vs. 94.5%, p < 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Results > Baseline characteristics, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Male, N (%) | Total: 117,386 (47.1%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status, N (%) | Never: 100,633 (40.4%), Previous: 122,272 (49.1%), Current: 26,227 (10.5%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Omega.3 (mmol/l) | 0.5 (0.4–0.6)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Metabolomic profiling of baseline plasma samples from over 270,000 UK Biobank participants was performed by Nightingale Health Laboratories utilizing a high-throughput nuclear magnetic resonance (NMR) metabolomics platform",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11457710/",
+              "location": "Methods > Measurement of FAs, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42219,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "81868f5335ea7cbb85435c2f0c4da2f9610f076dc3701e161dcefcf125c26b47",
+      "pmc_source_receipt_digest": "8ae9cc8a521253e66cb03b20da36404e81d15a19fe50b976206926fb5360e571",
+      "pmc_source_raw_sha256": "783e27926907f5190607da5c4f6227af2d7b53fadca5edcdfb5f447d4b431b35",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "93c63656cb99d33f09a59eb82b8c57c52909119abf55c096d2a1e73e174de6e2"
+    }
+  ]
+}

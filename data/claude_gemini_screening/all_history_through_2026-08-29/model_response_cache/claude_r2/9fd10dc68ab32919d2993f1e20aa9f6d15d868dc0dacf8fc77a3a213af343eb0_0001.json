@@ -1,0 +1,889 @@
+{
+  "schema_version": 1,
+  "receipt_id": "337058ea4d609b8056a62e4757a6f889cb06374322f0900ef19922f970c66adb",
+  "requested_at": "2026-09-03T16:21:30.446775-04:00",
+  "received_at": "2026-09-03T16:22:42.466327-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "9fd10dc68ab32919d2993f1e20aa9f6d15d868dc0dacf8fc77a3a213af343eb0",
+  "attempt": 1,
+  "context_ids": [
+    "23093548|Calcium|Lung and bronchus cancer",
+    "23093548|Magnesium|Lung and bronchus cancer",
+    "23093548|Phosphorus|Lung and bronchus cancer",
+    "23093548|Vitamin D|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Calcium": 1,
+    "Magnesium": 1,
+    "Phosphorus": 1,
+    "Vitamin D": 1
+  },
+  "input_digest": "84e924c67af66d0b4f25e2284af4ff69a009add04cae61e8637cec8b062a7e4f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8692,
+    "cached_input_tokens": 0,
+    "output_tokens": 8583,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.258035",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "6a4ab53e-bdf6-4390-8735-03a033eebac3",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.258035"
+  },
+  "output_sha256": "2be1f1045ac7cbea0dff956cdcd45caeff6b31eb3e796fee7a41ceb1757ccdd7",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "{\"results\":[{\"context_id\":\"23093548|Calcium|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Prospective cohort of female nonsmokers reporting dietary calcium intake and incident lung cancer risk with a quartile hazard ratio.\",\"extraction\":{\"effect_size\":0.66,\"effect_type\":\"HR\",\"ci_lower\":0.48,\"ci_upper\":0.91,\"p_value\":null,\"total_n\":71267,\"cases\":428,\"comparison_type\":\"highest vs lowest quartile of dietary calcium intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile of dietary calcium intake\",\"reference_group\":\"lowest quartile of dietary calcium intake\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"Multivariate Cox regression\",\"subgroup\":\"female nonsmokers\",\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary assessment with follow-up through December 2009 (median 11.2 years)\",\"continent\":\"Asia\",\"country\":\"China\",\"population\":\"female nonsmokers in the Shanghai Women's Health Study\",\"gender\":\"Female\",\"smoking_status\":\"never smoker\",\"exposure_quantification\":\"quartiles of dietary calcium intake (median 441 mg/d) assessed by food frequency questionnaire\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"428 incident lung cancer cases accrued\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"effect_size\":{\"excerpt\":\"The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"confidence_interval\":{\"excerpt\":\"0.66 (0.48, 0.91) for calcium\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"for the highest compared with the lowest quartile\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"the Shanghai Women's Health Study, a population-based, prospective cohort study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"During follow-up through December 2009 (median follow-up time: 11.2 years)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"continent\":{\"excerpt\":\"Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"among 71,267 female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"smoking_status\":{\"excerpt\":\"lung cancer risk among female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"exposure_quantification\":{\"excerpt\":\"The median intakes of dietary calcium, magnesium, and phosphorus were 441, 266, and 935 mg/d, respectively.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"intakes of calcium and related minerals, assessed through a food frequency questionnaire\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"}},\"additional_records\":[{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":71267,\"cases\":428,\"comparison_type\":\"use of calcium-containing supplements vs non-use\",\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":\"Multivariate Cox regression\",\"subgroup\":\"female nonsmokers\",\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline supplement use with follow-up through December 2009\",\"continent\":\"Asia\",\"country\":\"China\",\"population\":\"female nonsmokers in the Shanghai Women's Health Study\",\"gender\":\"Female\",\"smoking_status\":\"never smoker\",\"exposure_quantification\":\"use of calcium-containing supplements\",\"exposure_subtype\":\"supplement\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"among 71,267 female nonsmokers who were cancer free at baseline\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"428 incident lung cancer cases accrued\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"effect_size\":null,\"confidence_interval\":null,\"p_value\":null,\"comparison\":{\"excerpt\":\"No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"a population-based, prospective cohort study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"During follow-up through December 2009 (median follow-up time: 11.2 years)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"continent\":{\"excerpt\":\"Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"among 71,267 female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"smoking_status\":{\"excerpt\":\"lung cancer risk among female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"exposure_quantification\":{\"excerpt\":\"the use of calcium- or vitamin D-containing supplements\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"the use of calcium- or vitamin D-containing supplements\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"}}}]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Unclear\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"23093548|Magnesium|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"The cohort reports the association of dietary magnesium intake with incident lung cancer risk in female nonsmokers, although no numeric estimate is given in the abstract.\",\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":71267,\"cases\":428,\"comparison_type\":\"quartiles of dietary magnesium intake (no association reported)\",\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":\"Multivariate Cox regression\",\"subgroup\":\"female nonsmokers\",\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary assessment with follow-up through December 2009 (median 11.2 years)\",\"continent\":\"Asia\",\"country\":\"China\",\"population\":\"female nonsmokers in the Shanghai Women's Health Study\",\"gender\":\"Female\",\"smoking_status\":\"never smoker\",\"exposure_quantification\":\"dietary magnesium intake (median 266 mg/d) assessed by food frequency questionnaire\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"428 incident lung cancer cases accrued\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"effect_size\":null,\"confidence_interval\":null,\"p_value\":null,\"comparison\":{\"excerpt\":\"No association was observed for dietary magnesium intake\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"the Shanghai Women's Health Study, a population-based, prospective cohort study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"During follow-up through December 2009 (median follow-up time: 11.2 years)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"continent\":{\"excerpt\":\"Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"among 71,267 female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"smoking_status\":{\"excerpt\":\"lung cancer risk among female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"exposure_quantification\":{\"excerpt\":\"The median intakes of dietary calcium, magnesium, and phosphorus were 441, 266, and 935 mg/d, respectively.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"intakes of calcium and related minerals, assessed through a food frequency questionnaire\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Unclear\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"23093548|Phosphorus|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Prospective cohort reporting a quartile hazard ratio for dietary phosphorus intake and incident lung cancer in female nonsmokers.\",\"extraction\":{\"effect_size\":0.55,\"effect_type\":\"HR\",\"ci_lower\":0.36,\"ci_upper\":0.85,\"p_value\":null,\"total_n\":71267,\"cases\":428,\"comparison_type\":\"highest vs lowest quartile of dietary phosphorus intake\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"highest quartile of dietary phosphorus intake\",\"reference_group\":\"lowest quartile of dietary phosphorus intake\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"Multivariate Cox regression\",\"subgroup\":\"female nonsmokers\",\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline dietary assessment with follow-up through December 2009 (median 11.2 years)\",\"continent\":\"Asia\",\"country\":\"China\",\"population\":\"female nonsmokers in the Shanghai Women's Health Study\",\"gender\":\"Female\",\"smoking_status\":\"never smoker\",\"exposure_quantification\":\"quartiles of dietary phosphorus intake (median 935 mg/d) assessed by food frequency questionnaire\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"428 incident lung cancer cases accrued\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"effect_size\":{\"excerpt\":\"0.55 (0.36, 0.85) for phosphorus\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"confidence_interval\":{\"excerpt\":\"0.55 (0.36, 0.85) for phosphorus\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"The corresponding HRs (95% CIs) for the highest compared with the lowest quartile\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"the Shanghai Women's Health Study, a population-based, prospective cohort study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"During follow-up through December 2009 (median follow-up time: 11.2 years)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"continent\":{\"excerpt\":\"Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"among 71,267 female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"smoking_status\":{\"excerpt\":\"lung cancer risk among female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"exposure_quantification\":{\"excerpt\":\"The median intakes of dietary calcium, magnesium, and phosphorus were 441, 266, and 935 mg/d, respectively.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"intakes of calcium and related minerals, assessed through a food frequency questionnaire\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Unclear\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"23093548|Vitamin D|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"The cohort explicitly reports the association of vitamin D-containing supplement use with incident lung cancer risk in female nonsmokers, though without a numeric estimate.\",\"extraction\":{\"effect_size\":null,\"effect_type\":null,\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":71267,\"cases\":428,\"comparison_type\":\"use of vitamin D-containing supplements vs non-use (no association reported)\",\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":\"Multivariate Cox regression\",\"subgroup\":\"female nonsmokers\",\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"baseline supplement use with follow-up through December 2009 (median 11.2 years)\",\"continent\":\"Asia\",\"country\":\"China\",\"population\":\"female nonsmokers in the Shanghai Women's Health Study\",\"gender\":\"Female\",\"smoking_status\":\"never smoker\",\"exposure_quantification\":\"use of vitamin D-containing supplements\",\"exposure_subtype\":\"supplement\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"cases\":{\"excerpt\":\"428 incident lung cancer cases accrued\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"effect_size\":null,\"confidence_interval\":null,\"p_value\":null,\"comparison\":{\"excerpt\":\"No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"the Shanghai Women's Health Study, a population-based, prospective cohort study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"During follow-up through December 2009 (median follow-up time: 11.2 years)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"continent\":{\"excerpt\":\"Shanghai Women's Health Study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"among 71,267 female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, methods\"},\"smoking_status\":{\"excerpt\":\"lung cancer risk among female nonsmokers\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"title\"},\"exposure_quantification\":{\"excerpt\":\"the use of calcium- or vitamin D-containing supplements\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"the use of calcium- or vitamin D-containing supplements\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/23093548/\",\"location\":\"abstract, results\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Unclear\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Unclear\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}}]}",
+  "validated_results": [
+    {
+      "context_id": "23093548|Calcium|Lung and bronchus cancer",
+      "pmid": "23093548",
+      "pmcid": "PMC3538907",
+      "published_date": "2013-01-01",
+      "title": "Calcium intake and lung cancer risk among female nonsmokers: a report from the Shanghai Women's Health Study.",
+      "authors": [
+        "Takata Y",
+        "Shu XO",
+        "Yang G",
+        "Li H",
+        "Dai Q",
+        "Gao J",
+        "Cai Q",
+        "Gao YT",
+        "Zheng W"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+      "exposure": "Calcium",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of female nonsmokers reporting dietary calcium intake and incident lung cancer risk with a quartile hazard ratio.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.66,
+        "effect_type": "HR",
+        "ci_lower": 0.48,
+        "ci_upper": 0.91,
+        "p_value": 0.010885783645048669,
+        "total_n": 71267,
+        "cases": 428,
+        "comparison_type": "highest vs lowest quartile of dietary calcium intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile of dietary calcium intake",
+        "reference_group": "lowest quartile of dietary calcium intake",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": "female nonsmokers",
+        "stratum": null,
+        "standard_error": 0.16318118614793536,
+        "design": "prospective cohort",
+        "timing": "baseline dietary assessment with follow-up through December 2009 (median 11.2 years)",
+        "continent": "Asia",
+        "country": "China",
+        "population": "female nonsmokers in the Shanghai Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "quartiles of dietary calcium intake (median 441 mg/d) assessed by food frequency questionnaire",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium, 0.55 (0.36, 0.85) for phosphorus, and 0.62 (0.47, 0.82) for the Ca:Mg ratio. No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium, 0.55 (0.36, 0.85) for phosphorus, and 0.62 (0.47, 0.82) for the Ca:Mg ratio.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for the highest compared with the lowest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Shanghai Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "among 71,267 female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": {
+            "excerpt": "lung cancer risk among female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "exposure_quantification": {
+            "excerpt": "The median intakes of dietary calcium, magnesium, and phosphorus were 441, 266, and 935 mg/d, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "intakes of calcium and related minerals, assessed through a food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "e21a660c86ce6ec7b89205e7f29efbdb9889f61a53e2490e3dd80ecb5ad53f7c",
+        "inversion_applied": false,
+        "estimate_identity_digest": "e21a660c86ce6ec7b89205e7f29efbdb9889f61a53e2490e3dd80ecb5ad53f7c",
+        "estimate_bundle_digest": "795e4c8316f797797f1278b077e9f3a4bd43add9bea119620e8907cf4d00c056",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "c08b6e7200f846bae27917d3ee29fb18b609d41272013956ec8430bbd45c13f5",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": [
+          {
+            "effect_size": null,
+            "effect_type": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 71267,
+            "cases": 428,
+            "comparison_type": "use of calcium-containing supplements vs non-use",
+            "comparison_direction": null,
+            "comparison_group": null,
+            "reference_group": null,
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Multivariate Cox regression",
+            "subgroup": "female nonsmokers",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "baseline supplement use with follow-up through December 2009",
+            "continent": "Asia",
+            "country": "China",
+            "population": "female nonsmokers in the Shanghai Women's Health Study",
+            "gender": "Female",
+            "smoking_status": "never smoker",
+            "exposure_quantification": "use of calcium-containing supplements",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, methods"
+              },
+              "cases": {
+                "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              },
+              "effect_size": null,
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "a population-based, prospective cohort study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              },
+              "continent": {
+                "excerpt": "Shanghai Women's Health Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "among 71,267 female nonsmokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": {
+                "excerpt": "lung cancer risk among female nonsmokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "title"
+              },
+              "exposure_quantification": {
+                "excerpt": "the use of calcium- or vitamin D-containing supplements",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "the use of calcium- or vitamin D-containing supplements",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+                "location": "abstract, results"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "074af4b7914a47e88164fb383a8f365dbf9d8a9a9aa859c5afb794a41e647db6",
+            "estimate_bundle_digest": "aa902e136d16b01bce6bfe5115083c683804479461a017396e60ee511d92f214",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "a566612fd02166073c7b86c5288af6aba2ae7d8b072b47e38c914a12a4b8726c",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "additional_records": []
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "23093548|Magnesium|Lung and bronchus cancer",
+      "pmid": "23093548",
+      "pmcid": "PMC3538907",
+      "published_date": "2013-01-01",
+      "title": "Calcium intake and lung cancer risk among female nonsmokers: a report from the Shanghai Women's Health Study.",
+      "authors": [
+        "Takata Y",
+        "Shu XO",
+        "Yang G",
+        "Li H",
+        "Dai Q",
+        "Gao J",
+        "Cai Q",
+        "Gao YT",
+        "Zheng W"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+      "exposure": "Magnesium",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The cohort reports the association of dietary magnesium intake with incident lung cancer risk in female nonsmokers, although no numeric estimate is given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 71267,
+        "cases": 428,
+        "comparison_type": "quartiles of dietary magnesium intake (no association reported)",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": "female nonsmokers",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "baseline dietary assessment with follow-up through December 2009 (median 11.2 years)",
+        "continent": "Asia",
+        "country": "China",
+        "population": "female nonsmokers in the Shanghai Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "dietary magnesium intake (median 266 mg/d) assessed by food frequency questionnaire",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "No association was observed for dietary magnesium intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Shanghai Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "among 71,267 female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": {
+            "excerpt": "lung cancer risk among female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "exposure_quantification": {
+            "excerpt": "The median intakes of dietary calcium, magnesium, and phosphorus were 441, 266, and 935 mg/d, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "intakes of calcium and related minerals, assessed through a food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3908c4075b2fc15343ac7fe3a303992d3ba3d2d80673896a1409c7be8de9a58d",
+        "estimate_bundle_digest": "b5d8ab7abf7123011057f7e8f9869d705178749a846b358fd774e111fde696bc",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "eec0421a7a95e11650def592f01fd15b48ccafaeab9fa63e84ed2c5e9158db7c",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "23093548|Phosphorus|Lung and bronchus cancer",
+      "pmid": "23093548",
+      "pmcid": "PMC3538907",
+      "published_date": "2013-01-01",
+      "title": "Calcium intake and lung cancer risk among female nonsmokers: a report from the Shanghai Women's Health Study.",
+      "authors": [
+        "Takata Y",
+        "Shu XO",
+        "Yang G",
+        "Li H",
+        "Dai Q",
+        "Gao J",
+        "Cai Q",
+        "Gao YT",
+        "Zheng W"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+      "exposure": "Phosphorus",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting a quartile hazard ratio for dietary phosphorus intake and incident lung cancer in female nonsmokers.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.55,
+        "effect_type": "HR",
+        "ci_lower": 0.36,
+        "ci_upper": 0.85,
+        "p_value": 0.006377246142083054,
+        "total_n": 71267,
+        "cases": 428,
+        "comparison_type": "highest vs lowest quartile of dietary phosphorus intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile of dietary phosphorus intake",
+        "reference_group": "lowest quartile of dietary phosphorus intake",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": "female nonsmokers",
+        "stratum": null,
+        "standard_error": 0.21917043496996194,
+        "design": "prospective cohort",
+        "timing": "baseline dietary assessment with follow-up through December 2009 (median 11.2 years)",
+        "continent": "Asia",
+        "country": "China",
+        "population": "female nonsmokers in the Shanghai Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "quartiles of dietary phosphorus intake (median 935 mg/d) assessed by food frequency questionnaire",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium, 0.55 (0.36, 0.85) for phosphorus, and 0.62 (0.47, 0.82) for the Ca:Mg ratio. No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile were 0.66 (0.48, 0.91) for calcium, 0.55 (0.36, 0.85) for phosphorus, and 0.62 (0.47, 0.82) for the Ca:Mg ratio.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The corresponding HRs (95% CIs) for the highest compared with the lowest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Shanghai Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "among 71,267 female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": {
+            "excerpt": "lung cancer risk among female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "exposure_quantification": {
+            "excerpt": "The median intakes of dietary calcium, magnesium, and phosphorus were 441, 266, and 935 mg/d, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "intakes of calcium and related minerals, assessed through a food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "ee9e870e44d41d12b1b602f6fb1ef4a0dba6776a5e05d0f8dca2b19446b3bc21",
+        "inversion_applied": false,
+        "estimate_identity_digest": "ee9e870e44d41d12b1b602f6fb1ef4a0dba6776a5e05d0f8dca2b19446b3bc21",
+        "estimate_bundle_digest": "a0341cc5478e6c99a624b12951173816388f6c5b4af267aa603629793ea54afb",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "49357bc9dc146b68407412f8ef3bd23f484107c58b9816111e6e31c38cd9d9dc",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "23093548|Vitamin D|Lung and bronchus cancer",
+      "pmid": "23093548",
+      "pmcid": "PMC3538907",
+      "published_date": "2013-01-01",
+      "title": "Calcium intake and lung cancer risk among female nonsmokers: a report from the Shanghai Women's Health Study.",
+      "authors": [
+        "Takata Y",
+        "Shu XO",
+        "Yang G",
+        "Li H",
+        "Dai Q",
+        "Gao J",
+        "Cai Q",
+        "Gao YT",
+        "Zheng W"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+      "exposure": "Vitamin D",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The cohort explicitly reports the association of vitamin D-containing supplement use with incident lung cancer risk in female nonsmokers, though without a numeric estimate.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 71267,
+        "cases": 428,
+        "comparison_type": "use of vitamin D-containing supplements vs non-use (no association reported)",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate Cox regression",
+        "subgroup": "female nonsmokers",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "baseline supplement use with follow-up through December 2009 (median 11.2 years)",
+        "continent": "Asia",
+        "country": "China",
+        "population": "female nonsmokers in the Shanghai Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "use of vitamin D-containing supplements",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the association of intakes of calcium and related minerals, assessed through a food frequency questionnaire, with lung cancer risk among 71,267 female nonsmokers who were cancer free at baseline in the Shanghai Women's Health Study, a population-based, prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years), 428 incident lung cancer cases accrued.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "No association was observed for dietary magnesium intake or the use of calcium- or vitamin D-containing supplements.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the Shanghai Women's Health Study, a population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up through December 2009 (median follow-up time: 11.2 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Shanghai Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "among 71,267 female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": {
+            "excerpt": "lung cancer risk among female nonsmokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "title"
+          },
+          "exposure_quantification": {
+            "excerpt": "the use of calcium- or vitamin D-containing supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "the use of calcium- or vitamin D-containing supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23093548/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4369763fea24ebe36b5a4abfdad70db7ba785e42b7ec7cb20a610e309b06e489",
+        "estimate_bundle_digest": "a6c338499371f954c77855f76722aebd058dae1815ce48e0329b072b4a781cc0",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "bf9d3f61c42a1798281b07729b46c9190daaa3d53f235b87914448bd0cadccf5",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true
+    }
+  ]
+}

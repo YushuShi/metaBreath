@@ -1,0 +1,1473 @@
+{
+  "schema_version": 1,
+  "receipt_id": "7688bbb7bda7f41c232fe8b7d878d48e2cebdf73688ed254b14aee3a9ca7dd21",
+  "requested_at": "2026-09-03T17:39:15.359566-04:00",
+  "received_at": "2026-09-03T17:40:16.918798-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "8d3b129bea9c3f8267cbc0abf74f52a351bb754395ba95e297585ed3d6608aca",
+  "attempt": 1,
+  "context_ids": [
+    "28382514|Processed meat intake|Laryngeal cancer",
+    "28382514|Red meat|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "e1cd3b769773f5499b05d1fd4ffe46fa22a9d55e3435f3ee382d088cc9fe002f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 22661,
+    "cached_input_tokens": 0,
+    "output_tokens": 10588,
+    "reasoning_tokens": 1880
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.05670075000000001",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "94493379-0aaa-4798-9dae-e8e90cb52a0a",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.05670075000000001"
+  },
+  "output_sha256": "6fede8086838b0a3e827e72c1680059a57c0e0c35d47dc04a43c4c8e28179773",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"28382514|Processed meat intake|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for processed meat intake and laryngeal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.39,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.92,\n        \"ci_upper\": 2.11,\n        \"p_value\": \"0.16\",\n        \"total_n\": 120852,\n        \"cases\": 203,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q4\",\n        \"reference_group\": \"Q1\",\n        \"unit\": \"g/1,000 kcal\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Netherlands\",\n        \"population\": \"Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"quartiles (median intake: Q1=1 M/0 F, Q4=14 M/13 F g/1,000 kcal)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Finally, 430 head–neck cancer cases and 4,111 subcohort members were available for analysis. Stratified by HNC subtypes, this included 134 oral cavity... 90 oro- and hypopharyngeal... and 203 laryngeal (C320-329) cancer cases\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Case identification and eligibility, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Processed meat Q4 ... LC (n = 203) n cases 65 HR (95% CI) 1.39 (0.92–2.11)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Processed meat Q4 ... LC (n = 203) n cases 65 HR (95% CI) 1.39 (0.92–2.11)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Processed meat ... p trend ... LC 0.16\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Multivariate hazard ratios were calculated using Cox’s proportional hazards model within quartiles of energy-adjusted meat and fish intake.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Study population and design, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Study population and design, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Study population and design, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Study population and design, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Table 2, footnote b\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Daily meat and fish intakes were adjusted for total energy intake (g/1,000 kcal) by the nutrient density method [ 26 ]. Subjects were divided into quartiles based on the sex-specific energy-adjusted intake distributions of the subcohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Dietary and covariate assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.07,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.96,\n            \"ci_upper\": 1.19,\n            \"p_value\": null,\n            \"total_n\": 120852,\n            \"cases\": 203,\n            \"comparison_type\": \"continuous\",\n            \"comparison_direction\": \"per_unit_increase\",\n            \"comparison_group\": \"per 5 g/1,000 kcal increment\",\n            \"reference_group\": null,\n            \"unit\": \"g/1,000 kcal\",\n            \"scale\": \"continuous\",\n            \"adjusted_model\": \"Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Netherlands\",\n            \"population\": \"Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"per 5 g/1,000 kcal increment\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Finally, 430 head–neck cancer cases and 4,111 subcohort members were available for analysis. Stratified by HNC subtypes, this included 134 oral cavity... 90 oro- and hypopharyngeal... and 203 laryngeal (C320-329) cancer cases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Case identification and eligibility, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Continuous, per 5 g/1,000 kcal ... LC (n = 203) HR (95% CI) 1.07 (0.96–1.19)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Continuous, per 5 g/1,000 kcal ... LC (n = 203) HR (95% CI) 1.07 (0.96–1.19)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Continuous, per 5 g/1,000 kcal ... LC (n = 203) HR (95% CI) 1.07 (0.96–1.19)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Meat and fish consumption was also modeled as a continuous variable by using increments of 2.5 g/1,000 kcal (liver), 5 g/1,000 kcal (processed meat), 10 g/1,000 kcal (fish, minced meat and chicken), 15 g/1,000 kcal (beef and pork), and 20 g/1,000 kcal (red meat).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Study population and design, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Study population and design, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Study population and design, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Study population and design, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2, footnote b\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Continuous, per 5 g/1,000 kcal\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Dietary and covariate assessment, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"28382514|Red meat|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for red meat intake and laryngeal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.16,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.75,\n        \"ci_upper\": 1.79,\n        \"p_value\": \"0.80\",\n        \"total_n\": 120852,\n        \"cases\": 203,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q4\",\n        \"reference_group\": \"Q1\",\n        \"unit\": \"g/1,000 kcal\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Netherlands\",\n        \"population\": \"Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"quartiles (median intake: Q1=24 M/24 F, Q4=68 M/76 F g/1,000 kcal)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Finally, 430 head–neck cancer cases and 4,111 subcohort members were available for analysis. Stratified by HNC subtypes, this included 134 oral cavity... 90 oro- and hypopharyngeal... and 203 laryngeal (C320-329) cancer cases\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Case identification and eligibility, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Red meat Q4 ... LC (n = 203) n cases 55 HR (95% CI) 1.16 (0.75–1.79)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Red meat Q4 ... LC (n = 203) n cases 55 HR (95% CI) 1.16 (0.75–1.79)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Red meat ... p trend ... LC 0.80\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Multivariate hazard ratios were calculated using Cox’s proportional hazards model within quartiles of energy-adjusted meat and fish intake.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Study population and design, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Study population and design, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Study population and design, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Study population and design, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Table 2, footnote b\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Daily meat and fish intakes were adjusted for total energy intake (g/1,000 kcal) by the nutrient density method [ 26 ]. Subjects were divided into quartiles based on the sex-specific energy-adjusted intake distributions of the subcohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n            \"location\": \"Methods, Dietary and covariate assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.99,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.87,\n            \"ci_upper\": 1.14,\n            \"p_value\": null,\n            \"total_n\": 120852,\n            \"cases\": 203,\n            \"comparison_type\": \"continuous\",\n            \"comparison_direction\": \"per_unit_increase\",\n            \"comparison_group\": \"per 20 g/1,000 kcal increment\",\n            \"reference_group\": null,\n            \"unit\": \"g/1,000 kcal\",\n            \"scale\": \"continuous\",\n            \"adjusted_model\": \"Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Netherlands\",\n            \"population\": \"Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"per 20 g/1,000 kcal increment\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Finally, 430 head–neck cancer cases and 4,111 subcohort members were available for analysis. Stratified by HNC subtypes, this included 134 oral cavity... 90 oro- and hypopharyngeal... and 203 laryngeal (C320-329) cancer cases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Case identification and eligibility, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Continuous, per 20 g/1,000 kcal ... LC (n = 203) HR (95% CI) 0.99 (0.87–1.14)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Continuous, per 20 g/1,000 kcal ... LC (n = 203) HR (95% CI) 0.99 (0.87–1.14)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Continuous, per 20 g/1,000 kcal ... LC (n = 203) HR (95% CI) 0.99 (0.87–1.14)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Meat and fish consumption was also modeled as a continuous variable by using increments of 2.5 g/1,000 kcal (liver), 5 g/1,000 kcal (processed meat), 10 g/1,000 kcal (fish, minced meat and chicken), 15 g/1,000 kcal (beef and pork), and 20 g/1,000 kcal (red meat).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Study population and design, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Study population and design, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Study population and design, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Study population and design, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2, footnote b\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Continuous, per 20 g/1,000 kcal\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/\",\n                \"location\": \"Methods, Dietary and covariate assessment, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "28382514|Processed meat intake|Laryngeal cancer",
+      "pmid": "28382514",
+      "pmcid": "PMC5400785",
+      "published_date": "2017-06-01",
+      "title": "Intake of meat and fish and risk of head-neck cancer subtypes in the Netherlands Cohort Study.",
+      "authors": [
+        "Perloy A",
+        "Maasland DHE",
+        "van den Brandt PA",
+        "Kremer B",
+        "Schouten LJ"
+      ],
+      "journal": "Cancer causes & control : CCC",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+      "exposure": "Processed meat intake",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for processed meat intake and laryngeal cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 120852,
+        "cases": 203,
+        "comparison_type": "quartile of energy-adjusted intake",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate Cox proportional hazards model",
+        "subgroup": "Laryngeal cancer subtype",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort (case-cohort analysis)",
+        "timing": "20.3 years of follow-up after 1986 baseline",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "population": "Netherlands Cohort Study participants aged 55-69 years",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quartiles of energy-adjusted processed meat intake from a 150-item food frequency questionnaire",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 1986, 120,852 participants (aged 55-69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated. After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case-cohort analysis.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "cases": {
+            "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case-cohort analysis.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Among HNC subtypes, processed meat was positively associated with OCC, while no associations were found with OHPC and LC.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "In this large cohort study, processed meat intake was positively associated with HNC overall",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract conclusion"
+          },
+          "timing": {
+            "excerpt": "After 20.3 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "within the Netherlands Cohort Study (NLCS)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "120,852 participants (aged 55-69 years) completed a baseline 150-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Multivariate hazard ratios were calculated using Cox's proportional hazards model within quartiles of energy-adjusted meat and fish intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "001bbe98e397475f07f318ebc26495a523183143acf3bd609d630bb800aa5054",
+        "estimate_bundle_digest": "0260d794f1db2223a5e9d71dd813540da298c2d7e5331c56cdbafbe5893e81e8",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "2ccba73cd2c4d72cb383cd35f3a4b05d971f9179bb9b0a98b87cfe152a3eb8da",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.39,
+            "effect_type": "HR",
+            "ci_lower": 0.92,
+            "ci_upper": 2.11,
+            "p_value": 0.16,
+            "total_n": 120852,
+            "cases": 203,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q4",
+            "reference_group": "Q1",
+            "unit": "g/1,000 kcal",
+            "scale": "quartiles",
+            "adjusted_model": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "Netherlands",
+            "population": "Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quartiles (median intake: Q1=1 M/0 F, Q4=14 M/13 F g/1,000 kcal)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated. After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Case identification and eligibility, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "High intake of fish was not associated with HNC risk. Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Multivariate hazard ratios were calculated using Cox’s proportional hazards model within quartiles of energy-adjusted meat and fish intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2, footnote b"
+              },
+              "exposure_quantification": {
+                "excerpt": "Daily meat and fish intakes were adjusted for total energy intake (g/1,000 kcal) by the nutrient density method [ 26 ]. Subjects were divided into quartiles based on the sex-specific energy-adjusted intake distributions of the subcohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Statistical analysis, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Dietary and covariate assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "649584447bba06032a0000746d12c23ead6b9e01ba7459d70ba8c71acadecc02",
+            "estimate_bundle_digest": "54146c7fd940afd775925c211fa629ffcf4243982826c6acb8c07cf7ef05b9f4",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.07,
+            "effect_type": "HR",
+            "ci_lower": 0.96,
+            "ci_upper": 1.19,
+            "p_value": 0.21688330657538732,
+            "total_n": 120852,
+            "cases": 203,
+            "comparison_type": "continuous",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "per 5 g/1,000 kcal increment",
+            "reference_group": null,
+            "unit": "g/1,000 kcal",
+            "scale": "continuous",
+            "adjusted_model": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.05479062455683202,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "Netherlands",
+            "population": "Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "per 5 g/1,000 kcal increment",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated. After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Case identification and eligibility, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "High intake of fish was not associated with HNC risk. Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Meat and fish consumption was also modeled as a continuous variable by using increments of 2.5 g/1,000 kcal (liver), 5 g/1,000 kcal (processed meat), 10 g/1,000 kcal (fish, minced meat and chicken), 15 g/1,000 kcal (beef and pork), and 20 g/1,000 kcal (red meat).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Statistical analysis, paragraph 2"
+              },
+              "design": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2, footnote b"
+              },
+              "exposure_quantification": {
+                "excerpt": "Continuous, per 5 g/1,000 kcal",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Dietary and covariate assessment, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "be7be7c990d577b78c5f2a3973d0db2b75f33a3a9686b956f2ef8cce27ee59f4",
+            "inversion_applied": false,
+            "estimate_identity_digest": "be7be7c990d577b78c5f2a3973d0db2b75f33a3a9686b956f2ef8cce27ee59f4",
+            "estimate_bundle_digest": "811d4a3e6a6687c9af63413841272603547bc2c730050259b52993bdd8d7b65c",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "001bbe98e397475f07f318ebc26495a523183143acf3bd609d630bb800aa5054",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "28382514|Processed meat intake|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for processed meat intake and laryngeal cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.39,
+          "effect_type": "HR",
+          "ci_lower": 0.92,
+          "ci_upper": 2.11,
+          "p_value": "0.16",
+          "total_n": 120852,
+          "cases": 203,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q4",
+          "reference_group": "Q1",
+          "unit": "g/1,000 kcal",
+          "scale": "quartiles",
+          "adjusted_model": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "Netherlands",
+          "population": "Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "quartiles (median intake: Q1=1 M/0 F, Q4=14 M/13 F g/1,000 kcal)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Finally, 430 head–neck cancer cases and 4,111 subcohort members were available for analysis. Stratified by HNC subtypes, this included 134 oral cavity... 90 oro- and hypopharyngeal... and 203 laryngeal (C320-329) cancer cases",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Case identification and eligibility, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Processed meat Q4 ... LC (n = 203) n cases 65 HR (95% CI) 1.39 (0.92–2.11)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "Processed meat Q4 ... LC (n = 203) n cases 65 HR (95% CI) 1.39 (0.92–2.11)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Processed meat ... p trend ... LC 0.16",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Multivariate hazard ratios were calculated using Cox’s proportional hazards model within quartiles of energy-adjusted meat and fish intake.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, paragraph 1"
+            },
+            "design": {
+              "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Study population and design, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Study population and design, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Study population and design, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Study population and design, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Table 2, footnote b"
+            },
+            "exposure_quantification": {
+              "excerpt": "Daily meat and fish intakes were adjusted for total energy intake (g/1,000 kcal) by the nutrient density method [ 26 ]. Subjects were divided into quartiles based on the sex-specific energy-adjusted intake distributions of the subcohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Statistical analysis, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Dietary and covariate assessment, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.07,
+              "effect_type": "HR",
+              "ci_lower": 0.96,
+              "ci_upper": 1.19,
+              "p_value": null,
+              "total_n": 120852,
+              "cases": 203,
+              "comparison_type": "continuous",
+              "comparison_direction": "per_unit_increase",
+              "comparison_group": "per 5 g/1,000 kcal increment",
+              "reference_group": null,
+              "unit": "g/1,000 kcal",
+              "scale": "continuous",
+              "adjusted_model": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Europe",
+              "country": "Netherlands",
+              "population": "Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "per 5 g/1,000 kcal increment",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Finally, 430 head–neck cancer cases and 4,111 subcohort members were available for analysis. Stratified by HNC subtypes, this included 134 oral cavity... 90 oro- and hypopharyngeal... and 203 laryngeal (C320-329) cancer cases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Case identification and eligibility, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "Continuous, per 5 g/1,000 kcal ... LC (n = 203) HR (95% CI) 1.07 (0.96–1.19)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "Continuous, per 5 g/1,000 kcal ... LC (n = 203) HR (95% CI) 1.07 (0.96–1.19)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "Continuous, per 5 g/1,000 kcal ... LC (n = 203) HR (95% CI) 1.07 (0.96–1.19)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Meat and fish consumption was also modeled as a continuous variable by using increments of 2.5 g/1,000 kcal (liver), 5 g/1,000 kcal (processed meat), 10 g/1,000 kcal (fish, minced meat and chicken), 15 g/1,000 kcal (beef and pork), and 20 g/1,000 kcal (red meat).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Statistical analysis, paragraph 2"
+                },
+                "design": {
+                  "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Study population and design, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Study population and design, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Study population and design, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Study population and design, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2, footnote b"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Continuous, per 5 g/1,000 kcal",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Dietary and covariate assessment, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 46901,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "65decbdfe2cc53ae1ea1459854cba0b1a9adedc97b32f968933555a67a1c016d",
+      "pmc_source_receipt_digest": "c67bf22d8fa935a258f64e05e7fb03eb514e32693fe049d1d624df10fe5b5c95",
+      "pmc_source_raw_sha256": "52a58217b780962f9fcf85b3157854bdfab23c3933aea9939a9b67d9edd69888",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "6977e517d1435dd54f091bec480aa9cc73579f196e7128c03923d13ded8e5164"
+    },
+    {
+      "context_id": "28382514|Red meat|Laryngeal cancer",
+      "pmid": "28382514",
+      "pmcid": "PMC5400785",
+      "published_date": "2017-06-01",
+      "title": "Intake of meat and fish and risk of head-neck cancer subtypes in the Netherlands Cohort Study.",
+      "authors": [
+        "Perloy A",
+        "Maasland DHE",
+        "van den Brandt PA",
+        "Kremer B",
+        "Schouten LJ"
+      ],
+      "journal": "Cancer causes & control : CCC",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+      "exposure": "Red meat",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for red meat intake and laryngeal cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 120852,
+        "cases": 203,
+        "comparison_type": "quartile of energy-adjusted intake",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate Cox proportional hazards model",
+        "subgroup": "Laryngeal cancer subtype",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort (case-cohort analysis)",
+        "timing": "20.3 years of follow-up after 1986 baseline",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "population": "Netherlands Cohort Study participants aged 55-69 years",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quartiles of energy-adjusted red meat intake from a 150-item food frequency questionnaire",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 1986, 120,852 participants (aged 55-69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated. After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case-cohort analysis.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "cases": {
+            "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case-cohort analysis.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Processed meat intake, but not red meat intake, was positively associated with HNC overall",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "In this large cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract conclusion"
+          },
+          "timing": {
+            "excerpt": "After 20.3 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "within the Netherlands Cohort Study (NLCS)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "120,852 participants (aged 55-69 years) completed a baseline 150-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Multivariate hazard ratios were calculated using Cox's proportional hazards model within quartiles of energy-adjusted meat and fish intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "from which daily meat and fish intake were calculated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28382514/",
+            "location": "abstract methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "001bbe98e397475f07f318ebc26495a523183143acf3bd609d630bb800aa5054",
+        "estimate_bundle_digest": "0260d794f1db2223a5e9d71dd813540da298c2d7e5331c56cdbafbe5893e81e8",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "5f2e20ae396eaac89a9a4c1deb2f6f3c9407fa8c77de4225d8d185de6cc08251",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.16,
+            "effect_type": "HR",
+            "ci_lower": 0.75,
+            "ci_upper": 1.79,
+            "p_value": 0.8,
+            "total_n": 120852,
+            "cases": 203,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q4",
+            "reference_group": "Q1",
+            "unit": "g/1,000 kcal",
+            "scale": "quartiles",
+            "adjusted_model": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "Netherlands",
+            "population": "Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quartiles (median intake: Q1=24 M/24 F, Q4=68 M/76 F g/1,000 kcal)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated. After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Case identification and eligibility, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "High intake of fish was not associated with HNC risk. Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "1.25 (0.80–1.94) e p trend",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Multivariate hazard ratios were calculated using Cox’s proportional hazards model within quartiles of energy-adjusted meat and fish intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2, footnote b"
+              },
+              "exposure_quantification": {
+                "excerpt": "Daily meat and fish intakes were adjusted for total energy intake (g/1,000 kcal) by the nutrient density method [ 26 ]. Subjects were divided into quartiles based on the sex-specific energy-adjusted intake distributions of the subcohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Statistical analysis, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Dietary and covariate assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "4175825d6f6569d417fe2a4f2a980fdf5cbab13567f2dde259f5166cc7102cfb",
+            "estimate_bundle_digest": "cc8a8c9f87ddef1cf116a34cde3b22d68f3730746aced864f1cca5a331bf3dd4",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.99,
+            "effect_type": "HR",
+            "ci_lower": 0.87,
+            "ci_upper": 1.14,
+            "p_value": 0.8841135581456413,
+            "total_n": 120852,
+            "cases": 203,
+            "comparison_type": "continuous",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "per 20 g/1,000 kcal increment",
+            "reference_group": null,
+            "unit": "g/1,000 kcal",
+            "scale": "continuous",
+            "adjusted_model": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.06895288175495248,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "Netherlands",
+            "population": "Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "per 20 g/1,000 kcal increment",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated. After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Case identification and eligibility, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "High intake of fish was not associated with HNC risk. Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 2 Multivariate-adjusted hazard ratios (HRs) and 95% confidence intervals (CIs) of head–neck cancer subtypes by intake of red meat, processed meat, fish and types of fresh meat in the Netherlands Cohort Study (1986–2006) Dietary exposure Subcohort ( n = 4,111) Head–neck cancer cases HNC overall ( n = 430) OCC ( n = 134) OHPC ( n = 90) LC ( n = 203) Median intake (g/1,000 kcal) a n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b n cases HR (95% CI) b Male Female Person-years Red meat Q1 24 24 17,669 104 1.00 (ref) 31 1.00 (ref) 28 1.00 (ref) 45 1.00 (ref) Q2 36 40 17,391 106 1.04 (0.76–1.41) 34 1.10 (0.66–1.83) 16 0.58 (0.31–1.09) 56 1.27 (0.84–1.94) Q3 48 54 17,201 105 0.88 (0.64–1.22) 34 0.90 (0.53–1.52) 22 0.62 (0.32–1.21) 47 1.00 (0.64–1.55) Q4 68 76 17,170 115 0.92 (0.67–1.27) 35 0.81 (0.48–1.37) 24 0.68 (0.36–1.30) e 55 1.16 (0.75–1.79) p trend 0.47 0.32 0.35 0.80 Continuous, per 20 g/1,000 kcal 69,431 0.94 (0.84–1.04) e 0.93 (0.79–1.09) 0.83 (0.65–1.05) f,g 0.99 (0.87–1.14) Processed meat Q1 1 0 17,360 92 1.00 (ref) 27 1.00 (ref) 22 1.00 (ref) 43 1.00 (ref) Q2 4 3 17,380 118 1.20 (0.87–1.67) 38 1.46 (0.85–2.51) 24 1.01 (0.54–1.88) e 55 1.18 (0.77–1.82) Q3 7 6 17,440 87 0.92 (0.65–1.31) 26 1.02 (0.56–1.84) e 20 0.86 (0.43–1.71) 40 0.89 (0.56–1.41) e Q4 14 13 17,250 133 1.46 (1.06–2.00) 43 1.88 (1.11–3.18) 24 1.12 (0.57–2.20) e 65 1.39 (0.92–2.11) p trend 0.03 0.04 0.75 0.16 Continuous, per 5 g/1,000 kcal 69,431 1.07 (0.99–1.16) 1.13 (1.00–1.27) 1.00 (0.83–1.19) 1.07 (0.96–1.19) Fish C1 c 0 0 19.830 94 1.00 (ref) 33 1.00 (ref) 19 1.00 (ref) 41 1.00 (ref) C2 3 3 16,729 101 1.09 (0.79–1.51) 30 1.02 (0.61–1.72) 16 0.77 (0.37–1.58) 54 1.30 (0.83–2.02) C3 7 8 16,706 122 1.25 (0.91–1.70) e 40 1.26 (0.78–2.05) e 28 1.28 (0.68–2.42) 54 1.25 (0.81–1.93) C4 14 16 16,166 113 1.09 (0.79–1.49) e 31 0.86 (0.51–1.43) 27 1.16 (0.62–2.15) 54 1.25 (0.80–1.94) e p trend 0.68 0.53 0.39 0.50 Continuous, per 10 g/1,000 kcal 69,431 1.00 (0.88–1.12) 0.98 (0.79–1.21) 1.12 (0.91–1.36) 0.96 (0.82–1.12) Beef Q1 2 2 17,530 104 1.00 (ref) 31 1.00 (ref) 22 1.00 (ref) 51 1.00 (ref) Q2 7 8 17,467 123 1.09 (0.81–1.48) 34 1.02 (0.62–1.70) 34 1.37 (0.77–2.44) 54 1.00 (0.66–1.52) Q3 14 15 17,335 93 0.73 (0.53–1.01) 25 0.62 (0.36–1.08) 15 0.50 (0.24–1.03) 51 0.91 (0.60–1.38) Q4 26 29 17,099 110 0.93 (0.68–1.27) 44 1.09 (0.66–1.80) 19 0.66 (0.33–1.33) 47 0.92 (0.60–1.41) P trend 0.35 0.85 0.06 0.67 Continuous, per 15 g/1,000 kcal 69,431 0.96 (0.82–1.11) e 1.08 (0.88–1.33) 0.70 (0.48–1.04) 0.96 (0.78–1.19) Pork Q1 4 3 17,610 108 1.00 (ref) 36 1.00 (ref) 24 1.00 (ref) 47 1.00 (ref) Q2 13 14 17,250 97 0.78 (0.56–1.08) 28 0.67 (0.38–1.17) 22 0.71 (0.38–1.34) 47 0.92 (0.59–1.42) Q3 21 23 17,278 119 1.00 (0.74–1.34) 44 1.17 (0.73–1.86) 17 0.62 (0.33–1.18) 58 1.10 (0.73–1.66) Q4 35 40 17,292 106 0.76 (0.55–1.05) 26 0.52 (0.29–0.92) 27 0.79 (0.43–1.45) 51 0.92 (0.59–1.42) P trend 0.20 0.07 0.58 0.80 Continuous, per 15 g/1,000 kcal 69,431 0.92 (0.82–1.03) 0.84 (0.71–1.00) 0.90 (0.72–1.14) 0.98 (0.85–1.14) Minced meat Q1 2 1 17,385 100 1.00 (ref) 30 1.00 (ref) 20 1.00 (ref) 50 1.00 (ref) Q2 6 6 17,298 113 1.02 (0.75–1.40) 29 0.88 (0.51–1.51) 28 1.17 (0.64–2.16) 54 1.00 (0.66–1.53) Q3 10 11 17,602 116 1.12 (0.82–1.53) 46 1.46 (0.89–2.39) 22 1.01 (0.53–1.95) 48 0.96 (0.62–1.47) Q4 19 20 17,146 101 0.99 (0.72–1.35) 29 0.93 (0.55–1.58) 20 0.98 (0.51–1.87) 51 1.01 (0.66–1.53) P trend 0.98 0.86 0.86 0.99 Continuous, per 10 g/1,000 kcal 69,431 1.03 (0.93–1.15) 0.98 (0.83–1.15) 0.99 (0.79–1.24) 1.08 (0.93–1.26) Liver C1 c 0 0 44,704 245 1.00 (ref) 77 1.00 (ref) 49 1.00 (ref) 118 1.00 (ref) C2 d 2 2 24,726 185 1.22 (0.97–1.53) 57 1.32 (0.91–1.92) 41 1.34 (0.85–2.10) 85 1.12 (0.83–1.52) Continuous, per 2.5 g/1,000 kcal 69,431 1.08 (0.98–1.19) 1.12 (0.98–1.27) 1.14 (0.97–1.33) 1.01 (0.87–1.18) Chicken C1 c 0 0 16,112 96 1.00 (ref) 31 1.00 (ref) 20 1.00 (ref) 45 1.00 (ref) C2 3 3 17,970 138 1.38 (1.02–1.87) 43 1.43 (0.88–2.33) 26 1.27 (0.70–2.34) 67 1.38 (0.91–2.10) C3 7 8 17,625 101 0.85 (0.60–1.20) 30 0.78 (0.44–1.40) 24 0.84 (0.41–1.71) 46 0.88 (0.56–1.40) C4 12 16 17,722 95 0.88 (0.64–1.22) 30 0.83 (0.49–1.40) 20 0.89 (0.46–1.72) 45 0.95 (0.61–1.48) e p trend 0.08 0.19 0.58 0.28 Continuous, per 10 g/1,000 kcal 69,431 0.91 (0.79–1.06) 0.93 (0.73–1.18) 0.93 (0.70–1.22) 0.90 (0.73–1.11) HNC head–neck cancer, OCC oral cavity cancer, OHPC oro- and hypopharyngeal cancer, LC laryngeal cancer, Q quartile, C category a Nutrient density-adjusted intakes b Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day) c Non-consumers d Intake > 0 g/day e Possible violation of the proportional hazards assumption; no statistically significant interaction with time ( p value ≥ 0.05) f Possible violation of the proportional hazards assumption; statistically significant interaction with time ( p value < 0.05) g Hazard ratios were calculated for different time periods of follow-up: 0–5 years: HR 0.81 (95% CI 0.56–1.18); 5–10 years: HR 0.51 (95% CI 0.32–0.82) and >10 years: HR 1.03 (95% CI 0.73–1.45)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Meat and fish consumption was also modeled as a continuous variable by using increments of 2.5 g/1,000 kcal (liver), 5 g/1,000 kcal (processed meat), 10 g/1,000 kcal (fish, minced meat and chicken), 15 g/1,000 kcal (beef and pork), and 20 g/1,000 kcal (red meat).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Statistical analysis, paragraph 2"
+              },
+              "design": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Study population and design, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2, footnote b"
+              },
+              "exposure_quantification": {
+                "excerpt": "Continuous, per 20 g/1,000 kcal",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                "location": "Methods, Dietary and covariate assessment, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "ac2c9455fae35cc3999221acdb8b248d091e72b07b88f430db4095129da436c7",
+            "inversion_applied": false,
+            "estimate_identity_digest": "ac2c9455fae35cc3999221acdb8b248d091e72b07b88f430db4095129da436c7",
+            "estimate_bundle_digest": "5b0d1a89d5b933f4795fdb347e874c6e0f4089d8db34d11482be86b81fd67c07",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "001bbe98e397475f07f318ebc26495a523183143acf3bd609d630bb800aa5054",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "28382514|Red meat|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for red meat intake and laryngeal cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.16,
+          "effect_type": "HR",
+          "ci_lower": 0.75,
+          "ci_upper": 1.79,
+          "p_value": "0.80",
+          "total_n": 120852,
+          "cases": 203,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q4",
+          "reference_group": "Q1",
+          "unit": "g/1,000 kcal",
+          "scale": "quartiles",
+          "adjusted_model": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "Netherlands",
+          "population": "Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "quartiles (median intake: Q1=24 M/24 F, Q4=68 M/76 F g/1,000 kcal)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Finally, 430 head–neck cancer cases and 4,111 subcohort members were available for analysis. Stratified by HNC subtypes, this included 134 oral cavity... 90 oro- and hypopharyngeal... and 203 laryngeal (C320-329) cancer cases",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Case identification and eligibility, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Red meat Q4 ... LC (n = 203) n cases 55 HR (95% CI) 1.16 (0.75–1.79)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "Red meat Q4 ... LC (n = 203) n cases 55 HR (95% CI) 1.16 (0.75–1.79)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Red meat ... p trend ... LC 0.80",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Multivariate hazard ratios were calculated using Cox’s proportional hazards model within quartiles of energy-adjusted meat and fish intake.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, paragraph 1"
+            },
+            "design": {
+              "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Study population and design, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Study population and design, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Study population and design, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Study population and design, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Table 2, footnote b"
+            },
+            "exposure_quantification": {
+              "excerpt": "Daily meat and fish intakes were adjusted for total energy intake (g/1,000 kcal) by the nutrient density method [ 26 ]. Subjects were divided into quartiles based on the sex-specific energy-adjusted intake distributions of the subcohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Statistical analysis, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+              "location": "Methods, Dietary and covariate assessment, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.99,
+              "effect_type": "HR",
+              "ci_lower": 0.87,
+              "ci_upper": 1.14,
+              "p_value": null,
+              "total_n": 120852,
+              "cases": 203,
+              "comparison_type": "continuous",
+              "comparison_direction": "per_unit_increase",
+              "comparison_group": "per 20 g/1,000 kcal increment",
+              "reference_group": null,
+              "unit": "g/1,000 kcal",
+              "scale": "continuous",
+              "adjusted_model": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Europe",
+              "country": "Netherlands",
+              "population": "Netherlands Cohort Study (NLCS) participants aged 55–69 years at baseline",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "per 20 g/1,000 kcal increment",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "In 1986, 120,852 participants (aged 55–69 years) completed a baseline 150-item food frequency questionnaire (FFQ), from which daily meat and fish intake were calculated.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Finally, 430 head–neck cancer cases and 4,111 subcohort members were available for analysis. Stratified by HNC subtypes, this included 134 oral cavity... 90 oro- and hypopharyngeal... and 203 laryngeal (C320-329) cancer cases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Case identification and eligibility, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "Continuous, per 20 g/1,000 kcal ... LC (n = 203) HR (95% CI) 0.99 (0.87–1.14)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "Continuous, per 20 g/1,000 kcal ... LC (n = 203) HR (95% CI) 0.99 (0.87–1.14)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "Continuous, per 20 g/1,000 kcal ... LC (n = 203) HR (95% CI) 0.99 (0.87–1.14)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Meat and fish consumption was also modeled as a continuous variable by using increments of 2.5 g/1,000 kcal (liver), 5 g/1,000 kcal (processed meat), 10 g/1,000 kcal (fish, minced meat and chicken), 15 g/1,000 kcal (beef and pork), and 20 g/1,000 kcal (red meat).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Statistical analysis, paragraph 2"
+                },
+                "design": {
+                  "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Study population and design, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "After 20.3 years of follow-up, 430 HNC overall (134 OCC, 90 OHPC and 203 LC) cases and 4,111 subcohort members were found to be eligible for case–cohort analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Study population and design, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The Netherlands Cohort Study (NLCS) on diet and cancer is an ongoing prospective cohort study, initiated in 1986, with participants selected from 204 municipalities across the country.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Study population and design, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "At baseline, 58,279 men and 62,573 women aged 55–69 years completed a self-administered questionnaire on dietary habits and other risk factors for cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Study population and design, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Adjusted for age (years), sex, cigarette smoking status (never/former/current), frequency of smoking (number of cigarettes per day; centered), duration of smoking (number of years; centered), alcohol consumption (grams ethanol per day), and total energy intake (kcal/day)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2, footnote b"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Continuous, per 20 g/1,000 kcal",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "As part of the baseline questionnaire, a self-administered 150-item food frequency questionnaire (FFQ) assessed dietary habits over the last year prior to the study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5400785/",
+                  "location": "Methods, Dietary and covariate assessment, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 46901,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "65decbdfe2cc53ae1ea1459854cba0b1a9adedc97b32f968933555a67a1c016d",
+      "pmc_source_receipt_digest": "c67bf22d8fa935a258f64e05e7fb03eb514e32693fe049d1d624df10fe5b5c95",
+      "pmc_source_raw_sha256": "52a58217b780962f9fcf85b3157854bdfab23c3933aea9939a9b67d9edd69888",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "480acdd64247cfc7c935f465d5d4abb907e5d1882b66de2bade347196e43bd4d"
+    }
+  ]
+}

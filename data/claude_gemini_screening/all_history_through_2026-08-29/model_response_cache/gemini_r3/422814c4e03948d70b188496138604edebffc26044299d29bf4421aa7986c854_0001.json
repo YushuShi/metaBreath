@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "receipt_id": "43c51d169aa2c8221b005d726e835d912eb8c7576863815e428554ed5fde72c4",
+  "requested_at": "2026-09-03T17:43:17.793297-04:00",
+  "received_at": "2026-09-03T17:43:37.385683-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "422814c4e03948d70b188496138604edebffc26044299d29bf4421aa7986c854",
+  "attempt": 1,
+  "context_ids": [
+    "35682333|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "acc8e41f63fd1b637774b8ae5b9033ff4c8b9ba345025bc05cc84d408cbeb7ed",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 14199,
+    "cached_input_tokens": 0,
+    "output_tokens": 3031,
+    "reasoning_tokens": 1193
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0220155",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "dfb06011-45a5-45c2-b5cc-6577aee23f1f",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0220155"
+  },
+  "output_sha256": "5f0924107652bbf801fab31e367a1204f470291f516662ecbe58d8a2f3004082",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"35682333|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Case-control study assessing the association between alcohol consumption and risk of lung cancer in South Africa.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 2.79,\n        \"effect_type\": \"aOR\",\n        \"ci_lower\": 1.21,\n        \"ci_upper\": 6.41,\n        \"p_value\": \"0.016\",\n        \"total_n\": 234,\n        \"cases\": 75,\n        \"comparison_type\": \"categorical_nominal\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"ever consumed alcohol\",\n        \"reference_group\": \"never consumed alcohol\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"adjusted for age, gender, race, marital status, education, tobacco smoking, sibling with cancer and history of lung disease\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Africa\",\n        \"country\": \"South Africa\",\n        \"population\": \"Patients attending public health oncology and orthopedics departments in KwaZulu-Natal\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Ever vs. never consumed alcohol\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"therefore leaving 234 participants (75 lung cancer cases and 159 controls)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Section 2.4 Data Analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"75 lung cancer cases and 159 controls\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Section 2.4 Data Analysis, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Alcohol consumption ... ** 2.79 (1.21–6.41) (0.016)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"2.79 (1.21–6.41)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"(0.016)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Have you ever consumed alcohol? No Ref Yes\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"This was a case-control designed study with a ratio of 1:2\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Section 2.1 Study Setting and Population\"\n          },\n          \"timing\": {\n            \"excerpt\": \"conducted from January 2018 to March 2019\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Section 2.1 Study Setting and Population\"\n          },\n          \"continent\": {\n            \"excerpt\": \"province of KwaZulu-Natal, South Africa\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Section 2.1 Study Setting and Population\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"African ... White ... Asian\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Among the recruited study participants, for both cases and controls, males were of a higher proportion at 64.0% and 60.4%, respectively.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Section 3 Results, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Tobacco smoking ... Yes ** 2.86 (1.21–6.77)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Have you ever consumed alcohol?\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"interviewed using a structured close-ended questionnaire made up of questions that inquire about the patient’s demographics, the diagnosis and different exposures and risk factors associated with lung cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/\",\n            \"location\": \"Section 2.3 Data Collection Using Questionnaire\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"No\",\n          \"q2\": \"No\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "35682333|Alcohol|Lung and bronchus cancer",
+      "pmid": "35682333",
+      "pmcid": "PMC9180813",
+      "published_date": "2022-05-31",
+      "title": "Epidemiological Study of Risk Factors for Lung Cancer in KwaZulu-Natal, South Africa.",
+      "authors": [
+        "Mbeje NP",
+        "Ginindza T",
+        "Jafta N"
+      ],
+      "journal": "International journal of environmental research and public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35682333/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full text reports an effect measure outside the supported OR, RR, IRR, or HR set, so the article is eligible but not poolable.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 234,
+        "cases": 75,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "adjusted for other covariates",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Africa",
+        "country": "South Africa",
+        "population": "patients seen in the public health facilities in KwaZulu-Natal, South Africa",
+        "gender": "NA",
+        "smoking_status": "NA",
+        "exposure_quantification": null,
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The aim of this study was to identify risk factors associated with lung cancer among patients seen in the public health facilities in KwaZulu-Natal, South Africa. In this case-control study, 75 cases and 159 controls were interviewed using a structured close-ended questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35682333/",
+            "location": "abstract, methods sentence; total_n derived from reported group counts 75 + 159 = 234"
+          },
+          "cases": {
+            "excerpt": "In this case-control study, 75 cases and 159 controls were interviewed using a structured close-ended questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35682333/",
+            "location": "abstract, methods sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "In this case-control study, 75 cases and 159 controls were interviewed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35682333/",
+            "location": "abstract, methods sentence"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "lung cancer among patients seen in the public health facilities in KwaZulu-Natal, South Africa",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35682333/",
+            "location": "abstract, aim sentence"
+          },
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": null,
+          "exposure_measurement": {
+            "excerpt": "interviewed using a structured close-ended questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35682333/",
+            "location": "abstract, methods sentence"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "5632e03e9513f5d68b0737438443f028b9a044b58843c23b8be8e2b307acfb25",
+        "estimate_bundle_digest": "c628360bb0aeda1b711198ac1d27e2f871d2ebe1f1449607e8070b63c0844ded",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "d28abf7053d6bd1ac301395f18e99e34eb24e774e113774cbd347033c0316ac9",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "No",
+          "q2": "No",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "5632e03e9513f5d68b0737438443f028b9a044b58843c23b8be8e2b307acfb25",
+      "r3_estimate_source": null,
+      "r3_model_result": {
+        "context_id": "35682333|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Case-control study assessing the association between alcohol consumption and risk of lung cancer in South Africa.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 2.79,
+          "effect_type": "aOR",
+          "ci_lower": 1.21,
+          "ci_upper": 6.41,
+          "p_value": "0.016",
+          "total_n": 234,
+          "cases": 75,
+          "comparison_type": "categorical_nominal",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "ever consumed alcohol",
+          "reference_group": "never consumed alcohol",
+          "unit": null,
+          "scale": null,
+          "adjusted_model": "adjusted for age, gender, race, marital status, education, tobacco smoking, sibling with cancer and history of lung disease",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Africa",
+          "country": "South Africa",
+          "population": "Patients attending public health oncology and orthopedics departments in KwaZulu-Natal",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Ever vs. never consumed alcohol",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "therefore leaving 234 participants (75 lung cancer cases and 159 controls)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Section 2.4 Data Analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "75 lung cancer cases and 159 controls",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Section 2.4 Data Analysis, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Alcohol consumption ... ** 2.79 (1.21–6.41) (0.016)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "2.79 (1.21–6.41)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "(0.016)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Have you ever consumed alcohol? No Ref Yes",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "This was a case-control designed study with a ratio of 1:2",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Section 2.1 Study Setting and Population"
+            },
+            "timing": {
+              "excerpt": "conducted from January 2018 to March 2019",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Section 2.1 Study Setting and Population"
+            },
+            "continent": {
+              "excerpt": "province of KwaZulu-Natal, South Africa",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Section 2.1 Study Setting and Population"
+            },
+            "ethnicity": {
+              "excerpt": "African ... White ... Asian",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "Among the recruited study participants, for both cases and controls, males were of a higher proportion at 64.0% and 60.4%, respectively.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Section 3 Results, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Tobacco smoking ... Yes ** 2.86 (1.21–6.77)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Table 3"
+            },
+            "exposure_quantification": {
+              "excerpt": "Have you ever consumed alcohol?",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "interviewed using a structured close-ended questionnaire made up of questions that inquire about the patient’s demographics, the diagnosis and different exposures and risk factors associated with lung cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180813/",
+              "location": "Section 2.3 Data Collection Using Questionnaire"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "No",
+            "q2": "No",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": true,
+      "full_text_pooling_block": "unsupported_effect_measure",
+      "full_text_characters_reviewed": 35241,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "1e1557baab5e09f5264b10110b6ea0ee23450a5447b5558cf09c2bf57c2deb9e",
+      "pmc_source_receipt_digest": "97de6cd7b707b68f5f87a647adee95f178fa254e2aa9c70cbc161a4a53566ee1",
+      "pmc_source_raw_sha256": "81ac6dd733c42bd7f58b7c4eb35dca8cbc060158d8d859c75961f18b1ed703d7",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "df1737c6d393a6cacb3c6e6a8cc5d40c03e58cd79d0318a24f53a9ceb29cdefc"
+    }
+  ]
+}

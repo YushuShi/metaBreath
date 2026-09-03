@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "receipt_id": "1b4efa012e906fdc500da508fda62282090a15f0e30275cebd85bb336498c5a1",
+  "requested_at": "2026-09-03T17:38:42.439522-04:00",
+  "received_at": "2026-09-03T17:39:10.999314-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "5600f2f834d2ff7a94347f87993944486e68c365eb03691f431d0b19175f7d5b",
+  "attempt": 1,
+  "context_ids": [
+    "25953452|Mediterranean diet|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Mediterranean diet": 1
+  },
+  "input_digest": "1e6076735caee14176d0fc0751cf5788c76c566857c12c6f4d440a2eeca57796",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15243,
+    "cached_input_tokens": 0,
+    "output_tokens": 5348,
+    "reasoning_tokens": 2926
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03148725",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "ad0e99a7-5785-4328-89d3-262350cb7b89",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.03148725"
+  },
+  "output_sha256": "f96a26ea0316935aacd05b08dad1e868bcfebe3b48e67c28a90c9a4508c9e5ac",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25953452|Mediterranean diet|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Full text provides multivariable-adjusted hazard ratios for the alternate Mediterranean diet (aMED) score and lung cancer incidence in a prospective cohort of heavy smokers.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.2,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.04,\n        \"ci_upper\": 0.9,\n        \"p_value\": 0.04,\n        \"total_n\": 4336,\n        \"cases\": 200,\n        \"comparison_type\": \"extreme_quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"aMED scores 8–9\",\n        \"reference_group\": \"aMED scores 0–1\",\n        \"unit\": \"score\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"multivariable Cox proportional hazards regression model adjusted for baseline lung cancer risk probability (age, sex, smoking duration, smoking intensity, years of smoking cessation, and asbestos exposure), total energy, and DII score\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Italy\",\n        \"population\": \"heavy smokers enrolled in the COSMOS screening study\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"aMED score 8-9 vs 0-1\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A completed FFQ was returned by 4336 (84 %) of the 5203 participants to the COSMOS study, after exclusion of data from 27 participants who reported abnormal dietary values (total caloric intake ≥ |3| standard deviations).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"After a median follow-up of 8.5 years and based on 30,960 person-years of observation, lung cancer was diagnosed in 200 subjects (143 men and 57 women).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Results, paragraph 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Results, paragraph 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"At univariate analysis, both DII and aMED were associated with lung cancer risk, but in fully adjusted multivariate analysis, only the association with aMED remained statistically significant ( p trend = 0.04).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Results (Abstract)\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Results, paragraph 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"In 4336 heavy smokers enrolled in a prospective, non-randomized lung cancer screening program, we measured participants’ diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Methods (Abstract)\"\n          },\n          \"timing\": {\n            \"excerpt\": \"In 4336 heavy smokers enrolled in a prospective, non-randomized lung cancer screening program, we measured participants’ diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Methods (Abstract)\"\n          },\n          \"continent\": {\n            \"excerpt\": \"In the context of the Italian COSMOS (Continuous Observation of Smoking Subjects) study, a screening program for the early diagnosis of lung cancer in high-risk individuals using annual low-dose computed tomography (LD-CT)...\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Introduction, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"In the context of the Italian COSMOS (Continuous Observation of Smoking Subjects) study, a screening program for the early diagnosis of lung cancer in high-risk individuals using annual low-dose computed tomography (LD-CT)...\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Introduction, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Briefly, participants were mostly males (66.1 %), current smokers (79.8 %), had a median age of 57 years (range 50–84), and had smoked a median of 44 pack-years at enrollment.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Briefly, a total of 5203 asymptomatic volunteers, free of cancer at baseline (except treated non-melanoma skin cancer), aged ≥50 years, who were current smokers or had quit smoking for <10 years and had smoked ≥20 pack-years, were enrolled in the study between 2004 and 2005.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Materials and methods, Study population, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"In addition, the aMED score was derived from the Mediterranean diet scale developed by Trichopoulou et al. [ 20 , 21 ] and was calculated based on the intake of vegetables (excluding potatoes), fruits, nuts, cereals, legumes, fish, red and processed meats, and alcohol [ 3 ].\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Materials and methods, Dietary assessment, paragraph 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"At baseline, the self-administered FFQ developed for the Italian cohort of the European Prospective Investigation into Cancer and Nutrition study (EPIC-Italy) [ 17 ] was given to and filled out directly by the participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/\",\n            \"location\": \"Materials and methods, Dietary assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "25953452|Mediterranean diet|Lung and bronchus cancer",
+      "pmid": "25953452",
+      "pmcid": "PMC4846387",
+      "published_date": "2016-04-01",
+      "title": "Dietary inflammatory index and risk of lung cancer and other respiratory conditions among heavy smokers in the COSMOS screening study.",
+      "authors": [
+        "Maisonneuve P",
+        "Shivappa N",
+        "Hébert JR",
+        "Bellomi M",
+        "Rampinelli C",
+        "Bertolotti R",
+        "Spaggiari L",
+        "Palli D",
+        "Veronesi G",
+        "Gnagnarella P"
+      ],
+      "journal": "European journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25953452/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Full text provides multivariable-adjusted hazard ratios for the alternate Mediterranean diet (aMED) score and lung cancer incidence in a prospective cohort of heavy smokers.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 4336,
+        "cases": null,
+        "comparison_type": "trend across aMED score categories",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "multivariate model adjusted for baseline lung cancer risk (age, sex, smoking history, asbestos exposure) and total energy",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort (lung cancer screening program)",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": "heavy smokers enrolled in a lung cancer screening program",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "aMED score from a self-administered food frequency questionnaire",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 4336 heavy smokers enrolled in a prospective, non-randomized lung cancer screening program, we measured participants' diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25953452/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "only the association with aMED remained statistically significant (p trend = 0.04)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25953452/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a prospective, non-randomized lung cancer screening program",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25953452/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "we measured participants' diets at baseline using a self-administered food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25953452/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": {
+            "excerpt": "Among heavy smokers, a pro-inflammatory diet",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25953452/",
+            "location": "abstract, conclusions"
+          },
+          "exposure_quantification": {
+            "excerpt": "the aMED score, an established dietary index that measures adherence to the traditional Mediterranean diet",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25953452/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "we measured participants' diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25953452/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "82af5620d3dc9f56d6c2d886cd9d501939879a641fb50e1328a5d9e7a22dbdf3",
+        "estimate_bundle_digest": "b3c42974fc41eeb345bef3ce12aacc39dda6db26dba9cf922424fe77dda975ef",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "ae2401b7bf384cf63d71becaf6fb26351a33e1b20ffead4905e9b44558936366",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.2,
+            "effect_type": "HR",
+            "ci_lower": 0.04,
+            "ci_upper": 0.9,
+            "p_value": 0.04,
+            "total_n": 4336,
+            "cases": 200,
+            "comparison_type": "extreme_quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "aMED scores 8–9",
+            "reference_group": "aMED scores 0–1",
+            "unit": "score",
+            "scale": "ordinal",
+            "adjusted_model": "multivariable Cox proportional hazards regression model adjusted for baseline lung cancer risk probability (age, sex, smoking duration, smoking intensity, years of smoking cessation, and asbestos exposure), total energy, and DII score",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "Italy",
+            "population": "heavy smokers enrolled in the COSMOS screening study",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "aMED score 8-9 vs 0-1",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In 4336 heavy smokers enrolled in a prospective, non-randomized lung cancer screening program, we measured participants’ diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Results, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "After a median follow-up of 8.5 years and based on 30,960 person-years of observation, lung cancer was diagnosed in 200 subjects (143 men and 57 women).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Results, paragraph 3"
+              },
+              "confidence_interval": {
+                "excerpt": "Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Results, paragraph 3"
+              },
+              "p_value": {
+                "excerpt": "At univariate analysis, both DII and aMED were associated with lung cancer risk, but in fully adjusted multivariate analysis, only the association with aMED remained statistically significant ( p trend = 0.04).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Results (Abstract)"
+              },
+              "comparison": {
+                "excerpt": "Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Results, paragraph 3"
+              },
+              "design": {
+                "excerpt": "In 4336 heavy smokers enrolled in a prospective, non-randomized lung cancer screening program, we measured participants’ diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Methods (Abstract)"
+              },
+              "timing": {
+                "excerpt": "In 4336 heavy smokers enrolled in a prospective, non-randomized lung cancer screening program, we measured participants’ diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Methods (Abstract)"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Introduction, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Introduction, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Briefly, participants were mostly males (66.1 %), current smokers (79.8 %), had a median age of 57 years (range 50–84), and had smoked a median of 44 pack-years at enrollment.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Results, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Materials and methods, Study population, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "In addition, the aMED score was derived from the Mediterranean diet scale developed by Trichopoulou et al. [ 20 , 21 ] and was calculated based on the intake of vegetables (excluding potatoes), fruits, nuts, cereals, legumes, fish, red and processed meats, and alcohol [ 3 ].",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Materials and methods, Dietary assessment, paragraph 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "At baseline, the self-administered FFQ developed for the Italian cohort of the European Prospective Investigation into Cancer and Nutrition study (EPIC-Italy) [ 17 ] was given to and filled out directly by the participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+                "location": "Materials and methods, Dietary assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "74822b8f47993462dd3cae77319d2b99fe242baac3af7d82a4c4474f71d283a6",
+            "estimate_bundle_digest": "1bb75f4155762a1c0f4788d3952926b8143c412ae73579c420bbb1d64081846c",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Italy",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "82af5620d3dc9f56d6c2d886cd9d501939879a641fb50e1328a5d9e7a22dbdf3",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25953452|Mediterranean diet|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Full text provides multivariable-adjusted hazard ratios for the alternate Mediterranean diet (aMED) score and lung cancer incidence in a prospective cohort of heavy smokers.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.2,
+          "effect_type": "HR",
+          "ci_lower": 0.04,
+          "ci_upper": 0.9,
+          "p_value": 0.04,
+          "total_n": 4336,
+          "cases": 200,
+          "comparison_type": "extreme_quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "aMED scores 8–9",
+          "reference_group": "aMED scores 0–1",
+          "unit": "score",
+          "scale": "ordinal",
+          "adjusted_model": "multivariable Cox proportional hazards regression model adjusted for baseline lung cancer risk probability (age, sex, smoking duration, smoking intensity, years of smoking cessation, and asbestos exposure), total energy, and DII score",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "Italy",
+          "population": "heavy smokers enrolled in the COSMOS screening study",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "aMED score 8-9 vs 0-1",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A completed FFQ was returned by 4336 (84 %) of the 5203 participants to the COSMOS study, after exclusion of data from 27 participants who reported abnormal dietary values (total caloric intake ≥ |3| standard deviations).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Results, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "After a median follow-up of 8.5 years and based on 30,960 person-years of observation, lung cancer was diagnosed in 200 subjects (143 men and 57 women).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Results, paragraph 3"
+            },
+            "confidence_interval": {
+              "excerpt": "Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Results, paragraph 3"
+            },
+            "p_value": {
+              "excerpt": "At univariate analysis, both DII and aMED were associated with lung cancer risk, but in fully adjusted multivariate analysis, only the association with aMED remained statistically significant ( p trend = 0.04).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Results (Abstract)"
+            },
+            "comparison": {
+              "excerpt": "Compared to participants with a low adherence to the Mediterranean diet (aMED scores 0–1), those with a strong adherence (aMED scores 8–9) had an 80 % lower risk of being diagnosed with lung cancer at screening HR 0.20 (95 % CI 0.04–0.90).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Results, paragraph 3"
+            },
+            "design": {
+              "excerpt": "In 4336 heavy smokers enrolled in a prospective, non-randomized lung cancer screening program, we measured participants’ diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Methods (Abstract)"
+            },
+            "timing": {
+              "excerpt": "In 4336 heavy smokers enrolled in a prospective, non-randomized lung cancer screening program, we measured participants’ diets at baseline using a self-administered food frequency questionnaire from which dietary scores were calculated.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Methods (Abstract)"
+            },
+            "continent": {
+              "excerpt": "In the context of the Italian COSMOS (Continuous Observation of Smoking Subjects) study, a screening program for the early diagnosis of lung cancer in high-risk individuals using annual low-dose computed tomography (LD-CT)...",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Introduction, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "In the context of the Italian COSMOS (Continuous Observation of Smoking Subjects) study, a screening program for the early diagnosis of lung cancer in high-risk individuals using annual low-dose computed tomography (LD-CT)...",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Introduction, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Briefly, participants were mostly males (66.1 %), current smokers (79.8 %), had a median age of 57 years (range 50–84), and had smoked a median of 44 pack-years at enrollment.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Results, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Briefly, a total of 5203 asymptomatic volunteers, free of cancer at baseline (except treated non-melanoma skin cancer), aged ≥50 years, who were current smokers or had quit smoking for <10 years and had smoked ≥20 pack-years, were enrolled in the study between 2004 and 2005.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Materials and methods, Study population, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "In addition, the aMED score was derived from the Mediterranean diet scale developed by Trichopoulou et al. [ 20 , 21 ] and was calculated based on the intake of vegetables (excluding potatoes), fruits, nuts, cereals, legumes, fish, red and processed meats, and alcohol [ 3 ].",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Materials and methods, Dietary assessment, paragraph 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "At baseline, the self-administered FFQ developed for the Italian cohort of the European Prospective Investigation into Cancer and Nutrition study (EPIC-Italy) [ 17 ] was given to and filled out directly by the participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846387/",
+              "location": "Materials and methods, Dietary assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 37035,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "5c454ed53d796b2362a1880b844298b61772600f1bfd7245bdb9cab41a795455",
+      "pmc_source_receipt_digest": "4a10af3f8bb21b54ed96f3bde18746634e11dd34f2ab3c11944f6d35f02fdd1d",
+      "pmc_source_raw_sha256": "410df1d41c445c88ddeb00f9b1ddb5c16060284d9ae51c79404af3ecae04a77b",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "29a8229c990532d41e587511df8b0625c0d9ad4b26c4a1f0ceb7d11ffadc011d"
+    }
+  ]
+}

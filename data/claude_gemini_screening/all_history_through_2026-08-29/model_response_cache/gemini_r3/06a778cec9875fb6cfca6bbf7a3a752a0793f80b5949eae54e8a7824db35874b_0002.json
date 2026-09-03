@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "receipt_id": "fb0694858413f282e5084418bf8962fbef636d0d54eecf564f5c1f49aecb59a1",
+  "requested_at": "2026-09-03T17:25:28.499758-04:00",
+  "received_at": "2026-09-03T17:26:02.139988-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "06a778cec9875fb6cfca6bbf7a3a752a0793f80b5949eae54e8a7824db35874b",
+  "attempt": 2,
+  "context_ids": [
+    "38060977|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "d7db0c29c6197a894547a1da528841873adc93284c56dd09b03ada6ec972cb5e",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12203,
+    "cached_input_tokens": 0,
+    "output_tokens": 5264,
+    "reasoning_tokens": 3753
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02889225",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "f5430151-0853-4dc6-a9c0-20d09de801d6",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02889225"
+  },
+  "output_sha256": "fd0547ec19793233b0135bc8ae8d45b5e3380e29aa0ddaed5bb8182da0710208",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "Invalid atomic R3 estimate bundle: R3 cannot reaffirm an R2 estimate without returning its identity",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"38060977|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Hospital-based matched case-control study evaluating cancer risk factors in Southern Brazil, including lung cancer, but quantitative effect estimates for alcohol consumption on lung cancer specifically were not reported in multivariable models.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"1abf22c795a2f4e1a6833e5100dc57e03276877d09163ad5b83a1899b8f0576c\",\n      \"extraction\": {\n        \"effect_size\": null,\n        \"effect_type\": null,\n        \"ci_lower\": null,\n        \"ci_upper\": null,\n        \"p_value\": null,\n        \"total_n\": 178,\n        \"cases\": 89,\n        \"comparison_type\": null,\n        \"comparison_direction\": null,\n        \"comparison_group\": null,\n        \"reference_group\": null,\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": null,\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"South America\",\n        \"country\": \"Brazil\",\n        \"population\": \"Hospital-based cancer cases from UNACON Hospital Tacchini and age- and sex-matched controls from Southern Brazil\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": null,\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 1,007 cancer cases and 1,007 controls were included in this study... Among the cases, 311 were diagnosed with breast, 147 with colorectal, 132 with prostate, and 89 with lung cancers.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10723862/\",\n            \"location\": \"RESULTS, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Among the cases, 311 were diagnosed with breast, 147 with colorectal, 132 with prostate, and 89 with lung cancers.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10723862/\",\n            \"location\": \"RESULTS, paragraph 1\"\n          },\n          \"effect_size\": null,\n          \"confidence_interval\": null,\n          \"p_value\": null,\n          \"comparison\": null,\n          \"design\": {\n            \"excerpt\": \"A single-center, hospital-based, matched case-control study was conducted between March 2018 and March 2021 at the Hospital Tacchini (Bento Gonçalves).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10723862/\",\n            \"location\": \"METHODS, Study Design and Setting\"\n          },\n          \"timing\": {\n            \"excerpt\": \"A single-center, hospital-based, matched case-control study was conducted between March 2018 and March 2021 at the Hospital Tacchini (Bento Gonçalves).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10723862/\",\n            \"location\": \"METHODS, Study Design and Setting\"\n          },\n          \"continent\": {\n            \"excerpt\": \"All were residents of the Northeastern region of Rio Grande do Sul (Brazil).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10723862/\",\n            \"location\": \"RESULTS, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"There was no difference between the groups regarding ethnicity; most were White.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10723862/\",\n            \"location\": \"RESULTS, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Fifty-five percent were women and 78.9% were older than 50 years.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10723862/\",\n            \"location\": \"RESULTS, paragraph 1\"\n          },\n          \"smoking_status\": null,\n          \"exposure_quantification\": null,\n          \"exposure_measurement\": {\n            \"excerpt\": \"Alcohol consumption was considered when the participant reported alcoholic beverages (yes/no).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10723862/\",\n            \"location\": \"METHODS, Variables and Data Collection\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```"
+}

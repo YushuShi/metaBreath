@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "receipt_id": "8107585904f3a84f8c41a908214173da5033e031c423ce260b55aeba5f4e3293",
+  "requested_at": "2026-09-03T17:55:49.115695-04:00",
+  "received_at": "2026-09-03T17:56:07.995990-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3a5f07f5d89cd71244a032039697139e54260aa548c8933af1560bef0a884950",
+  "attempt": 5,
+  "context_ids": [
+    "37904202|Betaine|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Betaine": 1
+  },
+  "input_digest": "3c47ca071bcbd9aa3c3ed1d1c94563377b868b5d1ca457dd49f08c181d0f91f6",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 19653,
+    "cached_input_tokens": 0,
+    "output_tokens": 3031,
+    "reasoning_tokens": 929
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.026106000000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "0c97d9b1-d593-4020-a076-a201bff6d2ef",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.026106000000000004"
+  },
+  "output_sha256": "8e5c92e1856e64bdcfb7b32d5942f71f0ea2090994bb90c40f2d9b151f6cefeb",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"37904202|Betaine|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This nested case-control study prospectively evaluates the association between baseline serum betaine concentrations and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.03,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.96,\n        \"ci_upper\": 1.1,\n        \"p_value\": 0.361,\n        \"total_n\": 722,\n        \"cases\": 361,\n        \"comparison_type\": \"continuous\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"per 1-SD increase\",\n        \"reference_group\": \"continuous\",\n        \"unit\": \"µg/mL\",\n        \"scale\": \"per 1-SD increase\",\n        \"adjusted_model\": \"Adjusted for age, BMI, sex, smoking, alcohol consumption, family history of cancer, diabetes, folate, homocysteine, systolic blood pressure, triglycerides, cholesterol, high-density lipoprotein cholesterol, glucose, and MTHFR C677T\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"nested case-control\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Community-dwelling hypertensive adults aged >= 35 years in Rongcheng, China\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Serum betaine concentration (µg/mL)\",\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Among total new cancer cases, 361 (26.0%) were lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Results/Study participants and baseline characteristics, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Lung cancer 361/361\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Table 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Lung cancer 361/361 1.04 (0.97,1.10) 0.261 1.03(0.96, 1.10) 0.361\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.03(0.96, 1.10)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Lung cancer 361/361 1.04 (0.97,1.10) 0.261 1.03(0.96, 1.10) 0.361\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"After adjusting for variables, the risk of total cancer increased by 3% for each SD increase of betaine\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Results/Betaine and total cancer, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"In this nested, case-control study, the discovery cohort was derived from the HHPCP\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Methods/Study population and design, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We aimed to investigate the prospective association of serum betaine concentrations with the risk of cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Abstract\"\n          },\n          \"continent\": {\n            \"excerpt\": \"a community cohort study conducted in Rongcheng, China from 2016 to 2018.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Methods/Study population and design, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"a community cohort study conducted in Rongcheng, China from 2016 to 2018.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Methods/Study population and design, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"with 776 males (55.8%) and 615 females (44.2%).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Results/Study participants and baseline characteristics, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status (%) Current 334 (24.0) 401 (28.8) Former 160 (11.5) 163 (11.7) Never 897 (64.5) 827 (59.5)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Table 2 The relationship between the concentration of betaine and the risk of total cancer and subtypes for the HHPCP cohort Betaine (µg/mL)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Morning serum samples were collected from all participants after a 12-hour overnight fast. Serum betaine was measured by a laboratory using a chemiluminescent immunoassay (New Industrial, Shenzhen, China).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/\",\n            \"location\": \"Methods/Population statistics and laboratory assays, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "37904202|Betaine|Lung and bronchus cancer",
+      "pmid": "37904202",
+      "pmcid": "PMC10614375",
+      "published_date": "2023-10-30",
+      "title": "The association of serum betaine concentrations with the risk of new-onset cancers: results from two independent nested case-control studies.",
+      "authors": [
+        "Xie H",
+        "Zhang K",
+        "Wei Y",
+        "Ruan G",
+        "Zhang H",
+        "Li S",
+        "Song Y",
+        "Chen P",
+        "Liu L",
+        "Wang B",
+        "Shi H"
+      ],
+      "journal": "Nutrition & metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37904202/",
+      "exposure": "Betaine",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study prospectively evaluates the association between baseline serum betaine concentrations and incident lung cancer risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "nested case-control",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Community-dwelling hypertensive adults aged >= 35 years in Rongcheng, China",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Serum betaine concentration (µg/mL)",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Table 2 The relationship between the concentration of betaine and the risk of total cancer and subtypes for the HHPCP cohort Betaine (µg/mL) Cases/controls Crude model p value Adjusted model p value OR (95%CI) OR (95%CI) Total cancer 1391/1391 1.02(0.99,1.06) 0.071 1.03(0.99,1.07) 0.097 Lung cancer 361/361 1.04 (0.97,1.10) 0.261 1.03(0.96, 1.10) 0.361 Digestive cancer 544/544 1.05 (1.00,1.11) 0.073 1.07(1.01, 1.13) 0.025 Esophagus cancer 20/20 0.85 (0.69,1.06) 0.125 0.90 (0.67,1.22) 0.499 Gastric cancer 165/165 1.09 (0.99,1.20) 0.072 1.11 (0.99, 1.24) 0.068 Hepatic-biliary cancer 126/126 1.12 (1.00,1.26) 0.044 1.16 (1.02, 1.33) 0.021 Pancreatic cancer 52/52 0.90 (0.73,1.11) 0.319 0.85 (0.65, 1.11) 0.238 Colorectal cancer 181/181 1.05 (0.96,1.15) 0.323 1.08 (0.98, 1.19) 0.139 Breast cancer 86/86 0.98 (0.84,1.16) 0.840 1.00 (0.83,1.17) 0.886 Gynecologic cancer 47/47 0.95 (0.74,1.22) 0.674 0.99 (0.75,1.32) 0.983 Genitourinary cancer 130/130 0.95 (0.74,1.22) 0.674 0.99 (0.75,1.32) 0.983 Prostate cancer 59/59 0.94 (0.78,1.15) 0.561 0.94 (0.75,1.17) 0.563 Bladder cancer 41/41 1.08 (0.89,1.31) 0.460 1.10 (0.88,1.39) 0.393 Kidney cancer 30/30 0.92 (0.71,1.19) 0.513 0.82 (0.57,1.17) 0.271 Other cancer 223/223 0.96 (0.86,1.06) 0.376 0.94 (0.85,1.05) 0.302 Abbreviations: OR, odds ratios; CI, confidence intervals.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Results/Study participants and baseline characteristics, paragraph 1; total_n derived from reported group counts 361 + 361 = 722"
+          },
+          "cases": {
+            "excerpt": "Lung cancer 361/361",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Table 2"
+          },
+          "effect_size": {
+            "excerpt": "Table 2 The relationship between the concentration of betaine and the risk of total cancer and subtypes for the HHPCP cohort Betaine (µg/mL) Cases/controls Crude model p value Adjusted model p value OR (95%CI) OR (95%CI) Total cancer 1391/1391 1.02(0.99,1.06) 0.071 1.03(0.99,1.07) 0.097 Lung cancer 361/361 1.04 (0.97,1.10) 0.261 1.03(0.96, 1.10) 0.361 Digestive cancer 544/544 1.05 (1.00,1.11) 0.073 1.07(1.01, 1.13) 0.025 Esophagus cancer 20/20 0.85 (0.69,1.06) 0.125 0.90 (0.67,1.22) 0.499 Gastric cancer 165/165 1.09 (0.99,1.20) 0.072 1.11 (0.99, 1.24) 0.068 Hepatic-biliary cancer 126/126 1.12 (1.00,1.26) 0.044 1.16 (1.02, 1.33) 0.021 Pancreatic cancer 52/52 0.90 (0.73,1.11) 0.319 0.85 (0.65, 1.11) 0.238 Colorectal cancer 181/181 1.05 (0.96,1.15) 0.323 1.08 (0.98, 1.19) 0.139 Breast cancer 86/86 0.98 (0.84,1.16) 0.840 1.00 (0.83,1.17) 0.886 Gynecologic cancer 47/47 0.95 (0.74,1.22) 0.674 0.99 (0.75,1.32) 0.983 Genitourinary cancer 130/130 0.95 (0.74,1.22) 0.674 0.99 (0.75,1.32) 0.983 Prostate cancer 59/59 0.94 (0.78,1.15) 0.561 0.94 (0.75,1.17) 0.563 Bladder cancer 41/41 1.08 (0.89,1.31) 0.460 1.10 (0.88,1.39) 0.393 Kidney cancer 30/30 0.92 (0.71,1.19) 0.513 0.82 (0.57,1.17) 0.271 Other cancer 223/223 0.96 (0.86,1.06) 0.376 0.94 (0.85,1.05) 0.302 Abbreviations: OR, odds ratios; CI, confidence intervals.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Table 2"
+          },
+          "confidence_interval": {
+            "excerpt": "Table 2 The relationship between the concentration of betaine and the risk of total cancer and subtypes for the HHPCP cohort Betaine (µg/mL) Cases/controls Crude model p value Adjusted model p value OR (95%CI) OR (95%CI) Total cancer 1391/1391 1.02(0.99,1.06) 0.071 1.03(0.99,1.07) 0.097 Lung cancer 361/361 1.04 (0.97,1.10) 0.261 1.03(0.96, 1.10) 0.361 Digestive cancer 544/544 1.05 (1.00,1.11) 0.073 1.07(1.01, 1.13) 0.025 Esophagus cancer 20/20 0.85 (0.69,1.06) 0.125 0.90 (0.67,1.22) 0.499 Gastric cancer 165/165 1.09 (0.99,1.20) 0.072 1.11 (0.99, 1.24) 0.068 Hepatic-biliary cancer 126/126 1.12 (1.00,1.26) 0.044 1.16 (1.02, 1.33) 0.021 Pancreatic cancer 52/52 0.90 (0.73,1.11) 0.319 0.85 (0.65, 1.11) 0.238 Colorectal cancer 181/181 1.05 (0.96,1.15) 0.323 1.08 (0.98, 1.19) 0.139 Breast cancer 86/86 0.98 (0.84,1.16) 0.840 1.00 (0.83,1.17) 0.886 Gynecologic cancer 47/47 0.95 (0.74,1.22) 0.674 0.99 (0.75,1.32) 0.983 Genitourinary cancer 130/130 0.95 (0.74,1.22) 0.674 0.99 (0.75,1.32) 0.983 Prostate cancer 59/59 0.94 (0.78,1.15) 0.561 0.94 (0.75,1.17) 0.563 Bladder cancer 41/41 1.08 (0.89,1.31) 0.460 1.10 (0.88,1.39) 0.393 Kidney cancer 30/30 0.92 (0.71,1.19) 0.513 0.82 (0.57,1.17) 0.271 Other cancer 223/223 0.96 (0.86,1.06) 0.376 0.94 (0.85,1.05) 0.302 Abbreviations: OR, odds ratios; CI, confidence intervals.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Table 2"
+          },
+          "p_value": {
+            "excerpt": "Lung cancer 361/361 1.04 (0.97,1.10) 0.261 1.03(0.96, 1.10) 0.361",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Table 2"
+          },
+          "comparison": {
+            "excerpt": "After adjusting for variables, the risk of total cancer increased by 3% for each SD increase of betaine",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Results/Betaine and total cancer, paragraph 1"
+          },
+          "design": {
+            "excerpt": "In this nested, case-control study, the discovery cohort was derived from the HHPCP",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Methods/Study population and design, paragraph 1"
+          },
+          "timing": {
+            "excerpt": "We aimed to investigate the prospective association of serum betaine concentrations with the risk of cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Abstract"
+          },
+          "continent": {
+            "excerpt": "a community cohort study conducted in Rongcheng, China from 2016 to 2018.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Methods/Study population and design, paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "a community cohort study conducted in Rongcheng, China from 2016 to 2018.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Methods/Study population and design, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "with 776 males (55.8%) and 615 females (44.2%).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Results/Study participants and baseline characteristics, paragraph 1"
+          },
+          "smoking_status": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Table 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "Table 2 The relationship between the concentration of betaine and the risk of total cancer and subtypes for the HHPCP cohort Betaine (µg/mL)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Table 2"
+          },
+          "exposure_measurement": {
+            "excerpt": "Morning serum samples were collected from all participants after a 12-hour overnight fast. Serum betaine was measured by a laboratory using a chemiluminescent immunoassay (New Industrial, Shenzhen, China).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+            "location": "Methods/Population statistics and laboratory assays, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "b4031d931ad0016d4f8faeb5ab7fbf68b1240095d9c1d18009440f69c50a7a1e",
+        "estimate_bundle_digest": "d0a616a5cbd3951f45a46d43dfc6974cd2d5f08e159e5d1098593313c3530db3",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "a community cohort study conducted in Rongcheng, China from 2016 to 2018.",
+        "effect_type": "OR",
+        "effect_size": 1.03,
+        "comparison_type": "continuous",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "per 1-SD increase",
+        "reference_group": "continuous",
+        "unit": "µg/mL",
+        "scale": "per 1-SD increase",
+        "adjusted_model": "Adjusted for age, BMI, sex, smoking, alcohol consumption, family history of cancer, diabetes, folate, homocysteine, systolic blood pressure, triglycerides, cholesterol, high-density lipoprotein cholesterol, glucose, and MTHFR C677T",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 722,
+        "cases": 361,
+        "ci_lower": 0.96,
+        "ci_upper": 1.1,
+        "standard_error": null,
+        "p_value": 0.361,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "b97b64291ed96a5551107e6875c599a13e11efdc7ed87f5ba0a6335cd40838a7",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "b97b64291ed96a5551107e6875c599a13e11efdc7ed87f5ba0a6335cd40838a7",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "37904202|Betaine|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This nested case-control study prospectively evaluates the association between baseline serum betaine concentrations and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.03,
+          "effect_type": "OR",
+          "ci_lower": 0.96,
+          "ci_upper": 1.1,
+          "p_value": 0.361,
+          "total_n": 722,
+          "cases": 361,
+          "comparison_type": "continuous",
+          "comparison_direction": "per_unit_increase",
+          "comparison_group": "per 1-SD increase",
+          "reference_group": "continuous",
+          "unit": "µg/mL",
+          "scale": "per 1-SD increase",
+          "adjusted_model": "Adjusted for age, BMI, sex, smoking, alcohol consumption, family history of cancer, diabetes, folate, homocysteine, systolic blood pressure, triglycerides, cholesterol, high-density lipoprotein cholesterol, glucose, and MTHFR C677T",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "nested case-control",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Community-dwelling hypertensive adults aged >= 35 years in Rongcheng, China",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Serum betaine concentration (µg/mL)",
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Among total new cancer cases, 361 (26.0%) were lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Results/Study participants and baseline characteristics, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Lung cancer 361/361",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Table 2"
+            },
+            "effect_size": {
+              "excerpt": "Lung cancer 361/361 1.04 (0.97,1.10) 0.261 1.03(0.96, 1.10) 0.361",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "1.03(0.96, 1.10)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Lung cancer 361/361 1.04 (0.97,1.10) 0.261 1.03(0.96, 1.10) 0.361",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "After adjusting for variables, the risk of total cancer increased by 3% for each SD increase of betaine",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Results/Betaine and total cancer, paragraph 1"
+            },
+            "design": {
+              "excerpt": "In this nested, case-control study, the discovery cohort was derived from the HHPCP",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Methods/Study population and design, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "We aimed to investigate the prospective association of serum betaine concentrations with the risk of cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Abstract"
+            },
+            "continent": {
+              "excerpt": "a community cohort study conducted in Rongcheng, China from 2016 to 2018.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Methods/Study population and design, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "a community cohort study conducted in Rongcheng, China from 2016 to 2018.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Methods/Study population and design, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "with 776 males (55.8%) and 615 females (44.2%).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Results/Study participants and baseline characteristics, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status (%) Current 334 (24.0) 401 (28.8) Former 160 (11.5) 163 (11.7) Never 897 (64.5) 827 (59.5)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Table 2 The relationship between the concentration of betaine and the risk of total cancer and subtypes for the HHPCP cohort Betaine (µg/mL)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Morning serum samples were collected from all participants after a 12-hour overnight fast. Serum betaine was measured by a laboratory using a chemiluminescent immunoassay (New Industrial, Shenzhen, China).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10614375/",
+              "location": "Methods/Population statistics and laboratory assays, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 47742,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "9977822341d226f81c9d9ea8c4718c9446e64007e2139b0c7f580a8ab3c032fd",
+      "pmc_source_receipt_digest": "1f2f1940cbf1c636131491432b6ee38d541d056fe57d478be47fa113bb1c4b72",
+      "pmc_source_raw_sha256": "fe3f8d924e19bbd9da7e14520f5d90ff82350444b1a222d555cea0594ec3191f",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "47803050805821df0eff2498db39f3bbdb3828010b2c25e47040253ce91f091a"
+    }
+  ]
+}

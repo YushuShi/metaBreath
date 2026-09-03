@@ -1,0 +1,2002 @@
+{
+  "schema_version": 1,
+  "receipt_id": "516a8d298eef4cf14b1288b90aec7d9fc395c82933d18bb0cd667c76ef0b1bda",
+  "requested_at": "2026-09-03T17:39:54.009034-04:00",
+  "received_at": "2026-09-03T17:40:54.216652-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "1f4090bf556930523942f913614052e84f40a79d1363bf58760b992fa63aa819",
+  "attempt": 1,
+  "context_ids": [
+    "25930054|Beta-carotene|Laryngeal cancer",
+    "25930054|Lycopene|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Beta-carotene": 1,
+    "Lycopene": 1
+  },
+  "input_digest": "7c13473aabd8dae9e3965a5f9e93a16e30fb3b0d76e5fd22ef81a1b57ac6643d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 21142,
+    "cached_input_tokens": 0,
+    "output_tokens": 11337,
+    "reasoning_tokens": 1345
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.05837025",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "486b6192-63d7-4605-9ead-974f197fc17a",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.05837025"
+  },
+  "output_sha256": "f7fda40a48897917df3721d2a5387cf302807ec37d9f8e8a9e71e87106a88bf7",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25930054|Beta-carotene|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Pooled case-control analysis evaluating dietary beta-carotene equivalent intake and laryngeal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.55,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.43,\n        \"ci_upper\": 0.71,\n        \"p_value\": \"< 0.001\",\n        \"total_n\": 6280,\n        \"cases\": 1109,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"V Quintile\",\n        \"reference_group\": \"I Quintile\",\n        \"unit\": \"μg/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Adjusted for age, gender, education, ethnicity, study center, cigarette smoking status, cigarette smoking intensity, cigarette smoking duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe, North America, Asia\",\n        \"country\": \"United States, Italy, Switzerland, Japan\",\n        \"population\": \"Hospital- and population-based case-control studies participating in the INHANCE consortium\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Quintiles of non-alcohol energy-adjusted β-carotene equivalents intake\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"β-Carotene equivalents Controls: 5171, Laryngeal cases: 1109\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Laryngeal cases 1109\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"V Quintile ... 0.55 (0.43–0.71)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.55 (0.43–0.71)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p for trend < 0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Odds ratios (OR) for oral and pharyngeal, and laryngeal cancers, and corresponding 95 % confidence intervals (CI), on carotenoid intake quintiles from 10 INHANCE studies combined\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"This is a pooled analysis of case–control studies participating in the INHANCE Consortium\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Materials and methods / Studies and selection of subjects, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"We pooled individual-level data from 10 case–control studies conducted in Europe, North America, and Japan.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Abstract\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Black, White (with hispanic), Others (with Asian)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 2\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Gender Female 244 (15.8%), Male 1300 (84.1%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 2\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Cigarette smoking status: Never, Former, Current\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"μg β-carotene equivalents = μg β-carotene + 1/2 (μg α-carotene + μg β-cryptoxanthin)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Materials and methods / Definition of the exposure, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.47,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.21,\n            \"ci_upper\": 1.03,\n            \"p_value\": null,\n            \"total_n\": null,\n            \"cases\": null,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"V Quintile\",\n            \"reference_group\": \"I Quintile\",\n            \"unit\": \"μg/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity\",\n            \"subgroup\": \"Gender: Female\",\n            \"stratum\": \"Female\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe, North America, Asia\",\n            \"country\": \"United States, Italy, Switzerland, Japan\",\n            \"population\": \"Hospital- and population-based case-control studies participating in the INHANCE consortium\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Highest versus lowest quintile of β-carotene equivalents intake\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Female 244 laryngeal cases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Female 244\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Female 0.47 (0.21–1.03)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.47 (0.21–1.03)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p for heterogeneity 0.312\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Odds ratios (OR) and corresponding confidence intervals (95 % CI) for highest versus lowest quintile of carotenoid intake and risk of laryngeal cancer, in strata of selected covariates\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"design\": {\n                \"excerpt\": \"This is a pooled analysis of case–control studies participating in the INHANCE Consortium\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Studies and selection of subjects, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Europe, North America, and Japan\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Abstract\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Black, White (with hispanic), Others (with Asian)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Gender Female\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status: Never, Former, Current\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"β-Carotene equivalents OR (95 % CI)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.51,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.34,\n            \"ci_upper\": 0.75,\n            \"p_value\": null,\n            \"total_n\": null,\n            \"cases\": null,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"V Quintile\",\n            \"reference_group\": \"I Quintile\",\n            \"unit\": \"μg/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity\",\n            \"subgroup\": \"Gender: Male\",\n            \"stratum\": \"Male\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe, North America, Asia\",\n            \"country\": \"United States, Italy, Switzerland, Japan\",\n            \"population\": \"Hospital- and population-based case-control studies participating in the INHANCE consortium\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Highest versus lowest quintile of β-carotene equivalents intake\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Male 1300 laryngeal cases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Male 1300\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Male 0.51 (0.34–0.75)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.51 (0.34–0.75)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p for heterogeneity 0.312\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Odds ratios (OR) and corresponding confidence intervals (95 % CI) for highest versus lowest quintile of carotenoid intake and risk of laryngeal cancer, in strata of selected covariates\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"design\": {\n                \"excerpt\": \"This is a pooled analysis of case–control studies participating in the INHANCE Consortium\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Studies and selection of subjects, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Europe, North America, and Japan\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Abstract\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Black, White (with hispanic), Others (with Asian)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Gender Male\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status: Never, Former, Current\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"β-Carotene equivalents OR (95 % CI)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"25930054|Lycopene|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Pooled case-control analysis evaluating dietary lycopene intake and laryngeal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.83,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.68,\n        \"ci_upper\": 1.02,\n        \"p_value\": 0.25,\n        \"total_n\": 10398,\n        \"cases\": 1402,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"V Quintile\",\n        \"reference_group\": \"I Quintile\",\n        \"unit\": \"μg/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Adjusted for age, gender, education, ethnicity, study center, cigarette smoking status, cigarette smoking intensity, cigarette smoking duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe, North America, Asia\",\n        \"country\": \"United States, Italy, Switzerland, Japan\",\n        \"population\": \"Hospital- and population-based case-control studies participating in the INHANCE consortium\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Quintiles of non-alcohol energy-adjusted lycopene intake\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Lycopene Controls: 8996, Laryngeal cases: 1402\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Laryngeal cases 1402\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"V Quintile ... 0.83 (0.68–1.02)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.83 (0.68–1.02)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p for trend 0.250\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Odds ratios (OR) for oral and pharyngeal, and laryngeal cancers, and corresponding 95 % confidence intervals (CI), on carotenoid intake quintiles from 10 INHANCE studies combined\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"This is a pooled analysis of case–control studies participating in the INHANCE Consortium\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Materials and methods / Studies and selection of subjects, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"We pooled individual-level data from 10 case–control studies conducted in Europe, North America, and Japan.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Abstract\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Black, White (with hispanic), Others (with Asian)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 2\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Gender Female 244 (15.8%), Male 1300 (84.1%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 2\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Cigarette smoking status: Never, Former, Current\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"intakes of the following individual carotenoids: β-cryptoxanthin, lycopene, lutein plus zeaxanthin.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Materials and methods / Definition of the exposure, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n            \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.71,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.44,\n            \"ci_upper\": 1.17,\n            \"p_value\": null,\n            \"total_n\": null,\n            \"cases\": null,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"V Quintile\",\n            \"reference_group\": \"I Quintile\",\n            \"unit\": \"μg/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity\",\n            \"subgroup\": \"Gender: Female\",\n            \"stratum\": \"Female\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe, North America, Asia\",\n            \"country\": \"United States, Italy, Switzerland, Japan\",\n            \"population\": \"Hospital- and population-based case-control studies participating in the INHANCE consortium\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Highest versus lowest quintile of lycopene intake\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Female 244 laryngeal cases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Female 244\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Female 0.71 (0.44–1.17)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.71 (0.44–1.17)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p for heterogeneity 0.984\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Odds ratios (OR) and corresponding confidence intervals (95 % CI) for highest versus lowest quintile of carotenoid intake and risk of laryngeal cancer, in strata of selected covariates\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"design\": {\n                \"excerpt\": \"This is a pooled analysis of case–control studies participating in the INHANCE Consortium\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Studies and selection of subjects, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Europe, North America, and Japan\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Abstract\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Black, White (with hispanic), Others (with Asian)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Gender Female\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status: Never, Former, Current\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Lycopene OR (95 % CI)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.85,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.69,\n            \"ci_upper\": 1.06,\n            \"p_value\": null,\n            \"total_n\": null,\n            \"cases\": null,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"V Quintile\",\n            \"reference_group\": \"I Quintile\",\n            \"unit\": \"μg/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity\",\n            \"subgroup\": \"Gender: Male\",\n            \"stratum\": \"Male\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe, North America, Asia\",\n            \"country\": \"United States, Italy, Switzerland, Japan\",\n            \"population\": \"Hospital- and population-based case-control studies participating in the INHANCE consortium\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Highest versus lowest quintile of lycopene intake\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Male 1300 laryngeal cases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Male 1300\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Male 0.85 (0.69–1.06)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.85 (0.69–1.06)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p for heterogeneity 0.984\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Odds ratios (OR) and corresponding confidence intervals (95 % CI) for highest versus lowest quintile of carotenoid intake and risk of laryngeal cancer, in strata of selected covariates\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"design\": {\n                \"excerpt\": \"This is a pooled analysis of case–control studies participating in the INHANCE Consortium\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Studies and selection of subjects, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Europe, North America, and Japan\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Abstract\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Black, White (with hispanic), Others (with Asian)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Gender Male\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Cigarette smoking status: Never, Former, Current\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Lycopene OR (95 % CI)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Table 5\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"consumption of several food items in a reference period was assessed using study-specific FFQs.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/\",\n                \"location\": \"Materials and methods / Definition of the exposure, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "25930054|Beta-carotene|Laryngeal cancer",
+      "pmid": "25930054",
+      "pmcid": "PMC5552068",
+      "published_date": "2016-04-01",
+      "title": "Carotenoid intake and head and neck cancer: a pooled analysis in the International Head and Neck Cancer Epidemiology Consortium.",
+      "authors": [
+        "Leoncini E",
+        "Edefonti V",
+        "Hashibe M",
+        "Parpinel M",
+        "Cadoni G",
+        "Ferraroni M",
+        "Serraino D",
+        "Matsuo K",
+        "Olshan AF",
+        "Zevallos JP",
+        "Winn DM",
+        "Moysich K",
+        "Zhang ZF",
+        "Morgenstern H",
+        "Levi F",
+        "Kelsey K",
+        "McClean M",
+        "Bosetti C",
+        "Schantz S",
+        "Yu GP",
+        "Boffetta P",
+        "Lee YC",
+        "Chuang SC",
+        "Decarli A",
+        "La Vecchia C",
+        "Boccia S"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+      "exposure": "Beta-carotene",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Pooled case-control analysis evaluating dietary beta-carotene equivalent intake and laryngeal cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 18207,
+        "cases": 1545,
+        "comparison_type": "highest vs lowest quintile of intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quintile of β-carotene equivalents intake",
+        "reference_group": "lowest quintile of β-carotene equivalents intake",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control (pooled individual-level data)",
+        "timing": "retrospective",
+        "continent": "Europe; North America; Asia",
+        "country": null,
+        "population": null,
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quintiles of carotenoid intake from natural sources",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The analysis included 18,207 subjects (4414 with oral and pharyngeal cancer, 1545 with laryngeal cancer, and 12,248 controls), categorized by quintiles of carotenoid intake from natural sources.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "The analysis included 18,207 subjects (4414 with oral and pharyngeal cancer, 1545 with laryngeal cancer, and 12,248 controls), categorized by quintiles of carotenoid intake from natural sources.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Comparing the highest with the lowest quintile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We pooled individual-level data from 10 case-control studies conducted in Europe, North America, and Japan.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "We pooled individual-level data from 10 case-control studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "10 case-control studies conducted in Europe, North America, and Japan",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "categorized by quintiles of carotenoid intake from natural sources",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Intakes of β-carotene equivalents, β-cryptoxanthin, lycopene, and lutein plus zeaxanthin",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "1be850f601a6330428d22936c5409c1d7468850e3039031f4a9c4bcf53e8234c",
+        "estimate_bundle_digest": "012d5db11cd0abe177c484dc29700a590ac195758d33d9078dec331902d1471c",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "7f530ba492ee2306a95304f1cf74bfe2fc18a675b18d0e4ac0bf920b62f3c863",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.55,
+            "effect_type": "OR",
+            "ci_lower": 0.43,
+            "ci_upper": 0.71,
+            "p_value": 2.9665002585345224e-06,
+            "total_n": 6280,
+            "cases": 1109,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "V Quintile",
+            "reference_group": "I Quintile",
+            "unit": "μg/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, gender, education, ethnicity, study center, cigarette smoking status, cigarette smoking intensity, cigarette smoking duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.1279308613074938,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Asia",
+            "country": "United States, Italy, Switzerland, Japan",
+            "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Quintiles of non-alcohol energy-adjusted β-carotene equivalents intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "cases": {
+                "excerpt": "1109",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "0.55 (0.43–0.71)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "0.55 (0.43–0.71)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "We pooled individual-level data from 10 case–control studies conducted in Europe, North America, and Japan.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Abstract"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "59920635ae85a286e1a162f9c394faa64568299615bd9b206c99d105ecc9bee4",
+            "inversion_applied": false,
+            "estimate_identity_digest": "59920635ae85a286e1a162f9c394faa64568299615bd9b206c99d105ecc9bee4",
+            "estimate_bundle_digest": "442c247a4d414d0292251efffb556df3abd37f3a48d53c952c684a1170fc20d5",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Mixed: the article explicitly indicates multiple mapped populations",
+            "ethnicity_supporting_text": "United States, Italy, Switzerland, Japan",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.47,
+            "effect_type": "OR",
+            "ci_lower": 0.21,
+            "ci_upper": 1.03,
+            "p_value": 0.06272111274452057,
+            "total_n": null,
+            "cases": null,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "V Quintile",
+            "reference_group": "I Quintile",
+            "unit": "μg/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity",
+            "subgroup": "Gender: Female",
+            "stratum": "Female",
+            "standard_error": 0.40567239067900224,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Asia",
+            "country": "United States, Italy, Switzerland, Japan",
+            "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "Highest versus lowest quintile of β-carotene equivalents intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "0.47 (0.21–1.03)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.47 (0.21–1.03)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Europe, North America, and Japan",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Abstract"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "gender": {
+                "excerpt": "Gender Female",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "β-Carotene equivalents OR (95 % CI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "e7d4cb3c2d538c09e5899429b6207ae2b7a17a2869cf87cbd30bfead1860027d",
+            "inversion_applied": false,
+            "estimate_identity_digest": "e7d4cb3c2d538c09e5899429b6207ae2b7a17a2869cf87cbd30bfead1860027d",
+            "estimate_bundle_digest": "50c36e92bf5391edef2691deb917a2a75437aa2d0d928311c9fbb53556bdd170",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Mixed: the article explicitly indicates multiple mapped populations",
+            "ethnicity_supporting_text": "United States, Italy, Switzerland, Japan",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.51,
+            "effect_type": "OR",
+            "ci_lower": 0.34,
+            "ci_upper": 0.75,
+            "p_value": 0.000848925468063381,
+            "total_n": null,
+            "cases": null,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "V Quintile",
+            "reference_group": "I Quintile",
+            "unit": "μg/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity",
+            "subgroup": "Gender: Male",
+            "stratum": "Male",
+            "standard_error": 0.20182197100570792,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Asia",
+            "country": "United States, Italy, Switzerland, Japan",
+            "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "Highest versus lowest quintile of β-carotene equivalents intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "0.51 (0.34–0.75)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.51 (0.34–0.75)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Europe, North America, and Japan",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Abstract"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "β-Carotene equivalents OR (95 % CI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "c5df37835550dd3d60d6294877ad8bce5419fe7b913233d51eff2bcb423ba720",
+            "inversion_applied": false,
+            "estimate_identity_digest": "c5df37835550dd3d60d6294877ad8bce5419fe7b913233d51eff2bcb423ba720",
+            "estimate_bundle_digest": "fbcc3cd5d9d6cbcf22b96037d8bb380f0c2c903d296875ca13de347a67896a3e",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Mixed: the article explicitly indicates multiple mapped populations",
+            "ethnicity_supporting_text": "United States, Italy, Switzerland, Japan",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "1be850f601a6330428d22936c5409c1d7468850e3039031f4a9c4bcf53e8234c",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25930054|Beta-carotene|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Pooled case-control analysis evaluating dietary beta-carotene equivalent intake and laryngeal cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.55,
+          "effect_type": "OR",
+          "ci_lower": 0.43,
+          "ci_upper": 0.71,
+          "p_value": "< 0.001",
+          "total_n": 6280,
+          "cases": 1109,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "V Quintile",
+          "reference_group": "I Quintile",
+          "unit": "μg/day",
+          "scale": "categorical",
+          "adjusted_model": "Adjusted for age, gender, education, ethnicity, study center, cigarette smoking status, cigarette smoking intensity, cigarette smoking duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Europe, North America, Asia",
+          "country": "United States, Italy, Switzerland, Japan",
+          "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Quintiles of non-alcohol energy-adjusted β-carotene equivalents intake",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "β-Carotene equivalents Controls: 5171, Laryngeal cases: 1109",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "cases": {
+              "excerpt": "Laryngeal cases 1109",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "effect_size": {
+              "excerpt": "V Quintile ... 0.55 (0.43–0.71)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "0.55 (0.43–0.71)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "p for trend < 0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Odds ratios (OR) for oral and pharyngeal, and laryngeal cancers, and corresponding 95 % confidence intervals (CI), on carotenoid intake quintiles from 10 INHANCE studies combined",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "design": {
+              "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Materials and methods / Definition of the exposure, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "We pooled individual-level data from 10 case–control studies conducted in Europe, North America, and Japan.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Abstract"
+            },
+            "ethnicity": {
+              "excerpt": "Black, White (with hispanic), Others (with Asian)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 2"
+            },
+            "gender": {
+              "excerpt": "Gender Female 244 (15.8%), Male 1300 (84.1%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 2"
+            },
+            "smoking_status": {
+              "excerpt": "Cigarette smoking status: Never, Former, Current",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "μg β-carotene equivalents = μg β-carotene + 1/2 (μg α-carotene + μg β-cryptoxanthin)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Materials and methods / Definition of the exposure, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Materials and methods / Definition of the exposure, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.47,
+              "effect_type": "OR",
+              "ci_lower": 0.21,
+              "ci_upper": 1.03,
+              "p_value": null,
+              "total_n": null,
+              "cases": null,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "V Quintile",
+              "reference_group": "I Quintile",
+              "unit": "μg/day",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity",
+              "subgroup": "Gender: Female",
+              "stratum": "Female",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe, North America, Asia",
+              "country": "United States, Italy, Switzerland, Japan",
+              "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "Highest versus lowest quintile of β-carotene equivalents intake",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Female 244 laryngeal cases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "cases": {
+                  "excerpt": "Female 244",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "Female 0.47 (0.21–1.03)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.47 (0.21–1.03)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "p_value": {
+                  "excerpt": "p for heterogeneity 0.312",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "comparison": {
+                  "excerpt": "Odds ratios (OR) and corresponding confidence intervals (95 % CI) for highest versus lowest quintile of carotenoid intake and risk of laryngeal cancer, in strata of selected covariates",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "design": {
+                  "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Definition of the exposure, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Europe, North America, and Japan",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Abstract"
+                },
+                "ethnicity": {
+                  "excerpt": "Black, White (with hispanic), Others (with Asian)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Gender Female",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status: Never, Former, Current",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "β-Carotene equivalents OR (95 % CI)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "exposure_measurement": {
+                  "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Definition of the exposure, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.51,
+              "effect_type": "OR",
+              "ci_lower": 0.34,
+              "ci_upper": 0.75,
+              "p_value": null,
+              "total_n": null,
+              "cases": null,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "V Quintile",
+              "reference_group": "I Quintile",
+              "unit": "μg/day",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity",
+              "subgroup": "Gender: Male",
+              "stratum": "Male",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe, North America, Asia",
+              "country": "United States, Italy, Switzerland, Japan",
+              "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "Highest versus lowest quintile of β-carotene equivalents intake",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Male 1300 laryngeal cases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "cases": {
+                  "excerpt": "Male 1300",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "Male 0.51 (0.34–0.75)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.51 (0.34–0.75)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "p_value": {
+                  "excerpt": "p for heterogeneity 0.312",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "comparison": {
+                  "excerpt": "Odds ratios (OR) and corresponding confidence intervals (95 % CI) for highest versus lowest quintile of carotenoid intake and risk of laryngeal cancer, in strata of selected covariates",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "design": {
+                  "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Definition of the exposure, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Europe, North America, and Japan",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Abstract"
+                },
+                "ethnicity": {
+                  "excerpt": "Black, White (with hispanic), Others (with Asian)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Gender Male",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status: Never, Former, Current",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "β-Carotene equivalents OR (95 % CI)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "exposure_measurement": {
+                  "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Definition of the exposure, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 48442,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "bef290e772561f5d29ab8494f4c639c1c916cc655f6102f3ea4cac9c745bd289",
+      "pmc_source_receipt_digest": "50edd437ded01ce267285c2b69b04a0a0fb7fec19e93c2188e0cf88449e75cb7",
+      "pmc_source_raw_sha256": "7c90d114301bf64d1a6917345fd864a1f87da498b277aaeb71eee340e1143968",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "70ceadf36a093c39f534de282fcf4965565f6072b8b2341ab81fc724d32ce9aa"
+    },
+    {
+      "context_id": "25930054|Lycopene|Laryngeal cancer",
+      "pmid": "25930054",
+      "pmcid": "PMC5552068",
+      "published_date": "2016-04-01",
+      "title": "Carotenoid intake and head and neck cancer: a pooled analysis in the International Head and Neck Cancer Epidemiology Consortium.",
+      "authors": [
+        "Leoncini E",
+        "Edefonti V",
+        "Hashibe M",
+        "Parpinel M",
+        "Cadoni G",
+        "Ferraroni M",
+        "Serraino D",
+        "Matsuo K",
+        "Olshan AF",
+        "Zevallos JP",
+        "Winn DM",
+        "Moysich K",
+        "Zhang ZF",
+        "Morgenstern H",
+        "Levi F",
+        "Kelsey K",
+        "McClean M",
+        "Bosetti C",
+        "Schantz S",
+        "Yu GP",
+        "Boffetta P",
+        "Lee YC",
+        "Chuang SC",
+        "Decarli A",
+        "La Vecchia C",
+        "Boccia S"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+      "exposure": "Lycopene",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Pooled case-control analysis evaluating dietary lycopene intake and laryngeal cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 18207,
+        "cases": 1545,
+        "comparison_type": "highest vs lowest quintile of intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quintile of lycopene intake",
+        "reference_group": "lowest quintile of lycopene intake",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control (pooled individual-level data)",
+        "timing": "retrospective",
+        "continent": "Europe; North America; Asia",
+        "country": null,
+        "population": null,
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quintiles of carotenoid intake from natural sources",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The analysis included 18,207 subjects (4414 with oral and pharyngeal cancer, 1545 with laryngeal cancer, and 12,248 controls), categorized by quintiles of carotenoid intake from natural sources.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "The analysis included 18,207 subjects (4414 with oral and pharyngeal cancer, 1545 with laryngeal cancer, and 12,248 controls), categorized by quintiles of carotenoid intake from natural sources.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Comparing the highest with the lowest quintile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We pooled individual-level data from 10 case-control studies conducted in Europe, North America, and Japan.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "We pooled individual-level data from 10 case-control studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "10 case-control studies conducted in Europe, North America, and Japan",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "categorized by quintiles of carotenoid intake from natural sources",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Intakes of β-carotene equivalents, β-cryptoxanthin, lycopene, and lutein plus zeaxanthin",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25930054/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3bd14b845cf4a44092243f761af3abb4b4d4fe9c7aadc9ed9d6fc91776f6854f",
+        "estimate_bundle_digest": "fb551592cccf0a7498942e222df4959257ee9ddbaf64afd1027687e078c97e57",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "528378d93d69c949ccc49fdd5cfa00d7ec498ab983d19c6e5c367e7a4937f825",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.83,
+            "effect_type": "OR",
+            "ci_lower": 0.68,
+            "ci_upper": 1.02,
+            "p_value": 0.25,
+            "total_n": 10398,
+            "cases": 1402,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "V Quintile",
+            "reference_group": "I Quintile",
+            "unit": "μg/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, gender, education, ethnicity, study center, cigarette smoking status, cigarette smoking intensity, cigarette smoking duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Asia",
+            "country": "United States, Italy, Switzerland, Japan",
+            "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Quintiles of non-alcohol energy-adjusted lycopene intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "cases": {
+                "excerpt": "1402",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "0.83 (0.68–1.02)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "0.83 (0.68–1.02)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.250",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "We pooled individual-level data from 10 case–control studies conducted in Europe, North America, and Japan.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Abstract"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "intakes of the following individual carotenoids: β-cryptoxanthin, lycopene, lutein plus zeaxanthin.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "26508596a2feffa1fb113854f6f26e315ba8cfb46428606824d006189e4f2a59",
+            "estimate_bundle_digest": "06fe837ce43a4b4cd6f5949770c1a0bae80dfc5b83262218a9ebae0826725e97",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Mixed: the article explicitly indicates multiple mapped populations",
+            "ethnicity_supporting_text": "United States, Italy, Switzerland, Japan",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.71,
+            "effect_type": "OR",
+            "ci_lower": 0.44,
+            "ci_upper": 1.17,
+            "p_value": 0.16982709290913928,
+            "total_n": null,
+            "cases": null,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "V Quintile",
+            "reference_group": "I Quintile",
+            "unit": "μg/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity",
+            "subgroup": "Gender: Female",
+            "stratum": "Female",
+            "standard_error": 0.2494903754848841,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Asia",
+            "country": "United States, Italy, Switzerland, Japan",
+            "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "Highest versus lowest quintile of lycopene intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "0.71 (0.44–1.17)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.71 (0.44–1.17)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Europe, North America, and Japan",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Abstract"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "gender": {
+                "excerpt": "Gender Female",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Lycopene OR (95 % CI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "36b1c1dddad706673010e968ad60b228ded3fb17df9e74771baa02f5662db89f",
+            "inversion_applied": false,
+            "estimate_identity_digest": "36b1c1dddad706673010e968ad60b228ded3fb17df9e74771baa02f5662db89f",
+            "estimate_bundle_digest": "c63b3474865ce19173583c92c07627e177c376726f235b76c015519a8c99c9ef",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Mixed: the article explicitly indicates multiple mapped populations",
+            "ethnicity_supporting_text": "United States, Italy, Switzerland, Japan",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.85,
+            "effect_type": "OR",
+            "ci_lower": 0.69,
+            "ci_upper": 1.06,
+            "p_value": 0.13785036658135763,
+            "total_n": null,
+            "cases": null,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "V Quintile",
+            "reference_group": "I Quintile",
+            "unit": "μg/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity",
+            "subgroup": "Gender: Male",
+            "stratum": "Male",
+            "standard_error": 0.10952563233338183,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Asia",
+            "country": "United States, Italy, Switzerland, Japan",
+            "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "Highest versus lowest quintile of lycopene intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "0.85 (0.69–1.06)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.85 (0.69–1.06)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Europe, North America, and Japan",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Abstract"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Lycopene OR (95 % CI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                "location": "Materials and methods / Definition of the exposure, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "c08fa119685f06491afc73be315cf219c9251f6d897c797d672e9766315daec2",
+            "inversion_applied": false,
+            "estimate_identity_digest": "c08fa119685f06491afc73be315cf219c9251f6d897c797d672e9766315daec2",
+            "estimate_bundle_digest": "26d11f6a72683e8d1ae149c9051f10ce2d448bc6466f69a4d920034877ff6235",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Mixed: the article explicitly indicates multiple mapped populations",
+            "ethnicity_supporting_text": "United States, Italy, Switzerland, Japan",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "3bd14b845cf4a44092243f761af3abb4b4d4fe9c7aadc9ed9d6fc91776f6854f",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25930054|Lycopene|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Pooled case-control analysis evaluating dietary lycopene intake and laryngeal cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.83,
+          "effect_type": "OR",
+          "ci_lower": 0.68,
+          "ci_upper": 1.02,
+          "p_value": 0.25,
+          "total_n": 10398,
+          "cases": 1402,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "V Quintile",
+          "reference_group": "I Quintile",
+          "unit": "μg/day",
+          "scale": "categorical",
+          "adjusted_model": "Adjusted for age, gender, education, ethnicity, study center, cigarette smoking status, cigarette smoking intensity, cigarette smoking duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Europe, North America, Asia",
+          "country": "United States, Italy, Switzerland, Japan",
+          "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Quintiles of non-alcohol energy-adjusted lycopene intake",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Lycopene Controls: 8996, Laryngeal cases: 1402",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "cases": {
+              "excerpt": "Laryngeal cases 1402",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "effect_size": {
+              "excerpt": "V Quintile ... 0.83 (0.68–1.02)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "0.83 (0.68–1.02)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "p for trend 0.250",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Odds ratios (OR) for oral and pharyngeal, and laryngeal cancers, and corresponding 95 % confidence intervals (CI), on carotenoid intake quintiles from 10 INHANCE studies combined",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 3"
+            },
+            "design": {
+              "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Materials and methods / Definition of the exposure, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "We pooled individual-level data from 10 case–control studies conducted in Europe, North America, and Japan.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Abstract"
+            },
+            "ethnicity": {
+              "excerpt": "Black, White (with hispanic), Others (with Asian)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 2"
+            },
+            "gender": {
+              "excerpt": "Gender Female 244 (15.8%), Male 1300 (84.1%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 2"
+            },
+            "smoking_status": {
+              "excerpt": "Cigarette smoking status: Never, Former, Current",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Table 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "intakes of the following individual carotenoids: β-cryptoxanthin, lycopene, lutein plus zeaxanthin.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Materials and methods / Definition of the exposure, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+              "location": "Materials and methods / Definition of the exposure, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.71,
+              "effect_type": "OR",
+              "ci_lower": 0.44,
+              "ci_upper": 1.17,
+              "p_value": null,
+              "total_n": null,
+              "cases": null,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "V Quintile",
+              "reference_group": "I Quintile",
+              "unit": "μg/day",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity",
+              "subgroup": "Gender: Female",
+              "stratum": "Female",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe, North America, Asia",
+              "country": "United States, Italy, Switzerland, Japan",
+              "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "Highest versus lowest quintile of lycopene intake",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Female 244 laryngeal cases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "cases": {
+                  "excerpt": "Female 244",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "Female 0.71 (0.44–1.17)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.71 (0.44–1.17)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "p_value": {
+                  "excerpt": "p for heterogeneity 0.984",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "comparison": {
+                  "excerpt": "Odds ratios (OR) and corresponding confidence intervals (95 % CI) for highest versus lowest quintile of carotenoid intake and risk of laryngeal cancer, in strata of selected covariates",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "design": {
+                  "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Definition of the exposure, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Europe, North America, and Japan",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Abstract"
+                },
+                "ethnicity": {
+                  "excerpt": "Black, White (with hispanic), Others (with Asian)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Gender Female",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status: Never, Former, Current",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Lycopene OR (95 % CI)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "exposure_measurement": {
+                  "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Definition of the exposure, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.85,
+              "effect_type": "OR",
+              "ci_lower": 0.69,
+              "ci_upper": 1.06,
+              "p_value": null,
+              "total_n": null,
+              "cases": null,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "V Quintile",
+              "reference_group": "I Quintile",
+              "unit": "μg/day",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, education, ethnicity, study center, cigarette smoking status, cigarette intensity, cigarette duration, cigar smoking status, pipe smoking status, alcohol drinking intensity and an interaction term between cigarette intensity and alcohol drinking intensity",
+              "subgroup": "Gender: Male",
+              "stratum": "Male",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe, North America, Asia",
+              "country": "United States, Italy, Switzerland, Japan",
+              "population": "Hospital- and population-based case-control studies participating in the INHANCE consortium",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "Highest versus lowest quintile of lycopene intake",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Male 1300 laryngeal cases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "cases": {
+                  "excerpt": "Male 1300",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": "Male 0.85 (0.69–1.06)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.85 (0.69–1.06)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "p_value": {
+                  "excerpt": "p for heterogeneity 0.984",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "comparison": {
+                  "excerpt": "Odds ratios (OR) and corresponding confidence intervals (95 % CI) for highest versus lowest quintile of carotenoid intake and risk of laryngeal cancer, in strata of selected covariates",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "design": {
+                  "excerpt": "This is a pooled analysis of case–control studies participating in the INHANCE Consortium",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Studies and selection of subjects, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "For each subject, consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Definition of the exposure, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Europe, North America, and Japan",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Abstract"
+                },
+                "ethnicity": {
+                  "excerpt": "Black, White (with hispanic), Others (with Asian)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "gender": {
+                  "excerpt": "Gender Male",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "smoking_status": {
+                  "excerpt": "Cigarette smoking status: Never, Former, Current",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Lycopene OR (95 % CI)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Table 5"
+                },
+                "exposure_measurement": {
+                  "excerpt": "consumption of several food items in a reference period was assessed using study-specific FFQs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5552068/",
+                  "location": "Materials and methods / Definition of the exposure, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 48442,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "bef290e772561f5d29ab8494f4c639c1c916cc655f6102f3ea4cac9c745bd289",
+      "pmc_source_receipt_digest": "50edd437ded01ce267285c2b69b04a0a0fb7fec19e93c2188e0cf88449e75cb7",
+      "pmc_source_raw_sha256": "7c90d114301bf64d1a6917345fd864a1f87da498b277aaeb71eee340e1143968",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "7eb813a6fc60526401b4e553683ca83737205f71a17b2ed6fd4f906eb1cfc670"
+    }
+  ]
+}

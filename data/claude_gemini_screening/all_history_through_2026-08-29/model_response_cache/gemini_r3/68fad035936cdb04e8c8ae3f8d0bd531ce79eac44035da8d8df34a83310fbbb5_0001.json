@@ -1,0 +1,1278 @@
+{
+  "schema_version": 1,
+  "receipt_id": "1b4bb8356ed26d9d1074e73d5ac1fd6b03f237f12fc901d4d9e26480b8041bbc",
+  "requested_at": "2026-09-03T17:41:27.846499-04:00",
+  "received_at": "2026-09-03T17:42:15.327981-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "68fad035936cdb04e8c8ae3f8d0bd531ce79eac44035da8d8df34a83310fbbb5",
+  "attempt": 1,
+  "context_ids": [
+    "31152367|Tea|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Tea": 1
+  },
+  "input_digest": "a03c64279afb45ea37b6ad302ee81a4ea0ba80db6f81632c2f1d3abbfb556b4d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 21846,
+    "cached_input_tokens": 0,
+    "output_tokens": 9200,
+    "reasoning_tokens": 2585
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0508845",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "83c08bab-2d7d-48bd-be1b-8f902c135286",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0508845"
+  },
+  "output_sha256": "00c67cd8142cbdbac8bc260ec22e3c6c316abdc7e2e5bba742e9591ded4fe7df",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"31152367|Tea|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study evaluated the association between tea consumption and incident lung cancer in 455,981 Chinese adults with 4,046 incident lung cancer cases.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.31,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.17,\n        \"ci_upper\": 1.46,\n        \"p_value\": \"0.001\",\n        \"total_n\": 455981,\n        \"cases\": 4046,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Daily > 4.0 g/day\",\n        \"reference_group\": \"Less than weekly\",\n        \"unit\": \"g/day\",\n        \"scale\": \"tea leaves added per day\",\n        \"adjusted_model\": \"Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"Prospective cohort study\",\n        \"timing\": \"Prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"China Kadoorie Biobank (CKB)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"> 4.0 g/day\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The final analyses included 455,981 participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Methods, Study population, paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"we documented 22,652 cancer cases (5.04 cases/1000 person-years) which were first diagnosed, including 4046 (17.9%) lung cancers\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Results, Tea consumption and cancer risk, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"daily consumers who added tea leaves more than 4.0 g/day showed elevated risk of all cancers (HR, 1.13; CI, 1.07–1.20), lung cancer (HR, 1.31; CI, 1.17–1.46)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Results, Tea consumption and cancer risk, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.31 (1.17, 1.46)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"daily consumers who added tea leaves more than 4.0 g/day showed elevated risk of all cancers (HR, 1.13; CI, 1.07–1.20), lung cancer (HR, 1.31; CI, 1.17–1.46), and stomach cancer (HR, 1.18; CI, 1.02–1.37), compared with less-than-weekly consumers.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Results, Tea consumption and cancer risk, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"among 455,981 participants aged 30–79 years in the prospective cohort China Kadoorie Biobank.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"prospective cohort China Kadoorie Biobank\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Abstract\"\n          },\n          \"continent\": {\n            \"excerpt\": \"recruited between 2004 and 2008 from five urban and five rural regions of China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"prospective cohort study of 0.5 million Chinese adults\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Title\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Of 455,981 participants, 36.1% were men\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Multivariable model was further adjusted for tobacco smoking (nonsmokers; current smoking 1–9, 10–19, 20–29, or ≥ 30 cigarettes or equivalent tobacco per day)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Table 2 footnote\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Daily > 4.0 g\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n            \"location\": \"Abstract\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.1,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.99,\n            \"ci_upper\": 1.22,\n            \"p_value\": null,\n            \"total_n\": 455981,\n            \"cases\": 4046,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Daily 2.1–4.0 g/day\",\n            \"reference_group\": \"Less than weekly\",\n            \"unit\": \"g/day\",\n            \"scale\": \"tea leaves added per day\",\n            \"adjusted_model\": \"Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"Prospective cohort study\",\n            \"timing\": \"Prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"China Kadoorie Biobank (CKB)\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"2.1–4.0 g/day\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The final analyses included 455,981 participants.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Methods, Study population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"including 4046 (17.9%) lung cancers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Results, Tea consumption and cancer risk, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"1.10 (0.99, 1.22)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.10 (0.99, 1.22)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"2.1–4.0 g\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"prospective cohort China Kadoorie Biobank\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"prospective cohort\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              },\n              \"continent\": {\n                \"excerpt\": \"recruited between 2004 and 2008 from five urban and five rural regions of China.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"prospective cohort study of 0.5 million Chinese adults\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Title\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Of 455,981 participants, 36.1% were men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Multivariable model was further adjusted for tobacco smoking\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Daily 2.1–4.0 g\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.03,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.92,\n            \"ci_upper\": 1.14,\n            \"p_value\": null,\n            \"total_n\": 455981,\n            \"cases\": 4046,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Daily ≤ 2.0 g/day\",\n            \"reference_group\": \"Less than weekly\",\n            \"unit\": \"g/day\",\n            \"scale\": \"tea leaves added per day\",\n            \"adjusted_model\": \"Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"Prospective cohort study\",\n            \"timing\": \"Prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"China Kadoorie Biobank (CKB)\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"≤ 2.0 g/day\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The final analyses included 455,981 participants.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Methods, Study population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"including 4046 (17.9%) lung cancers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Results, Tea consumption and cancer risk, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"1.03 (0.92, 1.14)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.03 (0.92, 1.14)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"≤ 2.0 g\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"prospective cohort China Kadoorie Biobank\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"prospective cohort\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              },\n              \"continent\": {\n                \"excerpt\": \"recruited between 2004 and 2008 from five urban and five rural regions of China.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"prospective cohort study of 0.5 million Chinese adults\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Title\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Of 455,981 participants, 36.1% were men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Multivariable model was further adjusted for tobacco smoking\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Daily ≤ 2.0 g\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.95,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.83,\n            \"ci_upper\": 1.08,\n            \"p_value\": null,\n            \"total_n\": 455981,\n            \"cases\": 4046,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Weekly\",\n            \"reference_group\": \"Less than weekly\",\n            \"unit\": \"frequency\",\n            \"scale\": \"weekly vs less than weekly\",\n            \"adjusted_model\": \"Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"Prospective cohort study\",\n            \"timing\": \"Prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"China Kadoorie Biobank (CKB)\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Weekly\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The final analyses included 455,981 participants.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Methods, Study population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"including 4046 (17.9%) lung cancers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Results, Tea consumption and cancer risk, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"0.95 (0.83, 1.08)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.95 (0.83, 1.08)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Weekly\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"prospective cohort China Kadoorie Biobank\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"prospective cohort\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              },\n              \"continent\": {\n                \"excerpt\": \"recruited between 2004 and 2008 from five urban and five rural regions of China.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"prospective cohort study of 0.5 million Chinese adults\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Title\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Of 455,981 participants, 36.1% were men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Multivariable model was further adjusted for tobacco smoking\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Weekly\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/\",\n                \"location\": \"Abstract\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "31152367|Tea|Lung and bronchus cancer",
+      "pmid": "31152367",
+      "pmcid": "PMC6602977",
+      "published_date": "2019-08-01",
+      "title": "Association between tea consumption and risk of cancer: a prospective cohort study of 0.5 million Chinese adults.",
+      "authors": [
+        "Li X",
+        "Yu C",
+        "Guo Y",
+        "Bian Z",
+        "Shen Z",
+        "Yang L",
+        "Chen Y",
+        "Wei Y",
+        "Zhang H",
+        "Qiu Z",
+        "Chen J",
+        "Chen F",
+        "Chen Z",
+        "Lv J",
+        "Li L",
+        "China Kadoorie Biobank Collaborative Group"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+      "exposure": "Tea",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study evaluated the association between tea consumption and incident lung cancer in 455,981 Chinese adults with 4,046 incident lung cancer cases.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.08,
+        "effect_type": "HR",
+        "ci_lower": 0.84,
+        "ci_upper": 1.4,
+        "p_value": 0.5548040455996366,
+        "total_n": 455981,
+        "cases": null,
+        "comparison_type": "daily tea consumers adding >4.0 g tea leaves/day vs less-than-weekly consumers",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "daily consumers who added tea leaves > 4.0 g/day",
+        "reference_group": "less-than-weekly tea consumers",
+        "unit": "g tea leaves/day",
+        "scale": "ratio",
+        "adjusted_model": "Cox proportional hazard regression models; analyses restricted to non-smokers and non-excessive alcohol consumers to minimize confounding",
+        "subgroup": "non-smokers and non-excessive alcohol consumers",
+        "stratum": "non-smokers and non-excessive alcohol consumers",
+        "standard_error": 0.13031505369366944,
+        "design": "prospective cohort",
+        "timing": "exposure assessed at baseline (2004-2008) before cancer incidence",
+        "continent": "Asia",
+        "country": "China",
+        "population": "participants aged 30-79 years in the prospective cohort China Kadoorie Biobank",
+        "gender": "Mixed",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "amount of tea leaves added per day (> 4.0 g/day) and frequency of consumption, self-reported questionnaire",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We investigated whether tea consumption was associated with the incidence of all cancers and six leading types of cancer (lung cancer, stomach cancer, colorectal cancer, liver cancer, female breast cancer and cervix uteri cancer) among 455,981 participants aged 30-79 years in the prospective cohort China Kadoorie Biobank.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "less-than-weekly consumers: HR, 1.03; 95%CI, 0.93-1.13), lung cancer (HR, 1.08; CI, 0.84-1.40), colorectal cancer (HR, 1.08; CI, 0.81-1.45) and liver cancer (HR, 1.08; CI, 0.75-1.55), yet might be associated with increased risk of stomach cancer (HR, 1.46; CI, 1.07-1.99). In both less-than-daily and daily tea consumers, all cancer risk increased with the amount of tobacco smoked or alcohol consumed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "less-than-weekly consumers: HR, 1.03; 95%CI, 0.93-1.13), lung cancer (HR, 1.08; CI, 0.84-1.40), colorectal cancer (HR, 1.08; CI, 0.81-1.45) and liver cancer (HR, 1.08; CI, 0.75-1.55), yet might be associated with increased risk of stomach cancer (HR, 1.46; CI, 1.07-1.99).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "daily consumers who added tea leaves > 4.0 g/day vs. less-than-weekly consumers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "Tea consumption was assessed at baseline (2004-2008) with an interviewer-administered questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "MeSH terms"
+          },
+          "gender": {
+            "excerpt": "455,981 participants aged 30-79 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "smoking_status": {
+            "excerpt": "When we restricted analyses to non-smokers and non-excessive alcohol consumers to minimize confounding",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "exposure_quantification": {
+            "excerpt": "daily consumers who added tea leaves > 4.0 g/day vs. less-than-weekly consumers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Tea consumption was assessed at baseline (2004-2008) with an interviewer-administered questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31152367/",
+            "location": "abstract"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "a915d5ae184df0437137ed355910149552e54dc395066503097643bbeee7726a",
+        "inversion_applied": false,
+        "estimate_identity_digest": "a915d5ae184df0437137ed355910149552e54dc395066503097643bbeee7726a",
+        "estimate_bundle_digest": "84000fd3ddc72474ada9051bef377d00b2d9d5fb3ebec57e63cf9676b38dbed4",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "20b90a05bb06c63a9f5fc4545443764d84fe7a7447a5dff7662270cd38463d88",
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "China",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.31,
+            "effect_type": "HR",
+            "ci_lower": 1.17,
+            "ci_upper": 1.46,
+            "p_value": 0.001,
+            "total_n": 455981,
+            "cases": 4046,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Daily > 4.0 g/day",
+            "reference_group": "Less than weekly",
+            "unit": "g/day",
+            "scale": "tea leaves added per day",
+            "adjusted_model": "Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "Prospective cohort study",
+            "timing": "Prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "China Kadoorie Biobank (CKB)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "> 4.0 g/day",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Table 2 HRs (95% CIs) for the association between tea consumption and cancer risk among 455,981 participants Less than weekly Weekly Daily P trend f ≤ 2.0 g 2.1–4.0 g > 4.0 g All cancers Cases 14,472 1493 2441 2329 1917 Cases/PYs (/1000) 4.78 4.60 5.56 5.71 6.54 Sex-adjusted 1.00 1.06 (1.01, 1.12) 1.09 (1.04, 1.14) 1.14 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Multivariable-adjusted 1.00 1.07 (1.01, 1.13) 1.09 (1.04, 1.14) 1.15 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Further adjusted for tobacco smoking 1.00 1.04 (0.99, 1.10) 1.06 (1.01, 1.11) 1.09 (1.04, 1.15) 1.16 (1.10, 1.23) < 0.001 Further adjusted for alcohol consumption 1.00 1.04 (0.98, 1.10) 1.03 (0.98, 1.08) 1.07 (1.02, 1.12) 1.13 (1.07, 1.20) < 0.001 Lung cancer a Cases 2278 248 503 513 504 Cases/PYs (/1000) 0.74 0.76 1.13 1.25 1.70 Sex-adjusted 1.00 0.97 (0.85, 1.11) 1.11 (1.00, 1.24) 1.22 (1.10, 1.36) 1.60 (1.43, 1.77) < 0.001 Multivariable-adjusted 1.00 1.00 (0.87, 1.15) 1.12 (1.01, 1.25) 1.25 (1.12, 1.39) 1.62 (1.45, 1.80) < 0.001 Further adjusted for tobacco smoking 1.00 0.94 (0.82, 1.08) 1.03 (0.93, 1.15) 1.11 (0.99, 1.23) 1.32 (1.18, 1.47) 0.001 Further adjusted for alcohol consumption 1.00 0.95 (0.83, 1.08) 1.03 (0.92, 1.14) 1.10 (0.99, 1.22) 1.31 (1.17, 1.46) 0.001 Stomach cancer b Cases 1456 173 239 221 277 Cases/PYs (/1000) 0.48 0.53 0.54 0.54 0.94 Sex-adjusted 1.00 1.09 (0.93, 1.29) 0.90 (0.78, 1.05) 0.88 (0.76, 1.03) 1.27 (1.10, 1.46) < 0.001 Multivariable-adjusted 1.00 1.12 (0.95, 1.32) 0.93 (0.80, 1.07) 0.92 (0.79, 1.07) 1.29 (1.12, 1.49) < 0.001 Further adjusted for tobacco smoking 1.00 1.09 (0.92, 1.28) 0.89 (0.77, 1.03) 0.87 (0.74, 1.02) 1.20 (1.03, 1.39) < 0.001 Further adjusted for alcohol consumption 1.00 1.08 (0.92, 1.28) 0.88 (0.76, 1.02) 0.86 (0.73, 1.00) 1.18 (1.02, 1.37) < 0.001 Colorectal cancer Cases 1431 169 254 216 197 Cases/PYs (/1000) 0.47 0.52 0.57 0.52 0.66 Sex-adjusted 1.00 1.20 (1.01, 1.41) 1.11 (0.96, 1.28) 1.06 (0.91, 1.24) 1.23 (1.04, 1.44) 0.108 Multivariable-adjusted 1.00 1.17 (0.99, 1.38) 1.09 (0.94, 1.26) 1.03 (0.88, 1.21) 1.19 (1.01, 1.40) 0.146 Further adjusted for tobacco smoking 1.00 1.16 (0.99, 1.37) 1.08 (0.93, 1.25) 1.02 (0.87, 1.19) 1.16 (0.98, 1.37) 0.213 Further adjusted for alcohol consumption 1.00 1.15 (0.97, 1.36) 1.05 (0.91, 1.22) 1.00 (0.85, 1.17) 1.13 (0.96, 1.33) 0.265 Liver cancer c Cases 1143 138 216 223 154 Cases/PYs (/1000) 0.37 0.42 0.49 0.54 0.52 Sex-adjusted 1.00 0.98 (0.82, 1.18) 0.96 (0.82, 1.13) 1.00 (0.85, 1.17) 0.95 (0.79, 1.13) 0.794 Multivariable-adjusted 1.00 1.00 (0.83, 1.21) 0.98 (0.83, 1.15) 1.05 (0.89, 1.23) 0.98 (0.82, 1.18) 0.745 Further adjusted for tobacco smoking 1.00 0.98 (0.82, 1.18) 0.96 (0.81, 1.12) 1.01 (0.86, 1.19) 0.93 (0.77, 1.12) 0.675 Further adjusted for alcohol consumption 1.00 0.97 (0.81, 1.17) 0.93 (0.79, 1.10) 0.98 (0.84, 1.16) 0.90 (0.75, 1.09) 0.645 Female breast cancer d Cases 1552 127 134 125 46 Cases/PYs (/1000) 0.68 0.80 0.59 0.74 0.65 Crude model 1.00 1.13 (0.94, 1.36) 1.03 (0.85, 1.25) 1.27 (1.04, 1.55) 0.86 (0.63, 1.17) 0.369 Multivariable-adjusted 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.267 Further adjusted for tobacco smoking 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.258 Further adjusted for alcohol consumption 1.00 1.02 (0.85, 1.23) 0.96 (0.79, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.239 Female cervix uteri cancer e Cases 551 55 130 95 37 Cases/PYs (/1000) 0.25 0.35 0.59 0.58 0.54 Crude model 1.00 1.00 (0.75, 1.33) 1.18 (0.94, 1.49) 1.02 (0.79, 1.32) 1.09 (0.76, 1.56) 0.579 Multivariable-adjusted 1.00 0.99 (0.74, 1.32) 1.16 (0.92, 1.46) 1.00 (0.77, 1.29) 1.06 (0.74, 1.51) 0.631 Further adjusted for tobacco smoking 1.00 0.98 (0.74, 1.31) 1.15 (0.92, 1.46) 0.99 (0.77, 1.29) 1.05 (0.73, 1.50) 0.581 Further adjusted for alcohol consumption 1.00 0.98 (0.74, 1.31) 1.15 (0.91, 1.45) 0.99 (0.77, 1.28) 1.05 (0.73, 1.50) 0.566 HR indicates hazard ratio; CI, confidence interval; and PYs, person-years Multivariable model was adjusted for education (no formal school, primary school, middle school, high school, college, or university or above), occupation (agriculture, industrial, administrative or managerial, professional or technical, sales and service, retired, house wife or husband, self-employed, unemployed, other), marital status (married, widowed, divorced or separated, or never married), household income (RMB/year: < 2500, 2500–4999, 5000–9999, 10,000–19,999, 20,000–34,999, or ≥ 35,000), physical activity (metabolic equivalent of task-hour/day), intakes of red meat, fresh fruits and vegetables (days/week, calculated by assigning participants to the midpoint of their intake category), body mass index (kg/m 2 ), waist-hip ratio, family history of cancer (presence or absence), and prevalent diabetes (presence or absence). Multivariable model was further adjusted for tobacco smoking (nonsmokers; current smoking 1–9, 10–19, 20–29, or ≥ 30 cigarettes or equivalent tobacco per day) and alcohol consumption (less than weekly; weekly; daily consuming < 15, 15–29, 30–59, ≥ 60 grams of pure alcohol) a Additionally adjusted for exposure to secondhand smoke (never, occasionally, 1–2 days/week, 3–5 days/week, daily) and its duration (hours/week) b Additionally adjusted for intake of preserved vegetables (days/week, calculated by assigning participants to the midpoint of their intake category) c Additionally adjusted for hepatitis B surface antigen status (positive, negative, or unclear) d Included 289,125 female participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Methods, Study population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "During a median follow-up of 10.1 years (4.5 million person-years), we documented 22,652 cancer cases (5.04 cases/1000 person-years) which were first diagnosed, including 4046 (17.9%) lung cancers, 2366 (10.4%) stomach cancers, 2267 (10.0%) colorectal cancers, 1874 (8.3%) liver cancers, 1984 (8.8%) female breast cancers and 868 (3.8%) cervix uteri cancers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, Tea consumption and cancer risk, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 3 HRs (95% CIs) for the association between tea consumption and cancer risk by tobacco smoking and excessive alcohol consumption among 455,981 participants Less than weekly Weekly Daily P interaction ≤ 2 g 2.1–4.0 g > 4.0 g Cases HR Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) All cancers < 0.001 Smoking (−) and excessive alcohol consumption (−) 11,082 1.00 840 1.07 (0.99, 1.15) 1183 0.99 (0.93, 1.06) 975 1.04 (0.97, 1.12) 447 1.03 (0.93, 1.13) Smoking (+) or excessive alcohol consumption (+) 3390 1.00 653 1.00 (0.92, 1.09) 1258 1.06 (0.99, 1.14) 1354 1.12 (1.04, 1.20) 1470 1.25 (1.17, 1.34) Lung cancer 0.010 Smoking (−) and excessive alcohol consumption (−) 1488 1.00 114 1.06 (0.87, 1.30) 180 0.96 (0.81, 1.14) 138 0.95 (0.78, 1.16) 68 1.08 (0.84, 1.40) Smoking (+) or excessive alcohol consumption (+) 790 1.00 134 0.89 (0.74, 1.07) 323 1.10 (0.96, 1.27) 375 1.23 (1.08, 1.42) 436 1.51 (1.33, 1.72) Stomach cancer 0.702 Smoking (−) and excessive alcohol consumption (−) 965 1.00 62 1.06 (0.82, 1.39) 67 0.81 (0.63, 1.05) 54 0.86 (0.65, 1.15) 47 1.46 (1.07, 1.99) Smoking (+) or excessive alcohol consumption (+) 491 1.00 111 1.10 (0.88, 1.36) 172 0.90 (0.75, 1.09) 167 0.87 (0.72, 1.05) 230 1.15 (0.97, 1.37) Colorectal cancer 0.774 Smoking (−) and excessive alcohol consumption (−) 1141 1.00 95 1.17 (0.94, 1.45) 144 1.16 (0.96, 1.40) 100 1.06 (0.85, 1.33) 52 1.08 (0.81, 1.45) Smoking (+) or excessive alcohol consumption (+) 290 1.00 74 1.17 (0.90, 1.53) 110 1.00 (0.78, 1.27) 116 1.01 (0.80, 1.28) 145 1.22 (0.98, 1.52) Liver cancer 0.895 Smoking (−) and excessive alcohol consumption (−) 758 1.00 52 0.93 (0.69, 1.24) 82 0.94 (0.73, 1.21) 73 1.00 (0.77, 1.31) 33 1.08 (0.75, 1.55) Smoking (+) or excessive alcohol consumption (+) 385 1.00 86 1.05 (0.82, 1.34) 134 1.02 (0.82, 1.27) 150 1.06 (0.86, 1.32) 121 0.91 (0.73, 1.14) HR indicates hazard ratio; CI, confidence interval Multivariable model was adjusted for the same set of covariates as in the Table 2 Case/person-years information was listed in the Appendix Table 5 Smoking (−): nonsmoking; (+): current smoking Excessive alcohol consumption (−): less than daily or < 15 g/d of pure alcohol consumption; (+): ≥ 15 g/d of pure alcohol consumption",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, Tea consumption and cancer risk, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 3 HRs (95% CIs) for the association between tea consumption and cancer risk by tobacco smoking and excessive alcohol consumption among 455,981 participants Less than weekly Weekly Daily P interaction ≤ 2 g 2.1–4.0 g > 4.0 g Cases HR Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) All cancers < 0.001 Smoking (−) and excessive alcohol consumption (−) 11,082 1.00 840 1.07 (0.99, 1.15) 1183 0.99 (0.93, 1.06) 975 1.04 (0.97, 1.12) 447 1.03 (0.93, 1.13) Smoking (+) or excessive alcohol consumption (+) 3390 1.00 653 1.00 (0.92, 1.09) 1258 1.06 (0.99, 1.14) 1354 1.12 (1.04, 1.20) 1470 1.25 (1.17, 1.34) Lung cancer 0.010 Smoking (−) and excessive alcohol consumption (−) 1488 1.00 114 1.06 (0.87, 1.30) 180 0.96 (0.81, 1.14) 138 0.95 (0.78, 1.16) 68 1.08 (0.84, 1.40) Smoking (+) or excessive alcohol consumption (+) 790 1.00 134 0.89 (0.74, 1.07) 323 1.10 (0.96, 1.27) 375 1.23 (1.08, 1.42) 436 1.51 (1.33, 1.72) Stomach cancer 0.702 Smoking (−) and excessive alcohol consumption (−) 965 1.00 62 1.06 (0.82, 1.39) 67 0.81 (0.63, 1.05) 54 0.86 (0.65, 1.15) 47 1.46 (1.07, 1.99) Smoking (+) or excessive alcohol consumption (+) 491 1.00 111 1.10 (0.88, 1.36) 172 0.90 (0.75, 1.09) 167 0.87 (0.72, 1.05) 230 1.15 (0.97, 1.37) Colorectal cancer 0.774 Smoking (−) and excessive alcohol consumption (−) 1141 1.00 95 1.17 (0.94, 1.45) 144 1.16 (0.96, 1.40) 100 1.06 (0.85, 1.33) 52 1.08 (0.81, 1.45) Smoking (+) or excessive alcohol consumption (+) 290 1.00 74 1.17 (0.90, 1.53) 110 1.00 (0.78, 1.27) 116 1.01 (0.80, 1.28) 145 1.22 (0.98, 1.52) Liver cancer 0.895 Smoking (−) and excessive alcohol consumption (−) 758 1.00 52 0.93 (0.69, 1.24) 82 0.94 (0.73, 1.21) 73 1.00 (0.77, 1.31) 33 1.08 (0.75, 1.55) Smoking (+) or excessive alcohol consumption (+) 385 1.00 86 1.05 (0.82, 1.34) 134 1.02 (0.82, 1.27) 150 1.06 (0.86, 1.32) 121 0.91 (0.73, 1.14) HR indicates hazard ratio; CI, confidence interval Multivariable model was adjusted for the same set of covariates as in the Table 2 Case/person-years information was listed in the Appendix Table 5 Smoking (−): nonsmoking; (+): current smoking Excessive alcohol consumption (−): less than daily or < 15 g/d of pure alcohol consumption; (+): ≥ 15 g/d of pure alcohol consumption",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "daily consumers who added tea leaves more than 4.0 g/day showed elevated risk of all cancers (HR, 1.13; CI, 1.07–1.20), lung cancer (HR, 1.31; CI, 1.17–1.46), and stomach cancer (HR, 1.18; CI, 1.02–1.37), compared with less-than-weekly consumers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, Tea consumption and cancer risk, paragraph 1"
+              },
+              "design": {
+                "excerpt": "among 455,981 participants aged 30–79 years in the prospective cohort China Kadoorie Biobank.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "prospective cohort China Kadoorie Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              },
+              "continent": {
+                "excerpt": "recruited between 2004 and 2008 from five urban and five rural regions of China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "prospective cohort study of 0.5 million Chinese adults",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Title"
+              },
+              "gender": {
+                "excerpt": "Of 455,981 participants, 36.1% were men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariable model was further adjusted for tobacco smoking (nonsmokers; current smoking 1–9, 10–19, 20–29, or ≥ 30 cigarettes or equivalent tobacco per day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "4033d680af2b284fe9a86149936ebb6f41cd104f203467590d8120844675bd2e",
+            "estimate_bundle_digest": "1e9a8e1440a837bc64f01fe7260098900c8850f547b78c5dfd97828f1c5305dd",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "prospective cohort study of 0.5 million Chinese adults",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.1,
+            "effect_type": "HR",
+            "ci_lower": 0.99,
+            "ci_upper": 1.22,
+            "p_value": 0.07370366862200117,
+            "total_n": 455981,
+            "cases": 4046,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Daily 2.1–4.0 g/day",
+            "reference_group": "Less than weekly",
+            "unit": "g/day",
+            "scale": "tea leaves added per day",
+            "adjusted_model": "Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.05329210032593779,
+            "design": "Prospective cohort study",
+            "timing": "Prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "China Kadoorie Biobank (CKB)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "2.1–4.0 g/day",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Table 2 HRs (95% CIs) for the association between tea consumption and cancer risk among 455,981 participants Less than weekly Weekly Daily P trend f ≤ 2.0 g 2.1–4.0 g > 4.0 g All cancers Cases 14,472 1493 2441 2329 1917 Cases/PYs (/1000) 4.78 4.60 5.56 5.71 6.54 Sex-adjusted 1.00 1.06 (1.01, 1.12) 1.09 (1.04, 1.14) 1.14 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Multivariable-adjusted 1.00 1.07 (1.01, 1.13) 1.09 (1.04, 1.14) 1.15 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Further adjusted for tobacco smoking 1.00 1.04 (0.99, 1.10) 1.06 (1.01, 1.11) 1.09 (1.04, 1.15) 1.16 (1.10, 1.23) < 0.001 Further adjusted for alcohol consumption 1.00 1.04 (0.98, 1.10) 1.03 (0.98, 1.08) 1.07 (1.02, 1.12) 1.13 (1.07, 1.20) < 0.001 Lung cancer a Cases 2278 248 503 513 504 Cases/PYs (/1000) 0.74 0.76 1.13 1.25 1.70 Sex-adjusted 1.00 0.97 (0.85, 1.11) 1.11 (1.00, 1.24) 1.22 (1.10, 1.36) 1.60 (1.43, 1.77) < 0.001 Multivariable-adjusted 1.00 1.00 (0.87, 1.15) 1.12 (1.01, 1.25) 1.25 (1.12, 1.39) 1.62 (1.45, 1.80) < 0.001 Further adjusted for tobacco smoking 1.00 0.94 (0.82, 1.08) 1.03 (0.93, 1.15) 1.11 (0.99, 1.23) 1.32 (1.18, 1.47) 0.001 Further adjusted for alcohol consumption 1.00 0.95 (0.83, 1.08) 1.03 (0.92, 1.14) 1.10 (0.99, 1.22) 1.31 (1.17, 1.46) 0.001 Stomach cancer b Cases 1456 173 239 221 277 Cases/PYs (/1000) 0.48 0.53 0.54 0.54 0.94 Sex-adjusted 1.00 1.09 (0.93, 1.29) 0.90 (0.78, 1.05) 0.88 (0.76, 1.03) 1.27 (1.10, 1.46) < 0.001 Multivariable-adjusted 1.00 1.12 (0.95, 1.32) 0.93 (0.80, 1.07) 0.92 (0.79, 1.07) 1.29 (1.12, 1.49) < 0.001 Further adjusted for tobacco smoking 1.00 1.09 (0.92, 1.28) 0.89 (0.77, 1.03) 0.87 (0.74, 1.02) 1.20 (1.03, 1.39) < 0.001 Further adjusted for alcohol consumption 1.00 1.08 (0.92, 1.28) 0.88 (0.76, 1.02) 0.86 (0.73, 1.00) 1.18 (1.02, 1.37) < 0.001 Colorectal cancer Cases 1431 169 254 216 197 Cases/PYs (/1000) 0.47 0.52 0.57 0.52 0.66 Sex-adjusted 1.00 1.20 (1.01, 1.41) 1.11 (0.96, 1.28) 1.06 (0.91, 1.24) 1.23 (1.04, 1.44) 0.108 Multivariable-adjusted 1.00 1.17 (0.99, 1.38) 1.09 (0.94, 1.26) 1.03 (0.88, 1.21) 1.19 (1.01, 1.40) 0.146 Further adjusted for tobacco smoking 1.00 1.16 (0.99, 1.37) 1.08 (0.93, 1.25) 1.02 (0.87, 1.19) 1.16 (0.98, 1.37) 0.213 Further adjusted for alcohol consumption 1.00 1.15 (0.97, 1.36) 1.05 (0.91, 1.22) 1.00 (0.85, 1.17) 1.13 (0.96, 1.33) 0.265 Liver cancer c Cases 1143 138 216 223 154 Cases/PYs (/1000) 0.37 0.42 0.49 0.54 0.52 Sex-adjusted 1.00 0.98 (0.82, 1.18) 0.96 (0.82, 1.13) 1.00 (0.85, 1.17) 0.95 (0.79, 1.13) 0.794 Multivariable-adjusted 1.00 1.00 (0.83, 1.21) 0.98 (0.83, 1.15) 1.05 (0.89, 1.23) 0.98 (0.82, 1.18) 0.745 Further adjusted for tobacco smoking 1.00 0.98 (0.82, 1.18) 0.96 (0.81, 1.12) 1.01 (0.86, 1.19) 0.93 (0.77, 1.12) 0.675 Further adjusted for alcohol consumption 1.00 0.97 (0.81, 1.17) 0.93 (0.79, 1.10) 0.98 (0.84, 1.16) 0.90 (0.75, 1.09) 0.645 Female breast cancer d Cases 1552 127 134 125 46 Cases/PYs (/1000) 0.68 0.80 0.59 0.74 0.65 Crude model 1.00 1.13 (0.94, 1.36) 1.03 (0.85, 1.25) 1.27 (1.04, 1.55) 0.86 (0.63, 1.17) 0.369 Multivariable-adjusted 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.267 Further adjusted for tobacco smoking 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.258 Further adjusted for alcohol consumption 1.00 1.02 (0.85, 1.23) 0.96 (0.79, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.239 Female cervix uteri cancer e Cases 551 55 130 95 37 Cases/PYs (/1000) 0.25 0.35 0.59 0.58 0.54 Crude model 1.00 1.00 (0.75, 1.33) 1.18 (0.94, 1.49) 1.02 (0.79, 1.32) 1.09 (0.76, 1.56) 0.579 Multivariable-adjusted 1.00 0.99 (0.74, 1.32) 1.16 (0.92, 1.46) 1.00 (0.77, 1.29) 1.06 (0.74, 1.51) 0.631 Further adjusted for tobacco smoking 1.00 0.98 (0.74, 1.31) 1.15 (0.92, 1.46) 0.99 (0.77, 1.29) 1.05 (0.73, 1.50) 0.581 Further adjusted for alcohol consumption 1.00 0.98 (0.74, 1.31) 1.15 (0.91, 1.45) 0.99 (0.77, 1.28) 1.05 (0.73, 1.50) 0.566 HR indicates hazard ratio; CI, confidence interval; and PYs, person-years Multivariable model was adjusted for education (no formal school, primary school, middle school, high school, college, or university or above), occupation (agriculture, industrial, administrative or managerial, professional or technical, sales and service, retired, house wife or husband, self-employed, unemployed, other), marital status (married, widowed, divorced or separated, or never married), household income (RMB/year: < 2500, 2500–4999, 5000–9999, 10,000–19,999, 20,000–34,999, or ≥ 35,000), physical activity (metabolic equivalent of task-hour/day), intakes of red meat, fresh fruits and vegetables (days/week, calculated by assigning participants to the midpoint of their intake category), body mass index (kg/m 2 ), waist-hip ratio, family history of cancer (presence or absence), and prevalent diabetes (presence or absence). Multivariable model was further adjusted for tobacco smoking (nonsmokers; current smoking 1–9, 10–19, 20–29, or ≥ 30 cigarettes or equivalent tobacco per day) and alcohol consumption (less than weekly; weekly; daily consuming < 15, 15–29, 30–59, ≥ 60 grams of pure alcohol) a Additionally adjusted for exposure to secondhand smoke (never, occasionally, 1–2 days/week, 3–5 days/week, daily) and its duration (hours/week) b Additionally adjusted for intake of preserved vegetables (days/week, calculated by assigning participants to the midpoint of their intake category) c Additionally adjusted for hepatitis B surface antigen status (positive, negative, or unclear) d Included 289,125 female participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Methods, Study population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "During a median follow-up of 10.1 years (4.5 million person-years), we documented 22,652 cancer cases (5.04 cases/1000 person-years) which were first diagnosed, including 4046 (17.9%) lung cancers, 2366 (10.4%) stomach cancers, 2267 (10.0%) colorectal cancers, 1874 (8.3%) liver cancers, 1984 (8.8%) female breast cancers and 868 (3.8%) cervix uteri cancers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, Tea consumption and cancer risk, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 3 HRs (95% CIs) for the association between tea consumption and cancer risk by tobacco smoking and excessive alcohol consumption among 455,981 participants Less than weekly Weekly Daily P interaction ≤ 2 g 2.1–4.0 g > 4.0 g Cases HR Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) All cancers < 0.001 Smoking (−) and excessive alcohol consumption (−) 11,082 1.00 840 1.07 (0.99, 1.15) 1183 0.99 (0.93, 1.06) 975 1.04 (0.97, 1.12) 447 1.03 (0.93, 1.13) Smoking (+) or excessive alcohol consumption (+) 3390 1.00 653 1.00 (0.92, 1.09) 1258 1.06 (0.99, 1.14) 1354 1.12 (1.04, 1.20) 1470 1.25 (1.17, 1.34) Lung cancer 0.010 Smoking (−) and excessive alcohol consumption (−) 1488 1.00 114 1.06 (0.87, 1.30) 180 0.96 (0.81, 1.14) 138 0.95 (0.78, 1.16) 68 1.08 (0.84, 1.40) Smoking (+) or excessive alcohol consumption (+) 790 1.00 134 0.89 (0.74, 1.07) 323 1.10 (0.96, 1.27) 375 1.23 (1.08, 1.42) 436 1.51 (1.33, 1.72) Stomach cancer 0.702 Smoking (−) and excessive alcohol consumption (−) 965 1.00 62 1.06 (0.82, 1.39) 67 0.81 (0.63, 1.05) 54 0.86 (0.65, 1.15) 47 1.46 (1.07, 1.99) Smoking (+) or excessive alcohol consumption (+) 491 1.00 111 1.10 (0.88, 1.36) 172 0.90 (0.75, 1.09) 167 0.87 (0.72, 1.05) 230 1.15 (0.97, 1.37) Colorectal cancer 0.774 Smoking (−) and excessive alcohol consumption (−) 1141 1.00 95 1.17 (0.94, 1.45) 144 1.16 (0.96, 1.40) 100 1.06 (0.85, 1.33) 52 1.08 (0.81, 1.45) Smoking (+) or excessive alcohol consumption (+) 290 1.00 74 1.17 (0.90, 1.53) 110 1.00 (0.78, 1.27) 116 1.01 (0.80, 1.28) 145 1.22 (0.98, 1.52) Liver cancer 0.895 Smoking (−) and excessive alcohol consumption (−) 758 1.00 52 0.93 (0.69, 1.24) 82 0.94 (0.73, 1.21) 73 1.00 (0.77, 1.31) 33 1.08 (0.75, 1.55) Smoking (+) or excessive alcohol consumption (+) 385 1.00 86 1.05 (0.82, 1.34) 134 1.02 (0.82, 1.27) 150 1.06 (0.86, 1.32) 121 0.91 (0.73, 1.14) HR indicates hazard ratio; CI, confidence interval Multivariable model was adjusted for the same set of covariates as in the Table 2 Case/person-years information was listed in the Appendix Table 5 Smoking (−): nonsmoking; (+): current smoking Excessive alcohol consumption (−): less than daily or < 15 g/d of pure alcohol consumption; (+): ≥ 15 g/d of pure alcohol consumption",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 3 HRs (95% CIs) for the association between tea consumption and cancer risk by tobacco smoking and excessive alcohol consumption among 455,981 participants Less than weekly Weekly Daily P interaction ≤ 2 g 2.1–4.0 g > 4.0 g Cases HR Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) All cancers < 0.001 Smoking (−) and excessive alcohol consumption (−) 11,082 1.00 840 1.07 (0.99, 1.15) 1183 0.99 (0.93, 1.06) 975 1.04 (0.97, 1.12) 447 1.03 (0.93, 1.13) Smoking (+) or excessive alcohol consumption (+) 3390 1.00 653 1.00 (0.92, 1.09) 1258 1.06 (0.99, 1.14) 1354 1.12 (1.04, 1.20) 1470 1.25 (1.17, 1.34) Lung cancer 0.010 Smoking (−) and excessive alcohol consumption (−) 1488 1.00 114 1.06 (0.87, 1.30) 180 0.96 (0.81, 1.14) 138 0.95 (0.78, 1.16) 68 1.08 (0.84, 1.40) Smoking (+) or excessive alcohol consumption (+) 790 1.00 134 0.89 (0.74, 1.07) 323 1.10 (0.96, 1.27) 375 1.23 (1.08, 1.42) 436 1.51 (1.33, 1.72) Stomach cancer 0.702 Smoking (−) and excessive alcohol consumption (−) 965 1.00 62 1.06 (0.82, 1.39) 67 0.81 (0.63, 1.05) 54 0.86 (0.65, 1.15) 47 1.46 (1.07, 1.99) Smoking (+) or excessive alcohol consumption (+) 491 1.00 111 1.10 (0.88, 1.36) 172 0.90 (0.75, 1.09) 167 0.87 (0.72, 1.05) 230 1.15 (0.97, 1.37) Colorectal cancer 0.774 Smoking (−) and excessive alcohol consumption (−) 1141 1.00 95 1.17 (0.94, 1.45) 144 1.16 (0.96, 1.40) 100 1.06 (0.85, 1.33) 52 1.08 (0.81, 1.45) Smoking (+) or excessive alcohol consumption (+) 290 1.00 74 1.17 (0.90, 1.53) 110 1.00 (0.78, 1.27) 116 1.01 (0.80, 1.28) 145 1.22 (0.98, 1.52) Liver cancer 0.895 Smoking (−) and excessive alcohol consumption (−) 758 1.00 52 0.93 (0.69, 1.24) 82 0.94 (0.73, 1.21) 73 1.00 (0.77, 1.31) 33 1.08 (0.75, 1.55) Smoking (+) or excessive alcohol consumption (+) 385 1.00 86 1.05 (0.82, 1.34) 134 1.02 (0.82, 1.27) 150 1.06 (0.86, 1.32) 121 0.91 (0.73, 1.14) HR indicates hazard ratio; CI, confidence interval Multivariable model was adjusted for the same set of covariates as in the Table 2 Case/person-years information was listed in the Appendix Table 5 Smoking (−): nonsmoking; (+): current smoking Excessive alcohol consumption (−): less than daily or < 15 g/d of pure alcohol consumption; (+): ≥ 15 g/d of pure alcohol consumption",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "2.1–4.0 g",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "prospective cohort China Kadoorie Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "prospective cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              },
+              "continent": {
+                "excerpt": "recruited between 2004 and 2008 from five urban and five rural regions of China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "prospective cohort study of 0.5 million Chinese adults",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Title"
+              },
+              "gender": {
+                "excerpt": "Of 455,981 participants, 36.1% were men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariable model was further adjusted for tobacco smoking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "ba8f28a1fed455abc38f67167d20fb203dce7751d662c8c9ee26fff9dbf370bc",
+            "inversion_applied": false,
+            "estimate_identity_digest": "ba8f28a1fed455abc38f67167d20fb203dce7751d662c8c9ee26fff9dbf370bc",
+            "estimate_bundle_digest": "fb608d6503b8e506e005f5ce3abd2f5bddaf4f6ae03b0be025e51af11a5eacb2",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "prospective cohort study of 0.5 million Chinese adults",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.03,
+            "effect_type": "HR",
+            "ci_lower": 0.92,
+            "ci_upper": 1.14,
+            "p_value": 0.5889170879402855,
+            "total_n": 455981,
+            "cases": 4046,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Daily ≤ 2.0 g/day",
+            "reference_group": "Less than weekly",
+            "unit": "g/day",
+            "scale": "tea leaves added per day",
+            "adjusted_model": "Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.05469740082896748,
+            "design": "Prospective cohort study",
+            "timing": "Prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "China Kadoorie Biobank (CKB)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "≤ 2.0 g/day",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Table 2 HRs (95% CIs) for the association between tea consumption and cancer risk among 455,981 participants Less than weekly Weekly Daily P trend f ≤ 2.0 g 2.1–4.0 g > 4.0 g All cancers Cases 14,472 1493 2441 2329 1917 Cases/PYs (/1000) 4.78 4.60 5.56 5.71 6.54 Sex-adjusted 1.00 1.06 (1.01, 1.12) 1.09 (1.04, 1.14) 1.14 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Multivariable-adjusted 1.00 1.07 (1.01, 1.13) 1.09 (1.04, 1.14) 1.15 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Further adjusted for tobacco smoking 1.00 1.04 (0.99, 1.10) 1.06 (1.01, 1.11) 1.09 (1.04, 1.15) 1.16 (1.10, 1.23) < 0.001 Further adjusted for alcohol consumption 1.00 1.04 (0.98, 1.10) 1.03 (0.98, 1.08) 1.07 (1.02, 1.12) 1.13 (1.07, 1.20) < 0.001 Lung cancer a Cases 2278 248 503 513 504 Cases/PYs (/1000) 0.74 0.76 1.13 1.25 1.70 Sex-adjusted 1.00 0.97 (0.85, 1.11) 1.11 (1.00, 1.24) 1.22 (1.10, 1.36) 1.60 (1.43, 1.77) < 0.001 Multivariable-adjusted 1.00 1.00 (0.87, 1.15) 1.12 (1.01, 1.25) 1.25 (1.12, 1.39) 1.62 (1.45, 1.80) < 0.001 Further adjusted for tobacco smoking 1.00 0.94 (0.82, 1.08) 1.03 (0.93, 1.15) 1.11 (0.99, 1.23) 1.32 (1.18, 1.47) 0.001 Further adjusted for alcohol consumption 1.00 0.95 (0.83, 1.08) 1.03 (0.92, 1.14) 1.10 (0.99, 1.22) 1.31 (1.17, 1.46) 0.001 Stomach cancer b Cases 1456 173 239 221 277 Cases/PYs (/1000) 0.48 0.53 0.54 0.54 0.94 Sex-adjusted 1.00 1.09 (0.93, 1.29) 0.90 (0.78, 1.05) 0.88 (0.76, 1.03) 1.27 (1.10, 1.46) < 0.001 Multivariable-adjusted 1.00 1.12 (0.95, 1.32) 0.93 (0.80, 1.07) 0.92 (0.79, 1.07) 1.29 (1.12, 1.49) < 0.001 Further adjusted for tobacco smoking 1.00 1.09 (0.92, 1.28) 0.89 (0.77, 1.03) 0.87 (0.74, 1.02) 1.20 (1.03, 1.39) < 0.001 Further adjusted for alcohol consumption 1.00 1.08 (0.92, 1.28) 0.88 (0.76, 1.02) 0.86 (0.73, 1.00) 1.18 (1.02, 1.37) < 0.001 Colorectal cancer Cases 1431 169 254 216 197 Cases/PYs (/1000) 0.47 0.52 0.57 0.52 0.66 Sex-adjusted 1.00 1.20 (1.01, 1.41) 1.11 (0.96, 1.28) 1.06 (0.91, 1.24) 1.23 (1.04, 1.44) 0.108 Multivariable-adjusted 1.00 1.17 (0.99, 1.38) 1.09 (0.94, 1.26) 1.03 (0.88, 1.21) 1.19 (1.01, 1.40) 0.146 Further adjusted for tobacco smoking 1.00 1.16 (0.99, 1.37) 1.08 (0.93, 1.25) 1.02 (0.87, 1.19) 1.16 (0.98, 1.37) 0.213 Further adjusted for alcohol consumption 1.00 1.15 (0.97, 1.36) 1.05 (0.91, 1.22) 1.00 (0.85, 1.17) 1.13 (0.96, 1.33) 0.265 Liver cancer c Cases 1143 138 216 223 154 Cases/PYs (/1000) 0.37 0.42 0.49 0.54 0.52 Sex-adjusted 1.00 0.98 (0.82, 1.18) 0.96 (0.82, 1.13) 1.00 (0.85, 1.17) 0.95 (0.79, 1.13) 0.794 Multivariable-adjusted 1.00 1.00 (0.83, 1.21) 0.98 (0.83, 1.15) 1.05 (0.89, 1.23) 0.98 (0.82, 1.18) 0.745 Further adjusted for tobacco smoking 1.00 0.98 (0.82, 1.18) 0.96 (0.81, 1.12) 1.01 (0.86, 1.19) 0.93 (0.77, 1.12) 0.675 Further adjusted for alcohol consumption 1.00 0.97 (0.81, 1.17) 0.93 (0.79, 1.10) 0.98 (0.84, 1.16) 0.90 (0.75, 1.09) 0.645 Female breast cancer d Cases 1552 127 134 125 46 Cases/PYs (/1000) 0.68 0.80 0.59 0.74 0.65 Crude model 1.00 1.13 (0.94, 1.36) 1.03 (0.85, 1.25) 1.27 (1.04, 1.55) 0.86 (0.63, 1.17) 0.369 Multivariable-adjusted 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.267 Further adjusted for tobacco smoking 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.258 Further adjusted for alcohol consumption 1.00 1.02 (0.85, 1.23) 0.96 (0.79, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.239 Female cervix uteri cancer e Cases 551 55 130 95 37 Cases/PYs (/1000) 0.25 0.35 0.59 0.58 0.54 Crude model 1.00 1.00 (0.75, 1.33) 1.18 (0.94, 1.49) 1.02 (0.79, 1.32) 1.09 (0.76, 1.56) 0.579 Multivariable-adjusted 1.00 0.99 (0.74, 1.32) 1.16 (0.92, 1.46) 1.00 (0.77, 1.29) 1.06 (0.74, 1.51) 0.631 Further adjusted for tobacco smoking 1.00 0.98 (0.74, 1.31) 1.15 (0.92, 1.46) 0.99 (0.77, 1.29) 1.05 (0.73, 1.50) 0.581 Further adjusted for alcohol consumption 1.00 0.98 (0.74, 1.31) 1.15 (0.91, 1.45) 0.99 (0.77, 1.28) 1.05 (0.73, 1.50) 0.566 HR indicates hazard ratio; CI, confidence interval; and PYs, person-years Multivariable model was adjusted for education (no formal school, primary school, middle school, high school, college, or university or above), occupation (agriculture, industrial, administrative or managerial, professional or technical, sales and service, retired, house wife or husband, self-employed, unemployed, other), marital status (married, widowed, divorced or separated, or never married), household income (RMB/year: < 2500, 2500–4999, 5000–9999, 10,000–19,999, 20,000–34,999, or ≥ 35,000), physical activity (metabolic equivalent of task-hour/day), intakes of red meat, fresh fruits and vegetables (days/week, calculated by assigning participants to the midpoint of their intake category), body mass index (kg/m 2 ), waist-hip ratio, family history of cancer (presence or absence), and prevalent diabetes (presence or absence). Multivariable model was further adjusted for tobacco smoking (nonsmokers; current smoking 1–9, 10–19, 20–29, or ≥ 30 cigarettes or equivalent tobacco per day) and alcohol consumption (less than weekly; weekly; daily consuming < 15, 15–29, 30–59, ≥ 60 grams of pure alcohol) a Additionally adjusted for exposure to secondhand smoke (never, occasionally, 1–2 days/week, 3–5 days/week, daily) and its duration (hours/week) b Additionally adjusted for intake of preserved vegetables (days/week, calculated by assigning participants to the midpoint of their intake category) c Additionally adjusted for hepatitis B surface antigen status (positive, negative, or unclear) d Included 289,125 female participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Methods, Study population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "During a median follow-up of 10.1 years (4.5 million person-years), we documented 22,652 cancer cases (5.04 cases/1000 person-years) which were first diagnosed, including 4046 (17.9%) lung cancers, 2366 (10.4%) stomach cancers, 2267 (10.0%) colorectal cancers, 1874 (8.3%) liver cancers, 1984 (8.8%) female breast cancers and 868 (3.8%) cervix uteri cancers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, Tea consumption and cancer risk, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 3 HRs (95% CIs) for the association between tea consumption and cancer risk by tobacco smoking and excessive alcohol consumption among 455,981 participants Less than weekly Weekly Daily P interaction ≤ 2 g 2.1–4.0 g > 4.0 g Cases HR Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) All cancers < 0.001 Smoking (−) and excessive alcohol consumption (−) 11,082 1.00 840 1.07 (0.99, 1.15) 1183 0.99 (0.93, 1.06) 975 1.04 (0.97, 1.12) 447 1.03 (0.93, 1.13) Smoking (+) or excessive alcohol consumption (+) 3390 1.00 653 1.00 (0.92, 1.09) 1258 1.06 (0.99, 1.14) 1354 1.12 (1.04, 1.20) 1470 1.25 (1.17, 1.34) Lung cancer 0.010 Smoking (−) and excessive alcohol consumption (−) 1488 1.00 114 1.06 (0.87, 1.30) 180 0.96 (0.81, 1.14) 138 0.95 (0.78, 1.16) 68 1.08 (0.84, 1.40) Smoking (+) or excessive alcohol consumption (+) 790 1.00 134 0.89 (0.74, 1.07) 323 1.10 (0.96, 1.27) 375 1.23 (1.08, 1.42) 436 1.51 (1.33, 1.72) Stomach cancer 0.702 Smoking (−) and excessive alcohol consumption (−) 965 1.00 62 1.06 (0.82, 1.39) 67 0.81 (0.63, 1.05) 54 0.86 (0.65, 1.15) 47 1.46 (1.07, 1.99) Smoking (+) or excessive alcohol consumption (+) 491 1.00 111 1.10 (0.88, 1.36) 172 0.90 (0.75, 1.09) 167 0.87 (0.72, 1.05) 230 1.15 (0.97, 1.37) Colorectal cancer 0.774 Smoking (−) and excessive alcohol consumption (−) 1141 1.00 95 1.17 (0.94, 1.45) 144 1.16 (0.96, 1.40) 100 1.06 (0.85, 1.33) 52 1.08 (0.81, 1.45) Smoking (+) or excessive alcohol consumption (+) 290 1.00 74 1.17 (0.90, 1.53) 110 1.00 (0.78, 1.27) 116 1.01 (0.80, 1.28) 145 1.22 (0.98, 1.52) Liver cancer 0.895 Smoking (−) and excessive alcohol consumption (−) 758 1.00 52 0.93 (0.69, 1.24) 82 0.94 (0.73, 1.21) 73 1.00 (0.77, 1.31) 33 1.08 (0.75, 1.55) Smoking (+) or excessive alcohol consumption (+) 385 1.00 86 1.05 (0.82, 1.34) 134 1.02 (0.82, 1.27) 150 1.06 (0.86, 1.32) 121 0.91 (0.73, 1.14) HR indicates hazard ratio; CI, confidence interval Multivariable model was adjusted for the same set of covariates as in the Table 2 Case/person-years information was listed in the Appendix Table 5 Smoking (−): nonsmoking; (+): current smoking Excessive alcohol consumption (−): less than daily or < 15 g/d of pure alcohol consumption; (+): ≥ 15 g/d of pure alcohol consumption",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 3 HRs (95% CIs) for the association between tea consumption and cancer risk by tobacco smoking and excessive alcohol consumption among 455,981 participants Less than weekly Weekly Daily P interaction ≤ 2 g 2.1–4.0 g > 4.0 g Cases HR Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) Cases HR (95%CI) All cancers < 0.001 Smoking (−) and excessive alcohol consumption (−) 11,082 1.00 840 1.07 (0.99, 1.15) 1183 0.99 (0.93, 1.06) 975 1.04 (0.97, 1.12) 447 1.03 (0.93, 1.13) Smoking (+) or excessive alcohol consumption (+) 3390 1.00 653 1.00 (0.92, 1.09) 1258 1.06 (0.99, 1.14) 1354 1.12 (1.04, 1.20) 1470 1.25 (1.17, 1.34) Lung cancer 0.010 Smoking (−) and excessive alcohol consumption (−) 1488 1.00 114 1.06 (0.87, 1.30) 180 0.96 (0.81, 1.14) 138 0.95 (0.78, 1.16) 68 1.08 (0.84, 1.40) Smoking (+) or excessive alcohol consumption (+) 790 1.00 134 0.89 (0.74, 1.07) 323 1.10 (0.96, 1.27) 375 1.23 (1.08, 1.42) 436 1.51 (1.33, 1.72) Stomach cancer 0.702 Smoking (−) and excessive alcohol consumption (−) 965 1.00 62 1.06 (0.82, 1.39) 67 0.81 (0.63, 1.05) 54 0.86 (0.65, 1.15) 47 1.46 (1.07, 1.99) Smoking (+) or excessive alcohol consumption (+) 491 1.00 111 1.10 (0.88, 1.36) 172 0.90 (0.75, 1.09) 167 0.87 (0.72, 1.05) 230 1.15 (0.97, 1.37) Colorectal cancer 0.774 Smoking (−) and excessive alcohol consumption (−) 1141 1.00 95 1.17 (0.94, 1.45) 144 1.16 (0.96, 1.40) 100 1.06 (0.85, 1.33) 52 1.08 (0.81, 1.45) Smoking (+) or excessive alcohol consumption (+) 290 1.00 74 1.17 (0.90, 1.53) 110 1.00 (0.78, 1.27) 116 1.01 (0.80, 1.28) 145 1.22 (0.98, 1.52) Liver cancer 0.895 Smoking (−) and excessive alcohol consumption (−) 758 1.00 52 0.93 (0.69, 1.24) 82 0.94 (0.73, 1.21) 73 1.00 (0.77, 1.31) 33 1.08 (0.75, 1.55) Smoking (+) or excessive alcohol consumption (+) 385 1.00 86 1.05 (0.82, 1.34) 134 1.02 (0.82, 1.27) 150 1.06 (0.86, 1.32) 121 0.91 (0.73, 1.14) HR indicates hazard ratio; CI, confidence interval Multivariable model was adjusted for the same set of covariates as in the Table 2 Case/person-years information was listed in the Appendix Table 5 Smoking (−): nonsmoking; (+): current smoking Excessive alcohol consumption (−): less than daily or < 15 g/d of pure alcohol consumption; (+): ≥ 15 g/d of pure alcohol consumption",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "≤ 2.0 g",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "prospective cohort China Kadoorie Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "prospective cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              },
+              "continent": {
+                "excerpt": "recruited between 2004 and 2008 from five urban and five rural regions of China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "prospective cohort study of 0.5 million Chinese adults",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Title"
+              },
+              "gender": {
+                "excerpt": "Of 455,981 participants, 36.1% were men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariable model was further adjusted for tobacco smoking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "580e34e80c608b8d66e8c0b3df84b3acbc8b48d7676a2bc8745c8edaccc21774",
+            "inversion_applied": false,
+            "estimate_identity_digest": "580e34e80c608b8d66e8c0b3df84b3acbc8b48d7676a2bc8745c8edaccc21774",
+            "estimate_bundle_digest": "ba5025de3346ab2259de83fddd235d19ff9a8fc6d8682eec6501be9256d679e3",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "prospective cohort study of 0.5 million Chinese adults",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.95,
+            "effect_type": "HR",
+            "ci_lower": 0.83,
+            "ci_upper": 1.08,
+            "p_value": 0.44506647651403575,
+            "total_n": 455981,
+            "cases": 4046,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Weekly",
+            "reference_group": "Less than weekly",
+            "unit": "frequency",
+            "scale": "weekly vs less than weekly",
+            "adjusted_model": "Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.06716720853148955,
+            "design": "Prospective cohort study",
+            "timing": "Prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "China Kadoorie Biobank (CKB)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Weekly",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Table 2 HRs (95% CIs) for the association between tea consumption and cancer risk among 455,981 participants Less than weekly Weekly Daily P trend f ≤ 2.0 g 2.1–4.0 g > 4.0 g All cancers Cases 14,472 1493 2441 2329 1917 Cases/PYs (/1000) 4.78 4.60 5.56 5.71 6.54 Sex-adjusted 1.00 1.06 (1.01, 1.12) 1.09 (1.04, 1.14) 1.14 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Multivariable-adjusted 1.00 1.07 (1.01, 1.13) 1.09 (1.04, 1.14) 1.15 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Further adjusted for tobacco smoking 1.00 1.04 (0.99, 1.10) 1.06 (1.01, 1.11) 1.09 (1.04, 1.15) 1.16 (1.10, 1.23) < 0.001 Further adjusted for alcohol consumption 1.00 1.04 (0.98, 1.10) 1.03 (0.98, 1.08) 1.07 (1.02, 1.12) 1.13 (1.07, 1.20) < 0.001 Lung cancer a Cases 2278 248 503 513 504 Cases/PYs (/1000) 0.74 0.76 1.13 1.25 1.70 Sex-adjusted 1.00 0.97 (0.85, 1.11) 1.11 (1.00, 1.24) 1.22 (1.10, 1.36) 1.60 (1.43, 1.77) < 0.001 Multivariable-adjusted 1.00 1.00 (0.87, 1.15) 1.12 (1.01, 1.25) 1.25 (1.12, 1.39) 1.62 (1.45, 1.80) < 0.001 Further adjusted for tobacco smoking 1.00 0.94 (0.82, 1.08) 1.03 (0.93, 1.15) 1.11 (0.99, 1.23) 1.32 (1.18, 1.47) 0.001 Further adjusted for alcohol consumption 1.00 0.95 (0.83, 1.08) 1.03 (0.92, 1.14) 1.10 (0.99, 1.22) 1.31 (1.17, 1.46) 0.001 Stomach cancer b Cases 1456 173 239 221 277 Cases/PYs (/1000) 0.48 0.53 0.54 0.54 0.94 Sex-adjusted 1.00 1.09 (0.93, 1.29) 0.90 (0.78, 1.05) 0.88 (0.76, 1.03) 1.27 (1.10, 1.46) < 0.001 Multivariable-adjusted 1.00 1.12 (0.95, 1.32) 0.93 (0.80, 1.07) 0.92 (0.79, 1.07) 1.29 (1.12, 1.49) < 0.001 Further adjusted for tobacco smoking 1.00 1.09 (0.92, 1.28) 0.89 (0.77, 1.03) 0.87 (0.74, 1.02) 1.20 (1.03, 1.39) < 0.001 Further adjusted for alcohol consumption 1.00 1.08 (0.92, 1.28) 0.88 (0.76, 1.02) 0.86 (0.73, 1.00) 1.18 (1.02, 1.37) < 0.001 Colorectal cancer Cases 1431 169 254 216 197 Cases/PYs (/1000) 0.47 0.52 0.57 0.52 0.66 Sex-adjusted 1.00 1.20 (1.01, 1.41) 1.11 (0.96, 1.28) 1.06 (0.91, 1.24) 1.23 (1.04, 1.44) 0.108 Multivariable-adjusted 1.00 1.17 (0.99, 1.38) 1.09 (0.94, 1.26) 1.03 (0.88, 1.21) 1.19 (1.01, 1.40) 0.146 Further adjusted for tobacco smoking 1.00 1.16 (0.99, 1.37) 1.08 (0.93, 1.25) 1.02 (0.87, 1.19) 1.16 (0.98, 1.37) 0.213 Further adjusted for alcohol consumption 1.00 1.15 (0.97, 1.36) 1.05 (0.91, 1.22) 1.00 (0.85, 1.17) 1.13 (0.96, 1.33) 0.265 Liver cancer c Cases 1143 138 216 223 154 Cases/PYs (/1000) 0.37 0.42 0.49 0.54 0.52 Sex-adjusted 1.00 0.98 (0.82, 1.18) 0.96 (0.82, 1.13) 1.00 (0.85, 1.17) 0.95 (0.79, 1.13) 0.794 Multivariable-adjusted 1.00 1.00 (0.83, 1.21) 0.98 (0.83, 1.15) 1.05 (0.89, 1.23) 0.98 (0.82, 1.18) 0.745 Further adjusted for tobacco smoking 1.00 0.98 (0.82, 1.18) 0.96 (0.81, 1.12) 1.01 (0.86, 1.19) 0.93 (0.77, 1.12) 0.675 Further adjusted for alcohol consumption 1.00 0.97 (0.81, 1.17) 0.93 (0.79, 1.10) 0.98 (0.84, 1.16) 0.90 (0.75, 1.09) 0.645 Female breast cancer d Cases 1552 127 134 125 46 Cases/PYs (/1000) 0.68 0.80 0.59 0.74 0.65 Crude model 1.00 1.13 (0.94, 1.36) 1.03 (0.85, 1.25) 1.27 (1.04, 1.55) 0.86 (0.63, 1.17) 0.369 Multivariable-adjusted 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.267 Further adjusted for tobacco smoking 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.258 Further adjusted for alcohol consumption 1.00 1.02 (0.85, 1.23) 0.96 (0.79, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.239 Female cervix uteri cancer e Cases 551 55 130 95 37 Cases/PYs (/1000) 0.25 0.35 0.59 0.58 0.54 Crude model 1.00 1.00 (0.75, 1.33) 1.18 (0.94, 1.49) 1.02 (0.79, 1.32) 1.09 (0.76, 1.56) 0.579 Multivariable-adjusted 1.00 0.99 (0.74, 1.32) 1.16 (0.92, 1.46) 1.00 (0.77, 1.29) 1.06 (0.74, 1.51) 0.631 Further adjusted for tobacco smoking 1.00 0.98 (0.74, 1.31) 1.15 (0.92, 1.46) 0.99 (0.77, 1.29) 1.05 (0.73, 1.50) 0.581 Further adjusted for alcohol consumption 1.00 0.98 (0.74, 1.31) 1.15 (0.91, 1.45) 0.99 (0.77, 1.28) 1.05 (0.73, 1.50) 0.566 HR indicates hazard ratio; CI, confidence interval; and PYs, person-years Multivariable model was adjusted for education (no formal school, primary school, middle school, high school, college, or university or above), occupation (agriculture, industrial, administrative or managerial, professional or technical, sales and service, retired, house wife or husband, self-employed, unemployed, other), marital status (married, widowed, divorced or separated, or never married), household income (RMB/year: < 2500, 2500–4999, 5000–9999, 10,000–19,999, 20,000–34,999, or ≥ 35,000), physical activity (metabolic equivalent of task-hour/day), intakes of red meat, fresh fruits and vegetables (days/week, calculated by assigning participants to the midpoint of their intake category), body mass index (kg/m 2 ), waist-hip ratio, family history of cancer (presence or absence), and prevalent diabetes (presence or absence). Multivariable model was further adjusted for tobacco smoking (nonsmokers; current smoking 1–9, 10–19, 20–29, or ≥ 30 cigarettes or equivalent tobacco per day) and alcohol consumption (less than weekly; weekly; daily consuming < 15, 15–29, 30–59, ≥ 60 grams of pure alcohol) a Additionally adjusted for exposure to secondhand smoke (never, occasionally, 1–2 days/week, 3–5 days/week, daily) and its duration (hours/week) b Additionally adjusted for intake of preserved vegetables (days/week, calculated by assigning participants to the midpoint of their intake category) c Additionally adjusted for hepatitis B surface antigen status (positive, negative, or unclear) d Included 289,125 female participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Methods, Study population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "During a median follow-up of 10.1 years (4.5 million person-years), we documented 22,652 cancer cases (5.04 cases/1000 person-years) which were first diagnosed, including 4046 (17.9%) lung cancers, 2366 (10.4%) stomach cancers, 2267 (10.0%) colorectal cancers, 1874 (8.3%) liver cancers, 1984 (8.8%) female breast cancers and 868 (3.8%) cervix uteri cancers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, Tea consumption and cancer risk, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 2 HRs (95% CIs) for the association between tea consumption and cancer risk among 455,981 participants Less than weekly Weekly Daily P trend f ≤ 2.0 g 2.1–4.0 g > 4.0 g All cancers Cases 14,472 1493 2441 2329 1917 Cases/PYs (/1000) 4.78 4.60 5.56 5.71 6.54 Sex-adjusted 1.00 1.06 (1.01, 1.12) 1.09 (1.04, 1.14) 1.14 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Multivariable-adjusted 1.00 1.07 (1.01, 1.13) 1.09 (1.04, 1.14) 1.15 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Further adjusted for tobacco smoking 1.00 1.04 (0.99, 1.10) 1.06 (1.01, 1.11) 1.09 (1.04, 1.15) 1.16 (1.10, 1.23) < 0.001 Further adjusted for alcohol consumption 1.00 1.04 (0.98, 1.10) 1.03 (0.98, 1.08) 1.07 (1.02, 1.12) 1.13 (1.07, 1.20) < 0.001 Lung cancer a Cases 2278 248 503 513 504 Cases/PYs (/1000) 0.74 0.76 1.13 1.25 1.70 Sex-adjusted 1.00 0.97 (0.85, 1.11) 1.11 (1.00, 1.24) 1.22 (1.10, 1.36) 1.60 (1.43, 1.77) < 0.001 Multivariable-adjusted 1.00 1.00 (0.87, 1.15) 1.12 (1.01, 1.25) 1.25 (1.12, 1.39) 1.62 (1.45, 1.80) < 0.001 Further adjusted for tobacco smoking 1.00 0.94 (0.82, 1.08) 1.03 (0.93, 1.15) 1.11 (0.99, 1.23) 1.32 (1.18, 1.47) 0.001 Further adjusted for alcohol consumption 1.00 0.95 (0.83, 1.08) 1.03 (0.92, 1.14) 1.10 (0.99, 1.22) 1.31 (1.17, 1.46) 0.001 Stomach cancer b Cases 1456 173 239 221 277 Cases/PYs (/1000) 0.48 0.53 0.54 0.54 0.94 Sex-adjusted 1.00 1.09 (0.93, 1.29) 0.90 (0.78, 1.05) 0.88 (0.76, 1.03) 1.27 (1.10, 1.46) < 0.001 Multivariable-adjusted 1.00 1.12 (0.95, 1.32) 0.93 (0.80, 1.07) 0.92 (0.79, 1.07) 1.29 (1.12, 1.49) < 0.001 Further adjusted for tobacco smoking 1.00 1.09 (0.92, 1.28) 0.89 (0.77, 1.03) 0.87 (0.74, 1.02) 1.20 (1.03, 1.39) < 0.001 Further adjusted for alcohol consumption 1.00 1.08 (0.92, 1.28) 0.88 (0.76, 1.02) 0.86 (0.73, 1.00) 1.18 (1.02, 1.37) < 0.001 Colorectal cancer Cases 1431 169 254 216 197 Cases/PYs (/1000) 0.47 0.52 0.57 0.52 0.66 Sex-adjusted 1.00 1.20 (1.01, 1.41) 1.11 (0.96, 1.28) 1.06 (0.91, 1.24) 1.23 (1.04, 1.44) 0.108 Multivariable-adjusted 1.00 1.17 (0.99, 1.38) 1.09 (0.94, 1.26) 1.03 (0.88, 1.21) 1.19 (1.01, 1.40) 0.146 Further adjusted for tobacco smoking 1.00 1.16 (0.99, 1.37) 1.08 (0.93, 1.25) 1.02 (0.87, 1.19) 1.16 (0.98, 1.37) 0.213 Further adjusted for alcohol consumption 1.00 1.15 (0.97, 1.36) 1.05 (0.91, 1.22) 1.00 (0.85, 1.17) 1.13 (0.96, 1.33) 0.265 Liver cancer c Cases 1143 138 216 223 154 Cases/PYs (/1000) 0.37 0.42 0.49 0.54 0.52 Sex-adjusted 1.00 0.98 (0.82, 1.18) 0.96 (0.82, 1.13) 1.00 (0.85, 1.17) 0.95 (0.79, 1.13) 0.794 Multivariable-adjusted 1.00 1.00 (0.83, 1.21) 0.98 (0.83, 1.15) 1.05 (0.89, 1.23) 0.98 (0.82, 1.18) 0.745 Further adjusted for tobacco smoking 1.00 0.98 (0.82, 1.18) 0.96 (0.81, 1.12) 1.01 (0.86, 1.19) 0.93 (0.77, 1.12) 0.675 Further adjusted for alcohol consumption 1.00 0.97 (0.81, 1.17) 0.93 (0.79, 1.10) 0.98 (0.84, 1.16) 0.90 (0.75, 1.09) 0.645 Female breast cancer d Cases 1552 127 134 125 46 Cases/PYs (/1000) 0.68 0.80 0.59 0.74 0.65 Crude model 1.00 1.13 (0.94, 1.36) 1.03 (0.85, 1.25) 1.27 (1.04, 1.55) 0.86 (0.63, 1.17) 0.369 Multivariable-adjusted 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.267 Further adjusted for tobacco smoking 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.258 Further adjusted for alcohol consumption 1.00 1.02 (0.85, 1.23) 0.96 (0.79, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.239 Female cervix uteri cancer e Cases 551 55 130 95 37 Cases/PYs (/1000) 0.25 0.35 0.59 0.58 0.54 Crude model 1.00 1.00 (0.75, 1.33) 1.18 (0.94, 1.49) 1.02 (0.79, 1.32) 1.09 (0.76, 1.56) 0.579 Multivariable-adjusted 1.00 0.99 (0.74, 1.32) 1.16 (0.92, 1.46) 1.00 (0.77, 1.29) 1.06 (0.74, 1.51) 0.631 Further adjusted for tobacco smoking 1.00 0.98 (0.74, 1.31) 1.15 (0.92, 1.46) 0.99 (0.77, 1.29) 1.05 (0.73, 1.50) 0.581 Further adjusted for alcohol consumption 1.00 0.98 (0.74, 1.31) 1.15 (0.91, 1.45) 0.99 (0.77, 1.28) 1.05 (0.73, 1.50) 0.566 HR indicates hazard ratio; CI, confidence interval; and PYs, person-years Multivariable model was adjusted for education (no formal school, primary school, middle school, high school, college, or university or above), occupation (agriculture, industrial, administrative or managerial, professional or technical, sales and service, retired, house wife or husband, self-employed, unemployed, other), marital status (married, widowed, divorced or separated, or never married), household income (RMB/year: < 2500, 2500–4999, 5000–9999, 10,000–19,999, 20,000–34,999, or ≥ 35,000), physical activity (metabolic equivalent of task-hour/day), intakes of red meat, fresh fruits and vegetables (days/week, calculated by assigning participants to the midpoint of their intake category), body mass index (kg/m 2 ), waist-hip ratio, family history of cancer (presence or absence), and prevalent diabetes (presence or absence).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 2 HRs (95% CIs) for the association between tea consumption and cancer risk among 455,981 participants Less than weekly Weekly Daily P trend f ≤ 2.0 g 2.1–4.0 g > 4.0 g All cancers Cases 14,472 1493 2441 2329 1917 Cases/PYs (/1000) 4.78 4.60 5.56 5.71 6.54 Sex-adjusted 1.00 1.06 (1.01, 1.12) 1.09 (1.04, 1.14) 1.14 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Multivariable-adjusted 1.00 1.07 (1.01, 1.13) 1.09 (1.04, 1.14) 1.15 (1.09, 1.20) 1.26 (1.20, 1.33) < 0.001 Further adjusted for tobacco smoking 1.00 1.04 (0.99, 1.10) 1.06 (1.01, 1.11) 1.09 (1.04, 1.15) 1.16 (1.10, 1.23) < 0.001 Further adjusted for alcohol consumption 1.00 1.04 (0.98, 1.10) 1.03 (0.98, 1.08) 1.07 (1.02, 1.12) 1.13 (1.07, 1.20) < 0.001 Lung cancer a Cases 2278 248 503 513 504 Cases/PYs (/1000) 0.74 0.76 1.13 1.25 1.70 Sex-adjusted 1.00 0.97 (0.85, 1.11) 1.11 (1.00, 1.24) 1.22 (1.10, 1.36) 1.60 (1.43, 1.77) < 0.001 Multivariable-adjusted 1.00 1.00 (0.87, 1.15) 1.12 (1.01, 1.25) 1.25 (1.12, 1.39) 1.62 (1.45, 1.80) < 0.001 Further adjusted for tobacco smoking 1.00 0.94 (0.82, 1.08) 1.03 (0.93, 1.15) 1.11 (0.99, 1.23) 1.32 (1.18, 1.47) 0.001 Further adjusted for alcohol consumption 1.00 0.95 (0.83, 1.08) 1.03 (0.92, 1.14) 1.10 (0.99, 1.22) 1.31 (1.17, 1.46) 0.001 Stomach cancer b Cases 1456 173 239 221 277 Cases/PYs (/1000) 0.48 0.53 0.54 0.54 0.94 Sex-adjusted 1.00 1.09 (0.93, 1.29) 0.90 (0.78, 1.05) 0.88 (0.76, 1.03) 1.27 (1.10, 1.46) < 0.001 Multivariable-adjusted 1.00 1.12 (0.95, 1.32) 0.93 (0.80, 1.07) 0.92 (0.79, 1.07) 1.29 (1.12, 1.49) < 0.001 Further adjusted for tobacco smoking 1.00 1.09 (0.92, 1.28) 0.89 (0.77, 1.03) 0.87 (0.74, 1.02) 1.20 (1.03, 1.39) < 0.001 Further adjusted for alcohol consumption 1.00 1.08 (0.92, 1.28) 0.88 (0.76, 1.02) 0.86 (0.73, 1.00) 1.18 (1.02, 1.37) < 0.001 Colorectal cancer Cases 1431 169 254 216 197 Cases/PYs (/1000) 0.47 0.52 0.57 0.52 0.66 Sex-adjusted 1.00 1.20 (1.01, 1.41) 1.11 (0.96, 1.28) 1.06 (0.91, 1.24) 1.23 (1.04, 1.44) 0.108 Multivariable-adjusted 1.00 1.17 (0.99, 1.38) 1.09 (0.94, 1.26) 1.03 (0.88, 1.21) 1.19 (1.01, 1.40) 0.146 Further adjusted for tobacco smoking 1.00 1.16 (0.99, 1.37) 1.08 (0.93, 1.25) 1.02 (0.87, 1.19) 1.16 (0.98, 1.37) 0.213 Further adjusted for alcohol consumption 1.00 1.15 (0.97, 1.36) 1.05 (0.91, 1.22) 1.00 (0.85, 1.17) 1.13 (0.96, 1.33) 0.265 Liver cancer c Cases 1143 138 216 223 154 Cases/PYs (/1000) 0.37 0.42 0.49 0.54 0.52 Sex-adjusted 1.00 0.98 (0.82, 1.18) 0.96 (0.82, 1.13) 1.00 (0.85, 1.17) 0.95 (0.79, 1.13) 0.794 Multivariable-adjusted 1.00 1.00 (0.83, 1.21) 0.98 (0.83, 1.15) 1.05 (0.89, 1.23) 0.98 (0.82, 1.18) 0.745 Further adjusted for tobacco smoking 1.00 0.98 (0.82, 1.18) 0.96 (0.81, 1.12) 1.01 (0.86, 1.19) 0.93 (0.77, 1.12) 0.675 Further adjusted for alcohol consumption 1.00 0.97 (0.81, 1.17) 0.93 (0.79, 1.10) 0.98 (0.84, 1.16) 0.90 (0.75, 1.09) 0.645 Female breast cancer d Cases 1552 127 134 125 46 Cases/PYs (/1000) 0.68 0.80 0.59 0.74 0.65 Crude model 1.00 1.13 (0.94, 1.36) 1.03 (0.85, 1.25) 1.27 (1.04, 1.55) 0.86 (0.63, 1.17) 0.369 Multivariable-adjusted 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.267 Further adjusted for tobacco smoking 1.00 1.02 (0.85, 1.23) 0.96 (0.80, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.258 Further adjusted for alcohol consumption 1.00 1.02 (0.85, 1.23) 0.96 (0.79, 1.16) 1.16 (0.95, 1.42) 0.79 (0.58, 1.07) 0.239 Female cervix uteri cancer e Cases 551 55 130 95 37 Cases/PYs (/1000) 0.25 0.35 0.59 0.58 0.54 Crude model 1.00 1.00 (0.75, 1.33) 1.18 (0.94, 1.49) 1.02 (0.79, 1.32) 1.09 (0.76, 1.56) 0.579 Multivariable-adjusted 1.00 0.99 (0.74, 1.32) 1.16 (0.92, 1.46) 1.00 (0.77, 1.29) 1.06 (0.74, 1.51) 0.631 Further adjusted for tobacco smoking 1.00 0.98 (0.74, 1.31) 1.15 (0.92, 1.46) 0.99 (0.77, 1.29) 1.05 (0.73, 1.50) 0.581 Further adjusted for alcohol consumption 1.00 0.98 (0.74, 1.31) 1.15 (0.91, 1.45) 0.99 (0.77, 1.28) 1.05 (0.73, 1.50) 0.566 HR indicates hazard ratio; CI, confidence interval; and PYs, person-years Multivariable model was adjusted for education (no formal school, primary school, middle school, high school, college, or university or above), occupation (agriculture, industrial, administrative or managerial, professional or technical, sales and service, retired, house wife or husband, self-employed, unemployed, other), marital status (married, widowed, divorced or separated, or never married), household income (RMB/year: < 2500, 2500–4999, 5000–9999, 10,000–19,999, 20,000–34,999, or ≥ 35,000), physical activity (metabolic equivalent of task-hour/day), intakes of red meat, fresh fruits and vegetables (days/week, calculated by assigning participants to the midpoint of their intake category), body mass index (kg/m 2 ), waist-hip ratio, family history of cancer (presence or absence), and prevalent diabetes (presence or absence).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Weekly",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "prospective cohort China Kadoorie Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "prospective cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              },
+              "continent": {
+                "excerpt": "recruited between 2004 and 2008 from five urban and five rural regions of China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "prospective cohort study of 0.5 million Chinese adults",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Title"
+              },
+              "gender": {
+                "excerpt": "Of 455,981 participants, 36.1% were men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Results, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariable model was further adjusted for tobacco smoking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "Weekly",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                "location": "Abstract"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "fba18fa5ac4be1ece06cf543849f5cfbcf573e8cdb0e6e77a5e90dae119be8d5",
+            "inversion_applied": false,
+            "estimate_identity_digest": "fba18fa5ac4be1ece06cf543849f5cfbcf573e8cdb0e6e77a5e90dae119be8d5",
+            "estimate_bundle_digest": "3d0675efabaa337ad5da491f95715e2fa1cd8b9d013ddb6e640cdd1c12053624",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "prospective cohort study of 0.5 million Chinese adults",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "a915d5ae184df0437137ed355910149552e54dc395066503097643bbeee7726a",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "31152367|Tea|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study evaluated the association between tea consumption and incident lung cancer in 455,981 Chinese adults with 4,046 incident lung cancer cases.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.31,
+          "effect_type": "HR",
+          "ci_lower": 1.17,
+          "ci_upper": 1.46,
+          "p_value": "0.001",
+          "total_n": 455981,
+          "cases": 4046,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Daily > 4.0 g/day",
+          "reference_group": "Less than weekly",
+          "unit": "g/day",
+          "scale": "tea leaves added per day",
+          "adjusted_model": "Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "Prospective cohort study",
+          "timing": "Prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "China Kadoorie Biobank (CKB)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "> 4.0 g/day",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The final analyses included 455,981 participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Methods, Study population, paragraph 2"
+            },
+            "cases": {
+              "excerpt": "we documented 22,652 cancer cases (5.04 cases/1000 person-years) which were first diagnosed, including 4046 (17.9%) lung cancers",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Results, Tea consumption and cancer risk, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "daily consumers who added tea leaves more than 4.0 g/day showed elevated risk of all cancers (HR, 1.13; CI, 1.07–1.20), lung cancer (HR, 1.31; CI, 1.17–1.46)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Results, Tea consumption and cancer risk, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "1.31 (1.17, 1.46)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "daily consumers who added tea leaves more than 4.0 g/day showed elevated risk of all cancers (HR, 1.13; CI, 1.07–1.20), lung cancer (HR, 1.31; CI, 1.17–1.46), and stomach cancer (HR, 1.18; CI, 1.02–1.37), compared with less-than-weekly consumers.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Results, Tea consumption and cancer risk, paragraph 1"
+            },
+            "design": {
+              "excerpt": "among 455,981 participants aged 30–79 years in the prospective cohort China Kadoorie Biobank.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "prospective cohort China Kadoorie Biobank",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Abstract"
+            },
+            "continent": {
+              "excerpt": "recruited between 2004 and 2008 from five urban and five rural regions of China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "prospective cohort study of 0.5 million Chinese adults",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Title"
+            },
+            "gender": {
+              "excerpt": "Of 455,981 participants, 36.1% were men",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Results, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Multivariable model was further adjusted for tobacco smoking (nonsmokers; current smoking 1–9, 10–19, 20–29, or ≥ 30 cigarettes or equivalent tobacco per day)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Table 2 footnote"
+            },
+            "exposure_quantification": {
+              "excerpt": "Daily > 4.0 g",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+              "location": "Abstract"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.1,
+              "effect_type": "HR",
+              "ci_lower": 0.99,
+              "ci_upper": 1.22,
+              "p_value": null,
+              "total_n": 455981,
+              "cases": 4046,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Daily 2.1–4.0 g/day",
+              "reference_group": "Less than weekly",
+              "unit": "g/day",
+              "scale": "tea leaves added per day",
+              "adjusted_model": "Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "Prospective cohort study",
+              "timing": "Prospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "China Kadoorie Biobank (CKB)",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "2.1–4.0 g/day",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The final analyses included 455,981 participants.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Methods, Study population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "including 4046 (17.9%) lung cancers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Results, Tea consumption and cancer risk, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "1.10 (0.99, 1.22)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.10 (0.99, 1.22)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "2.1–4.0 g",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "prospective cohort China Kadoorie Biobank",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "prospective cohort",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                },
+                "continent": {
+                  "excerpt": "recruited between 2004 and 2008 from five urban and five rural regions of China.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "prospective cohort study of 0.5 million Chinese adults",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Title"
+                },
+                "gender": {
+                  "excerpt": "Of 455,981 participants, 36.1% were men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Results, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Multivariable model was further adjusted for tobacco smoking",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Daily 2.1–4.0 g",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                }
+              }
+            },
+            {
+              "effect_size": 1.03,
+              "effect_type": "HR",
+              "ci_lower": 0.92,
+              "ci_upper": 1.14,
+              "p_value": null,
+              "total_n": 455981,
+              "cases": 4046,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Daily ≤ 2.0 g/day",
+              "reference_group": "Less than weekly",
+              "unit": "g/day",
+              "scale": "tea leaves added per day",
+              "adjusted_model": "Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "Prospective cohort study",
+              "timing": "Prospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "China Kadoorie Biobank (CKB)",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "≤ 2.0 g/day",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The final analyses included 455,981 participants.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Methods, Study population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "including 4046 (17.9%) lung cancers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Results, Tea consumption and cancer risk, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "1.03 (0.92, 1.14)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.03 (0.92, 1.14)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "≤ 2.0 g",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "prospective cohort China Kadoorie Biobank",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "prospective cohort",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                },
+                "continent": {
+                  "excerpt": "recruited between 2004 and 2008 from five urban and five rural regions of China.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "prospective cohort study of 0.5 million Chinese adults",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Title"
+                },
+                "gender": {
+                  "excerpt": "Of 455,981 participants, 36.1% were men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Results, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Multivariable model was further adjusted for tobacco smoking",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Daily ≤ 2.0 g",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                }
+              }
+            },
+            {
+              "effect_size": 0.95,
+              "effect_type": "HR",
+              "ci_lower": 0.83,
+              "ci_upper": 1.08,
+              "p_value": null,
+              "total_n": 455981,
+              "cases": 4046,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Weekly",
+              "reference_group": "Less than weekly",
+              "unit": "frequency",
+              "scale": "weekly vs less than weekly",
+              "adjusted_model": "Multivariable model adjusted for education, occupation, marital status, household income, physical activity, intakes of red meat, fresh fruits and vegetables, body mass index, waist-hip ratio, family history of cancer, prevalent diabetes, tobacco smoking, alcohol consumption, and secondhand smoke exposure and duration",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "Prospective cohort study",
+              "timing": "Prospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "China Kadoorie Biobank (CKB)",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Weekly",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The final analyses included 455,981 participants.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Methods, Study population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "including 4046 (17.9%) lung cancers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Results, Tea consumption and cancer risk, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "0.95 (0.83, 1.08)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.95 (0.83, 1.08)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "0.001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Weekly",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "prospective cohort China Kadoorie Biobank",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "prospective cohort",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                },
+                "continent": {
+                  "excerpt": "recruited between 2004 and 2008 from five urban and five rural regions of China.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "prospective cohort study of 0.5 million Chinese adults",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Title"
+                },
+                "gender": {
+                  "excerpt": "Of 455,981 participants, 36.1% were men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Results, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Multivariable model was further adjusted for tobacco smoking",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Weekly",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Tea consumption was assessed at baseline (2004–2008) with an interviewer-administered questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602977/",
+                  "location": "Abstract"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 50403,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "776d49eb54c6c3b1e781e81a0a57579b8c833c32e881bca2b55377d8b85e41f9",
+      "pmc_source_receipt_digest": "79eece6421d94b2593d607940c10465d0950d4e29c7bbb788f6c966207915fd1",
+      "pmc_source_raw_sha256": "6d165f2b60ad7f0780118a27af419c21140277b6e60f92cbe7513c1d493519a2",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "f554e7a0162e070b54a0f84352d53701629457a7d277ab9e859b2261813ee7bc"
+    }
+  ]
+}

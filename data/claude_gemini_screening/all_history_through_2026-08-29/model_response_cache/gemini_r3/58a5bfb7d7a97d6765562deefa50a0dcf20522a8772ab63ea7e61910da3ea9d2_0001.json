@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "receipt_id": "cb3ddcc502d67b3724ed76d1d6a99b7578e601cffb40694ca4b687205151e906",
+  "requested_at": "2026-09-03T17:29:06.145399-04:00",
+  "received_at": "2026-09-03T17:29:21.870789-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "58a5bfb7d7a97d6765562deefa50a0dcf20522a8772ab63ea7e61910da3ea9d2",
+  "attempt": 1,
+  "context_ids": [
+    "7150489|Alcohol|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "c274f3c5476b097539b02981df3ea0a9a088d426186081782ddeff1e745b99c3",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8140,
+    "cached_input_tokens": 0,
+    "output_tokens": 2856,
+    "reasoning_tokens": 791
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.016815",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "a2be7d98-3bb9-4466-96de-885ee09d78f4",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.016815"
+  },
+  "output_sha256": "6008a6579fd66c9c013ea98e8e1e43304fd79b1366dc7566b8e05b856ddd4f35",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"7150489|Alcohol|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This case-control study assessed lifetime alcohol consumption and the risk of laryngeal cancer among male cases and controls, reporting dose-related relative risks with 95% confidence intervals.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 5.6,\n        \"effect_type\": \"RR\",\n        \"ci_lower\": 3.0,\n        \"ci_upper\": 10.5,\n        \"p_value\": null,\n        \"total_n\": 211,\n        \"cases\": 59,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Heavy (>90 g/day for 10 years / above median)\",\n        \"reference_group\": \"Non/light (<= median)\",\n        \"unit\": \"g/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Unadjusted\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"IRL\",\n        \"population\": \"Male laryngeal cancer patients and hospital controls from St. Luke's Hospital, Dublin\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Heavy (>90 g of alcohol/day for 10 years)\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Sixty-eight cases of larynx cancer were included in the sample of 200 head- and neck-cancer patients in the above-mentioned study 59 males and 9 females... Because of the small number of female cases the analysis here is confined to data from males... Controls 152\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 961, paragraph 3; Table I\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Sixty-eight cases of larynx cancer were included in the sample of 200 head- and neck-cancer patients in the above-mentioned study 59 males and 9 females... Because of the small number of female cases the analysis here is confined to data from males.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 961, paragraph 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Larynx Non/light 1 Heavy 5-6 (3-0-10-5)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Table V, page 963\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Larynx Non/light 1 Heavy 5-6 (3-0-10-5)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Table V, page 963\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Table IV shows the lifetime exposure to alcohol of cases and controls which is significantly different, both lung and larynx cases were heavier drinkers than controls (P < 0 05 and < 0 001 respectively)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 963, paragraph 1\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Because of small numbers in some of the cells non- and light smokers were combined in a single category as were non- and light drinkers, in the calculation of relative risks.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 962, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"A presenting sample of 68 lung-cancer patients matched with the larynx-cancer patients for sex but not for age, was interviewed using the same pre-coded questionnaire as in the earlier study. The control group for the earlier study was again used.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 961, paragraph 3\"\n          },\n          \"timing\": {\n            \"excerpt\": \"details of age, marital status, occupation, education and tobacco/alcohol consumption had been recorded for these patients.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 961, paragraph 3\"\n          },\n          \"continent\": {\n            \"excerpt\": \"From the *Department of Community Medicine and Epidemiology, University College. and tSt Luke's Hospital, Dublin, Republic of Ireland\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 961, author affiliation\"\n          },\n          \"ethnicity\": null,\n          \"gender\": {\n            \"excerpt\": \"Because of the small number of female cases the analysis here is confined to data from males.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 961, paragraph 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"TABLE VI.-Relative risks and synergism for tobacco and alcohol consumption\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Table VI, page 963\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"The median exposure to tobacco of the whole group was the equivalent of 20 cigarettes/day for 43 years and the median exposure to alcohol was 90 g of alcohol/day (roughly equivalent to 4-5 pints of beer or almost one-third pint of spirits/day) for 10 years.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 961, paragraph 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Alcohol consumption was defined in terms of g of alcohol/day. Choice of appropriate cut-off points for lifetime tobacco and alcohol exposure was considered carefully.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/\",\n            \"location\": \"Page 961, paragraph 4\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "7150489|Alcohol|Laryngeal cancer",
+      "pmid": "7150489",
+      "pmcid": "PMC2011218",
+      "published_date": "1982-12-01",
+      "title": "The role of tobacco and alcohol in the aetiology of lung and larynx cancer.",
+      "authors": [
+        "Herity B",
+        "Moriarty M",
+        "Daly L",
+        "Dunn J",
+        "Bourke GJ"
+      ],
+      "journal": "British journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7150489/",
+      "exposure": "Alcohol",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study assessed lifetime alcohol consumption and the risk of laryngeal cancer among male cases and controls, reporting dose-related relative risks with 95% confidence intervals.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n",
+        "cases",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": null,
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "population": null,
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": null,
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": null,
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": null,
+          "exposure_measurement": null
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250",
+        "estimate_bundle_digest": "9adaec995a6da0ade7ebd89b40514699393936356849aa2c1b8d36e964c180c6",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "b55f988196780ef549fd7779fcf0b056f89ec8d1eed9aa026029c19af6e8eb23",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 5.6,
+            "effect_type": "RR",
+            "ci_lower": 3.0,
+            "ci_upper": 10.5,
+            "p_value": 7.023002785516542e-08,
+            "total_n": 211,
+            "cases": 59,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Heavy (>90 g/day for 10 years / above median)",
+            "reference_group": "Non/light (<= median)",
+            "unit": "g/day",
+            "scale": "categorical",
+            "adjusted_model": "Unadjusted",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.3195882624316066,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "IRL",
+            "population": "Male laryngeal cancer patients and hospital controls from St. Luke's Hospital, Dublin",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "Heavy (>90 g of alcohol/day for 10 years)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Socioeconomic status was similar for cases and controls but the control group contained a higher 50 (84 7) 8 (13-6) 1 (1.7) 59 (100) Controls% 91 (59 9) 37 (24 3) 24 (15-8) 152 (100) 0 P<0-001 7 P<0*005 I Not significant proportion of men in agricultural occupa- tions.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 961, paragraph 3; Table I; total_n derived from reported group counts 59 + 152 = 211"
+              },
+              "cases": {
+                "excerpt": "BOURKE TABLE I.-Smoking habits of cases and controls Smokers Current Ex Non Total Cases Larynx% Lung% 52 (88 * 1) 7 (11 .9) 59 (100) X2 on 2 d.f.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 961, paragraph 3"
+              },
+              "effect_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Table V, page 963"
+              },
+              "confidence_interval": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Table V, page 963"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 963, paragraph 1"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 962, paragraph 1"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 961, paragraph 3"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 961, paragraph 3"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 961, author affiliation"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "Because of the small number of female cases the analysis here is confined to data from males.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 961, paragraph 3"
+              },
+              "smoking_status": {
+                "excerpt": "TABLE VI.-Relative risks and synergism for tobacco and alcohol consumption",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Table VI, page 963"
+              },
+              "exposure_quantification": {
+                "excerpt": "The median exposure to tobacco of the whole group was the equivalent of 20 cigarettes/day for 43 years and the median exposure to alcohol was 90 g of alcohol/day (roughly equivalent to 4-5 pints of beer or almost one-third pint of spirits/day) for 10 years.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 961, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Alcohol consumption was defined in terms of g of alcohol/day. Choice of appropriate cut-off points for lifetime tobacco and alcohol exposure was considered carefully.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+                "location": "Page 961, paragraph 4"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "7d50f423c31193047a784613c5c836be8101b03cbe1d3eb4f318bd76e7c9746b",
+            "inversion_applied": false,
+            "estimate_identity_digest": "7d50f423c31193047a784613c5c836be8101b03cbe1d3eb4f318bd76e7c9746b",
+            "estimate_bundle_digest": "2790097703ff4bca4593f0e8471b7f0f85cf494095ffe2d42fb6b7bb0d85abf8",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "e59006e01a961f4f5ee37659a328bb627d333819e2bd465d869e53cd358d6250",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "7150489|Alcohol|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This case-control study assessed lifetime alcohol consumption and the risk of laryngeal cancer among male cases and controls, reporting dose-related relative risks with 95% confidence intervals.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 5.6,
+          "effect_type": "RR",
+          "ci_lower": 3.0,
+          "ci_upper": 10.5,
+          "p_value": null,
+          "total_n": 211,
+          "cases": 59,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Heavy (>90 g/day for 10 years / above median)",
+          "reference_group": "Non/light (<= median)",
+          "unit": "g/day",
+          "scale": "categorical",
+          "adjusted_model": "Unadjusted",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "IRL",
+          "population": "Male laryngeal cancer patients and hospital controls from St. Luke's Hospital, Dublin",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": "Heavy (>90 g of alcohol/day for 10 years)",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Sixty-eight cases of larynx cancer were included in the sample of 200 head- and neck-cancer patients in the above-mentioned study 59 males and 9 females... Because of the small number of female cases the analysis here is confined to data from males... Controls 152",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 961, paragraph 3; Table I"
+            },
+            "cases": {
+              "excerpt": "Sixty-eight cases of larynx cancer were included in the sample of 200 head- and neck-cancer patients in the above-mentioned study 59 males and 9 females... Because of the small number of female cases the analysis here is confined to data from males.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 961, paragraph 3"
+            },
+            "effect_size": {
+              "excerpt": "Larynx Non/light 1 Heavy 5-6 (3-0-10-5)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Table V, page 963"
+            },
+            "confidence_interval": {
+              "excerpt": "Larynx Non/light 1 Heavy 5-6 (3-0-10-5)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Table V, page 963"
+            },
+            "p_value": {
+              "excerpt": "Table IV shows the lifetime exposure to alcohol of cases and controls which is significantly different, both lung and larynx cases were heavier drinkers than controls (P < 0 05 and < 0 001 respectively)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 963, paragraph 1"
+            },
+            "comparison": {
+              "excerpt": "Because of small numbers in some of the cells non- and light smokers were combined in a single category as were non- and light drinkers, in the calculation of relative risks.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 962, paragraph 1"
+            },
+            "design": {
+              "excerpt": "A presenting sample of 68 lung-cancer patients matched with the larynx-cancer patients for sex but not for age, was interviewed using the same pre-coded questionnaire as in the earlier study. The control group for the earlier study was again used.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 961, paragraph 3"
+            },
+            "timing": {
+              "excerpt": "details of age, marital status, occupation, education and tobacco/alcohol consumption had been recorded for these patients.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 961, paragraph 3"
+            },
+            "continent": {
+              "excerpt": "From the *Department of Community Medicine and Epidemiology, University College. and tSt Luke's Hospital, Dublin, Republic of Ireland",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 961, author affiliation"
+            },
+            "ethnicity": null,
+            "gender": {
+              "excerpt": "Because of the small number of female cases the analysis here is confined to data from males.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 961, paragraph 3"
+            },
+            "smoking_status": {
+              "excerpt": "TABLE VI.-Relative risks and synergism for tobacco and alcohol consumption",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Table VI, page 963"
+            },
+            "exposure_quantification": {
+              "excerpt": "The median exposure to tobacco of the whole group was the equivalent of 20 cigarettes/day for 43 years and the median exposure to alcohol was 90 g of alcohol/day (roughly equivalent to 4-5 pints of beer or almost one-third pint of spirits/day) for 10 years.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 961, paragraph 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "Alcohol consumption was defined in terms of g of alcohol/day. Choice of appropriate cut-off points for lifetime tobacco and alcohol exposure was considered carefully.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2011218/",
+              "location": "Page 961, paragraph 4"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 14047,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "187b61930bac7ebdeeb5ec083adc97a12874b559da969998328f89c96a51e472",
+      "pmc_source_receipt_digest": "90bc4e72f65472c117d6ea2e98a579bc902b591faa8e6a982a40418ecacd766e",
+      "pmc_source_raw_sha256": "0a8c6de0a472622b878401634b27f73af27f73afdcc4b02c9753290f8d9dbfbb",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "87a086039afef0a9fc4639c587cb05a0de4c8abd29ad722194e00c5f82c16824"
+    }
+  ]
+}

@@ -1,0 +1,1483 @@
+{
+  "schema_version": 1,
+  "receipt_id": "a30f3408dac26397a904fa8d2edd17f64ef2af24e4327d9de61c71f8db0898e8",
+  "requested_at": "2026-09-03T17:33:49.354699-04:00",
+  "received_at": "2026-09-03T17:36:35.744834-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "07d02100d1e2e5e2c2628de8b28ad2d9c3ae006ee57001e80dd616f9cee0b609",
+  "attempt": 1,
+  "context_ids": [
+    "23065072|Folic acid|Lung and bronchus cancer",
+    "23065072|Vitamin B12|Lung and bronchus cancer",
+    "23065072|Vitamin B3|Lung and bronchus cancer",
+    "23065072|Vitamin B6|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Folic acid": 1,
+    "Vitamin B12": 1,
+    "Vitamin B3": 1,
+    "Vitamin B6": 1
+  },
+  "input_digest": "11a16e2e5ac2a375c2be9ff6333126cab0e198da473af3d9d14ee9121f2800d7",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18080,
+    "cached_input_tokens": 0,
+    "output_tokens": 9767,
+    "reasoning_tokens": 1805
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.05018625",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "f75c9e0f-5397-46d5-86ff-b12d0b4d4806",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.05018625"
+  },
+  "output_sha256": "92805fd51d2c9fd0971c4b3010546a08939c4d72450410428fe9f9e464a2dc54",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"23065072|Folic acid|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary folate intake and incident lung cancer in female never smokers.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.96,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.7,\n        \"ci_upper\": 1.32,\n        \"p_value\": \"0.79\",\n        \"total_n\": 71267,\n        \"cases\": 428,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (median 405 µg/day)\",\n        \"reference_group\": \"Quartile 1 (median 185 µg/day)\",\n        \"unit\": \"µg/day\",\n        \"scale\": \"dietary intake\",\n        \"adjusted_model\": \"age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women's Health Study (SWHS)\",\n        \"gender\": \"Female\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"dietary intake quartiles\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 71,267 participants were included in the current analyses.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Included in this analysis were 428 lung cancer cases (ICD-9 code: 162 [ 18 ]) confirmed among study participants after the baseline survey.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Folate (µg/day) ... 4 ... 0.96\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.70, 1.32\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P -trend ... 0.79\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartiles ... 1 (median 185) Reference ... 4 (median 405)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"design\": {\n            \"excerpt\": \"The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"female never smokers in China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"The SWHS included 74,941 women aged 40 to 70 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Quartiles for each nutrient were created based on its distribution in the entire cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Dietary intake assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"23065072|Vitamin B12|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary vitamin B12 intake and incident lung cancer in female never smokers.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.76,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.55,\n        \"ci_upper\": 1.05,\n        \"p_value\": \"0.19\",\n        \"total_n\": 71267,\n        \"cases\": 428,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (median 4.27 µg/day)\",\n        \"reference_group\": \"Quartile 1 (median 1.03 µg/day)\",\n        \"unit\": \"µg/day\",\n        \"scale\": \"dietary intake\",\n        \"adjusted_model\": \"age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women's Health Study (SWHS)\",\n        \"gender\": \"Female\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"dietary intake quartiles\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 71,267 participants were included in the current analyses.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Included in this analysis were 428 lung cancer cases (ICD-9 code: 162 [ 18 ]) confirmed among study participants after the baseline survey.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Vitamin B12 (µg/day) ... 4 ... 0.76\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.55, 1.05\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P -trend ... 0.19\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartiles ... 1 (median 1.03) Reference ... 4 (median 4.27)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"design\": {\n            \"excerpt\": \"The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"female never smokers in China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"The SWHS included 74,941 women aged 40 to 70 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Quartiles for each nutrient were created based on its distribution in the entire cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Dietary intake assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"23065072|Vitamin B3|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary niacin (vitamin B3) intake and incident lung cancer in female never smokers.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.94,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.6,\n        \"ci_upper\": 1.49,\n        \"p_value\": \"0.76\",\n        \"total_n\": 71267,\n        \"cases\": 428,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (median 18.9 mg/day)\",\n        \"reference_group\": \"Quartile 1 (median 9.91 mg/day)\",\n        \"unit\": \"mg/day\",\n        \"scale\": \"dietary intake\",\n        \"adjusted_model\": \"age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women's Health Study (SWHS)\",\n        \"gender\": \"Female\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"dietary intake quartiles\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 71,267 participants were included in the current analyses.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Included in this analysis were 428 lung cancer cases (ICD-9 code: 162 [ 18 ]) confirmed among study participants after the baseline survey.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Niacin (mg/day) ... 4 ... 0.94\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.60, 1.49\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P -trend ... 0.76\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartiles ... 1 (median 9.91) Reference ... 4 (median 18.9)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"design\": {\n            \"excerpt\": \"The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"female never smokers in China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"The SWHS included 74,941 women aged 40 to 70 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Quartiles for each nutrient were created based on its distribution in the entire cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Dietary intake assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"23065072|Vitamin B6|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary vitamin B6 intake and incident lung cancer in female never smokers.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.21,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.84,\n        \"ci_upper\": 1.74,\n        \"p_value\": \"0.44\",\n        \"total_n\": 71267,\n        \"cases\": 428,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (median 2.32 mg/day)\",\n        \"reference_group\": \"Quartile 1 (median 1.12 mg/day)\",\n        \"unit\": \"mg/day\",\n        \"scale\": \"dietary intake\",\n        \"adjusted_model\": \"age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women's Health Study (SWHS)\",\n        \"gender\": \"Female\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"dietary intake quartiles\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 71,267 participants were included in the current analyses.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Included in this analysis were 428 lung cancer cases (ICD-9 code: 162 [ 18 ]) confirmed among study participants after the baseline survey.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Vitamin B6 (mg/day) ... 4 ... 1.21\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.84, 1.74\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P -trend ... 0.44\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartiles ... 1 (median 1.12) Reference ... 4 (median 2.32)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Table 4\"\n          },\n          \"design\": {\n            \"excerpt\": \"The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"female never smokers in China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"The SWHS included 74,941 women aged 40 to 70 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Quartiles for each nutrient were created based on its distribution in the entire cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/\",\n            \"location\": \"Methods, Dietary intake assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "23065072|Folic acid|Lung and bronchus cancer",
+      "pmid": "23065072",
+      "pmcid": "PMC3518409",
+      "published_date": "2012-12-01",
+      "title": "Dietary B vitamin and methionine intakes and lung cancer risk among female never smokers in China.",
+      "authors": [
+        "Takata Y",
+        "Cai Q",
+        "Beeghly-Fadiel A",
+        "Li H",
+        "Shrubsole MJ",
+        "Ji BT",
+        "Yang G",
+        "Chow WH",
+        "Gao YT",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "Cancer causes & control : CCC",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23065072/",
+      "exposure": "Folic acid",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary folate intake and incident lung cancer in female never smokers.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Shanghai Women's Health Study (SWHS)",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "dietary intake quartiles",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women. During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Statistical analysis, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 11.2 years, 428 participants were diagnosed with lung cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "When we stratified by the source of folate intake (from diet or supplements), no association was observed for either studies of dietary intake (OR = 0.96; 95% CI = 0.86–1.07; I 2 = 32.5%; P -heterogeneity = 0.18) or studies of supplement intake [ 10 , 12 ] (OR = 0.97; 95% CI = 0.81–1.16; I 2 < 0.01%; P -heterogeneity = 0.79).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "confidence_interval": {
+            "excerpt": "0.96 0.70, 1.32",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "p_value": {
+            "excerpt": "When we stratified by the source of folate intake (from diet or supplements), no association was observed for either studies of dietary intake (OR = 0.96; 95% CI = 0.86–1.07; I 2 = 32.5%; P -heterogeneity = 0.18) or studies of supplement intake [ 10 , 12 ] (OR = 0.97; 95% CI = 0.81–1.16; I 2 < 0.01%; P -heterogeneity = 0.79).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "design": {
+            "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Title"
+          },
+          "ethnicity": {
+            "excerpt": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Study population, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "The SWHS included 74,941 women aged 40 to 70 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Study population, paragraph 1"
+          },
+          "smoking_status": {
+            "excerpt": "428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "exposure_quantification": {
+            "excerpt": "Quartiles for each nutrient were created based on its distribution in the entire cohort.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Statistical analysis, paragraph 2"
+          },
+          "exposure_measurement": {
+            "excerpt": "Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Dietary intake assessment, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "3e36b7d57b4c0725ff77df681191c632cda77eca17b1c4d53a8a555d8d29b75c",
+        "estimate_bundle_digest": "7738241fa25718a655b6041d7898b2b0e3586d1cfffef3d71f11816a2b3e5f47",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+        "effect_type": "HR",
+        "effect_size": 0.96,
+        "comparison_type": "quantile",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Quartile 4 (median 405 µg/day)",
+        "reference_group": "Quartile 1 (median 185 µg/day)",
+        "unit": "µg/day",
+        "scale": "dietary intake",
+        "adjusted_model": "age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 71267,
+        "cases": 428,
+        "ci_lower": 0.7,
+        "ci_upper": 1.32,
+        "standard_error": null,
+        "p_value": 0.79,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "bd6e8246b8a7dc647a8f44684c3a03f9ece6d1b5f834e2ce1e049f7df9b845ae",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "bd6e8246b8a7dc647a8f44684c3a03f9ece6d1b5f834e2ce1e049f7df9b845ae",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "23065072|Folic acid|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary folate intake and incident lung cancer in female never smokers.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.96,
+          "effect_type": "HR",
+          "ci_lower": 0.7,
+          "ci_upper": 1.32,
+          "p_value": "0.79",
+          "total_n": 71267,
+          "cases": 428,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (median 405 µg/day)",
+          "reference_group": "Quartile 1 (median 185 µg/day)",
+          "unit": "µg/day",
+          "scale": "dietary intake",
+          "adjusted_model": "age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women's Health Study (SWHS)",
+          "gender": "Female",
+          "smoking_status": "NA",
+          "exposure_quantification": "dietary intake quartiles",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 71,267 participants were included in the current analyses.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Included in this analysis were 428 lung cancer cases (ICD-9 code: 162 [ 18 ]) confirmed among study participants after the baseline survey.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Folate (µg/day) ... 4 ... 0.96",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "confidence_interval": {
+              "excerpt": "0.70, 1.32",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "p_value": {
+              "excerpt": "P -trend ... 0.79",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "comparison": {
+              "excerpt": "Quartiles ... 1 (median 185) Reference ... 4 (median 405)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "design": {
+              "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "female never smokers in China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Title"
+            },
+            "ethnicity": {
+              "excerpt": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "The SWHS included 74,941 women aged 40 to 70 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "exposure_quantification": {
+              "excerpt": "Quartiles for each nutrient were created based on its distribution in the entire cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Statistical analysis, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Dietary intake assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41515,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "90058b94941288a80882dbfe41cd99ea7df776cfff2fa4d683329fb55285c6df",
+      "pmc_source_receipt_digest": "8dc956ebaeca8d1b8a06380adc5713287293152b03e521181c395f80b27a6f99",
+      "pmc_source_raw_sha256": "f1c924891ba1c6bb7b10b0303c5fbd205381327994abdcde0411a9bfce720f9b",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "d7e3a6356a7e243b405df6a9335df3ba5e13377434db0532f9d0bf3d4286e74f"
+    },
+    {
+      "context_id": "23065072|Vitamin B12|Lung and bronchus cancer",
+      "pmid": "23065072",
+      "pmcid": "PMC3518409",
+      "published_date": "2012-12-01",
+      "title": "Dietary B vitamin and methionine intakes and lung cancer risk among female never smokers in China.",
+      "authors": [
+        "Takata Y",
+        "Cai Q",
+        "Beeghly-Fadiel A",
+        "Li H",
+        "Shrubsole MJ",
+        "Ji BT",
+        "Yang G",
+        "Chow WH",
+        "Gao YT",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "Cancer causes & control : CCC",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23065072/",
+      "exposure": "Vitamin B12",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary vitamin B12 intake and incident lung cancer in female never smokers.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Shanghai Women's Health Study (SWHS)",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "dietary intake quartiles",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women. During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Statistical analysis, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 11.2 years, 428 participants were diagnosed with lung cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "The inverse association for vitamin B12 intake was marginally significant for the highest quartile of intake compared with the lowest (HR = 0.76; 95% CI = 0.55–1.05) ( Table 4 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "confidence_interval": {
+            "excerpt": "The inverse association for vitamin B12 intake was marginally significant for the highest quartile of intake compared with the lowest (HR = 0.76; 95% CI = 0.55–1.05) ( Table 4 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "p_value": {
+            "excerpt": "0.19",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "design": {
+            "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Title"
+          },
+          "ethnicity": {
+            "excerpt": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Study population, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "The SWHS included 74,941 women aged 40 to 70 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Study population, paragraph 1"
+          },
+          "smoking_status": {
+            "excerpt": "428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "exposure_quantification": {
+            "excerpt": "Quartiles for each nutrient were created based on its distribution in the entire cohort.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Statistical analysis, paragraph 2"
+          },
+          "exposure_measurement": {
+            "excerpt": "Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Dietary intake assessment, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "2f5d9a26d17cb360c5ee79e87cba8eb1a774d7c662563cdfbfd624d686326170",
+        "estimate_bundle_digest": "04bf8856601ef67970b971acf237ea54f89f12de334b36677c4ae650b5bc3ee9",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+        "effect_type": "HR",
+        "effect_size": 0.76,
+        "comparison_type": "quantile",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Quartile 4 (median 4.27 µg/day)",
+        "reference_group": "Quartile 1 (median 1.03 µg/day)",
+        "unit": "µg/day",
+        "scale": "dietary intake",
+        "adjusted_model": "age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 71267,
+        "cases": 428,
+        "ci_lower": 0.55,
+        "ci_upper": 1.05,
+        "standard_error": null,
+        "p_value": 0.19,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "bd6e8246b8a7dc647a8f44684c3a03f9ece6d1b5f834e2ce1e049f7df9b845ae",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "bd6e8246b8a7dc647a8f44684c3a03f9ece6d1b5f834e2ce1e049f7df9b845ae",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "23065072|Vitamin B12|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary vitamin B12 intake and incident lung cancer in female never smokers.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.76,
+          "effect_type": "HR",
+          "ci_lower": 0.55,
+          "ci_upper": 1.05,
+          "p_value": "0.19",
+          "total_n": 71267,
+          "cases": 428,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (median 4.27 µg/day)",
+          "reference_group": "Quartile 1 (median 1.03 µg/day)",
+          "unit": "µg/day",
+          "scale": "dietary intake",
+          "adjusted_model": "age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women's Health Study (SWHS)",
+          "gender": "Female",
+          "smoking_status": "NA",
+          "exposure_quantification": "dietary intake quartiles",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 71,267 participants were included in the current analyses.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Included in this analysis were 428 lung cancer cases (ICD-9 code: 162 [ 18 ]) confirmed among study participants after the baseline survey.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Vitamin B12 (µg/day) ... 4 ... 0.76",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "confidence_interval": {
+              "excerpt": "0.55, 1.05",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "p_value": {
+              "excerpt": "P -trend ... 0.19",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "comparison": {
+              "excerpt": "Quartiles ... 1 (median 1.03) Reference ... 4 (median 4.27)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "design": {
+              "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "female never smokers in China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Title"
+            },
+            "ethnicity": {
+              "excerpt": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "The SWHS included 74,941 women aged 40 to 70 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "exposure_quantification": {
+              "excerpt": "Quartiles for each nutrient were created based on its distribution in the entire cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Statistical analysis, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Dietary intake assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41515,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "90058b94941288a80882dbfe41cd99ea7df776cfff2fa4d683329fb55285c6df",
+      "pmc_source_receipt_digest": "8dc956ebaeca8d1b8a06380adc5713287293152b03e521181c395f80b27a6f99",
+      "pmc_source_raw_sha256": "f1c924891ba1c6bb7b10b0303c5fbd205381327994abdcde0411a9bfce720f9b",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "f33a0111a11427ccd3443110dee82573592452c2c7f649bdac1671807aaa3130"
+    },
+    {
+      "context_id": "23065072|Vitamin B3|Lung and bronchus cancer",
+      "pmid": "23065072",
+      "pmcid": "PMC3518409",
+      "published_date": "2012-12-01",
+      "title": "Dietary B vitamin and methionine intakes and lung cancer risk among female never smokers in China.",
+      "authors": [
+        "Takata Y",
+        "Cai Q",
+        "Beeghly-Fadiel A",
+        "Li H",
+        "Shrubsole MJ",
+        "Ji BT",
+        "Yang G",
+        "Chow WH",
+        "Gao YT",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "Cancer causes & control : CCC",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23065072/",
+      "exposure": "Vitamin B3",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary niacin (vitamin B3) intake and incident lung cancer in female never smokers.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Shanghai Women's Health Study (SWHS)",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "dietary intake quartiles",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women. During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Statistical analysis, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 11.2 years, 428 participants were diagnosed with lung cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "For folate, self-reported intake was not associated with lung cancer risk (OR = 0.94; 95% CI = 0.85–1.03) with some evidence of heterogeneity across studies [ 3 , 7 , 8 , 10 – 12 , 26 – 30 ] ( I 2 = 52.0%; P -heterogeneity = 0.03) ( Table 6 , Supplementary Figure 2A ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "confidence_interval": {
+            "excerpt": "Further adjustment for folate intake slightly strengthened the association of riboflavin intake with lung cancer risk (HR = 0.54; 95% CI = 0.36–0.82), while adjustment for calcium (HR = 0.88; 95% CI = 0.52–1.49), phosphorus (HR = 0.76; 95% CI = 0.47–1.23), or zinc intake (HR = 0.67; 95% CI = 0.45–1.01) attenuated the association. The correlations between riboflavin intake and intakes of calcium, phosphorus, and zinc were 0.81, 0.80, and 0.60, respectively ( Table 3 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "p_value": {
+            "excerpt": "Among never smokers [ 5 , 7 , 11 ], there was no association (OR = 0.76; 95% CI = 0.50–1.14; I 2 < 0.01%; P -heterogeneity = 0.91) ( Supplementary Figure 2D ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "design": {
+            "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Title"
+          },
+          "ethnicity": {
+            "excerpt": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Study population, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "The SWHS included 74,941 women aged 40 to 70 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Study population, paragraph 1"
+          },
+          "smoking_status": {
+            "excerpt": "428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "exposure_quantification": {
+            "excerpt": "Quartiles for each nutrient were created based on its distribution in the entire cohort.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Statistical analysis, paragraph 2"
+          },
+          "exposure_measurement": {
+            "excerpt": "Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Dietary intake assessment, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "eb07b493697ee06d753c957ed621de46583e2d2b9645215cbced10a2f1e9ebf4",
+        "estimate_bundle_digest": "e951134da1afb8ff0f93d78fba0a6027b8892015554b465a46b8dc087cb043cd",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+        "effect_type": "HR",
+        "effect_size": 0.94,
+        "comparison_type": "quantile",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Quartile 4 (median 18.9 mg/day)",
+        "reference_group": "Quartile 1 (median 9.91 mg/day)",
+        "unit": "mg/day",
+        "scale": "dietary intake",
+        "adjusted_model": "age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 71267,
+        "cases": 428,
+        "ci_lower": 0.6,
+        "ci_upper": 1.49,
+        "standard_error": null,
+        "p_value": 0.76,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "bd6e8246b8a7dc647a8f44684c3a03f9ece6d1b5f834e2ce1e049f7df9b845ae",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "bd6e8246b8a7dc647a8f44684c3a03f9ece6d1b5f834e2ce1e049f7df9b845ae",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "23065072|Vitamin B3|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary niacin (vitamin B3) intake and incident lung cancer in female never smokers.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.94,
+          "effect_type": "HR",
+          "ci_lower": 0.6,
+          "ci_upper": 1.49,
+          "p_value": "0.76",
+          "total_n": 71267,
+          "cases": 428,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (median 18.9 mg/day)",
+          "reference_group": "Quartile 1 (median 9.91 mg/day)",
+          "unit": "mg/day",
+          "scale": "dietary intake",
+          "adjusted_model": "age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women's Health Study (SWHS)",
+          "gender": "Female",
+          "smoking_status": "NA",
+          "exposure_quantification": "dietary intake quartiles",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 71,267 participants were included in the current analyses.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Included in this analysis were 428 lung cancer cases (ICD-9 code: 162 [ 18 ]) confirmed among study participants after the baseline survey.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Niacin (mg/day) ... 4 ... 0.94",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "confidence_interval": {
+              "excerpt": "0.60, 1.49",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "p_value": {
+              "excerpt": "P -trend ... 0.76",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "comparison": {
+              "excerpt": "Quartiles ... 1 (median 9.91) Reference ... 4 (median 18.9)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "design": {
+              "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "female never smokers in China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Title"
+            },
+            "ethnicity": {
+              "excerpt": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "The SWHS included 74,941 women aged 40 to 70 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "exposure_quantification": {
+              "excerpt": "Quartiles for each nutrient were created based on its distribution in the entire cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Statistical analysis, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Dietary intake assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41515,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "90058b94941288a80882dbfe41cd99ea7df776cfff2fa4d683329fb55285c6df",
+      "pmc_source_receipt_digest": "8dc956ebaeca8d1b8a06380adc5713287293152b03e521181c395f80b27a6f99",
+      "pmc_source_raw_sha256": "f1c924891ba1c6bb7b10b0303c5fbd205381327994abdcde0411a9bfce720f9b",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "e21bc722e0aa642f71d58663b156680391b9a0e2737cd4829ddfb1cbc78ac176"
+    },
+    {
+      "context_id": "23065072|Vitamin B6|Lung and bronchus cancer",
+      "pmid": "23065072",
+      "pmcid": "PMC3518409",
+      "published_date": "2012-12-01",
+      "title": "Dietary B vitamin and methionine intakes and lung cancer risk among female never smokers in China.",
+      "authors": [
+        "Takata Y",
+        "Cai Q",
+        "Beeghly-Fadiel A",
+        "Li H",
+        "Shrubsole MJ",
+        "Ji BT",
+        "Yang G",
+        "Chow WH",
+        "Gao YT",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "Cancer causes & control : CCC",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23065072/",
+      "exposure": "Vitamin B6",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary vitamin B6 intake and incident lung cancer in female never smokers.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Shanghai Women's Health Study (SWHS)",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "dietary intake quartiles",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women. During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Statistical analysis, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 11.2 years, 428 participants were diagnosed with lung cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "1.21 0.84, 1.74",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "confidence_interval": {
+            "excerpt": "1.21 0.84, 1.74",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "p_value": {
+            "excerpt": "0.44",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Table 4"
+          },
+          "design": {
+            "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Title"
+          },
+          "ethnicity": {
+            "excerpt": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Study population, paragraph 1"
+          },
+          "gender": {
+            "excerpt": "The SWHS included 74,941 women aged 40 to 70 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Study population, paragraph 1"
+          },
+          "smoking_status": {
+            "excerpt": "428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Abstract, Methods"
+          },
+          "exposure_quantification": {
+            "excerpt": "Quartiles for each nutrient were created based on its distribution in the entire cohort.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Statistical analysis, paragraph 2"
+          },
+          "exposure_measurement": {
+            "excerpt": "Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+            "location": "Methods, Dietary intake assessment, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "db43f13bcdd97e9f8c9927acdb3888955b19d4a3c457124b3e5ebb7c84cf1293",
+        "estimate_bundle_digest": "ed10e0e4591fdadee341bae9221844a0757119b735703a0cfe0c3b9bbaac42b2",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+        "effect_type": "HR",
+        "effect_size": 1.21,
+        "comparison_type": "quantile",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Quartile 4 (median 2.32 mg/day)",
+        "reference_group": "Quartile 1 (median 1.12 mg/day)",
+        "unit": "mg/day",
+        "scale": "dietary intake",
+        "adjusted_model": "age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 71267,
+        "cases": 428,
+        "ci_lower": 0.84,
+        "ci_upper": 1.74,
+        "standard_error": null,
+        "p_value": 0.44,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "bd6e8246b8a7dc647a8f44684c3a03f9ece6d1b5f834e2ce1e049f7df9b845ae",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "bd6e8246b8a7dc647a8f44684c3a03f9ece6d1b5f834e2ce1e049f7df9b845ae",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "23065072|Vitamin B6|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for dietary vitamin B6 intake and incident lung cancer in female never smokers.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.21,
+          "effect_type": "HR",
+          "ci_lower": 0.84,
+          "ci_upper": 1.74,
+          "p_value": "0.44",
+          "total_n": 71267,
+          "cases": 428,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (median 2.32 mg/day)",
+          "reference_group": "Quartile 1 (median 1.12 mg/day)",
+          "unit": "mg/day",
+          "scale": "dietary intake",
+          "adjusted_model": "age (continuous), passive smoking (none, at household or workplace, or both locations), total caloric intake (continuous), income (four categories ranging from <10,000 yuan to ≥30,000 yuan), occupation (housewife/clerical workers, professional workers, or manual laborers), BMI category (five categories ranging from BMI < 23 to BMI ≥27.5 kg/m 2), and history of asthma (yes or no)",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women's Health Study (SWHS)",
+          "gender": "Female",
+          "smoking_status": "NA",
+          "exposure_quantification": "dietary intake quartiles",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 71,267 participants were included in the current analyses.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Included in this analysis were 428 lung cancer cases (ICD-9 code: 162 [ 18 ]) confirmed among study participants after the baseline survey.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Cohort follow-up and lung cancer case ascertainment, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Vitamin B6 (mg/day) ... 4 ... 1.21",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "confidence_interval": {
+              "excerpt": "0.84, 1.74",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "p_value": {
+              "excerpt": "P -trend ... 0.44",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "comparison": {
+              "excerpt": "Quartiles ... 1 (median 1.12) Reference ... 4 (median 2.32)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Table 4"
+            },
+            "design": {
+              "excerpt": "The Shanghai Women’s Health Study, a population-based, prospective cohort study, included 74,941 women.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "During a median follow-up of 11.2 years, 428 incident lung cancer cases accrued",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "female never smokers in China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Title"
+            },
+            "ethnicity": {
+              "excerpt": "The SWHS included 74,941 women aged 40 to 70 years who lived in urban Shanghai at the time of recruitment",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "The SWHS included 74,941 women aged 40 to 70 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "428 incident lung cancer cases accrued among 71,267 women with no history of smoking or cancer at baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Abstract, Methods"
+            },
+            "exposure_quantification": {
+              "excerpt": "Quartiles for each nutrient were created based on its distribution in the entire cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Statistical analysis, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Typical dietary intake during the year prior to study enrollment was assessed during the in-person interview using a quantitative food frequency questionnaire (FFQ)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3518409/",
+              "location": "Methods, Dietary intake assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41515,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "90058b94941288a80882dbfe41cd99ea7df776cfff2fa4d683329fb55285c6df",
+      "pmc_source_receipt_digest": "8dc956ebaeca8d1b8a06380adc5713287293152b03e521181c395f80b27a6f99",
+      "pmc_source_raw_sha256": "f1c924891ba1c6bb7b10b0303c5fbd205381327994abdcde0411a9bfce720f9b",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "01b43b7a8b8a15ca835f8e3ca6671cfb0bf4b06586192079ce9a12653c9c14ca"
+    }
+  ]
+}

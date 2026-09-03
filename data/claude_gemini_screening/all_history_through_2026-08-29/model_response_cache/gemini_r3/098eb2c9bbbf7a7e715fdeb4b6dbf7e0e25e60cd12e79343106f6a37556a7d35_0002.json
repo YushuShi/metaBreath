@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "receipt_id": "0dabe88da878339fb0cfeef82ea7244b2853b3de7fe8ca0e5482184f1b27bee8",
+  "requested_at": "2026-09-03T17:42:41.484104-04:00",
+  "received_at": "2026-09-03T17:43:04.875856-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "098eb2c9bbbf7a7e715fdeb4b6dbf7e0e25e60cd12e79343106f6a37556a7d35",
+  "attempt": 2,
+  "context_ids": [
+    "31921627|Tea|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Tea": 1
+  },
+  "input_digest": "25d7434a97d10b42526790cab93a47348d7059c1a368144de05d028d0e606a4b",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15697,
+    "cached_input_tokens": 0,
+    "output_tokens": 4571,
+    "reasoning_tokens": 815
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.028914000000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "afab748d-78ca-43e8-8a7e-ba256a0cd118",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.028914000000000002"
+  },
+  "output_sha256": "4a3a94ddb5f2e192fbbf47e6a8f1a25dc3f258d73a78b4d989b353a2d6619e5d",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"31921627|Tea|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Multicenter matched case-control study evaluating tea consumption and incident lung cancer risk with multivariable-adjusted odds ratios and 95% confidence intervals.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.7,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.56,\n        \"ci_upper\": 0.88,\n        \"p_value\": 0.002,\n        \"total_n\": 3258,\n        \"cases\": 1086,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥2 days per week\",\n        \"reference_group\": \"<2 days per week\",\n        \"unit\": \"days/week\",\n        \"scale\": \"days per week\",\n        \"adjusted_model\": \"multivariate conditional logistic regression adjusted for education, job, ETS in workplace, ETS at home, PM2.5 mask, cooking-oil fumes, clean fuels, emotion, sleeping quality, occupational exposure, cardiovascular diseases, family history of cancer, fruits, and dietary supplements\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Never-smokers in North China (Shijiazhuang, Xingtai, Qinhuangdao, Baoding, Chengde)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"≥2 days per week vs <2 days per week\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"It comprised 1,086 cases and 2,172 healthy subjects as controls, all of whom had smoked fewer than 100 cigarettes in their lifetimes.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"There were a total of 1,086 cases\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Materials and Methods, Study Design and Participants, paragraph 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Tea consumption ≥2 days per week OR 0.70\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Table 5\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Tea consumption ≥2 days per week 95% CI Lower 0.56 Upper 0.88\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Table 5\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Tea consumption P-value 0.002\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Table 5\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"<2 days per week 1.00 Reference; ≥2 days per week 0.70\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Table 5\"\n          },\n          \"design\": {\n            \"excerpt\": \"A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Patients were newly diagnosed with lung cancer between January 2015 and December 2017.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"All cases and controls were Han Chinese.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Materials and Methods, Study Design and Participants, paragraph 3\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Females comprised 63.54% (690 cases for the case group, and 1,380 cases for the control group) and males 36.46% (396 cases for the case group, and 792 cases for the control group) of total participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Results, Characteristics of the Participants, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"all of whom had smoked fewer than 100 cigarettes in their lifetimes.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Tea consumption: <2 days per week; ≥2 days per week\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Table 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Subsequently, a trained investigator distributed a structured questionnaire. Participants' basic information ... eating habits ... were collected.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n            \"location\": \"Materials and Methods, Data Collection and Measurements, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.68,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.5,\n            \"ci_upper\": 0.93,\n            \"p_value\": null,\n            \"total_n\": 1188,\n            \"cases\": 396,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"tea consumption\",\n            \"reference_group\": \"non/low consumption\",\n            \"unit\": \"days/week\",\n            \"scale\": \"days per week\",\n            \"adjusted_model\": \"multivariate conditional logistic regression model in males\",\n            \"subgroup\": \"Males\",\n            \"stratum\": \"Male\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Male never-smokers in North China\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"tea consumption\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"males 36.46% (396 cases for the case group, and 792 cases for the control group) of total participants.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Results, Characteristics of the Participants, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"396 cases for the case group\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Results, Characteristics of the Participants, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93) and regular fruit intake were significant protective factors.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Results, Multivariate Analysis of Risk Factors, paragraph 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Results, Multivariate Analysis of Risk Factors, paragraph 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Results, Multivariate Analysis of Risk Factors, paragraph 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Results, Multivariate Analysis of Risk Factors, paragraph 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Abstract, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Patients were newly diagnosed with lung cancer between January 2015 and December 2017.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Abstract, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Abstract, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"All cases and controls were Han Chinese.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Materials and Methods, Study Design and Participants, paragraph 3\"\n              },\n              \"gender\": {\n                \"excerpt\": \"In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93) and regular fruit intake were significant protective factors.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Results, Multivariate Analysis of Risk Factors, paragraph 2\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"all of whom had smoked fewer than 100 cigarettes in their lifetimes.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Abstract, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Results, Multivariate Analysis of Risk Factors, paragraph 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Subsequently, a trained investigator distributed a structured questionnaire. Participants' basic information ... eating habits ... were collected.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/\",\n                \"location\": \"Materials and Methods, Data Collection and Measurements, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "31921627|Tea|Lung and bronchus cancer",
+      "pmid": "31921627",
+      "pmcid": "PMC6914814",
+      "published_date": "2019",
+      "title": "Lung Cancer in Never-Smokers: A Multicenter Case-Control Study in North China.",
+      "authors": [
+        "Liang D",
+        "Wang J",
+        "Li D",
+        "Shi J",
+        "Jing J",
+        "Shan B",
+        "He Y"
+      ],
+      "journal": "Frontiers in oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31921627/",
+      "exposure": "Tea",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Multicenter matched case-control study evaluating tea consumption and incident lung cancer risk with multivariable-adjusted odds ratios and 95% confidence intervals.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Never-smokers in North China (Shijiazhuang, Xingtai, Qinhuangdao, Baoding, Chengde)",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "≥2 days per week vs <2 days per week",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Characteristics of the Participants In this study, a total of 3,258 never-smokers, comprising 1,086 cases with lung cancer and 2,172 healthy controls, were included in the analysis.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Abstract, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "It comprised 1,086 cases and 2,172 healthy subjects as controls, all of whom had smoked fewer than 100 cigarettes in their lifetimes. Patients were newly diagnosed with lung cancer between January 2015 and December 2017.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Materials and Methods, Study Design and Participants, paragraph 3"
+          },
+          "effect_size": {
+            "excerpt": "0.70 0.56",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Table 5"
+          },
+          "confidence_interval": {
+            "excerpt": "According to a study by Vieira et al., regular fruit intake in never-smokers had no significant association with lung cancer, with a relative risk of 0.88 (95% CI, 0.68–1.15) ( 25 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Table 5"
+          },
+          "p_value": {
+            "excerpt": "0.002",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Table 5"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Table 5"
+          },
+          "design": {
+            "excerpt": "A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Abstract, paragraph 1"
+          },
+          "timing": {
+            "excerpt": "Patients were newly diagnosed with lung cancer between January 2015 and December 2017.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Abstract, paragraph 1"
+          },
+          "continent": {
+            "excerpt": "A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Abstract, paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "All cases and controls were Han Chinese.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Materials and Methods, Study Design and Participants, paragraph 3"
+          },
+          "gender": {
+            "excerpt": "Females comprised 63.54% (690 cases for the case group, and 1,380 cases for the control group) and males 36.46% (396 cases for the case group, and 792 cases for the control group) of total participants.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Results, Characteristics of the Participants, paragraph 1"
+          },
+          "smoking_status": {
+            "excerpt": "all of whom had smoked fewer than 100 cigarettes in their lifetimes.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Abstract, paragraph 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Table 4"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+            "location": "Materials and Methods, Data Collection and Measurements, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "498ea95f7c1777fd12e6b6ca4e35326f9b653f6d536b099e3038dce584cc87e2",
+        "estimate_bundle_digest": "14bca69e9d75545bfd11954f28f0182e892bf6917c44af5682e62544acdf781c",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "All cases and controls were Han Chinese.",
+        "effect_type": "OR",
+        "effect_size": 0.7,
+        "comparison_type": "categorical",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "≥2 days per week",
+        "reference_group": "<2 days per week",
+        "unit": "days/week",
+        "scale": "days per week",
+        "adjusted_model": "multivariate conditional logistic regression adjusted for education, job, ETS in workplace, ETS at home, PM2.5 mask, cooking-oil fumes, clean fuels, emotion, sleeping quality, occupational exposure, cardiovascular diseases, family history of cancer, fruits, and dietary supplements",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 3258,
+        "cases": 1086,
+        "ci_lower": 0.56,
+        "ci_upper": 0.88,
+        "standard_error": null,
+        "p_value": 0.002,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "fba166b320ccc14d26a463e8f6dc2dab5d4588f9a9a6b1edc96c003de5fe7ca0",
+        "additional_records": [
+          {
+            "effect_size": 0.68,
+            "effect_type": "OR",
+            "ci_lower": 0.5,
+            "ci_upper": 0.93,
+            "p_value": 0.014847719585655545,
+            "total_n": 1188,
+            "cases": 396,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "tea consumption",
+            "reference_group": "non/low consumption",
+            "unit": "days/week",
+            "scale": "days per week",
+            "adjusted_model": "multivariate conditional logistic regression model in males",
+            "subgroup": "Males",
+            "stratum": "Male",
+            "standard_error": 0.15831323754419424,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Male never-smokers in North China",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "tea consumption",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this study, a total of 3,258 never-smokers, comprising 1,086 cases with lung cancer and 2,172 healthy controls, were included in the analysis. Females comprised 63.54% (690 cases for the case group, and 1,380 cases for the control group) and males 36.46% (396 cases for the case group, and 792 cases for the control group) of total participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Results, Characteristics of the Participants, paragraph 1; total_n derived from reported group counts 396 + 792 = 1188"
+              },
+              "cases": {
+                "excerpt": "Females comprised 63.54% (690 cases for the case group, and 1,380 cases for the control group) and males 36.46% (396 cases for the case group, and 792 cases for the control group) of total participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Results, Characteristics of the Participants, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93) and regular fruit intake were significant protective factors. ETS exposure in the workplace or at home were risk factors in males, with ORs of 2.24 and 1.92, respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+              },
+              "confidence_interval": {
+                "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93) and regular fruit intake were significant protective factors.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+              },
+              "p_value": {
+                "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+              },
+              "comparison": {
+                "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+              },
+              "design": {
+                "excerpt": "A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Abstract, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Patients were newly diagnosed with lung cancer between January 2015 and December 2017.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Abstract, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Abstract, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "All cases and controls were Han Chinese.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Materials and Methods, Study Design and Participants, paragraph 3"
+              },
+              "gender": {
+                "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93) and regular fruit intake were significant protective factors.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+              },
+              "smoking_status": {
+                "excerpt": "all of whom had smoked fewer than 100 cigarettes in their lifetimes.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Abstract, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                "location": "Materials and Methods, Data Collection and Measurements, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "323039fc4a29b467c7a5e9898b3c4bd223a0616aded52a8c8e39f81615400085",
+            "inversion_applied": false,
+            "estimate_identity_digest": "323039fc4a29b467c7a5e9898b3c4bd223a0616aded52a8c8e39f81615400085",
+            "estimate_bundle_digest": "b095da9b017937a0bef41170a90a23726a4adcfe49c272570ad8de54bc9dd840",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "All cases and controls were Han Chinese.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "fba166b320ccc14d26a463e8f6dc2dab5d4588f9a9a6b1edc96c003de5fe7ca0",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "31921627|Tea|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Multicenter matched case-control study evaluating tea consumption and incident lung cancer risk with multivariable-adjusted odds ratios and 95% confidence intervals.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.7,
+          "effect_type": "OR",
+          "ci_lower": 0.56,
+          "ci_upper": 0.88,
+          "p_value": 0.002,
+          "total_n": 3258,
+          "cases": 1086,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "≥2 days per week",
+          "reference_group": "<2 days per week",
+          "unit": "days/week",
+          "scale": "days per week",
+          "adjusted_model": "multivariate conditional logistic regression adjusted for education, job, ETS in workplace, ETS at home, PM2.5 mask, cooking-oil fumes, clean fuels, emotion, sleeping quality, occupational exposure, cardiovascular diseases, family history of cancer, fruits, and dietary supplements",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Never-smokers in North China (Shijiazhuang, Xingtai, Qinhuangdao, Baoding, Chengde)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "≥2 days per week vs <2 days per week",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "It comprised 1,086 cases and 2,172 healthy subjects as controls, all of whom had smoked fewer than 100 cigarettes in their lifetimes.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Abstract, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "There were a total of 1,086 cases",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Materials and Methods, Study Design and Participants, paragraph 3"
+            },
+            "effect_size": {
+              "excerpt": "Tea consumption ≥2 days per week OR 0.70",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Table 5"
+            },
+            "confidence_interval": {
+              "excerpt": "Tea consumption ≥2 days per week 95% CI Lower 0.56 Upper 0.88",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Table 5"
+            },
+            "p_value": {
+              "excerpt": "Tea consumption P-value 0.002",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Table 5"
+            },
+            "comparison": {
+              "excerpt": "<2 days per week 1.00 Reference; ≥2 days per week 0.70",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Table 5"
+            },
+            "design": {
+              "excerpt": "A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Abstract, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Patients were newly diagnosed with lung cancer between January 2015 and December 2017.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Abstract, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Abstract, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "All cases and controls were Han Chinese.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Materials and Methods, Study Design and Participants, paragraph 3"
+            },
+            "gender": {
+              "excerpt": "Females comprised 63.54% (690 cases for the case group, and 1,380 cases for the control group) and males 36.46% (396 cases for the case group, and 792 cases for the control group) of total participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Results, Characteristics of the Participants, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "all of whom had smoked fewer than 100 cigarettes in their lifetimes.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Abstract, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Tea consumption: <2 days per week; ≥2 days per week",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Table 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "Subsequently, a trained investigator distributed a structured questionnaire. Participants' basic information ... eating habits ... were collected.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+              "location": "Materials and Methods, Data Collection and Measurements, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.68,
+              "effect_type": "OR",
+              "ci_lower": 0.5,
+              "ci_upper": 0.93,
+              "p_value": null,
+              "total_n": 1188,
+              "cases": 396,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "tea consumption",
+              "reference_group": "non/low consumption",
+              "unit": "days/week",
+              "scale": "days per week",
+              "adjusted_model": "multivariate conditional logistic regression model in males",
+              "subgroup": "Males",
+              "stratum": "Male",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Male never-smokers in North China",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "tea consumption",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "males 36.46% (396 cases for the case group, and 792 cases for the control group) of total participants.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Results, Characteristics of the Participants, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "396 cases for the case group",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Results, Characteristics of the Participants, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93) and regular fruit intake were significant protective factors.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+                },
+                "p_value": {
+                  "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+                },
+                "comparison": {
+                  "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+                },
+                "design": {
+                  "excerpt": "A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Abstract, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "Patients were newly diagnosed with lung cancer between January 2015 and December 2017.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Abstract, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "A multicenter and matched case-control study was conducted in the cities of Shijiazhuang, Xingtai, Qinhuangdao, Baoding, and Chengde in North China.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Abstract, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "All cases and controls were Han Chinese.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Materials and Methods, Study Design and Participants, paragraph 3"
+                },
+                "gender": {
+                  "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93) and regular fruit intake were significant protective factors.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+                },
+                "smoking_status": {
+                  "excerpt": "all of whom had smoked fewer than 100 cigarettes in their lifetimes.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Abstract, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "In males, consumption of tea (OR, 0.68; 95% CI, 0.50–0.93)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Results, Multivariate Analysis of Risk Factors, paragraph 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Subsequently, a trained investigator distributed a structured questionnaire. Participants' basic information ... eating habits ... were collected.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6914814/",
+                  "location": "Materials and Methods, Data Collection and Measurements, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 37537,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "fc0731008dd4194712df673ddb26a72105bde7475c4589fa15c4fb9e7fb423f7",
+      "pmc_source_receipt_digest": "d2e1485079195f7745fb15fd39485a9f36b02ee5472c985c905bc6b5300e2985",
+      "pmc_source_raw_sha256": "226a0767f4555b6f1b0bfe973ce85c362bea93db445ef355f8bdde0831acc4e5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "251eff96891854c95d1f08c983df9f49c4df70fd313b2e28dba11fca9afbcb83"
+    }
+  ]
+}

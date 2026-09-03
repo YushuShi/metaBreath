@@ -369,6 +369,23 @@ class DualScreeningTests(unittest.TestCase):
         reason = "The cohort reported a risk estimate for Q5 vs. Q1 in lung cancer."
         self.assertEqual(screening.one_sentence(reason), reason)
 
+    def test_one_sentence_accepts_uspstf_institutional_abbreviation(self):
+        reason = (
+            "This is a systematic review for the U.S. Preventive Services Task "
+            "Force rather than an original human study."
+        )
+        self.assertEqual(screening.one_sentence(reason), reason)
+
+    def test_one_sentence_still_rejects_sentence_after_uspstf_name(self):
+        reason = (
+            "This is a review for the U.S. Preventive Services Task Force. "
+            "It is not an original human study."
+        )
+        with self.assertRaisesRegex(
+            screening.ScreeningValidationError, "multiple sentences"
+        ):
+            screening.one_sentence(reason)
+
     def test_discovery_uses_core_and_explicit_downstream_terms(self):
         exposures = ["Tomato", "Ketogenic diet"]
         synonyms = {
@@ -1933,9 +1950,15 @@ class DualScreeningTests(unittest.TestCase):
         duplicate["additional_records"] = [copy.deepcopy(duplicate)]
         impossible_counts = full_text_extraction(cases=1200)
         impossible_counts["total_n"] = 1000
+        missing_comparison_identity = full_text_extraction()
+        missing_comparison_identity["reference_group"] = None
         for raw, expected_block in (
             (duplicate, "unrepresentable_full_text_strata"),
             (impossible_counts, "inconsistent_full_text_sample_counts"),
+            (
+                missing_comparison_identity,
+                "missing_full_text_comparison_identity",
+            ),
         ):
             payload = {
                 "results": [

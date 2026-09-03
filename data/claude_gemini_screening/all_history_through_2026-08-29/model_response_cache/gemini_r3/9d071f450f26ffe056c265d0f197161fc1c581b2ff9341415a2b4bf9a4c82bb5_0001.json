@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "receipt_id": "9ddda712f0b72444fb0074048cd3260919ebf121a9acd5cd1eda8a9323e5a4b7",
+  "requested_at": "2026-09-03T17:32:34.497632-04:00",
+  "received_at": "2026-09-03T17:33:03.151100-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "9d071f450f26ffe056c265d0f197161fc1c581b2ff9341415a2b4bf9a4c82bb5",
+  "attempt": 1,
+  "context_ids": [
+    "20232386|Iron|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Iron": 1
+  },
+  "input_digest": "7f19f7d102a1a59e261f01b6b4a9be452647807abfa0186385cdf5b00a830051",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18652,
+    "cached_input_tokens": 0,
+    "output_tokens": 5703,
+    "reasoning_tokens": 1698
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.035375250000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "c2405cb3-ca08-4d5a-85ec-d4de72eb8073",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.035375250000000004"
+  },
+  "output_sha256": "9e279bb99fed6e647c556a79129932249a2cfd416627b1328f027cc81af617fe",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"20232386|Iron|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting risk of incident lung cancer associated with dietary heme iron intake in men and women.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"39de8d7a672851335ce66c1801f61888483efaae45f93b4ad90d26d39b87cd97\",\n      \"extraction\": {\n        \"effect_size\": 0.91,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.65,\n        \"ci_upper\": 1.28,\n        \"p_value\": 0.37,\n        \"total_n\": 48229,\n        \"cases\": 454,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q5 (> 317 μg/1000 kcal)\",\n        \"reference_group\": \"Q1 (≤ 106 μg/1000 kcal)\",\n        \"unit\": \"μg/1000 kcal\",\n        \"scale\": \"energy-adjusted nutrient density\",\n        \"adjusted_model\": \"Multivariable Cox model adjusted for age, energy intake, BMI, race, education, years since quit smoking, packs of cigarettes smoked per day, age started smoking, number of years smoked, pipe/cigar use, alcohol, vegetable servings, fruit servings, and total fat.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"PLCO Cancer Screening Trial participants\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Q5 (> 317 μg/1000 kcal) vs Q1 (≤ 106 μg/1000 kcal)\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Our final analytical cohort consisted of 48,229 men and 51,350 women.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Material and methods, Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Four hundred and fifty four male and 328 female lung cancer cases were identified after up to 8 years of follow-up\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"0.91 (0.65, 1.28)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Table 4, Heme iron, Men, Multivariable HR, Q5\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.91 (0.65, 1.28)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Table 4, Heme iron, Men, Multivariable HR, Q5\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.37\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Table 4, Heme iron, Men, Multivariable HR, P trend\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"≤ 106 (72) ... > 317 (411)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Table 4, Heme iron, Men, Q1 and Q5\"\n          },\n          \"design\": {\n            \"excerpt\": \"The PLCO Cancer Screening Trial is a randomized two-armed trial of 154,910 participants aged 55–74 years designed to investigate the efficacy of screening methods for prostate, lung, colorectal and ovarian cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Material and methods, Study population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Participants’ diet was assessed prospectively using a 124-item food frequency questionnaire and an additional meat-cooking module.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Participants were healthy volunteers recruited from ten centers throughout the United States between 1993 and 2001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Material and methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Non-Hispanic White ... Non-Hispanic Black\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Table 1, Race (%)\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Men (Cases = 454)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Table 4\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Five smoking variables were simultaneously entered in the multivariable models: smoking duration, packs of cigarettes smoked per day, years since smoking cessation, age of smoking initiation and pipe or cigar users.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Material and methods, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Heme iron * (μg/1000 kcal) ... ≤ 106 (72) ... > 317 (411)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Table 4, Heme iron, Men\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Heme iron was estimated using preliminary data from an NCI database, which includes measured values of heme iron in bacon, chicken (not in mixed dishes), cold cuts, hamburgers, hot dogs (regular), pork chops, roast beef, sausage (regular), and steak cooked by a variety of cooking methods to a range of doneness levels\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n            \"location\": \"Material and methods, Dietary assessment, paragraph 2\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.89,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.62,\n            \"ci_upper\": 1.29,\n            \"p_value\": 0.78,\n            \"total_n\": 51350,\n            \"cases\": 328,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5 (> 227 μg/1000 kcal)\",\n            \"reference_group\": \"Q1 (≤ 72 μg/1000 kcal)\",\n            \"unit\": \"μg/1000 kcal\",\n            \"scale\": \"energy-adjusted nutrient density\",\n            \"adjusted_model\": \"Multivariable Cox model adjusted for age, energy intake, BMI, race, education, years since quit smoking, packs of cigarettes smoked per day, age started smoking, number of years smoked, pipe/cigar use, alcohol, vegetable servings, fruit servings, and total fat.\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"PLCO Cancer Screening Trial participants\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Q5 (> 227 μg/1000 kcal) vs Q1 (≤ 72 μg/1000 kcal)\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Our final analytical cohort consisted of 48,229 men and 51,350 women.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Material and methods, Statistical analysis, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Four hundred and fifty four male and 328 female lung cancer cases were identified after up to 8 years of follow-up\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"0.89 (0.62, 1.29)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Table 4, Heme iron, Women, Multivariable HR, Q5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.89 (0.62, 1.29)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Table 4, Heme iron, Women, Multivariable HR, Q5\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"0.78\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Table 4, Heme iron, Women, Multivariable HR, P trend\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"≤ 72 (47) ... > 227 (292)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Table 4, Heme iron, Women, Q1 and Q5\"\n              },\n              \"design\": {\n                \"excerpt\": \"The PLCO Cancer Screening Trial is a randomized two-armed trial of 154,910 participants aged 55–74 years designed to investigate the efficacy of screening methods for prostate, lung, colorectal and ovarian cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Material and methods, Study population, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Participants’ diet was assessed prospectively using a 124-item food frequency questionnaire and an additional meat-cooking module.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Abstract, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Participants were healthy volunteers recruited from ten centers throughout the United States between 1993 and 2001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Material and methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Non-Hispanic White ... Non-Hispanic Black\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Table 1, Race (%)\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Women (Cases = 328)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Table 4\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Five smoking variables were simultaneously entered in the multivariable models: smoking duration, packs of cigarettes smoked per day, years since smoking cessation, age of smoking initiation and pipe or cigar users.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Material and methods, Statistical analysis, paragraph 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Heme iron * (μg/1000 kcal) ... ≤ 72 (47) ... > 227 (292)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Table 4, Heme iron, Women\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Heme iron was estimated using preliminary data from an NCI database, which includes measured values of heme iron in bacon, chicken (not in mixed dishes), cold cuts, hamburgers, hot dogs (regular), pork chops, roast beef, sausage (regular), and steak cooked by a variety of cooking methods to a range of doneness levels\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/\",\n                \"location\": \"Material and methods, Dietary assessment, paragraph 2\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "20232386|Iron|Lung and bronchus cancer",
+      "pmid": "20232386",
+      "pmcid": "PMC2970721",
+      "published_date": "2011-01-15",
+      "title": "No effect of meat, meat cooking preferences, meat mutagens or heme iron on lung cancer risk in the prostate, lung, colorectal and ovarian cancer screening trial.",
+      "authors": [
+        "Tasevska N",
+        "Cross AJ",
+        "Dodd KW",
+        "Ziegler RG",
+        "Caporaso NE",
+        "Sinha R"
+      ],
+      "journal": "International journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20232386/",
+      "exposure": "Iron",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting risk of incident lung cancer associated with dietary heme iron intake in men and women.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 99579,
+        "cases": 782,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": "participants of both screened and nonscreened arms of the Prostate, Lung, Colorectal and Ovarian Cancer Screening Trial, aged 55-74 years",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "estimated heme iron intake from food frequency questionnaire and meat-cooking module linked to a database",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We used data from 99,579 participants of both screened and nonscreened arms of the Prostate, Lung, Colorectal and Ovarian Cancer Screening Trial, aged 55-74 years, to investigate whether meat type, cooking method, doneness level, intake of specific meat mutagens 2-amino-3,8-dimethylimidazo[4,5-f]quinoxaline (MeIQx), 2-amino-3,4,8-trimethylimidazo[4,5-f]quinoxaline] (DiMeIQx), 2-amino-1-methyl-6-phenylimidazo[4,5-b]pyridine (PhIP) and benzo(a)pyrene (B(a)P)] and heme iron are associated with lung cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20232386/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "After up to 8 years of follow-up, 782 incident lung cancer cases were ascertained.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20232386/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Participants' diet was assessed prospectively using a 124-item food frequency questionnaire and an additional meat-cooking module.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20232386/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Participants' diet was assessed prospectively using a 124-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20232386/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Dietary data were used in conjunction with a database to estimate intake of MeIQx, DiMeIQx, PhIP, B(a)P and heme iron.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20232386/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Participants' diet was assessed prospectively using a 124-item food frequency questionnaire and an additional meat-cooking module.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20232386/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "39de8d7a672851335ce66c1801f61888483efaae45f93b4ad90d26d39b87cd97",
+        "estimate_bundle_digest": "32883fc94f047700cb432c2d237b9e1257ba43ede4e0bbb7b8431f07ce51bf65",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "b9bf2a2d613074639a8740409441eceeb5c8eac1957f6d43e6c5898d1c2c049d",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.91,
+            "effect_type": "HR",
+            "ci_lower": 0.65,
+            "ci_upper": 1.28,
+            "p_value": 0.37,
+            "total_n": 48229,
+            "cases": 454,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (> 317 μg/1000 kcal)",
+            "reference_group": "Q1 (≤ 106 μg/1000 kcal)",
+            "unit": "μg/1000 kcal",
+            "scale": "energy-adjusted nutrient density",
+            "adjusted_model": "Multivariable Cox model adjusted for age, energy intake, BMI, race, education, years since quit smoking, packs of cigarettes smoked per day, age started smoking, number of years smoked, pipe/cigar use, alcohol, vegetable servings, fruit servings, and total fat.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "PLCO Cancer Screening Trial participants",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "Q5 (> 317 μg/1000 kcal) vs Q1 (≤ 106 μg/1000 kcal)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "HRs and 95% CI across tertiles of meat intake by cooking methods and level of doneness in the PLCO Cancer Screening Trial participants (men = 48,229; women = 51,350) Men (Cases = 454)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Men (Cases = 454)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.91 (0.65, 1.28)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Men, Multivariable HR, Q5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.91 (0.65, 1.28)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Men, Multivariable HR, Q5"
+              },
+              "p_value": {
+                "excerpt": "0.37",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Men, Multivariable HR, P trend"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Men, Q1 and Q5"
+              },
+              "design": {
+                "excerpt": "The PLCO Cancer Screening Trial is a randomized two-armed trial of 154,910 participants aged 55–74 years designed to investigate the efficacy of screening methods for prostate, lung, colorectal and ovarian cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Study population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Participants’ diet was assessed prospectively using a 124-item food frequency questionnaire and an additional meat-cooking module.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Abstract, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Participants were healthy volunteers recruited from ten centers throughout the United States between 1993 and 2001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 1, Race (%)"
+              },
+              "gender": {
+                "excerpt": "Men (Cases = 454)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4"
+              },
+              "smoking_status": {
+                "excerpt": "Five smoking variables were simultaneously entered in the multivariable models: smoking duration, packs of cigarettes smoked per day, years since smoking cessation, age of smoking initiation and pipe or cigar users.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Statistical analysis, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Men"
+              },
+              "exposure_measurement": {
+                "excerpt": "Heme iron was estimated using preliminary data from an NCI database, which includes measured values of heme iron in bacon, chicken (not in mixed dishes), cold cuts, hamburgers, hot dogs (regular), pork chops, roast beef, sausage (regular), and steak cooked by a variety of cooking methods to a range of doneness levels",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Dietary assessment, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "9d896ef63ecfe4d58b01f13b134f177a4620389e90706264beeddc9dd4b3ab96",
+            "estimate_bundle_digest": "743b9cac1669a00a277954270d6183ff9fc2267f73a902ee324d7684d68cd6d8",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "United States",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.89,
+            "effect_type": "HR",
+            "ci_lower": 0.62,
+            "ci_upper": 1.29,
+            "p_value": 0.78,
+            "total_n": 51350,
+            "cases": 328,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (> 227 μg/1000 kcal)",
+            "reference_group": "Q1 (≤ 72 μg/1000 kcal)",
+            "unit": "μg/1000 kcal",
+            "scale": "energy-adjusted nutrient density",
+            "adjusted_model": "Multivariable Cox model adjusted for age, energy intake, BMI, race, education, years since quit smoking, packs of cigarettes smoked per day, age started smoking, number of years smoked, pipe/cigar use, alcohol, vegetable servings, fruit servings, and total fat.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "PLCO Cancer Screening Trial participants",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "Q5 (> 227 μg/1000 kcal) vs Q1 (≤ 72 μg/1000 kcal)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Our final analytical cohort consisted of 48,229 men and 51,350 women.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Statistical analysis, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Women (Cases = 328)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.89 (0.62, 1.29)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Women, Multivariable HR, Q5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.89 (0.62, 1.29)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Women, Multivariable HR, Q5"
+              },
+              "p_value": {
+                "excerpt": "0.78",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Women, Multivariable HR, P trend"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Women, Q1 and Q5"
+              },
+              "design": {
+                "excerpt": "The PLCO Cancer Screening Trial is a randomized two-armed trial of 154,910 participants aged 55–74 years designed to investigate the efficacy of screening methods for prostate, lung, colorectal and ovarian cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Study population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Participants’ diet was assessed prospectively using a 124-item food frequency questionnaire and an additional meat-cooking module.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Abstract, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Participants were healthy volunteers recruited from ten centers throughout the United States between 1993 and 2001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 1, Race (%)"
+              },
+              "gender": {
+                "excerpt": "Women (Cases = 328)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4"
+              },
+              "smoking_status": {
+                "excerpt": "Five smoking variables were simultaneously entered in the multivariable models: smoking duration, packs of cigarettes smoked per day, years since smoking cessation, age of smoking initiation and pipe or cigar users.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Statistical analysis, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Table 4, Heme iron, Women"
+              },
+              "exposure_measurement": {
+                "excerpt": "Heme iron was estimated using preliminary data from an NCI database, which includes measured values of heme iron in bacon, chicken (not in mixed dishes), cold cuts, hamburgers, hot dogs (regular), pork chops, roast beef, sausage (regular), and steak cooked by a variety of cooking methods to a range of doneness levels",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                "location": "Material and methods, Dietary assessment, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "299c0506e717d826c36f84a1d18ec503596815bf6aa503f39efd9e3a69ac415b",
+            "estimate_bundle_digest": "6d530bd2989dd8486bf461fa6df3a84386bd13acb07b97c62382ef3dfa508099",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "United States",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "39de8d7a672851335ce66c1801f61888483efaae45f93b4ad90d26d39b87cd97",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "20232386|Iron|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting risk of incident lung cancer associated with dietary heme iron intake in men and women.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "39de8d7a672851335ce66c1801f61888483efaae45f93b4ad90d26d39b87cd97",
+        "extraction": {
+          "effect_size": 0.91,
+          "effect_type": "HR",
+          "ci_lower": 0.65,
+          "ci_upper": 1.28,
+          "p_value": 0.37,
+          "total_n": 48229,
+          "cases": 454,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q5 (> 317 μg/1000 kcal)",
+          "reference_group": "Q1 (≤ 106 μg/1000 kcal)",
+          "unit": "μg/1000 kcal",
+          "scale": "energy-adjusted nutrient density",
+          "adjusted_model": "Multivariable Cox model adjusted for age, energy intake, BMI, race, education, years since quit smoking, packs of cigarettes smoked per day, age started smoking, number of years smoked, pipe/cigar use, alcohol, vegetable servings, fruit servings, and total fat.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "PLCO Cancer Screening Trial participants",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": "Q5 (> 317 μg/1000 kcal) vs Q1 (≤ 106 μg/1000 kcal)",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Our final analytical cohort consisted of 48,229 men and 51,350 women.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Material and methods, Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Four hundred and fifty four male and 328 female lung cancer cases were identified after up to 8 years of follow-up",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "0.91 (0.65, 1.28)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Table 4, Heme iron, Men, Multivariable HR, Q5"
+            },
+            "confidence_interval": {
+              "excerpt": "0.91 (0.65, 1.28)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Table 4, Heme iron, Men, Multivariable HR, Q5"
+            },
+            "p_value": {
+              "excerpt": "0.37",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Table 4, Heme iron, Men, Multivariable HR, P trend"
+            },
+            "comparison": {
+              "excerpt": "≤ 106 (72) ... > 317 (411)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Table 4, Heme iron, Men, Q1 and Q5"
+            },
+            "design": {
+              "excerpt": "The PLCO Cancer Screening Trial is a randomized two-armed trial of 154,910 participants aged 55–74 years designed to investigate the efficacy of screening methods for prostate, lung, colorectal and ovarian cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Material and methods, Study population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Participants’ diet was assessed prospectively using a 124-item food frequency questionnaire and an additional meat-cooking module.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Abstract, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Participants were healthy volunteers recruited from ten centers throughout the United States between 1993 and 2001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Material and methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Non-Hispanic White ... Non-Hispanic Black",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Table 1, Race (%)"
+            },
+            "gender": {
+              "excerpt": "Men (Cases = 454)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Table 4"
+            },
+            "smoking_status": {
+              "excerpt": "Five smoking variables were simultaneously entered in the multivariable models: smoking duration, packs of cigarettes smoked per day, years since smoking cessation, age of smoking initiation and pipe or cigar users.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Material and methods, Statistical analysis, paragraph 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "Heme iron * (μg/1000 kcal) ... ≤ 106 (72) ... > 317 (411)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Table 4, Heme iron, Men"
+            },
+            "exposure_measurement": {
+              "excerpt": "Heme iron was estimated using preliminary data from an NCI database, which includes measured values of heme iron in bacon, chicken (not in mixed dishes), cold cuts, hamburgers, hot dogs (regular), pork chops, roast beef, sausage (regular), and steak cooked by a variety of cooking methods to a range of doneness levels",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+              "location": "Material and methods, Dietary assessment, paragraph 2"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.89,
+              "effect_type": "HR",
+              "ci_lower": 0.62,
+              "ci_upper": 1.29,
+              "p_value": 0.78,
+              "total_n": 51350,
+              "cases": 328,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5 (> 227 μg/1000 kcal)",
+              "reference_group": "Q1 (≤ 72 μg/1000 kcal)",
+              "unit": "μg/1000 kcal",
+              "scale": "energy-adjusted nutrient density",
+              "adjusted_model": "Multivariable Cox model adjusted for age, energy intake, BMI, race, education, years since quit smoking, packs of cigarettes smoked per day, age started smoking, number of years smoked, pipe/cigar use, alcohol, vegetable servings, fruit servings, and total fat.",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "PLCO Cancer Screening Trial participants",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "Q5 (> 227 μg/1000 kcal) vs Q1 (≤ 72 μg/1000 kcal)",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Our final analytical cohort consisted of 48,229 men and 51,350 women.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Material and methods, Statistical analysis, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Four hundred and fifty four male and 328 female lung cancer cases were identified after up to 8 years of follow-up",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Results, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "0.89 (0.62, 1.29)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Table 4, Heme iron, Women, Multivariable HR, Q5"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.89 (0.62, 1.29)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Table 4, Heme iron, Women, Multivariable HR, Q5"
+                },
+                "p_value": {
+                  "excerpt": "0.78",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Table 4, Heme iron, Women, Multivariable HR, P trend"
+                },
+                "comparison": {
+                  "excerpt": "≤ 72 (47) ... > 227 (292)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Table 4, Heme iron, Women, Q1 and Q5"
+                },
+                "design": {
+                  "excerpt": "The PLCO Cancer Screening Trial is a randomized two-armed trial of 154,910 participants aged 55–74 years designed to investigate the efficacy of screening methods for prostate, lung, colorectal and ovarian cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Material and methods, Study population, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "Participants’ diet was assessed prospectively using a 124-item food frequency questionnaire and an additional meat-cooking module.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Abstract, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Participants were healthy volunteers recruited from ten centers throughout the United States between 1993 and 2001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Material and methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Non-Hispanic White ... Non-Hispanic Black",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Table 1, Race (%)"
+                },
+                "gender": {
+                  "excerpt": "Women (Cases = 328)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Table 4"
+                },
+                "smoking_status": {
+                  "excerpt": "Five smoking variables were simultaneously entered in the multivariable models: smoking duration, packs of cigarettes smoked per day, years since smoking cessation, age of smoking initiation and pipe or cigar users.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Material and methods, Statistical analysis, paragraph 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Heme iron * (μg/1000 kcal) ... ≤ 72 (47) ... > 227 (292)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Table 4, Heme iron, Women"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Heme iron was estimated using preliminary data from an NCI database, which includes measured values of heme iron in bacon, chicken (not in mixed dishes), cold cuts, hamburgers, hot dogs (regular), pork chops, roast beef, sausage (regular), and steak cooked by a variety of cooking methods to a range of doneness levels",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2970721/",
+                  "location": "Material and methods, Dietary assessment, paragraph 2"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 44514,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "db339f64175e63961ae75207272fd9e8bc09d2f470c4c021ba538ed01a40e3b4",
+      "pmc_source_receipt_digest": "864cc07d547ab78027e857a85dc08f84af924631dd0d7069cc07ff1f6c4f3723",
+      "pmc_source_raw_sha256": "6970b5b6e9bd76d16a78ed9a4d41f52ff0c11cd3d624f6521c68c35a68c5354d",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "47de8b4ee5dc0e28a045fbcc886dc1dbeecddb741e0afc609fa3d285a48e0b4e"
+    }
+  ]
+}

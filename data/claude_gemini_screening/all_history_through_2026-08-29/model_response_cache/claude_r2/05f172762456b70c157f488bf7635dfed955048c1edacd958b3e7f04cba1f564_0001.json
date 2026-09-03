@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "receipt_id": "65da3a988dbfb21ba4992310eb1a82b4712ccd02c785af0419849aa90cc4bd3c",
+  "requested_at": "2026-09-03T15:31:04.976821-04:00",
+  "received_at": "2026-09-03T15:31:21.275255-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "05f172762456b70c157f488bf7635dfed955048c1edacd958b3e7f04cba1f564",
+  "attempt": 1,
+  "context_ids": [
+    "9105883|Vitamin E|Lung and bronchus cancer",
+    "9131926|Alcohol|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1,
+    "Vitamin E": 1
+  },
+  "input_digest": "b3f5743d4980d566636ce1bdca175f20cf0f41e7e55fd77e2ba22dc448cc0589",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 9003,
+    "cached_input_tokens": 0,
+    "output_tokens": 1748,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.08871500000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "e3a1ecb9-5a20-4953-8055-daba6d442b68",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.08871500000000002"
+  },
+  "output_sha256": "f188c3f4f5d540d1fe2a10aa949a45c4c924144ca25deae1ebe1acb4b238e027",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "{\"results\":[{\"context_id\":\"9105883|Vitamin E|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"This is an exclusively animal experiment of vitamin E supplementation on urethane-induced K-ras mutation in mouse lungs, with no human incidence data.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"9131926|Alcohol|Laryngeal cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Retrospective epidemiological case-comparison study in Spain reporting an odds ratio for alcohol consumption and incident laryngeal cancer.\",\"extraction\":{\"effect_size\":1.52,\"effect_type\":\"OR\",\"ci_lower\":1.09,\"ci_upper\":2.11,\"p_value\":null,\"total_n\":373,\"cases\":373,\"comparison_type\":\"alcohol consumption vs no alcohol consumption\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"alcohol consumers\",\"reference_group\":\"non-consumers\",\"unit\":null,\"scale\":null,\"adjusted_model\":\"Mantel-Haenszel test\",\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"case_control\",\"timing\":\"5-year period\",\"continent\":\"Europe\",\"country\":\"Spain\",\"population\":\"patients diagnosed as cancer of the larynx at La Fe Hospital of Valencia compared with National Health Survey population\",\"gender\":\"Mixed\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"Alcohol consumption\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"a sample of 373 patients diagnosed as cancer of the larynx chosen randomly at the La Fe Hospital of Valencia Spain over a 5-year period\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, methods sentence\"},\"cases\":{\"excerpt\":\"a sample of 373 patients diagnosed as cancer of the larynx\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, methods sentence\"},\"effect_size\":{\"excerpt\":\"Alcohol consumption had an OR: 1.52 (1.09 < OR < 2.11)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, results\"},\"confidence_interval\":{\"excerpt\":\"OR: 1.52 (1.09 < OR < 2.11)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, results\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"Alcohol consumption had an OR: 1.52 (1.09 < OR < 2.11) (p < 0.05, Mantel-Haenszel test)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"a retrospective epidemiological study of a sample of 373 patients diagnosed as cancer of the larynx\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, methods\"},\"timing\":{\"excerpt\":\"over a 5-year period\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, methods\"},\"continent\":{\"excerpt\":\"La Fe Hospital of Valencia Spain\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, methods\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"Female\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"MeSH terms (Female, Male)\"},\"smoking_status\":null,\"exposure_quantification\":{\"excerpt\":\"Alcohol consumption had an OR: 1.52\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, results\"},\"exposure_measurement\":{\"excerpt\":\"Various modifiable toxic risk factors for cancer of the larynx were evaluated\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9131926/\",\"location\":\"abstract, opening sentence\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"case_control\",\"answers\":{\"q1\":\"No\",\"q2\":\"Unclear\",\"q3\":\"Unclear\",\"q4\":\"Unclear\",\"q5\":\"Unclear\",\"q6\":\"Unclear\",\"q7\":\"Yes\",\"q8\":\"Unclear\",\"q9\":\"No\",\"q10\":\"Yes\",\"q11\":\"NA\",\"q12\":\"NA\",\"q13\":\"NA\"}}}]}",
+  "validated_results": [
+    {
+      "context_id": "9105883|Vitamin E|Lung and bronchus cancer",
+      "pmid": "9105883",
+      "pmcid": "",
+      "published_date": "1997-03-26",
+      "title": "The inhibitory effect of vitamin E on K-ras mutation at an early stage of lung carcinogenesis in mice.",
+      "authors": [
+        "Yano T",
+        "Uchida M",
+        "Yuasa M",
+        "Murakami A",
+        "Hagiwara K",
+        "Ichikawa T"
+      ],
+      "journal": "European journal of pharmacology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9105883/",
+      "exposure": "Vitamin E",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This is an exclusively animal experiment of vitamin E supplementation on urethane-induced K-ras mutation in mouse lungs, with no human incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null,
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "9131926|Alcohol|Laryngeal cancer",
+      "pmid": "9131926",
+      "pmcid": "",
+      "published_date": "1997",
+      "title": "[Toxic habits in relation to cancer of the larynx].",
+      "authors": [
+        "Morales Suárez-Varela MM",
+        "Llopis González A",
+        "Moreno Guillem E",
+        "Martínez Selva MI",
+        "Vitoria Miñana I",
+        "Gisbert V"
+      ],
+      "journal": "Acta otorrinolaringologica espanola",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+      "exposure": "Alcohol",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Retrospective epidemiological case-comparison study in Spain reporting an odds ratio for alcohol consumption and incident laryngeal cancer.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.52,
+        "effect_type": "OR",
+        "ci_lower": 1.09,
+        "ci_upper": 2.11,
+        "p_value": 0.012958098158238332,
+        "total_n": 373,
+        "cases": 373,
+        "comparison_type": "alcohol consumption vs no alcohol consumption",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "alcohol consumers",
+        "reference_group": "non-consumers",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Mantel-Haenszel test",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.16850060931143213,
+        "design": "case_control",
+        "timing": "5-year period",
+        "continent": "Europe",
+        "country": "Spain",
+        "population": "patients diagnosed as cancer of the larynx at La Fe Hospital of Valencia compared with National Health Survey population",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Alcohol consumption",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Various modifiable toxic risk factors for cancer of the larynx were evaluated in our geographic area in a retrospective epidemiological study of a sample of 373 patients diagnosed as cancer of the larynx chosen randomly at the La Fe Hospital of Valencia Spain over a 5-year period.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, methods sentence"
+          },
+          "cases": {
+            "excerpt": "Various modifiable toxic risk factors for cancer of the larynx were evaluated in our geographic area in a retrospective epidemiological study of a sample of 373 patients diagnosed as cancer of the larynx chosen randomly at the La Fe Hospital of Valencia Spain over a 5-year period.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, methods sentence"
+          },
+          "effect_size": {
+            "excerpt": "The association between smoking and cancer of the larynx increased with the dose. Alcohol consumption had an OR: 1.52 (1.09 < OR < 2.11) (p < 0.05, Mantel-Haenszel test).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Alcohol consumption had an OR: 1.52 (1.09 < OR < 2.11) (p < 0.05, Mantel-Haenszel test). Smoking carried a risk of 71.21 and had an etiological fraction of 98.61% (IC 95%: 65.17-100%), thus representing 98.61% of all etiological factors.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Alcohol consumption had an OR: 1.52 (1.09 < OR < 2.11) (p < 0.05, Mantel-Haenszel test)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a retrospective epidemiological study of a sample of 373 patients diagnosed as cancer of the larynx",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "over a 5-year period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "La Fe Hospital of Valencia Spain",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "MeSH terms (Female, Male)"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Alcohol consumption had an OR: 1.52",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Various modifiable toxic risk factors for cancer of the larynx were evaluated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9131926/",
+            "location": "abstract, opening sentence"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "5cb49d2b2f0c18ba8d0b57b7c93634c108d6f0f33a3bb6337b3021077c04fda6",
+        "inversion_applied": false,
+        "estimate_identity_digest": "5cb49d2b2f0c18ba8d0b57b7c93634c108d6f0f33a3bb6337b3021077c04fda6",
+        "estimate_bundle_digest": "bffcc55f237dcc7960a726f2a4c3a1fd66d32a931f232bfc92a7bfde7e5b369f",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "e9432d6982059d5ab5c2e9943c829db7554ec0750d4f58299e2e2ba2022c12ee",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "No",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "No",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 20.0,
+        "grade": "Fair"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2"
+      ],
+      "wald_completed_before_parallel_r3_gate": true
+    }
+  ]
+}

@@ -1,0 +1,1815 @@
+{
+  "schema_version": 1,
+  "receipt_id": "a963ee04da1d87d3c2c6ecd1ab6a016316ccd23183e1ff7320a086421c2e6fce",
+  "requested_at": "2026-09-03T17:48:07.300829-04:00",
+  "received_at": "2026-09-03T17:49:01.339719-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "96d70470b62cf6ca3d3e26459450618ab11738d74fdabdfbb379b9c5a5091260",
+  "attempt": 1,
+  "context_ids": [
+    "17989343|Folic acid|Lung and bronchus cancer",
+    "17989343|Vitamin C|Lung and bronchus cancer",
+    "17989343|Vitamin E|Lung and bronchus cancer",
+    "17989343|Vitamin E|Non-small cell lung cancer"
+  ],
+  "exposure_weights": {
+    "Folic acid": 1,
+    "Vitamin C": 1,
+    "Vitamin E": 2
+  },
+  "input_digest": "9e21c140a550903d73f03e3be9f6c625166c23dc66caeb7f3f1a7592d78199a0",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15203,
+    "cached_input_tokens": 0,
+    "output_tokens": 10356,
+    "reasoning_tokens": 2270
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.050237250000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "b9e12877-432e-4de2-8c39-1125daa71da7",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.050237250000000004"
+  },
+  "output_sha256": "b497cfa584f29a011d58452fefe5d306718b13929db232174696222254e3c3a4",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"17989343|Folic acid|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study evaluated 10-year supplemental folate use and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.99,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.79,\n        \"ci_upper\": 1.23,\n        \"p_value\": 0.68,\n        \"total_n\": 77126,\n        \"cases\": 521,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Third tertile: ⩾400 μg/d\",\n        \"reference_group\": \"No folate use\",\n        \"unit\": \"μg/d\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for age, sex, years smoked, pack-years, and pack-years squared.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"VITAL cohort participants aged 50–76 years in Washington State\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"10-year average daily use of supplemental folate\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Five hundred twenty-one subjects developed lung cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Third tertile: ⩾400 μg/d ... 0.99 (0.79–1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Third tertile: ⩾400 μg/d ... 0.99 (0.79–1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P trend: 0.68\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"No folate use ... Third tertile: ⩾400 μg/d\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Discussion, paragraph 8\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusting for smoking, age, and sex, there was no inverse association with any supplement.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Methods, Measurement of Supplement Use\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Methods, Measurement of Supplement Use\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"17989343|Vitamin C|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study assessed 10-year supplemental vitamin C intake and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.97,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.76,\n        \"ci_upper\": 1.23,\n        \"p_value\": 0.88,\n        \"total_n\": 77126,\n        \"cases\": 521,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Third tertile: >322 mg/d\",\n        \"reference_group\": \"No vitamin C use\",\n        \"unit\": \"mg/d\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for age, sex, years smoked, pack-years, and pack-years squared.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"VITAL cohort participants aged 50–76 years in Washington State\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"10-year average daily use of supplemental vitamin C\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Five hundred twenty-one subjects developed lung cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Third tertile: >322 mg/d ... 0.97 (0.76–1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Third tertile: >322 mg/d ... 0.97 (0.76–1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P trend: 0.88\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"No vitamin C use ... Third tertile: >322 mg/d\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Discussion, paragraph 8\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusting for smoking, age, and sex, there was no inverse association with any supplement.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Methods, Measurement of Supplement Use\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Methods, Measurement of Supplement Use\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"17989343|Vitamin E|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study assessed 10-year average supplemental vitamin E use and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.05,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.0,\n        \"ci_upper\": 1.09,\n        \"p_value\": 0.033,\n        \"total_n\": 77126,\n        \"cases\": 521,\n        \"comparison_type\": \"continuous\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"per 100-mg/d increase\",\n        \"reference_group\": \"continuous per 100-mg/d increase\",\n        \"unit\": \"100 mg/d\",\n        \"scale\": \"continuous\",\n        \"adjusted_model\": \"Adjusted for age, sex, years smoked, pack-years, and pack-years squared.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"VITAL cohort participants aged 50–76 years in Washington State\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"10-year average daily intake of supplemental vitamin E\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Five hundred twenty-one subjects developed lung cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00–1.09; P = 0.033).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00–1.09; P = 0.033).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00–1.09; P = 0.033).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"for every 100-mg/d increase in dose\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"design\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Discussion, paragraph 8\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusting for smoking, age, and sex, there was no inverse association with any supplement.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Methods, Measurement of Supplement Use\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Methods, Measurement of Supplement Use\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"17989343|Vitamin E|Non-small cell lung cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This prospective cohort study assessed 10-year supplemental vitamin E use and incident non-small cell lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.07,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.02,\n        \"ci_upper\": 1.12,\n        \"p_value\": 0.004,\n        \"total_n\": 77126,\n        \"cases\": 391,\n        \"comparison_type\": \"continuous\",\n        \"comparison_direction\": \"per_unit_increase\",\n        \"comparison_group\": \"per 100-mg/d increase\",\n        \"reference_group\": \"continuous per 100-mg/d increase\",\n        \"unit\": \"100 mg/d\",\n        \"scale\": \"continuous\",\n        \"adjusted_model\": \"Values are adjusted for age, sex, years smoked, pack-years, and pack-years squared.\",\n        \"subgroup\": \"Non-small cell lung cancer\",\n        \"stratum\": \"NSCLC morphology\",\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"VITAL cohort participants aged 50–76 years in Washington State\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"10-year average daily intake of supplemental vitamin E\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Non–small cell lung cancer (NSCLC) accounted for 75% of the total as follows: adenocarcinoma (n = 174 [33.4%]), squamous cell (n = 93 [17.9%]), large cell (n = 10 [1.9%]), and NSCLC not otherwise specified (NOS) (n = 114 [21.9%]).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"and was greatest for non–small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P = 0.004).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"and was greatest for non–small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P = 0.004).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"and was greatest for non–small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P = 0.004).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"for every 100-mg/d increase\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"design\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from Washington State in the VITAL (VITamins And Lifestyle) study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Discussion, paragraph 8\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Prospective cohort of 77,721 men and women aged 50–76 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Adjusting for smoking, age, and sex, there was no inverse association with any supplement.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Abstract, Measurements and Main Results\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Methods, Measurement of Supplement Use\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/\",\n            \"location\": \"Methods, Measurement of Supplement Use\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "17989343|Folic acid|Lung and bronchus cancer",
+      "pmid": "17989343",
+      "pmcid": "PMC2258445",
+      "published_date": "2008-03-01",
+      "title": "Long-term use of supplemental multivitamins, vitamin C, vitamin E, and folate does not reduce the risk of lung cancer.",
+      "authors": [
+        "Slatore CG",
+        "Littman AJ",
+        "Au DH",
+        "Satia JA",
+        "White E"
+      ],
+      "journal": "American journal of respiratory and critical care medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+      "exposure": "Folic acid",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study evaluated 10-year supplemental folate use and incident lung cancer risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "population": "VITAL cohort participants aged 50–76 years in Washington State",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "10-year average daily use of supplemental folate",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Results, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "Measurements and Main Results : Hazard ratios (HRs) for incident lung cancer according to 10-year average daily use of supplemental multivitamins, vitamin C, vitamin E, and folate. A total of 521 cases of lung cancer were identified.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Results, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "0.99 (0.79–1.23)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Table 2"
+          },
+          "confidence_interval": {
+            "excerpt": "0.99 (0.79–1.23)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Table 2"
+          },
+          "p_value": {
+            "excerpt": "P trend: 0.68",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Table 2"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Table 2"
+          },
+          "design": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Methods"
+          },
+          "timing": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Methods"
+          },
+          "continent": {
+            "excerpt": "from Washington State in the VITAL (VITamins And Lifestyle) study.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Methods"
+          },
+          "ethnicity": {
+            "excerpt": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Discussion, paragraph 8"
+          },
+          "gender": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Methods"
+          },
+          "smoking_status": {
+            "excerpt": "Adjusting for smoking, age, and sex, there was no inverse association with any supplement.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Measurements and Main Results"
+          },
+          "exposure_quantification": {
+            "excerpt": "Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Methods, Measurement of Supplement Use"
+          },
+          "exposure_measurement": {
+            "excerpt": "Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Methods, Measurement of Supplement Use"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "48c9fc1f8d04ace4b54558b1b67f6495afe1d510aeac1339469d2c888780339d",
+        "estimate_bundle_digest": "6686b538a5f997e2e23a037fd873b8c53c4a081ca8ad55ded604ce7495f4b2ce",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+        "effect_type": "HR",
+        "effect_size": 0.99,
+        "comparison_type": "categorical",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Third tertile: ⩾400 μg/d",
+        "reference_group": "No folate use",
+        "unit": "μg/d",
+        "scale": "ordinal",
+        "adjusted_model": "Adjusted for age, sex, years smoked, pack-years, and pack-years squared.",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 77126,
+        "cases": 521,
+        "ci_lower": 0.79,
+        "ci_upper": 1.23,
+        "standard_error": null,
+        "p_value": 0.68,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "4181d1c7d4a299e427515e7ca01ee22b438637eac56fdf5528b2986b85dd8d66",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "4181d1c7d4a299e427515e7ca01ee22b438637eac56fdf5528b2986b85dd8d66",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "17989343|Folic acid|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study evaluated 10-year supplemental folate use and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.99,
+          "effect_type": "HR",
+          "ci_lower": 0.79,
+          "ci_upper": 1.23,
+          "p_value": 0.68,
+          "total_n": 77126,
+          "cases": 521,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Third tertile: ⩾400 μg/d",
+          "reference_group": "No folate use",
+          "unit": "μg/d",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for age, sex, years smoked, pack-years, and pack-years squared.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "VITAL cohort participants aged 50–76 years in Washington State",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "10-year average daily use of supplemental folate",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Results, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Five hundred twenty-one subjects developed lung cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Third tertile: ⩾400 μg/d ... 0.99 (0.79–1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "Third tertile: ⩾400 μg/d ... 0.99 (0.79–1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P trend: 0.68",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "No folate use ... Third tertile: ⩾400 μg/d",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "ethnicity": {
+              "excerpt": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Discussion, paragraph 8"
+            },
+            "gender": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusting for smoking, age, and sex, there was no inverse association with any supplement.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "exposure_quantification": {
+              "excerpt": "Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Methods, Measurement of Supplement Use"
+            },
+            "exposure_measurement": {
+              "excerpt": "Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Methods, Measurement of Supplement Use"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32566,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "0fadc52892e05628b3fe58b333fd49bf8d9ec3aee50805f61322c12279057fbc",
+      "pmc_source_receipt_digest": "04255f71f8d60cf33d2047497c34478ee9ac92d8c3c9086296156ec5107ae00b",
+      "pmc_source_raw_sha256": "e66fcb348ab9ad8f782ff3039fa2c48635494cd941ee3432b515836ead3c9c00",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "bf2bb453ff73809e52246c7c4bf80b0649413ab7f72fd864820f033a3504cdf0"
+    },
+    {
+      "context_id": "17989343|Vitamin C|Lung and bronchus cancer",
+      "pmid": "17989343",
+      "pmcid": "PMC2258445",
+      "published_date": "2008-03-01",
+      "title": "Long-term use of supplemental multivitamins, vitamin C, vitamin E, and folate does not reduce the risk of lung cancer.",
+      "authors": [
+        "Slatore CG",
+        "Littman AJ",
+        "Au DH",
+        "Satia JA",
+        "White E"
+      ],
+      "journal": "American journal of respiratory and critical care medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+      "exposure": "Vitamin C",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study assessed 10-year supplemental vitamin C intake and incident lung cancer risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "population": "VITAL cohort participants aged 50–76 years in Washington State",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "10-year average daily use of supplemental vitamin C",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Results, paragraph 1"
+          },
+          "cases": {
+            "excerpt": "Measurements and Main Results : Hazard ratios (HRs) for incident lung cancer according to 10-year average daily use of supplemental multivitamins, vitamin C, vitamin E, and folate. A total of 521 cases of lung cancer were identified.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Results, paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "0.97 (0.76–1.23)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Table 2"
+          },
+          "confidence_interval": {
+            "excerpt": "0.97 (0.76–1.23)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Table 2"
+          },
+          "p_value": {
+            "excerpt": "P trend: 0.88",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Table 2"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Table 2"
+          },
+          "design": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Methods"
+          },
+          "timing": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Methods"
+          },
+          "continent": {
+            "excerpt": "from Washington State in the VITAL (VITamins And Lifestyle) study.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Methods"
+          },
+          "ethnicity": {
+            "excerpt": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Discussion, paragraph 8"
+          },
+          "gender": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Methods"
+          },
+          "smoking_status": {
+            "excerpt": "Adjusting for smoking, age, and sex, there was no inverse association with any supplement.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Abstract, Measurements and Main Results"
+          },
+          "exposure_quantification": {
+            "excerpt": "Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Methods, Measurement of Supplement Use"
+          },
+          "exposure_measurement": {
+            "excerpt": "Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+            "location": "Methods, Measurement of Supplement Use"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "9019e5dc69f55ec32a871f97118d1c6079d11236d8db4d67dd9d9f25c5670bc3",
+        "estimate_bundle_digest": "66999b9b77c24bb184c9b529386f533fc61e21b49ab72e90ce7dcbe978f53128",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+        "effect_type": "HR",
+        "effect_size": 0.97,
+        "comparison_type": "categorical",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Third tertile: >322 mg/d",
+        "reference_group": "No vitamin C use",
+        "unit": "mg/d",
+        "scale": "ordinal",
+        "adjusted_model": "Adjusted for age, sex, years smoked, pack-years, and pack-years squared.",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 77126,
+        "cases": 521,
+        "ci_lower": 0.76,
+        "ci_upper": 1.23,
+        "standard_error": null,
+        "p_value": 0.88,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "4181d1c7d4a299e427515e7ca01ee22b438637eac56fdf5528b2986b85dd8d66",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "4181d1c7d4a299e427515e7ca01ee22b438637eac56fdf5528b2986b85dd8d66",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "17989343|Vitamin C|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study assessed 10-year supplemental vitamin C intake and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.97,
+          "effect_type": "HR",
+          "ci_lower": 0.76,
+          "ci_upper": 1.23,
+          "p_value": 0.88,
+          "total_n": 77126,
+          "cases": 521,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Third tertile: >322 mg/d",
+          "reference_group": "No vitamin C use",
+          "unit": "mg/d",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for age, sex, years smoked, pack-years, and pack-years squared.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "VITAL cohort participants aged 50–76 years in Washington State",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "10-year average daily use of supplemental vitamin C",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Results, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Five hundred twenty-one subjects developed lung cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Third tertile: >322 mg/d ... 0.97 (0.76–1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "Third tertile: >322 mg/d ... 0.97 (0.76–1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P trend: 0.88",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "No vitamin C use ... Third tertile: >322 mg/d",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "ethnicity": {
+              "excerpt": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Discussion, paragraph 8"
+            },
+            "gender": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusting for smoking, age, and sex, there was no inverse association with any supplement.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "exposure_quantification": {
+              "excerpt": "Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Methods, Measurement of Supplement Use"
+            },
+            "exposure_measurement": {
+              "excerpt": "Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Methods, Measurement of Supplement Use"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32566,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "0fadc52892e05628b3fe58b333fd49bf8d9ec3aee50805f61322c12279057fbc",
+      "pmc_source_receipt_digest": "04255f71f8d60cf33d2047497c34478ee9ac92d8c3c9086296156ec5107ae00b",
+      "pmc_source_raw_sha256": "e66fcb348ab9ad8f782ff3039fa2c48635494cd941ee3432b515836ead3c9c00",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "7fbc90a3023931bd87f2509210c1ae3d9b5bc15d71cfc8bb091cfbe2d02c06cc"
+    },
+    {
+      "context_id": "17989343|Vitamin E|Lung and bronchus cancer",
+      "pmid": "17989343",
+      "pmcid": "PMC2258445",
+      "published_date": "2008-03-01",
+      "title": "Long-term use of supplemental multivitamins, vitamin C, vitamin E, and folate does not reduce the risk of lung cancer.",
+      "authors": [
+        "Slatore CG",
+        "Littman AJ",
+        "Au DH",
+        "Satia JA",
+        "White E"
+      ],
+      "journal": "American journal of respiratory and critical care medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+      "exposure": "Vitamin E",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study assessed 10-year average supplemental vitamin E use and incident lung cancer risk.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.05,
+        "effect_type": "HR",
+        "ci_lower": 1.0,
+        "ci_upper": 1.09,
+        "p_value": 0.033,
+        "total_n": 77721,
+        "cases": 521,
+        "comparison_type": "continuous dose increment",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "higher supplemental vitamin E dose (per 100 mg/d increment)",
+        "reference_group": "lower supplemental vitamin E dose (100 mg/d less)",
+        "unit": "100 mg/d",
+        "scale": "ratio",
+        "adjusted_model": "adjusted for smoking, age, and sex",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prediagnostic (10-year average daily use before follow-up)",
+        "continent": "North America",
+        "country": "United States",
+        "population": "men and women aged 50-76 years from Washington State",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "10-year average daily use of supplemental vitamin E, per 100-mg/d increase in dose",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50-76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "Hazard ratios (HRs) for incident lung cancer according to 10-year average daily use of supplemental multivitamins, vitamin C, vitamin E, and folate. A total of 521 cases of lung cancer were identified.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00-1.09; P = 0.033).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00-1.09; P = 0.033).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "p_value": {
+            "excerpt": "95% confidence interval [CI], 1.00-1.09; P = 0.033)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "HR, 1.05 for every 100-mg/d increase in dose",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50-76 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "Hazard ratios (HRs) for incident lung cancer according to 10-year average daily use of supplemental multivitamins, vitamin C, vitamin E, and folate.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "men and women aged 50-76 years from Washington State",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "77,721 men and women aged 50-76 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "10-year average daily use of supplemental multivitamins, vitamin C, vitamin E, and folate",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Supplemental vitamin E was associated with a small increased risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c698575a52d7aa974a86fa7e9eaa0d714997f1c1d0c42899263cc5d91182778a",
+        "estimate_bundle_digest": "148e92b2ec908a71530644c6ba9ce87cd00fe0f75a8e69b02e6ef8708734fcee",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "738acb9bd6fda02dbe32682671040d73951736a66b713d82d4552bc5c7f3a4c7",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.11,
+            "effect_type": "HR",
+            "ci_lower": 1.03,
+            "ci_upper": 1.19,
+            "p_value": 0.0046099290672955715,
+            "total_n": 77721,
+            "cases": null,
+            "comparison_type": "continuous dose increment",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "higher supplemental vitamin E dose (per 100 mg/d increment)",
+            "reference_group": "lower supplemental vitamin E dose (100 mg/d less)",
+            "unit": "100 mg/d",
+            "scale": "ratio",
+            "adjusted_model": "adjusted for smoking, age, and sex",
+            "subgroup": "current smokers",
+            "stratum": "current smokers",
+            "standard_error": 0.03683600974835738,
+            "design": "prospective cohort",
+            "timing": "prediagnostic (10-year average daily use before follow-up)",
+            "continent": "North America",
+            "country": "United States",
+            "population": "men and women aged 50-76 years from Washington State",
+            "gender": "Mixed",
+            "smoking_status": "current smoker",
+            "exposure_quantification": "10-year average daily use of supplemental vitamin E, per 100-mg/d increase in dose",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Prospective cohort of 77,721 men and women aged 50-76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "This risk of supplemental vitamin E was largely confined to current smokers (HR, 1.11 for every 100-mg/d increase; 95% CI, 1.03-1.19; P < 0.01) and was greatest for non-small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02-1.12; P = 0.004).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "confidence_interval": {
+                "excerpt": "This risk of supplemental vitamin E was largely confined to current smokers (HR, 1.11 for every 100-mg/d increase; 95% CI, 1.03-1.19; P < 0.01) and was greatest for non-small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02-1.12; P = 0.004).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "HR, 1.11 for every 100-mg/d increase",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "design": {
+                "excerpt": "Prospective cohort of 77,721 men and women aged 50-76 years",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "timing": {
+                "excerpt": "Hazard ratios (HRs) for incident lung cancer according to 10-year average daily use",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "continent": {
+                "excerpt": "men and women aged 50-76 years from Washington State",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "77,721 men and women aged 50-76 years",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "smoking_status": {
+                "excerpt": "largely confined to current smokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "exposure_quantification": {
+                "excerpt": "for every 100-mg/d increase",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              },
+              "exposure_measurement": {
+                "excerpt": "This risk of supplemental vitamin E",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+                "location": "abstract"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "f2197daca25744a390ee39789c004979f26723485fa7c37a3f81a6937afa184e",
+            "inversion_applied": false,
+            "estimate_identity_digest": "f2197daca25744a390ee39789c004979f26723485fa7c37a3f81a6937afa184e",
+            "estimate_bundle_digest": "f6934c5ccfebe141c8e821625053ccee15f6d550d32d5a956e2b50b53fe7359d",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "9a29238156117e2c5607ec1c2c2ad35116313735e89edf2fd2e3b385071579ac",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.05,
+            "effect_type": "HR",
+            "ci_lower": 1.0,
+            "ci_upper": 1.09,
+            "p_value": 0.033,
+            "total_n": 77126,
+            "cases": 521,
+            "comparison_type": "continuous",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "per 100-mg/d increase",
+            "reference_group": "continuous per 100-mg/d increase",
+            "unit": "100 mg/d",
+            "scale": "continuous",
+            "adjusted_model": "Adjusted for age, sex, years smoked, pack-years, and pack-years squared.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "VITAL cohort participants aged 50–76 years in Washington State",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "10-year average daily intake of supplemental vitamin E",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Results, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Measurements and Main Results : Hazard ratios (HRs) for incident lung cancer according to 10-year average daily use of supplemental multivitamins, vitamin C, vitamin E, and folate. A total of 521 cases of lung cancer were identified.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "After adjustment, 10-year average use of supplemental multivitamins, vitamin C, and folate was not associated with lung cancer for any category of intake or continuously ( Table 2 ). There was no association for any level of vitamin E and lung cancer risk, but when examining the risk of lung cancer by the continuous variable of average 10-year intake of vitamin E, there was a significantly elevated HR (1.05; 95% confidence interval [CI], 1.00–1.09 per 100 mg/d; P = 0 0.03).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "confidence_interval": {
+                "excerpt": "Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00–1.09; P = 0.033).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "p_value": {
+                "excerpt": "Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00–1.09; P = 0.033).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "comparison": {
+                "excerpt": "for every 100-mg/d increase in dose",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "design": {
+                "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "from Washington State in the VITAL (VITamins And Lifestyle) study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Methods"
+              },
+              "ethnicity": {
+                "excerpt": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Discussion, paragraph 8"
+              },
+              "gender": {
+                "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Methods"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusting for smoking, age, and sex, there was no inverse association with any supplement.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "exposure_quantification": {
+                "excerpt": "Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Methods, Measurement of Supplement Use"
+              },
+              "exposure_measurement": {
+                "excerpt": "Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Methods, Measurement of Supplement Use"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "8a7da61a7364e910cf176f768f5a63816e6870473b1da587dd6da4a6addfbef3",
+            "estimate_bundle_digest": "a326ef20eb25af6e8ddbef346a2973210be864929c2a0f0dcfe578d01bbd6431",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "c698575a52d7aa974a86fa7e9eaa0d714997f1c1d0c42899263cc5d91182778a",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "17989343|Vitamin E|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study assessed 10-year average supplemental vitamin E use and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.05,
+          "effect_type": "HR",
+          "ci_lower": 1.0,
+          "ci_upper": 1.09,
+          "p_value": 0.033,
+          "total_n": 77126,
+          "cases": 521,
+          "comparison_type": "continuous",
+          "comparison_direction": "per_unit_increase",
+          "comparison_group": "per 100-mg/d increase",
+          "reference_group": "continuous per 100-mg/d increase",
+          "unit": "100 mg/d",
+          "scale": "continuous",
+          "adjusted_model": "Adjusted for age, sex, years smoked, pack-years, and pack-years squared.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "VITAL cohort participants aged 50–76 years in Washington State",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "10-year average daily intake of supplemental vitamin E",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Results, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Five hundred twenty-one subjects developed lung cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00–1.09; P = 0.033).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "confidence_interval": {
+              "excerpt": "Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00–1.09; P = 0.033).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "p_value": {
+              "excerpt": "Supplemental vitamin E was associated with a small increased risk of lung cancer (HR, 1.05 for every 100-mg/d increase in dose; 95% confidence interval [CI], 1.00–1.09; P = 0.033).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "comparison": {
+              "excerpt": "for every 100-mg/d increase in dose",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "design": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "ethnicity": {
+              "excerpt": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Discussion, paragraph 8"
+            },
+            "gender": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusting for smoking, age, and sex, there was no inverse association with any supplement.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "exposure_quantification": {
+              "excerpt": "Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Methods, Measurement of Supplement Use"
+            },
+            "exposure_measurement": {
+              "excerpt": "Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Methods, Measurement of Supplement Use"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32566,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "0fadc52892e05628b3fe58b333fd49bf8d9ec3aee50805f61322c12279057fbc",
+      "pmc_source_receipt_digest": "04255f71f8d60cf33d2047497c34478ee9ac92d8c3c9086296156ec5107ae00b",
+      "pmc_source_raw_sha256": "e66fcb348ab9ad8f782ff3039fa2c48635494cd941ee3432b515836ead3c9c00",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "3fcc06d0ff020e668cf474f97319882ef6b8b4916779568f5211641b1d08ed3b"
+    },
+    {
+      "context_id": "17989343|Vitamin E|Non-small cell lung cancer",
+      "pmid": "17989343",
+      "pmcid": "PMC2258445",
+      "published_date": "2008-03-01",
+      "title": "Long-term use of supplemental multivitamins, vitamin C, vitamin E, and folate does not reduce the risk of lung cancer.",
+      "authors": [
+        "Slatore CG",
+        "Littman AJ",
+        "Au DH",
+        "Satia JA",
+        "White E"
+      ],
+      "journal": "American journal of respiratory and critical care medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+      "exposure": "Vitamin E",
+      "cancer": "Non-small cell lung cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study assessed 10-year supplemental vitamin E use and incident non-small cell lung cancer risk.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.07,
+        "effect_type": "HR",
+        "ci_lower": 1.02,
+        "ci_upper": 1.12,
+        "p_value": 0.004,
+        "total_n": 77721,
+        "cases": null,
+        "comparison_type": "continuous dose increment",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "higher supplemental vitamin E dose (per 100 mg/d increment)",
+        "reference_group": "lower supplemental vitamin E dose (100 mg/d less)",
+        "unit": "100 mg/d",
+        "scale": "ratio",
+        "adjusted_model": "adjusted for smoking, age, and sex",
+        "subgroup": "non-small cell lung cancer",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prediagnostic (10-year average daily use before follow-up)",
+        "continent": "North America",
+        "country": "United States",
+        "population": "men and women aged 50-76 years from Washington State",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "10-year average daily use of supplemental vitamin E, per 100-mg/d increase in dose",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50-76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "This risk of supplemental vitamin E was largely confined to current smokers (HR, 1.11 for every 100-mg/d increase; 95% CI, 1.03-1.19; P < 0.01) and was greatest for non-small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02-1.12; P = 0.004).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "This risk of supplemental vitamin E was largely confined to current smokers (HR, 1.11 for every 100-mg/d increase; 95% CI, 1.03-1.19; P < 0.01) and was greatest for non-small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02-1.12; P = 0.004).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "p_value": {
+            "excerpt": "95% CI, 1.02-1.12; P = 0.004)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "HR, 1.07 for every 100-mg/d increase",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "Prospective cohort of 77,721 men and women aged 50-76 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "Hazard ratios (HRs) for incident lung cancer according to 10-year average daily use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "men and women aged 50-76 years from Washington State",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "77,721 men and women aged 50-76 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "for every 100-mg/d increase",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Supplemental vitamin E was associated with a small increased risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17989343/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "613c7a66c337e35a7760c1b7e315bd55b999365a3c86673cf60ded87e56a73a6",
+        "estimate_bundle_digest": "9cf12e01f6de361a3123b0770f370949d73711dd7374ba3fb2234b535d64ddb8",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "1d7ab0f2a79e43ec33930b54481c84dd4829f7660168ddc25fdd051cddd84551",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.07,
+            "effect_type": "HR",
+            "ci_lower": 1.02,
+            "ci_upper": 1.12,
+            "p_value": 0.004,
+            "total_n": 77126,
+            "cases": 391,
+            "comparison_type": "continuous",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "per 100-mg/d increase",
+            "reference_group": "continuous per 100-mg/d increase",
+            "unit": "100 mg/d",
+            "scale": "continuous",
+            "adjusted_model": "Values are adjusted for age, sex, years smoked, pack-years, and pack-years squared.",
+            "subgroup": "Non-small cell lung cancer",
+            "stratum": "NSCLC morphology",
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "VITAL cohort participants aged 50–76 years in Washington State",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "10-year average daily intake of supplemental vitamin E",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Results, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "When we examined the relationship between supplements and lung cancer morphologies, multivitamins, vitamin C, and folate were not associated with NSCLC, SCLC, or other lung cancers ( Table 3 ). Although supplemental vitamin E was not associated with an increased risk of NSCLC when analyzed by dose categories, it was associated with an increased risk when modeled continuously (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P < 0.01).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "confidence_interval": {
+                "excerpt": "Although supplemental vitamin E was not associated with an increased risk of NSCLC when analyzed by dose categories, it was associated with an increased risk when modeled continuously (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P < 0.01).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "p_value": {
+                "excerpt": "and was greatest for non–small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P = 0.004).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "comparison": {
+                "excerpt": "for every 100-mg/d increase",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "design": {
+                "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "from Washington State in the VITAL (VITamins And Lifestyle) study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Methods"
+              },
+              "ethnicity": {
+                "excerpt": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Discussion, paragraph 8"
+              },
+              "gender": {
+                "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Methods"
+              },
+              "smoking_status": {
+                "excerpt": "Adjusting for smoking, age, and sex, there was no inverse association with any supplement.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Abstract, Measurements and Main Results"
+              },
+              "exposure_quantification": {
+                "excerpt": "Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Methods, Measurement of Supplement Use"
+              },
+              "exposure_measurement": {
+                "excerpt": "Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+                "location": "Methods, Measurement of Supplement Use"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "9e46f8b0b67269e2d76e0cfccac130ab5b17cb65a4ff13792097a1be6ab80dee",
+            "estimate_bundle_digest": "31a7eafa32e375f3de29f3400c96fa25ecb88bb8dc0d883a8f596dcf5ed7e5c3",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "613c7a66c337e35a7760c1b7e315bd55b999365a3c86673cf60ded87e56a73a6",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "17989343|Vitamin E|Non-small cell lung cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This prospective cohort study assessed 10-year supplemental vitamin E use and incident non-small cell lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.07,
+          "effect_type": "HR",
+          "ci_lower": 1.02,
+          "ci_upper": 1.12,
+          "p_value": 0.004,
+          "total_n": 77126,
+          "cases": 391,
+          "comparison_type": "continuous",
+          "comparison_direction": "per_unit_increase",
+          "comparison_group": "per 100-mg/d increase",
+          "reference_group": "continuous per 100-mg/d increase",
+          "unit": "100 mg/d",
+          "scale": "continuous",
+          "adjusted_model": "Values are adjusted for age, sex, years smoked, pack-years, and pack-years squared.",
+          "subgroup": "Non-small cell lung cancer",
+          "stratum": "NSCLC morphology",
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "VITAL cohort participants aged 50–76 years in Washington State",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "10-year average daily intake of supplemental vitamin E",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 77,126 subjects met inclusion criteria and were monitored for a mean of 4.05 years (SD, 0.78 yr).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Results, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Non–small cell lung cancer (NSCLC) accounted for 75% of the total as follows: adenocarcinoma (n = 174 [33.4%]), squamous cell (n = 93 [17.9%]), large cell (n = 10 [1.9%]), and NSCLC not otherwise specified (NOS) (n = 114 [21.9%]).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "and was greatest for non–small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P = 0.004).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "confidence_interval": {
+              "excerpt": "and was greatest for non–small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P = 0.004).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "p_value": {
+              "excerpt": "and was greatest for non–small cell lung cancer (HR, 1.07 for every 100-mg/d increase; 95% CI, 1.02–1.12; P = 0.004).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "comparison": {
+              "excerpt": "for every 100-mg/d increase",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "design": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "from Washington State in the VITAL (VITamins And Lifestyle) study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "ethnicity": {
+              "excerpt": "The VITAL cohort was predominantly white and there were fewer current smokers than the proportion in the United States as a whole.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Discussion, paragraph 8"
+            },
+            "gender": {
+              "excerpt": "Prospective cohort of 77,721 men and women aged 50–76 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Methods"
+            },
+            "smoking_status": {
+              "excerpt": "Adjusting for smoking, age, and sex, there was no inverse association with any supplement.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Abstract, Measurements and Main Results"
+            },
+            "exposure_quantification": {
+              "excerpt": "Average daily intake over the previous 10 years of supplemental vitamin C, vitamin E, and folate was estimated by summing intake from individual supplements and intake from multivitamins in the 10-year period",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Methods, Measurement of Supplement Use"
+            },
+            "exposure_measurement": {
+              "excerpt": "Respondents reported supplemental vitamin use, including multivitamins, vitamin C, vitamin E, and folate, during the 10 years before baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258445/",
+              "location": "Methods, Measurement of Supplement Use"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32566,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "0fadc52892e05628b3fe58b333fd49bf8d9ec3aee50805f61322c12279057fbc",
+      "pmc_source_receipt_digest": "04255f71f8d60cf33d2047497c34478ee9ac92d8c3c9086296156ec5107ae00b",
+      "pmc_source_raw_sha256": "e66fcb348ab9ad8f782ff3039fa2c48635494cd941ee3432b515836ead3c9c00",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "27881e3004684f328c63f48916d900fd484ac4331f3fe2b851bdea26cfe1923e"
+    }
+  ]
+}

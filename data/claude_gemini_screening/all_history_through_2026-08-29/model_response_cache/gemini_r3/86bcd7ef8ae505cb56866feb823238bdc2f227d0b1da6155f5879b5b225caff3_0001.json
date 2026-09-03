@@ -1,0 +1,740 @@
+{
+  "schema_version": 1,
+  "receipt_id": "fd2b525075c534b1ac58b66a118778dfb3dce7b979db9e43f7dbdac428a3882a",
+  "requested_at": "2026-09-03T17:46:45.364568-04:00",
+  "received_at": "2026-09-03T17:47:29.053879-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "86bcd7ef8ae505cb56866feb823238bdc2f227d0b1da6155f5879b5b225caff3",
+  "attempt": 1,
+  "context_ids": [
+    "36907443|Mineral supplements|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Mineral supplements": 1
+  },
+  "input_digest": "e1f1e4e142e687f0d61200b194275a856a3a853fdc4f92d1b00e980416ea664a",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15878,
+    "cached_input_tokens": 0,
+    "output_tokens": 8254,
+    "reasoning_tokens": 1054
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.042861",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "1e9c1c26-6175-4df3-8100-7c83afbe5917",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.042861"
+  },
+  "output_sha256": "0e79b5727a3b0ccdbbb1796b91823df1aee8756bbc0fba6be12a1cb421c36a61",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "Invalid quantitative direction/inversion contract: explicit comparison_group and reference_group are required",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"36907443|Mineral supplements|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective pooled cohort study evaluating supplemental calcium intake and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.98,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.92,\n        \"ci_upper\": 1.04,\n        \"p_value\": null,\n        \"total_n\": 940728,\n        \"cases\": 1562,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \">1000 mg/d\",\n        \"reference_group\": \"None\",\n        \"unit\": \"mg/d\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Adjusted for age, sex, smoking status, smoking pack-years, total energy, race, education, alcohol consumption, family history of lung cancer, history of diabetes, physical activity level, obesity status, hormone therapy and menopausal status in women, and stratified by birth year and enrollment year\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Adult men and women from 8 US prospective cohort studies\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">1000 mg/d vs None\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Supplemental calcium intake information was only available for United States cohorts ( n = 940,728)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \">1000 | 1562 | 0.98 (0.92–1.04)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Table 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \">1000 | 1562 | 0.98 (0.92–1.04)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \">1000 | 1562 | 0.98 (0.92–1.04)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"No significant association was observed for calcium supplements.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Supplemental calcium intake information was only available for United States cohorts ( n = 940,728) and the following cut-offs were applied: none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Supplemental calcium intake was assessed in eight United States cohorts\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Methods, Diet and outcome assessment, paragraph 2\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Participants with higher dietary calcium intake were more likely to be White\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Results, paragraph 2\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"All studies included in this pooling analysis met the following criteria: 1) collected comprehensive dietary intakes through a FFQ and detailed smoking history\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"we estimated supplemental calcium intake based on frequency (from less than once per week to every day) and dose (from <200 mg/d to >1000 mg/d) of single calcium supplements and/or multivitamins in the preceding year\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n            \"location\": \"Methods, Diet and outcome assessment, paragraph 2\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.0,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.95,\n            \"ci_upper\": 1.05,\n            \"p_value\": null,\n            \"total_n\": 940728,\n            \"cases\": 2018,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \">0–200 mg/d\",\n            \"reference_group\": \"None\",\n            \"unit\": \"mg/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, sex, smoking status, smoking pack-years, total energy, race, education, alcohol consumption, family history of lung cancer, history of diabetes, physical activity level, obesity status, hormone therapy and menopausal status in women, and stratified by birth year and enrollment year\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Adult men and women from 8 US prospective cohort studies\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">0–200 mg/d vs None\",\n            \"exposure_subtype\": \"supplement\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Data were only available in the United States cohorts ( n = 940,728).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2, footnote 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \">0–200 | 2018 | 1.00 (0.95–1.05)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \">0–200 | 2018 | 1.00 (0.95–1.05)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \">0–200 | 2018 | 1.00 (0.95–1.05)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"No significant association was observed for calcium supplements.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Supplemental calcium intake was assessed in eight United States cohorts\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Diet and outcome assessment, paragraph 2\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Participants with higher dietary calcium intake were more likely to be White\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Results, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"All studies included in this pooling analysis met the following criteria: 1) collected comprehensive dietary intakes through a FFQ and detailed smoking history\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \">0–200\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"we estimated supplemental calcium intake based on frequency (from less than once per week to every day) and dose (from <200 mg/d to >1000 mg/d) of single calcium supplements and/or multivitamins in the preceding year\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Diet and outcome assessment, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.97,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.93,\n            \"ci_upper\": 1.02,\n            \"p_value\": null,\n            \"total_n\": 940728,\n            \"cases\": 2216,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \">200–500 mg/d\",\n            \"reference_group\": \"None\",\n            \"unit\": \"mg/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, sex, smoking status, smoking pack-years, total energy, race, education, alcohol consumption, family history of lung cancer, history of diabetes, physical activity level, obesity status, hormone therapy and menopausal status in women, and stratified by birth year and enrollment year\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Adult men and women from 8 US prospective cohort studies\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">200–500 mg/d vs None\",\n            \"exposure_subtype\": \"supplement\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Data were only available in the United States cohorts ( n = 940,728).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2, footnote 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \">200–500 | 2216 | 0.97 (0.93–1.02)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \">200–500 | 2216 | 0.97 (0.93–1.02)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \">200–500 | 2216 | 0.97 (0.93–1.02)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"No significant association was observed for calcium supplements.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Supplemental calcium intake was assessed in eight United States cohorts\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Diet and outcome assessment, paragraph 2\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Participants with higher dietary calcium intake were more likely to be White\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Results, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"All studies included in this pooling analysis met the following criteria: 1) collected comprehensive dietary intakes through a FFQ and detailed smoking history\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \">200–500\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"we estimated supplemental calcium intake based on frequency (from less than once per week to every day) and dose (from <200 mg/d to >1000 mg/d) of single calcium supplements and/or multivitamins in the preceding year\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Diet and outcome assessment, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.99,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.91,\n            \"ci_upper\": 1.07,\n            \"p_value\": null,\n            \"total_n\": 940728,\n            \"cases\": 1625,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \">500–1000 mg/d\",\n            \"reference_group\": \"None\",\n            \"unit\": \"mg/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, sex, smoking status, smoking pack-years, total energy, race, education, alcohol consumption, family history of lung cancer, history of diabetes, physical activity level, obesity status, hormone therapy and menopausal status in women, and stratified by birth year and enrollment year\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Adult men and women from 8 US prospective cohort studies\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">500–1000 mg/d vs None\",\n            \"exposure_subtype\": \"supplement\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Data were only available in the United States cohorts ( n = 940,728).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2, footnote 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \">500–1000 | 1625 | 0.99 (0.91–1.07)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \">500–1000 | 1625 | 0.99 (0.91–1.07)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \">500–1000 | 1625 | 0.99 (0.91–1.07)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"No significant association was observed for calcium supplements.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Supplemental calcium intake was assessed in eight United States cohorts\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Diet and outcome assessment, paragraph 2\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Participants with higher dietary calcium intake were more likely to be White\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Results, paragraph 2\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"All studies included in this pooling analysis met the following criteria: 1) collected comprehensive dietary intakes through a FFQ and detailed smoking history\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \">500–1000\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Table 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"we estimated supplemental calcium intake based on frequency (from less than once per week to every day) and dose (from <200 mg/d to >1000 mg/d) of single calcium supplements and/or multivitamins in the preceding year\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/\",\n                \"location\": \"Methods, Diet and outcome assessment, paragraph 2\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "36907443|Mineral supplements|Lung and bronchus cancer",
+      "pmid": "36907443",
+      "pmcid": "PMC10447606",
+      "published_date": "2023-07-01",
+      "title": "Calcium Intake and Lung Cancer Risk: A Pooled Analysis of 12 Prospective Cohort Studies.",
+      "authors": [
+        "Takata Y",
+        "Yang JJ",
+        "Yu D",
+        "Smith-Warner SA",
+        "Blot WJ",
+        "White E",
+        "Robien K",
+        "Prizment A",
+        "Wu K",
+        "Sawada N",
+        "Lan Q",
+        "Park Y",
+        "Gao YT",
+        "Cai Q",
+        "Song M",
+        "Zhang X",
+        "Pan K",
+        "Agudo A",
+        "Panico S",
+        "Liao LM",
+        "Tsugane S",
+        "Chlebowski RT",
+        "Nøst TH",
+        "Schulze MB",
+        "Johannson M",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+      "exposure": "Mineral supplements",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full-text response does not identify both comparison groups, so the article remains eligible but is not poolable without guessing.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 1624244,
+        "cases": 21513,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "multivariable Cox regression by each cohort with pooled risk estimates",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America; Europe; Asia",
+        "country": "United States",
+        "population": "adult men and women from 12 prospective cohort studies",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "calcium supplement intake",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "during a mean follow-up of 9.9 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "conducted in the United States, Europe, and Asia",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Among 1,624,244 adult men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "No significant association was observed for calcium supplements.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "intake of calcium from foods and/or supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36907443/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a9da6ff3f6151213ec1b6c0aef214c9e365713030ff451cd540f6325ea5dbb35",
+        "estimate_bundle_digest": "98b5fba32f67046bb832d41fe5c61fbe31a0dd5a63cedf95722e2d1c5bd01176",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "6d6aba6a138d0ca30fadff61da9be673a5c9005314d932e7c486ccd6e2590822",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "a9da6ff3f6151213ec1b6c0aef214c9e365713030ff451cd540f6325ea5dbb35",
+      "r3_estimate_source": null,
+      "r3_model_result": {
+        "context_id": "36907443|Mineral supplements|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective pooled cohort study evaluating supplemental calcium intake and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.98,
+          "effect_type": "HR",
+          "ci_lower": 0.92,
+          "ci_upper": 1.04,
+          "p_value": null,
+          "total_n": 940728,
+          "cases": 1562,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": ">1000 mg/d",
+          "reference_group": "None",
+          "unit": "mg/d",
+          "scale": "categorical",
+          "adjusted_model": "Adjusted for age, sex, smoking status, smoking pack-years, total energy, race, education, alcohol consumption, family history of lung cancer, history of diabetes, physical activity level, obesity status, hormone therapy and menopausal status in women, and stratified by birth year and enrollment year",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Adult men and women from 8 US prospective cohort studies",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": ">1000 mg/d vs None",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Supplemental calcium intake information was only available for United States cohorts ( n = 940,728)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": ">1000 | 1562 | 0.98 (0.92–1.04)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Table 2"
+            },
+            "effect_size": {
+              "excerpt": ">1000 | 1562 | 0.98 (0.92–1.04)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": ">1000 | 1562 | 0.98 (0.92–1.04)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "No significant association was observed for calcium supplements.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Abstract, Results"
+            },
+            "comparison": {
+              "excerpt": "Supplemental calcium intake information was only available for United States cohorts ( n = 940,728) and the following cut-offs were applied: none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "design": {
+              "excerpt": "Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Abstract, Results"
+            },
+            "continent": {
+              "excerpt": "Supplemental calcium intake was assessed in eight United States cohorts",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Methods, Diet and outcome assessment, paragraph 2"
+            },
+            "ethnicity": {
+              "excerpt": "Participants with higher dietary calcium intake were more likely to be White",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Results, paragraph 2"
+            },
+            "gender": {
+              "excerpt": "Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Abstract, Results"
+            },
+            "smoking_status": {
+              "excerpt": "All studies included in this pooling analysis met the following criteria: 1) collected comprehensive dietary intakes through a FFQ and detailed smoking history",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "we estimated supplemental calcium intake based on frequency (from less than once per week to every day) and dose (from <200 mg/d to >1000 mg/d) of single calcium supplements and/or multivitamins in the preceding year",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+              "location": "Methods, Diet and outcome assessment, paragraph 2"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.0,
+              "effect_type": "HR",
+              "ci_lower": 0.95,
+              "ci_upper": 1.05,
+              "p_value": null,
+              "total_n": 940728,
+              "cases": 2018,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": ">0–200 mg/d",
+              "reference_group": "None",
+              "unit": "mg/d",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, sex, smoking status, smoking pack-years, total energy, race, education, alcohol consumption, family history of lung cancer, history of diabetes, physical activity level, obesity status, hormone therapy and menopausal status in women, and stratified by birth year and enrollment year",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Adult men and women from 8 US prospective cohort studies",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": ">0–200 mg/d vs None",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Data were only available in the United States cohorts ( n = 940,728).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2, footnote 4"
+                },
+                "cases": {
+                  "excerpt": ">0–200 | 2018 | 1.00 (0.95–1.05)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": ">0–200 | 2018 | 1.00 (0.95–1.05)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": ">0–200 | 2018 | 1.00 (0.95–1.05)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "No significant association was observed for calcium supplements.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "comparison": {
+                  "excerpt": "none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Statistical analysis, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "continent": {
+                  "excerpt": "Supplemental calcium intake was assessed in eight United States cohorts",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Diet and outcome assessment, paragraph 2"
+                },
+                "ethnicity": {
+                  "excerpt": "Participants with higher dietary calcium intake were more likely to be White",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Results, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "smoking_status": {
+                  "excerpt": "All studies included in this pooling analysis met the following criteria: 1) collected comprehensive dietary intakes through a FFQ and detailed smoking history",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": ">0–200",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "we estimated supplemental calcium intake based on frequency (from less than once per week to every day) and dose (from <200 mg/d to >1000 mg/d) of single calcium supplements and/or multivitamins in the preceding year",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Diet and outcome assessment, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 0.97,
+              "effect_type": "HR",
+              "ci_lower": 0.93,
+              "ci_upper": 1.02,
+              "p_value": null,
+              "total_n": 940728,
+              "cases": 2216,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": ">200–500 mg/d",
+              "reference_group": "None",
+              "unit": "mg/d",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, sex, smoking status, smoking pack-years, total energy, race, education, alcohol consumption, family history of lung cancer, history of diabetes, physical activity level, obesity status, hormone therapy and menopausal status in women, and stratified by birth year and enrollment year",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Adult men and women from 8 US prospective cohort studies",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": ">200–500 mg/d vs None",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Data were only available in the United States cohorts ( n = 940,728).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2, footnote 4"
+                },
+                "cases": {
+                  "excerpt": ">200–500 | 2216 | 0.97 (0.93–1.02)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": ">200–500 | 2216 | 0.97 (0.93–1.02)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": ">200–500 | 2216 | 0.97 (0.93–1.02)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "No significant association was observed for calcium supplements.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "comparison": {
+                  "excerpt": "none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Statistical analysis, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "continent": {
+                  "excerpt": "Supplemental calcium intake was assessed in eight United States cohorts",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Diet and outcome assessment, paragraph 2"
+                },
+                "ethnicity": {
+                  "excerpt": "Participants with higher dietary calcium intake were more likely to be White",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Results, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "smoking_status": {
+                  "excerpt": "All studies included in this pooling analysis met the following criteria: 1) collected comprehensive dietary intakes through a FFQ and detailed smoking history",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": ">200–500",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "we estimated supplemental calcium intake based on frequency (from less than once per week to every day) and dose (from <200 mg/d to >1000 mg/d) of single calcium supplements and/or multivitamins in the preceding year",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Diet and outcome assessment, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 0.99,
+              "effect_type": "HR",
+              "ci_lower": 0.91,
+              "ci_upper": 1.07,
+              "p_value": null,
+              "total_n": 940728,
+              "cases": 1625,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": ">500–1000 mg/d",
+              "reference_group": "None",
+              "unit": "mg/d",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, sex, smoking status, smoking pack-years, total energy, race, education, alcohol consumption, family history of lung cancer, history of diabetes, physical activity level, obesity status, hormone therapy and menopausal status in women, and stratified by birth year and enrollment year",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Adult men and women from 8 US prospective cohort studies",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": ">500–1000 mg/d vs None",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Data were only available in the United States cohorts ( n = 940,728).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2, footnote 4"
+                },
+                "cases": {
+                  "excerpt": ">500–1000 | 1625 | 0.99 (0.91–1.07)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "effect_size": {
+                  "excerpt": ">500–1000 | 1625 | 0.99 (0.91–1.07)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": ">500–1000 | 1625 | 0.99 (0.91–1.07)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "No significant association was observed for calcium supplements.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "comparison": {
+                  "excerpt": "none (reference), >0–200, >200–500, >500–1000, and >1000 mg/d.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Statistical analysis, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Data from 12 prospective cohort studies conducted in the United States, Europe, and Asia were pooled and harmonized.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "21,513 incident lung cancer cases were ascertained during a mean follow-up of 9.9 y.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "continent": {
+                  "excerpt": "Supplemental calcium intake was assessed in eight United States cohorts",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Diet and outcome assessment, paragraph 2"
+                },
+                "ethnicity": {
+                  "excerpt": "Participants with higher dietary calcium intake were more likely to be White",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Results, paragraph 2"
+                },
+                "gender": {
+                  "excerpt": "Among 1,624,244 adult men and women, 21,513 incident lung cancer cases were ascertained",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Abstract, Results"
+                },
+                "smoking_status": {
+                  "excerpt": "All studies included in this pooling analysis met the following criteria: 1) collected comprehensive dietary intakes through a FFQ and detailed smoking history",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": ">500–1000",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Table 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "we estimated supplemental calcium intake based on frequency (from less than once per week to every day) and dose (from <200 mg/d to >1000 mg/d) of single calcium supplements and/or multivitamins in the preceding year",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447606/",
+                  "location": "Methods, Diet and outcome assessment, paragraph 2"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": true,
+      "full_text_pooling_block": "missing_full_text_comparison_identity",
+      "full_text_characters_reviewed": 45260,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "885b37cbc5f7747e7bd9f8e0c3cd080f1c0677fac093db04dede788453071c54",
+      "pmc_source_receipt_digest": "ac273b13bca3455d0988dd7da710114bf98d92f17a82a7faf56a3661809dde75",
+      "pmc_source_raw_sha256": "5b9481e036d07723f39e7ba8b475475c35ff1d907ba30ccd9bfc97d67c2cf579",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "6d6eb7dec5cb090789eacf41f00b1c1b0096dc6c8ddc6153efeea720c8df5dd1"
+    }
+  ]
+}

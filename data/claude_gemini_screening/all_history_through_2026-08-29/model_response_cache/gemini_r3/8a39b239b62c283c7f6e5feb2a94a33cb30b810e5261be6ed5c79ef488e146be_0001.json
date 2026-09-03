@@ -1,0 +1,1332 @@
+{
+  "schema_version": 1,
+  "receipt_id": "e8201f46a504cf6c6c85d1d53b966ad6f1e8a77262a10357aad005212258e6ec",
+  "requested_at": "2026-09-03T17:37:55.116260-04:00",
+  "received_at": "2026-09-03T17:38:36.114146-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "8a39b239b62c283c7f6e5feb2a94a33cb30b810e5261be6ed5c79ef488e146be",
+  "attempt": 1,
+  "context_ids": [
+    "25785639|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "a5e8d5d8bf095987ba818129afe6084a0a8913e0c0895a6f8dba4b24c3eabf49",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 14370,
+    "cached_input_tokens": 0,
+    "output_tokens": 7725,
+    "reasoning_tokens": 774
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03974625",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "7ab854eb-d159-4636-bed5-79a991f38014",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.03974625"
+  },
+  "output_sha256": "b64ce546a30085a56293b920ec93cac874f6346800c1924596792934b9d90bde",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25785639|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"The prospective cohort study provides multivariable-adjusted hazard ratios and 95% confidence intervals for incident lung cancer according to alcohol intake levels.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"c74e0a3d444263b82e99a38e54b0374582badfeaf9951fe6ead5b6259c88af72\",\n      \"extraction\": {\n        \"effect_size\": 1.3,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.1,\n        \"ci_upper\": 1.6,\n        \"p_value\": \"<0.01\",\n        \"total_n\": 124193,\n        \"cases\": 1989,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥3 drinks/day\",\n        \"reference_group\": \"Never drinkers\",\n        \"unit\": \"drinks/day\",\n        \"scale\": \"drinks per day\",\n        \"adjusted_model\": \"Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"Prospective cohort study\",\n        \"timing\": \"Prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Kaiser Permanente Northern California multiethnic cohort\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"≥3 drinks/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women (mean baseline age = 41.0 years) who had no history of cancer and who were members of a comprehensive prepaid health plan in the San Francisco Bay Area.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Lung (162) | 1989\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"Table 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Lung (162) | 1989 | ... | ≥3 drinks/day (95% CI): 1.3 (1.1–1.6) e\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.3 (1.1–1.6)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"e p < 0.01.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"Table 3, table footnote e\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"MATERIALS AND METHODS, Analytic Methods, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"Design: Cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012 relative to light-to-moderate and heavy drinking\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"Abstract, Context\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"INTRODUCTION, paragraph 5\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"Table 3, table footnote a\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"≥3 drinks/day (95% CI)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n            \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.0,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.8,\n            \"ci_upper\": 1.2,\n            \"p_value\": null,\n            \"total_n\": 124193,\n            \"cases\": 1989,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"1–2 drinks/day\",\n            \"reference_group\": \"Never drinkers\",\n            \"unit\": \"drinks/day\",\n            \"scale\": \"drinks per day\",\n            \"adjusted_model\": \"Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"Prospective cohort study\",\n            \"timing\": \"Prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Kaiser Permanente Northern California multiethnic cohort\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"1–2 drinks/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Lung (162) | 1989\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Lung (162) | 1989 | ... | 1–2 drinks/day (95% CI): 1.0 (0.8–1.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.0 (0.8–1.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"1.0 (0.8–1.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Analytic Methods, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Design: Cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Abstract, Design\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Abstract, Context\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"INTRODUCTION, paragraph 5\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3, table footnote a\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"1–2 drinks/day (95% CI)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.0,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.9,\n            \"ci_upper\": 1.2,\n            \"p_value\": null,\n            \"total_n\": 124193,\n            \"cases\": 1989,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"< 1 drink/day\",\n            \"reference_group\": \"Never drinkers\",\n            \"unit\": \"drinks/day\",\n            \"scale\": \"drinks per day\",\n            \"adjusted_model\": \"Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"Prospective cohort study\",\n            \"timing\": \"Prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Kaiser Permanente Northern California multiethnic cohort\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"< 1 drink/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Lung (162) | 1989\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Lung (162) | 1989 | ... | < 1 drink/day (95% CI): 1.0 (0.9–1.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.0 (0.9–1.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"1.0 (0.9–1.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Analytic Methods, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Design: Cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Abstract, Design\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Abstract, Context\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"INTRODUCTION, paragraph 5\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3, table footnote a\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"< 1 drink/day (95% CI)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.2,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.9,\n            \"ci_upper\": 1.5,\n            \"p_value\": null,\n            \"total_n\": 124193,\n            \"cases\": 1989,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Ex-drinker\",\n            \"reference_group\": \"Never drinkers\",\n            \"unit\": \"drinks/day\",\n            \"scale\": \"ex-drinker\",\n            \"adjusted_model\": \"Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"Prospective cohort study\",\n            \"timing\": \"Prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Kaiser Permanente Northern California multiethnic cohort\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Ex-drinker\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Lung (162) | 1989\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Lung (162) | 1989 | Ex-drinker (95% CI): 1.2 (0.9–1.5)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.2 (0.9–1.5)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"1.2 (0.9–1.5)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Analytic Methods, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"Design: Cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Abstract, Design\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Abstract, Context\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"INTRODUCTION, paragraph 5\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"The examinees were a multiethnic cohort of 124,193 men and women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3, table footnote a\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Ex-drinker (95% CI)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"Table 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/\",\n                \"location\": \"MATERIALS AND METHODS, Study Population and Data, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "25785639|Alcohol|Lung and bronchus cancer",
+      "pmid": "25785639",
+      "pmcid": "PMC4403578",
+      "published_date": "2015",
+      "title": "Alcohol intake, beverage choice, and cancer: a cohort study in a large kaiser permanente population.",
+      "authors": [
+        "Klatsky AL",
+        "Li Y",
+        "Nicole Tran H",
+        "Baer D",
+        "Udaltsova N",
+        "Armstrong MA",
+        "Friedman GD"
+      ],
+      "journal": "The Permanente journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The prospective cohort study provides multivariable-adjusted hazard ratios and 95% confidence intervals for incident lung cancer according to alcohol intake levels.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 124193,
+        "cases": null,
+        "comparison_type": "heavy drinking versus lifelong abstainers",
+        "comparison_direction": null,
+        "comparison_group": "heavy drinking (≥ 3 drinks per day)",
+        "reference_group": "lifelong abstainers",
+        "unit": "drinks per day",
+        "scale": null,
+        "adjusted_model": "proportional hazards models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Kaiser Permanente cohort members",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "≥ 3 drinks per day (heavy drinking) versus lifelong abstention",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012 relative to light-to-moderate and heavy drinking and to the choice of alcoholic beverage in a cohort of 124,193 persons.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "With lifelong abstainers as referent, heavy drinking (≥ 3 drinks per day) was associated with increased risk of 5 cancer types: upper airway/digestive tract, lung, female breast, colorectal, and melanoma",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012 relative to light-to-moderate and heavy drinking",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "heavy drinking (≥ 3 drinks per day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "relative to light-to-moderate and heavy drinking and to the choice of alcoholic beverage",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c74e0a3d444263b82e99a38e54b0374582badfeaf9951fe6ead5b6259c88af72",
+        "estimate_bundle_digest": "b621be3ee7a50e051cb7f3a053ad16db9c7f2c4974a2e154fbce83b7c22f15d8",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "47bb6f9a41ca1c63ecdbfc006895959276c7c5e81edf3fcea04ef5a0ff9fe3fb",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": null,
+            "effect_type": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 124193,
+            "cases": null,
+            "comparison_type": "light-to-moderate drinking versus lifelong abstainers",
+            "comparison_direction": null,
+            "comparison_group": "light-to-moderate drinking",
+            "reference_group": "lifelong abstainers",
+            "unit": "drinks per day",
+            "scale": null,
+            "adjusted_model": "proportional hazards models",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "cohort",
+            "timing": "incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente cohort members",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "light-to-moderate drinking versus lifelong abstention",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012 relative to light-to-moderate and heavy drinking and to the choice of alcoholic beverage in a cohort of 124,193 persons.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+                "location": "abstract"
+              },
+              "cases": null,
+              "effect_size": null,
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "with light-to-moderate drinking related to all but lung cancer",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+                "location": "abstract"
+              },
+              "design": {
+                "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+                "location": "abstract"
+              },
+              "timing": {
+                "excerpt": "incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+                "location": "abstract"
+              },
+              "continent": null,
+              "ethnicity": null,
+              "gender": null,
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "light-to-moderate drinking",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+                "location": "abstract"
+              },
+              "exposure_measurement": {
+                "excerpt": "relative to light-to-moderate and heavy drinking and to the choice of alcoholic beverage",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25785639/",
+                "location": "abstract"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "1ad19d7c2a547494394a9ca89f1bede81e09b0b05729098a47dc567c36fa8cf9",
+            "estimate_bundle_digest": "85e0cf0e851d69e0fd2240673ffdb055d10238413f9a7d0d5b6b7703c19a7450",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "7cbf5607c45926b126e43632ad0b816671cf801d6e5d928600b02c0b1d865468",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.3,
+            "effect_type": "HR",
+            "ci_lower": 1.1,
+            "ci_upper": 1.6,
+            "p_value": 0.0060552493259981455,
+            "total_n": 124193,
+            "cases": 1989,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥3 drinks/day",
+            "reference_group": "Never drinkers",
+            "unit": "drinks/day",
+            "scale": "drinks per day",
+            "adjusted_model": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.09558682006326263,
+            "design": "Prospective cohort study",
+            "timing": "Prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Northern California multiethnic cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥3 drinks/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women (mean baseline age = 41.0 years) who had no history of cancer and who were members of a comprehensive prepaid health plan in the San Francisco Bay Area. Usually taken as a voluntary routine health appraisal, the examination 25 included health measurements, self-classified ethnicity, and queries about sociodemographic status, habits, medical history, and symptoms.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "1989",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "The data in Table 2 show generally similar alcohol-associated cancer risk among smoking strata, including never smokers. For the alcohol-related composite, the HR among never smokers reporting 3 or more drinks per day was 1.3 (CI = 1.1 to 1.6, p < 0.001).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "For the alcohol-related composite, the HR among never smokers reporting 3 or more drinks per day was 1.3 (CI = 1.1 to 1.6, p < 0.001).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Analytic Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Design: Cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Abstract, Design"
+              },
+              "timing": {
+                "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012 relative to light-to-moderate and heavy drinking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Abstract, Context"
+              },
+              "continent": {
+                "excerpt": "Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "INTRODUCTION, paragraph 5"
+              },
+              "ethnicity": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3, table footnote a"
+              },
+              "exposure_quantification": {
+                "excerpt": "≥3 drinks/day (95% CI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "1b314424b2393b965f08c40a3b48d8ff04a32f8f2538a9a39072893ee648cd56",
+            "inversion_applied": false,
+            "estimate_identity_digest": "1b314424b2393b965f08c40a3b48d8ff04a32f8f2538a9a39072893ee648cd56",
+            "estimate_bundle_digest": "57f75ec9069833489287f33aeb60b91890da39c066c549b523ede94485061179",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The examinees were a multiethnic cohort of 124,193 men and women",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.0,
+            "effect_type": "HR",
+            "ci_lower": 0.8,
+            "ci_upper": 1.2,
+            "p_value": 1.0,
+            "total_n": 124193,
+            "cases": 1989,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "1–2 drinks/day",
+            "reference_group": "Never drinkers",
+            "unit": "drinks/day",
+            "scale": "drinks per day",
+            "adjusted_model": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.10343687723509755,
+            "design": "Prospective cohort study",
+            "timing": "Prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Northern California multiethnic cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "1–2 drinks/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women (mean baseline age = 41.0 years) who had no history of cancer and who were members of a comprehensive prepaid health plan in the San Francisco Bay Area. Usually taken as a voluntary routine health appraisal, the examination 25 included health measurements, self-classified ethnicity, and queries about sociodemographic status, habits, medical history, and symptoms.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "1989",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "In that report the adenocarcinoma HR for 3 or more drinks per day among women was 2.1 (CI = 1.4 to 3.1, p = 0.0002), vs men with HR = 1.0 (CI = 0.7 to 1.5). The HR for squamous cell carcinoma among women reporting 3 or more drinks per day was 1.2 (CI = 0.7 to 2.0).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "For example, for esophageal cancer the HR was 2.2 (CI = 1.0 to 4.9, p < 0.05), for laryngeal cancer it was 1.9 (CI = 1.2 to 3.0, p < 0.01) and for the remaining UAD cancers it was 2.6 (CI = 1.4 to 4.5, p < 0.001).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "1.0 (0.8–1.2)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Analytic Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Design: Cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Abstract, Design"
+              },
+              "timing": {
+                "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Abstract, Context"
+              },
+              "continent": {
+                "excerpt": "Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "INTRODUCTION, paragraph 5"
+              },
+              "ethnicity": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3, table footnote a"
+              },
+              "exposure_quantification": {
+                "excerpt": "1–2 drinks/day (95% CI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "99f24bc420eaff6db06451e63b46238d898c213b1d7843bd8b7536d7ef63c9a9",
+            "inversion_applied": false,
+            "estimate_identity_digest": "99f24bc420eaff6db06451e63b46238d898c213b1d7843bd8b7536d7ef63c9a9",
+            "estimate_bundle_digest": "8823425164296cba9dca5da185fc01cb99897210d4deceb2cc5b9894530454a6",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The examinees were a multiethnic cohort of 124,193 men and women",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.0,
+            "effect_type": "HR",
+            "ci_lower": 0.9,
+            "ci_upper": 1.2,
+            "p_value": null,
+            "total_n": 124193,
+            "cases": 1989,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "< 1 drink/day",
+            "reference_group": "Never drinkers",
+            "unit": "drinks/day",
+            "scale": "drinks per day",
+            "adjusted_model": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "Prospective cohort study",
+            "timing": "Prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Northern California multiethnic cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "< 1 drink/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women (mean baseline age = 41.0 years) who had no history of cancer and who were members of a comprehensive prepaid health plan in the San Francisco Bay Area. Usually taken as a voluntary routine health appraisal, the examination 25 included health measurements, self-classified ethnicity, and queries about sociodemographic status, habits, medical history, and symptoms.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "1989",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "In that report the adenocarcinoma HR for 3 or more drinks per day among women was 2.1 (CI = 1.4 to 3.1, p = 0.0002), vs men with HR = 1.0 (CI = 0.7 to 1.5). The HR for squamous cell carcinoma among women reporting 3 or more drinks per day was 1.2 (CI = 0.7 to 2.0).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "For example, among persons reporting 1 to 2 drinks per day on the index examination but considered likely underreporters, the HR for any cancer was 1.4 (CI = 1.3 to 1.7, p < 0.001), whereas among those considered unlikely to be underreporters, it was 1.1 (CI = 0.9 to 1.2).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "1.0 (0.9–1.2)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Analytic Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Design: Cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Abstract, Design"
+              },
+              "timing": {
+                "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Abstract, Context"
+              },
+              "continent": {
+                "excerpt": "Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "INTRODUCTION, paragraph 5"
+              },
+              "ethnicity": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3, table footnote a"
+              },
+              "exposure_quantification": {
+                "excerpt": "< 1 drink/day (95% CI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "82da4524c29af922e6050f707b9731fc08e66bfe98a8603467c9c0df6a0bfa88",
+            "estimate_bundle_digest": "2b1cece728103dbf1585268e042437df44298dfb014278faf6a3c5863c018e1e",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The examinees were a multiethnic cohort of 124,193 men and women",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.2,
+            "effect_type": "HR",
+            "ci_lower": 0.9,
+            "ci_upper": 1.5,
+            "p_value": 0.16178813974724512,
+            "total_n": 124193,
+            "cases": 1989,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Ex-drinker",
+            "reference_group": "Never drinkers",
+            "unit": "drinks/day",
+            "scale": "ex-drinker",
+            "adjusted_model": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.13031505369366944,
+            "design": "Prospective cohort study",
+            "timing": "Prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Kaiser Permanente Northern California multiethnic cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Ex-drinker",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women (mean baseline age = 41.0 years) who had no history of cancer and who were members of a comprehensive prepaid health plan in the San Francisco Bay Area. Usually taken as a voluntary routine health appraisal, the examination 25 included health measurements, self-classified ethnicity, and queries about sociodemographic status, habits, medical history, and symptoms.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "1989",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "In that report the adenocarcinoma HR for 3 or more drinks per day among women was 2.1 (CI = 1.4 to 3.1, p = 0.0002), vs men with HR = 1.0 (CI = 0.7 to 1.5). The HR for squamous cell carcinoma among women reporting 3 or more drinks per day was 1.2 (CI = 0.7 to 2.0).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "In that report the adenocarcinoma HR for 3 or more drinks per day among women was 2.1 (CI = 1.4 to 3.1, p = 0.0002), vs men with HR = 1.0 (CI = 0.7 to 1.5). The HR for squamous cell carcinoma among women reporting 3 or more drinks per day was 1.2 (CI = 0.7 to 2.0).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "1.2 (0.9–1.5)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Analytic Methods, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Design: Cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Abstract, Design"
+              },
+              "timing": {
+                "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Abstract, Context"
+              },
+              "continent": {
+                "excerpt": "Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "INTRODUCTION, paragraph 5"
+              },
+              "ethnicity": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3, table footnote a"
+              },
+              "exposure_quantification": {
+                "excerpt": "Ex-drinker (95% CI)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "090fba3d89d5413e4fe98b3919f1ad1b65ac258ced16f2ba7f05b2003356cb7e",
+            "inversion_applied": false,
+            "estimate_identity_digest": "090fba3d89d5413e4fe98b3919f1ad1b65ac258ced16f2ba7f05b2003356cb7e",
+            "estimate_bundle_digest": "1e2fc3c94e40b866c5adbf2bf220512b32cfeed43a2124d62252296097f10bd5",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The examinees were a multiethnic cohort of 124,193 men and women",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "c74e0a3d444263b82e99a38e54b0374582badfeaf9951fe6ead5b6259c88af72",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25785639|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "The prospective cohort study provides multivariable-adjusted hazard ratios and 95% confidence intervals for incident lung cancer according to alcohol intake levels.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "c74e0a3d444263b82e99a38e54b0374582badfeaf9951fe6ead5b6259c88af72",
+        "extraction": {
+          "effect_size": 1.3,
+          "effect_type": "HR",
+          "ci_lower": 1.1,
+          "ci_upper": 1.6,
+          "p_value": "<0.01",
+          "total_n": 124193,
+          "cases": 1989,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "≥3 drinks/day",
+          "reference_group": "Never drinkers",
+          "unit": "drinks/day",
+          "scale": "drinks per day",
+          "adjusted_model": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "Prospective cohort study",
+          "timing": "Prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Kaiser Permanente Northern California multiethnic cohort",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "≥3 drinks/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women (mean baseline age = 41.0 years) who had no history of cancer and who were members of a comprehensive prepaid health plan in the San Francisco Bay Area.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Lung (162) | 1989",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "Table 3"
+            },
+            "effect_size": {
+              "excerpt": "Lung (162) | 1989 | ... | ≥3 drinks/day (95% CI): 1.3 (1.1–1.6) e",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "1.3 (1.1–1.6)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "e p < 0.01.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "Table 3, table footnote e"
+            },
+            "comparison": {
+              "excerpt": "In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "MATERIALS AND METHODS, Analytic Methods, paragraph 1"
+            },
+            "design": {
+              "excerpt": "Design: Cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "Abstract, Design"
+            },
+            "timing": {
+              "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012 relative to light-to-moderate and heavy drinking",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "Abstract, Context"
+            },
+            "continent": {
+              "excerpt": "Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "INTRODUCTION, paragraph 5"
+            },
+            "ethnicity": {
+              "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "Table 3, table footnote a"
+            },
+            "exposure_quantification": {
+              "excerpt": "≥3 drinks/day (95% CI)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+              "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.0,
+              "effect_type": "HR",
+              "ci_lower": 0.8,
+              "ci_upper": 1.2,
+              "p_value": null,
+              "total_n": 124193,
+              "cases": 1989,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "1–2 drinks/day",
+              "reference_group": "Never drinkers",
+              "unit": "drinks/day",
+              "scale": "drinks per day",
+              "adjusted_model": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "Prospective cohort study",
+              "timing": "Prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Kaiser Permanente Northern California multiethnic cohort",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "1–2 drinks/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Lung (162) | 1989",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "Lung (162) | 1989 | ... | 1–2 drinks/day (95% CI): 1.0 (0.8–1.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.0 (0.8–1.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "1.0 (0.8–1.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Analytic Methods, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Design: Cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Abstract, Design"
+                },
+                "timing": {
+                  "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Abstract, Context"
+                },
+                "continent": {
+                  "excerpt": "Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "INTRODUCTION, paragraph 5"
+                },
+                "ethnicity": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3, table footnote a"
+                },
+                "exposure_quantification": {
+                  "excerpt": "1–2 drinks/day (95% CI)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 1.0,
+              "effect_type": "HR",
+              "ci_lower": 0.9,
+              "ci_upper": 1.2,
+              "p_value": null,
+              "total_n": 124193,
+              "cases": 1989,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "< 1 drink/day",
+              "reference_group": "Never drinkers",
+              "unit": "drinks/day",
+              "scale": "drinks per day",
+              "adjusted_model": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "Prospective cohort study",
+              "timing": "Prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Kaiser Permanente Northern California multiethnic cohort",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "< 1 drink/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Lung (162) | 1989",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "Lung (162) | 1989 | ... | < 1 drink/day (95% CI): 1.0 (0.9–1.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.0 (0.9–1.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "1.0 (0.9–1.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Analytic Methods, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Design: Cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Abstract, Design"
+                },
+                "timing": {
+                  "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Abstract, Context"
+                },
+                "continent": {
+                  "excerpt": "Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "INTRODUCTION, paragraph 5"
+                },
+                "ethnicity": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3, table footnote a"
+                },
+                "exposure_quantification": {
+                  "excerpt": "< 1 drink/day (95% CI)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 1.2,
+              "effect_type": "HR",
+              "ci_lower": 0.9,
+              "ci_upper": 1.5,
+              "p_value": null,
+              "total_n": 124193,
+              "cases": 1989,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Ex-drinker",
+              "reference_group": "Never drinkers",
+              "unit": "drinks/day",
+              "scale": "ex-drinker",
+              "adjusted_model": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "Prospective cohort study",
+              "timing": "Prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Kaiser Permanente Northern California multiethnic cohort",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Ex-drinker",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Lung (162) | 1989",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "Lung (162) | 1989 | Ex-drinker (95% CI): 1.2 (0.9–1.5)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.2 (0.9–1.5)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "1.2 (0.9–1.5)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "In most models, lifelong abstainers were the referent with 4 other categories: ex-drinkers, less than 1 drink per day (2 categories combined), 1 to 2 drinks per day, and 3 or more drinks per day (3 categories combined).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Analytic Methods, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "Design: Cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Abstract, Design"
+                },
+                "timing": {
+                  "excerpt": "The authors studied incident cancer risk from 1978 to 1985 and through follow-up in 2012",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Abstract, Context"
+                },
+                "continent": {
+                  "excerpt": "Hoping to cast light on several of these uncertainties, we have performed a cohort analysis in a large, multiethnic Northern California population.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "INTRODUCTION, paragraph 5"
+                },
+                "ethnicity": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "The examinees were a multiethnic cohort of 124,193 men and women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Separate Cox proportional hazards models controlled for age, sex, race or ethnicity, body mass index, education, marital status, and smoking.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3, table footnote a"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Ex-drinker (95% CI)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "Table 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Data about alcohol consumption were supplied during the examination on a special check-sheet questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403578/",
+                  "location": "MATERIALS AND METHODS, Study Population and Data, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32071,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "00d656374b734515a30009436961be8483a0c5221bbee7edde136c3506615451",
+      "pmc_source_receipt_digest": "27db1eb4f14cf5fdbf29b56bf4611d1f2013fc592985d0178629bb90af712a8e",
+      "pmc_source_raw_sha256": "6564ec7b59c760da9676781b8dcd452a7e71cb4701a5d9cbd64d3ae348ecf9bc",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "558a7a669b436743fab0545e4fdb8e1ecc19d2904d409b61292379351517aa19"
+    }
+  ]
+}

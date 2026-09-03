@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "receipt_id": "8e55e29e243543d2f4710645b032a312a3eba295447bc74b1baee1a26b74aac2",
+  "requested_at": "2026-09-03T17:56:09.244017-04:00",
+  "received_at": "2026-09-03T17:56:31.862038-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "cfcce51cb64d151afe354aab30d08748b775b1a1595a9cfcb8ad1c1820dd4529",
+  "attempt": 1,
+  "context_ids": [
+    "19158208|Quercetin|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Quercetin": 1
+  },
+  "input_digest": "6d2d1605cdc4809fe578a56ba05440d5218e47f2792a1b28e61be436459993a4",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15398,
+    "cached_input_tokens": 0,
+    "output_tokens": 3358,
+    "reasoning_tokens": 3207
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.024141000000000003",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "4a7abe8f-979b-472c-aa94-5dd4ed74c1e9",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.024141000000000003"
+  },
+  "output_sha256": "500048bc88ff1e96272394e30c01e87423cf30e04a4af2a1ce3c7f04de51d43d",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "Invalid full-text exclusion code for 19158208|Quercetin|Lung and bronchus cancer: 'S2_NO_EFFECT_ESTIMATE'",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"19158208|Quercetin|Lung and bronchus cancer\",\n      \"status\": \"EXCLUDE\",\n      \"exclusion_code\": \"S2_NO_EFFECT_ESTIMATE\",\n      \"reason\": \"Quantitative risk estimates and confidence intervals for dietary quercetin intake and lung cancer risk were not presented in the article (data not shown).\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": null,\n      \"jbi\": null\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "19158208|Quercetin|Lung and bronchus cancer",
+      "pmid": "19158208",
+      "pmcid": "PMC2667658",
+      "published_date": "2009-03-01",
+      "title": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
+      "authors": [
+        "Wang L",
+        "Lee IM",
+        "Zhang SM",
+        "Blumberg JB",
+        "Buring JE",
+        "Sesso HD"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+      "exposure": "Quercetin",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full-text response supplied no supported protocol exclusion code, so the article remains eligible but is not poolable pending manual adjudication.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 38408,
+        "cases": null,
+        "comparison_type": "highest vs lowest quintile of intake",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "multivariate Cox regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prospective, 11.5 y of follow-up",
+        "continent": "North America",
+        "country": null,
+        "population": "women aged >= 45 y in the Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "quintiles of quercetin intake assessed from food-frequency questionnaires",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged > or = 45 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+            "location": "abstract, results"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "during 11.5 y of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "in the Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "38,408 women aged > or = 45 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Intake of individual flavonols (quercetin, kaempferol, and myricetin) and flavones (apigenin and luteolin) was assessed from food-frequency questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "was assessed from food-frequency questionnaires",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cc2bb0f0149a26e6ecedd8da567ae7501d459f1b84378bb90090a6d7cdd9070a",
+        "estimate_bundle_digest": "cabbd8cf706299fbc2b32d5fdaf4099bb1420a412b771d11087a2efc7ad11a62",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "9910661bb877af0a24cdbac08892eec25a7e3d313df59af3a8312e12bd884deb",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "cc2bb0f0149a26e6ecedd8da567ae7501d459f1b84378bb90090a6d7cdd9070a",
+      "r3_estimate_source": null,
+      "r3_model_result": {
+        "context_id": "19158208|Quercetin|Lung and bronchus cancer",
+        "status": "EXCLUDE",
+        "exclusion_code": "S2_NO_EFFECT_ESTIMATE",
+        "reason": "Quantitative risk estimates and confidence intervals for dietary quercetin intake and lung cancer risk were not presented in the article (data not shown).",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": null,
+        "jbi": null
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": true,
+      "full_text_pooling_block": "unsupported_full_text_exclusion_code",
+      "full_text_characters_reviewed": 34835,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "581e0b93cd419b480a39f15f3ace168482794773bad93ea9d6ad9da6534f0b24",
+      "pmc_source_receipt_digest": "1e197e07e61409f572aa61f805112583ee73b743ad6241cf53ac91363f727849",
+      "pmc_source_raw_sha256": "80e7614e24f7ac14f696a8a8e6be95f8a36f146b75dc012fe6d5e9d23bc27d94",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "a8e6e26869fcaee56431c4fd41a62659f78378818e783118678b2eb9dc7975ca"
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "receipt_id": "ca806be017bbbbf490108f235ddfc3a3b567ebbf2c1affe012194188f07731fa",
+  "requested_at": "2026-09-03T15:35:02.932778-04:00",
+  "received_at": "2026-09-03T15:36:04.319610-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "18c46c1b1e7a847558e48583c2855248a89c0147f3805a21b71881c540a78949",
+  "attempt": 2,
+  "context_ids": [
+    "9496456|Dairy|Lung and bronchus cancer",
+    "9496456|Monounsaturated fat (MUFA)|Lung and bronchus cancer",
+    "9496456|Omega-3 fatty acids|Lung and bronchus cancer",
+    "9496456|Polyunsaturated fat (PUFA)|Lung and bronchus cancer",
+    "9496456|Vitamin A|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 1,
+    "Monounsaturated fat (MUFA)": 1,
+    "Omega-3 fatty acids": 1,
+    "Polyunsaturated fat (PUFA)": 1,
+    "Vitamin A": 1
+  },
+  "input_digest": "74d0981cb86659afda7a9b0086e2d55214b37536e8255dd0b20deb7ca593a860",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 8723,
+    "cached_input_tokens": 0,
+    "output_tokens": 6610,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.20886500000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "7e58c402-68b1-4913-850d-542612fce656",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.20886500000000002"
+  },
+  "output_sha256": "8dcf093fa59a78c3bed787754eb003cb3277d299d8b70b486d50711a202f8fe7",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "{\"results\":[{\"context_id\":\"9496456|Dairy|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Prospective Norwegian cohort reporting incident lung cancer risk for skim milk compared with whole milk, a dairy food exposure with a target-specific incidence rate ratio.\",\"extraction\":{\"effect_size\":0.5,\"effect_type\":\"incidence rate ratio\",\"ci_lower\":0.3,\"ci_upper\":0.9,\"p_value\":null,\"total_n\":51452,\"cases\":153,\"comparison_type\":\"skim milk versus whole milk consumption\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"skim milk consumers\",\"reference_group\":\"whole milk consumers\",\"unit\":null,\"scale\":\"ratio\",\"adjusted_model\":\"adjusted for smoking status, gender, age at screening, and attained age\",\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"screening 1977-1983 with follow-up to 31 December 1991\",\"continent\":\"Europe\",\"country\":\"Norway\",\"population\":\"Norwegian men and women aged 16-56 years attending health screening\",\"gender\":\"Mixed\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"skim milk compared to whole milk\",\"exposure_subtype\":\"whole_food\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"a prospective study of 51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"cases\":{\"excerpt\":\"153 cases of lung cancer were identified during follow-up\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"effect_size\":{\"excerpt\":\"for skim milk compared to whole milk (IRR = 0.5\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"confidence_interval\":{\"excerpt\":\"skim milk compared to whole milk (IRR = 0.5, 95% CI = 0.3-0.9)\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"for skim milk compared to whole milk\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"design\":{\"excerpt\":\"a prospective study of 51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"timing\":{\"excerpt\":\"attending Norwegian health screening between 1977 and 1983 ... complete follow-up until 31 December 1991\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"continent\":{\"excerpt\":\"51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"25,956 men and 25,496 women aged 16-56 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"smoking_status\":null,\"exposure_quantification\":{\"excerpt\":\"for skim milk compared to whole milk\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"exposure_measurement\":{\"excerpt\":\"Diet was recorded on a semiquantitative food-frequency questionnaire\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Unclear\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"9496456|Monounsaturated fat (MUFA)|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"The cohort assessed dietary monounsaturated fat intake in relation to incident lung cancer, reporting a threshold of increased risk from the second quartile without a numeric estimate.\",\"extraction\":{\"effect_size\":null,\"effect_type\":\"incidence rate ratio\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":51452,\"cases\":153,\"comparison_type\":\"quartiles of monounsaturated fat intake\",\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":\"adjusted for smoking status, gender, age at screening, and attained age\",\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"screening 1977-1983 with follow-up to 31 December 1991\",\"continent\":\"Europe\",\"country\":\"Norway\",\"population\":\"Norwegian men and women aged 16-56 years attending health screening\",\"gender\":\"Mixed\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"quartiles of monounsaturated fat intake\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"a prospective study of 51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"cases\":{\"excerpt\":\"153 cases of lung cancer were identified during follow-up\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"effect_size\":null,\"confidence_interval\":null,\"p_value\":null,\"comparison\":{\"excerpt\":\"A threshold of increased risk starting at the second quartile was seen for mono- and polyunsaturated fat.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"design\":{\"excerpt\":\"a prospective study of 51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"timing\":{\"excerpt\":\"attending Norwegian health screening between 1977 and 1983 ... complete follow-up until 31 December 1991\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"continent\":{\"excerpt\":\"51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"25,956 men and 25,496 women aged 16-56 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"smoking_status\":null,\"exposure_quantification\":{\"excerpt\":\"A threshold of increased risk starting at the second quartile was seen for mono- and polyunsaturated fat.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"exposure_measurement\":{\"excerpt\":\"Diet was recorded on a semiquantitative food-frequency questionnaire\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Unclear\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"9496456|Omega-3 fatty acids|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-COMPOUND\",\"reason\":\"Omega-3 fatty acids appear only as one constituent of cod liver oil, described as rich in preformed vitamin A, omega-3 fatty acids and monounsaturated fat, so no omega-3-specific incidence estimate is separable.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"9496456|Polyunsaturated fat (PUFA)|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"The cohort assessed dietary polyunsaturated fat intake in relation to incident lung cancer, reporting a threshold of increased risk from the second quartile without a numeric estimate.\",\"extraction\":{\"effect_size\":null,\"effect_type\":\"incidence rate ratio\",\"ci_lower\":null,\"ci_upper\":null,\"p_value\":null,\"total_n\":51452,\"cases\":153,\"comparison_type\":\"quartiles of polyunsaturated fat intake\",\"comparison_direction\":null,\"comparison_group\":null,\"reference_group\":null,\"unit\":null,\"scale\":null,\"adjusted_model\":\"adjusted for smoking status, gender, age at screening, and attained age\",\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"screening 1977-1983 with follow-up to 31 December 1991\",\"continent\":\"Europe\",\"country\":\"Norway\",\"population\":\"Norwegian men and women aged 16-56 years attending health screening\",\"gender\":\"Mixed\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"quartiles of polyunsaturated fat intake\",\"exposure_subtype\":\"dietary_component\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"a prospective study of 51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"cases\":{\"excerpt\":\"153 cases of lung cancer were identified during follow-up\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"effect_size\":null,\"confidence_interval\":null,\"p_value\":null,\"comparison\":{\"excerpt\":\"A threshold of increased risk starting at the second quartile was seen for mono- and polyunsaturated fat.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"design\":{\"excerpt\":\"a prospective study of 51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"timing\":{\"excerpt\":\"attending Norwegian health screening between 1977 and 1983 ... complete follow-up until 31 December 1991\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"continent\":{\"excerpt\":\"51,452 Norwegian men and women\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Title\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"25,956 men and 25,496 women aged 16-56 years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"smoking_status\":null,\"exposure_quantification\":{\"excerpt\":\"A threshold of increased risk starting at the second quartile was seen for mono- and polyunsaturated fat.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"},\"exposure_measurement\":{\"excerpt\":\"Diet was recorded on a semiquantitative food-frequency questionnaire\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/9496456/\",\"location\":\"Abstract\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Unclear\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Yes\",\"q10\":\"Yes\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"9496456|Vitamin A|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-COMPOUND\",\"reason\":\"Vitamin A is mentioned only as a constituent of the cod liver oil supplement, which also contains omega-3 fatty acids and monounsaturated fat, leaving no vitamin A-specific lung cancer incidence estimate.\",\"extraction\":null,\"jbi\":null}]}",
+  "validated_results": [
+    {
+      "context_id": "9496456|Dairy|Lung and bronchus cancer",
+      "pmid": "9496456",
+      "pmcid": "",
+      "published_date": "1997-12-01",
+      "title": "Dietary fat intake and risk of lung cancer: a prospective study of 51,452 Norwegian men and women.",
+      "authors": [
+        "Veierød MB",
+        "Laake P",
+        "Thelle DS"
+      ],
+      "journal": "European journal of cancer prevention : the official journal of the European Cancer Prevention Organisation (ECP)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+      "exposure": "Dairy",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective Norwegian cohort reporting incident lung cancer risk for skim milk compared with whole milk, a dairy food exposure with a target-specific incidence rate ratio.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.5,
+        "effect_type": "IRR",
+        "ci_lower": 0.3,
+        "ci_upper": 0.9,
+        "p_value": 0.013390948408104475,
+        "total_n": 51452,
+        "cases": 153,
+        "comparison_type": "skim milk versus whole milk consumption",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "skim milk consumers",
+        "reference_group": "whole milk consumers",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "adjusted for smoking status, gender, age at screening, and attained age",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.2802633868106312,
+        "design": "prospective cohort",
+        "timing": "screening 1977-1983 with follow-up to 31 December 1991",
+        "continent": "Europe",
+        "country": "Norway",
+        "population": "Norwegian men and women aged 16-56 years attending health screening",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "skim milk compared to whole milk",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Dietary fat intake and risk of lung cancer: a prospective study of 51,452 Norwegian men and women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "cases": {
+            "excerpt": "Diet was recorded on a semiquantitative food-frequency questionnaire, and 153 cases of lung cancer were identified during follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "effect_size": {
+            "excerpt": "After adjusting for smoking status, gender, age at screening, and attained age, significant lower risks were found for cod liver oil supplement (incidence rate ratio (IRR) = 0.5, 95% CI = 0.3-1.0) and for skim milk compared to whole milk (IRR = 0.5, 95% CI = 0.3-0.9)). No association was found with dietary cholesterol and saturated fat.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjusting for smoking status, gender, age at screening, and attained age, significant lower risks were found for cod liver oil supplement (incidence rate ratio (IRR) = 0.5, 95% CI = 0.3-1.0) and for skim milk compared to whole milk (IRR = 0.5, 95% CI = 0.3-0.9)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for skim milk compared to whole milk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "design": {
+            "excerpt": "a prospective study of 51,452 Norwegian men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "continent": {
+            "excerpt": "51,452 Norwegian men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "25,956 men and 25,496 women aged 16-56 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "for skim milk compared to whole milk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was recorded on a semiquantitative food-frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "abeb04e6b2acd236b1d051e215230e564d1c27cf2293b0e60d067f622ea304dc",
+        "inversion_applied": false,
+        "estimate_identity_digest": "abeb04e6b2acd236b1d051e215230e564d1c27cf2293b0e60d067f622ea304dc",
+        "estimate_bundle_digest": "ed5919df28179e62fae36dd78b6ec9b72e12760eddde56c19f05c5bdc6f34450",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "461637c91e5017165a18f35ef97d7f8db497a58305c681c47d837c5a908a1f58",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.9,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "9496456|Monounsaturated fat (MUFA)|Lung and bronchus cancer",
+      "pmid": "9496456",
+      "pmcid": "",
+      "published_date": "1997-12-01",
+      "title": "Dietary fat intake and risk of lung cancer: a prospective study of 51,452 Norwegian men and women.",
+      "authors": [
+        "Veierød MB",
+        "Laake P",
+        "Thelle DS"
+      ],
+      "journal": "European journal of cancer prevention : the official journal of the European Cancer Prevention Organisation (ECP)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The cohort assessed dietary monounsaturated fat intake in relation to incident lung cancer, reporting a threshold of increased risk from the second quartile without a numeric estimate.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "IRR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 51452,
+        "cases": 153,
+        "comparison_type": "quartiles of monounsaturated fat intake",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "adjusted for smoking status, gender, age at screening, and attained age",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "screening 1977-1983 with follow-up to 31 December 1991",
+        "continent": "Europe",
+        "country": "Norway",
+        "population": "Norwegian men and women aged 16-56 years attending health screening",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quartiles of monounsaturated fat intake",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Dietary fat intake and risk of lung cancer: a prospective study of 51,452 Norwegian men and women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "cases": {
+            "excerpt": "Diet was recorded on a semiquantitative food-frequency questionnaire, and 153 cases of lung cancer were identified during follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "A threshold of increased risk starting at the second quartile was seen for mono- and polyunsaturated fat.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "design": {
+            "excerpt": "a prospective study of 51,452 Norwegian men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "continent": {
+            "excerpt": "51,452 Norwegian men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "25,956 men and 25,496 women aged 16-56 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "A threshold of increased risk starting at the second quartile was seen for mono- and polyunsaturated fat.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was recorded on a semiquantitative food-frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "74aae242d2292148c7b157b3a9bf26eb7d0ad26167681b0c5b5503316b4d9bb8",
+        "estimate_bundle_digest": "32aa9d55476b59852db7fe52dd0d78cb93888d22477631a6501f2fafd39e96c1",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "07caa6df1e953626ab58eb57f113c9983745c93b3d2a09a56ffcf19f4718d916",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.9,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "9496456|Omega-3 fatty acids|Lung and bronchus cancer",
+      "pmid": "9496456",
+      "pmcid": "",
+      "published_date": "1997-12-01",
+      "title": "Dietary fat intake and risk of lung cancer: a prospective study of 51,452 Norwegian men and women.",
+      "authors": [
+        "Veierød MB",
+        "Laake P",
+        "Thelle DS"
+      ],
+      "journal": "European journal of cancer prevention : the official journal of the European Cancer Prevention Organisation (ECP)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Omega-3 fatty acids appear only as one constituent of cod liver oil, described as rich in preformed vitamin A, omega-3 fatty acids and monounsaturated fat, so no omega-3-specific incidence estimate is separable.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null,
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "9496456|Polyunsaturated fat (PUFA)|Lung and bronchus cancer",
+      "pmid": "9496456",
+      "pmcid": "",
+      "published_date": "1997-12-01",
+      "title": "Dietary fat intake and risk of lung cancer: a prospective study of 51,452 Norwegian men and women.",
+      "authors": [
+        "Veierød MB",
+        "Laake P",
+        "Thelle DS"
+      ],
+      "journal": "European journal of cancer prevention : the official journal of the European Cancer Prevention Organisation (ECP)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The cohort assessed dietary polyunsaturated fat intake in relation to incident lung cancer, reporting a threshold of increased risk from the second quartile without a numeric estimate.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "IRR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 51452,
+        "cases": 153,
+        "comparison_type": "quartiles of polyunsaturated fat intake",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "adjusted for smoking status, gender, age at screening, and attained age",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "screening 1977-1983 with follow-up to 31 December 1991",
+        "continent": "Europe",
+        "country": "Norway",
+        "population": "Norwegian men and women aged 16-56 years attending health screening",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quartiles of polyunsaturated fat intake",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Dietary fat intake and risk of lung cancer: a prospective study of 51,452 Norwegian men and women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "cases": {
+            "excerpt": "Diet was recorded on a semiquantitative food-frequency questionnaire, and 153 cases of lung cancer were identified during follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "A threshold of increased risk starting at the second quartile was seen for mono- and polyunsaturated fat.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "design": {
+            "excerpt": "a prospective study of 51,452 Norwegian men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "continent": {
+            "excerpt": "51,452 Norwegian men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "25,956 men and 25,496 women aged 16-56 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "A threshold of increased risk starting at the second quartile was seen for mono- and polyunsaturated fat.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was recorded on a semiquantitative food-frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+            "location": "Abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "defb9a26d7a663281db8858886edc778a2f10ca2662bfca2fd020b35f8802856",
+        "estimate_bundle_digest": "edb41175f555cf5d387f58ac26875577e9145d53dcc65f4afa14886a929ee695",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "6d80fc7340d6b230dd366e24c3b54f8882986ae443db050a4ade820ccc6e1b8f",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.9,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true
+    },
+    {
+      "context_id": "9496456|Vitamin A|Lung and bronchus cancer",
+      "pmid": "9496456",
+      "pmcid": "",
+      "published_date": "1997-12-01",
+      "title": "Dietary fat intake and risk of lung cancer: a prospective study of 51,452 Norwegian men and women.",
+      "authors": [
+        "Veierød MB",
+        "Laake P",
+        "Thelle DS"
+      ],
+      "journal": "European journal of cancer prevention : the official journal of the European Cancer Prevention Organisation (ECP)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9496456/",
+      "exposure": "Vitamin A",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Vitamin A is mentioned only as a constituent of the cod liver oil supplement, which also contains omega-3 fatty acids and monounsaturated fat, leaving no vitamin A-specific lung cancer incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null,
+      "dual_screening_gate_before_parallel_policy": false,
+      "parallel_r3_gate_reasons": [],
+      "wald_completed_before_parallel_r3_gate": true
+    }
+  ]
+}

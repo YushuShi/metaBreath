@@ -1,0 +1,2314 @@
+{
+  "schema_version": 1,
+  "receipt_id": "bdce1d3c54a400e97322219db11aa2ba676a47e2013682b423d8d50b89b3a8be",
+  "requested_at": "2026-09-03T17:40:56.773441-04:00",
+  "received_at": "2026-09-03T17:41:55.288328-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "8ae41c527eaf6fe3394f662d36c9fc787abd30b86fa23ddf86a59da9fa3edcfc",
+  "attempt": 1,
+  "context_ids": [
+    "29905376|Docosahexaenoic acid|Lung and bronchus cancer",
+    "29905376|Monounsaturated fat (MUFA)|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Docosahexaenoic acid": 1,
+    "Monounsaturated fat (MUFA)": 1
+  },
+  "input_digest": "cab30f9f7c4db4302ee10346fbbe3686411cd16138cfade815b11f2bebff648b",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 23405,
+    "cached_input_tokens": 0,
+    "output_tokens": 11442,
+    "reasoning_tokens": 1592
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.06046125",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "7af3c0ba-0122-42eb-b578-fabc2125b140",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.06046125"
+  },
+  "output_sha256": "eea7ff03c991ac834edaf73e36f5e0d2b44bb85a3465be0ab63ef9a62d13d5dd",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"29905376|Docosahexaenoic acid|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study evaluating dietary docosahexaenoic acid intake and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"a303af13d7be2568a614674661d43ae85352fa04125b3007b2e72756c1289380\",\n      \"extraction\": {\n        \"effect_size\": 1.24,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.05,\n        \"ci_upper\": 1.47,\n        \"p_value\": 0.001,\n        \"total_n\": 121970,\n        \"cases\": 1496,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q5\",\n        \"reference_group\": \"Q1\",\n        \"unit\": \"g/d\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"age, ever smoking status, smoking packs-year (SMHS only), ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy (SWHS only), total energy intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women’s Health Study and Shanghai Men’s Health Study\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"quintiles\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The final sample size for current analysis was 121,970 participants, including 65,076 participants for SWHS and 56,894 participants for SMHS.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Study Population, paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Outcome Assessment, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"DHA Q5 ... 1.24 (1.05-1.47)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.24 (1.05-1.47)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P trend = 0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"ABSTRACT, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"ABSTRACT, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Study Population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Study Population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"ABSTRACT, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Covariates included in the multivariable models were age at entry (continuous scale), smoking status (ever/never-SMHS only), smoking packs-year (continuous scale-SMHS only)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary assessment in both cohorts used previously validated semi-quantitative food frequency questionnaires (FFQs)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Dietary Assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.27,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 1.01,\n            \"ci_upper\": 1.59,\n            \"p_value\": 0.02,\n            \"total_n\": 56894,\n            \"cases\": 782,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5\",\n            \"reference_group\": \"Q1\",\n            \"unit\": \"g/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"age, ever smoking status, smoking packs-year, ever drinking status, BMI, physical activity status, vitamin supplemental use, total energy intake\",\n            \"subgroup\": \"SMHS (Men)\",\n            \"stratum\": \"Men\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Shanghai Men’s Health Study\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"quintiles\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"56,894 participants for SMHS\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"782 in SMHS\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Outcome Assessment, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"DHA SMHS Q5 1.27 (1.01-1.59)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.27 (1.01-1.59)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P trend 0.02\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Dietary PUFAs were categorized into quintiles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"prospective cohort\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"prospective\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Shanghai, China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Shanghai, China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"56,894 men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"smoking status (ever/never-SMHS only)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"quintiles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"validated food frequency questionnaires (FFQs)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.21,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.95,\n            \"ci_upper\": 1.54,\n            \"p_value\": 0.02,\n            \"total_n\": 65076,\n            \"cases\": 714,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5\",\n            \"reference_group\": \"Q1\",\n            \"unit\": \"g/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"age, ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy, total energy intake\",\n            \"subgroup\": \"SWHS (Women)\",\n            \"stratum\": \"Women\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Shanghai Women’s Health Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"quintiles\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"65,076 participants for SWHS\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"714 in SWHS\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Outcome Assessment, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"DHA SWHS Q5 1.21 (0.95-1.54)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.21 (0.95-1.54)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P trend =0.02-female\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"RESULTS, paragraph 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Dietary PUFAs were categorized into quintiles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"prospective cohort\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"prospective\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Shanghai, China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Shanghai, China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"65,076 women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"SWHS (never smoking women only)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"quintiles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"validated food frequency questionnaires (FFQs)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"29905376|Monounsaturated fat (MUFA)|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study evaluating dietary monounsaturated fatty acid intake and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"1fb6bdc0db1e9d063265d483cc1521770b50090db8f228e7c220c43aa429fcc6\",\n      \"extraction\": {\n        \"effect_size\": 1.01,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.86,\n        \"ci_upper\": 1.19,\n        \"p_value\": 0.6,\n        \"total_n\": 121970,\n        \"cases\": 1496,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q5\",\n        \"reference_group\": \"Q1\",\n        \"unit\": \"g/d\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"age, ever smoking status, smoking packs-year (SMHS only), ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy (SWHS only), total energy intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Shanghai Women’s Health Study and Shanghai Men’s Health Study\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"quintiles\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The final sample size for current analysis was 121,970 participants, including 65,076 participants for SWHS and 56,894 participants for SMHS.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Study Population, paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Outcome Assessment, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Monounsaturated Fatty Acid Q5 ... 1.01 (0.86-1.19)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.01 (0.86-1.19)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P trend 0.60\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"ABSTRACT, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"ABSTRACT, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Study Population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Study Population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"ABSTRACT, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Covariates included in the multivariable models were age at entry (continuous scale), smoking status (ever/never-SMHS only), smoking packs-year (continuous scale-SMHS only)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary assessment in both cohorts used previously validated semi-quantitative food frequency questionnaires (FFQs)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n            \"location\": \"METHODS / Dietary Assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.11,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.88,\n            \"ci_upper\": 1.39,\n            \"p_value\": 0.14,\n            \"total_n\": 56894,\n            \"cases\": 782,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5\",\n            \"reference_group\": \"Q1\",\n            \"unit\": \"g/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"age, ever smoking status, smoking packs-year, ever drinking status, BMI, physical activity status, vitamin supplemental use, total energy intake\",\n            \"subgroup\": \"SMHS (Men)\",\n            \"stratum\": \"Men\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Shanghai Men’s Health Study\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"quintiles\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"56,894 participants for SMHS\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"782 in SMHS\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Outcome Assessment, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Monounsaturated Fatty Acid SMHS Q5 1.11 (0.88-1.39)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1.11 (0.88-1.39)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P trend 0.14\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Dietary PUFAs were categorized into quintiles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"prospective cohort\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"prospective\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Shanghai, China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Shanghai, China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"56,894 men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"smoking status (ever/never-SMHS only)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"quintiles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"validated food frequency questionnaires (FFQs)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.9,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.71,\n            \"ci_upper\": 1.15,\n            \"p_value\": 0.38,\n            \"total_n\": 65076,\n            \"cases\": 714,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5\",\n            \"reference_group\": \"Q1\",\n            \"unit\": \"g/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"age, ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy, total energy intake\",\n            \"subgroup\": \"SWHS (Women)\",\n            \"stratum\": \"Women\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Shanghai Women’s Health Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"quintiles\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"65,076 participants for SWHS\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 2\"\n              },\n              \"cases\": {\n                \"excerpt\": \"714 in SWHS\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Outcome Assessment, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Monounsaturated Fatty Acid SWHS Q5 0.90 (0.71-1.15)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.90 (0.71-1.15)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P trend 0.38\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Dietary PUFAs were categorized into quintiles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"prospective cohort\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"prospective\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Shanghai, China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Shanghai, China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Study Population, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"65,076 women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"SWHS (never smoking women only)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"quintiles\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"METHODS / Statistical Analysis, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"validated food frequency questionnaires (FFQs)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/\",\n                \"location\": \"ABSTRACT, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "29905376|Docosahexaenoic acid|Lung and bronchus cancer",
+      "pmid": "29905376",
+      "pmcid": "PMC6195443",
+      "published_date": "2018-11-01",
+      "title": "A prospective study of dietary polyunsaturated fatty acids intake and lung cancer risk.",
+      "authors": [
+        "Luu HN",
+        "Cai H",
+        "Murff HJ",
+        "Xiang YB",
+        "Cai Q",
+        "Li H",
+        "Gao J",
+        "Yang G",
+        "Lan Q",
+        "Gao YT",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "International journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study evaluating dietary docosahexaenoic acid intake and incident lung cancer risk.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.01,
+        "effect_type": "HR",
+        "ci_lower": 0.86,
+        "ci_upper": 1.19,
+        "p_value": 0.9044064715336412,
+        "total_n": 121970,
+        "cases": null,
+        "comparison_type": "quintile 2 vs quintile 1 of dietary DHA intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "quintile 2 of DHA intake",
+        "reference_group": "quintile 1 of DHA intake",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Cox proportional hazards model",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.0828525930628866,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Shanghai Women's Health Study and Shanghai Men's Health Study participants",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quintiles of dietary DHA intake from validated food frequency questionnaires",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies, the Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS) with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), p<sub>trend</sub> = 0.001].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), p<sub>trend</sub> = 0.001].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "quintiles 2-5 vs quintile 1",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Dietary fatty acid intakes were derived from data collected at the baseline using validated food frequency questionnaires (FFQs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "the Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "65,076 women and 56,894 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Dietary fatty acid intakes were derived from data collected at the baseline using validated food frequency questionnaires (FFQs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "validated food frequency questionnaires (FFQs)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "a303af13d7be2568a614674661d43ae85352fa04125b3007b2e72756c1289380",
+        "inversion_applied": false,
+        "estimate_identity_digest": "a303af13d7be2568a614674661d43ae85352fa04125b3007b2e72756c1289380",
+        "estimate_bundle_digest": "0f3092c51a8d39ac4cbcc7decf13587cc89284666a66103a5f30f7dbf800bf6c",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "8bb663ec47203c351c3129fe6607481182df4391b5afd9b2bc60c9648b68953c",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.2,
+            "effect_type": "HR",
+            "ci_lower": 1.03,
+            "ci_upper": 1.41,
+            "p_value": 0.022854962038051548,
+            "total_n": 121970,
+            "cases": null,
+            "comparison_type": "quintile 3 vs quintile 1 of dietary DHA intake",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "quintile 3 of DHA intake",
+            "reference_group": "quintile 1 of DHA intake",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Cox proportional hazards model",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.08011139608318525,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women's Health Study and Shanghai Men's Health Study participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles of dietary DHA intake from validated food frequency questionnaires",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies, the Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS) with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), p<sub>trend</sub> = 0.001].",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), p<sub>trend</sub> = 0.001].",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "quintiles 2-5 vs quintile 1",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "two population-based cohort studies",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "We prospectively evaluated the association",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "continent": {
+                "excerpt": "Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "65,076 women and 56,894 men",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "Dietary fatty acid intakes were derived from data collected at the baseline using validated food frequency questionnaires (FFQs).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "exposure_measurement": {
+                "excerpt": "validated food frequency questionnaires (FFQs)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "ac1819f9032eb7321c9f57acf7dd2c5bd333b87c319a4076f6ac492d1e79449b",
+            "inversion_applied": false,
+            "estimate_identity_digest": "ac1819f9032eb7321c9f57acf7dd2c5bd333b87c319a4076f6ac492d1e79449b",
+            "estimate_bundle_digest": "91234ed984f7b2894b0aeec9d2a65de92d0283bce2137edbef8a93c9146ef1ce",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "ff525bd165ba4715d8c0aeb9f95cae5e0bed37641fdd2ec0bb24795bdf61f2cd",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.21,
+            "effect_type": "HR",
+            "ci_lower": 1.03,
+            "ci_upper": 1.42,
+            "p_value": 0.019961474478376907,
+            "total_n": 121970,
+            "cases": null,
+            "comparison_type": "quintile 4 vs quintile 1 of dietary DHA intake",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "quintile 4 of DHA intake",
+            "reference_group": "quintile 1 of DHA intake",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Cox proportional hazards model",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.08191427799296457,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women's Health Study and Shanghai Men's Health Study participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles of dietary DHA intake from validated food frequency questionnaires",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies, the Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS) with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), p<sub>trend</sub> = 0.001].",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), p<sub>trend</sub> = 0.001].",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "quintiles 2-5 vs quintile 1",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "two population-based cohort studies",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "We prospectively evaluated the association",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "continent": {
+                "excerpt": "Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "65,076 women and 56,894 men",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "Dietary fatty acid intakes were derived from data collected at the baseline using validated food frequency questionnaires (FFQs).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "exposure_measurement": {
+                "excerpt": "validated food frequency questionnaires (FFQs)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "0c66de2764a7b6750444df597a00a1b16fdfa26c6219085920136a016e10ad43",
+            "inversion_applied": false,
+            "estimate_identity_digest": "0c66de2764a7b6750444df597a00a1b16fdfa26c6219085920136a016e10ad43",
+            "estimate_bundle_digest": "1ad1b17be3c44113736a12d98d7d5159277003241e33684c4609b4e48555c1bb",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "e2c63264db3d9680fc4c11b2b0ab24f6d14b047d69614d5d82cfc9225c49a692",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.24,
+            "effect_type": "HR",
+            "ci_lower": 1.05,
+            "ci_upper": 1.47,
+            "p_value": 0.012208336152930524,
+            "total_n": 121970,
+            "cases": null,
+            "comparison_type": "quintile 5 vs quintile 1 of dietary DHA intake",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "quintile 5 of DHA intake",
+            "reference_group": "quintile 1 of DHA intake",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Cox proportional hazards model",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.0858363315028396,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women's Health Study and Shanghai Men's Health Study participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles of dietary DHA intake from validated food frequency questionnaires",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies, the Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS) with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), p<sub>trend</sub> = 0.001].",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), p<sub>trend</sub> = 0.001].",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "quintiles 2-5 vs quintile 1",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "two population-based cohort studies",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "We prospectively evaluated the association",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "continent": {
+                "excerpt": "Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "65,076 women and 56,894 men",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "Dietary fatty acid intakes were derived from data collected at the baseline using validated food frequency questionnaires (FFQs).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              },
+              "exposure_measurement": {
+                "excerpt": "validated food frequency questionnaires (FFQs)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "da6f42f821684661f2aaef1cf93041ed7b52a4c74c1c2e3ff6e055a732fed777",
+            "inversion_applied": false,
+            "estimate_identity_digest": "da6f42f821684661f2aaef1cf93041ed7b52a4c74c1c2e3ff6e055a732fed777",
+            "estimate_bundle_digest": "a09e6ca5b4d937567655e5afa7d6f8afd7181e3d23d8aa02aa9dc9cbb5d08867",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "63b8bc00260cd35ccc24293794619d9230f3090cfcb8b55ee8c996cff69bdedb",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.24,
+            "effect_type": "HR",
+            "ci_lower": 1.05,
+            "ci_upper": 1.47,
+            "p_value": 0.001,
+            "total_n": 121970,
+            "cases": 1496,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5",
+            "reference_group": "Q1",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "age, ever smoking status, smoking packs-year (SMHS only), ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy (SWHS only), total energy intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women’s Health Study and Shanghai Men’s Health Study",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The final sample size for current analysis was 121,970 participants, including 65,076 participants for SWHS and 56,894 participants for SMHS.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Outcome Assessment, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "In a separate analysis by sex (or cohort), no association was observed in neither SWHS nor SMHS ( Tables 2 ). We also found that DHA intake was positively associated with lung cancer risk, particularly in female [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42), and 1.24 (1.05-1.47), P trend =0.001-both cohorts; 1.02 (0.80-1.28), 1.29 (1.03-1.62), 1.30 (1.03-1.64), 1.21 (0.95-1.54), P trend =0.02-female; for quintiles 2 to 5 versus quintile 1; respectively] ( Tables 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), P trend =0.001].",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "P trend 0.001",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "design": {
+                "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Covariates included in the multivariable models were age at entry (continuous scale), smoking status (ever/never-SMHS only), smoking packs-year (continuous scale-SMHS only)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary assessment in both cohorts used previously validated semi-quantitative food frequency questionnaires (FFQs)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Dietary Assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "1d683c60192199de1bebbf8b1defe04e7eab18f1e78f70125b238c515aa98bd2",
+            "estimate_bundle_digest": "2311a33923e31d935e7510536355ce470fd6ffd928b2b0f1537a3de48a3e3ad8",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.27,
+            "effect_type": "HR",
+            "ci_lower": 1.01,
+            "ci_upper": 1.59,
+            "p_value": 0.02,
+            "total_n": 56894,
+            "cases": 782,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5",
+            "reference_group": "Q1",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "age, ever smoking status, smoking packs-year, ever drinking status, BMI, physical activity status, vitamin supplemental use, total energy intake",
+            "subgroup": "SMHS (Men)",
+            "stratum": "Men",
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Men’s Health Study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this analysis of 121,970 study participants (i.e., 65,076 participants of SWHS-714 lung cancer cases and 56,894 participants of SMHS-782 lung cancer cases), we evaluated the association between fatty acids intake and lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Outcome Assessment, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "1.27 (1.01-1.59)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "1.27 (1.01-1.59)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "quintile 1 were 0.96 (0.91-1.00), 0.97 (0.92-1.02), 0.96 (0.91-1.02), and 0.92 (0.81-0.98); P trend =0.02).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Dietary PUFAs were categorized into quintiles",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "design": {
+                "excerpt": "prospective cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "prospective",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Shanghai, China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Shanghai, China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "56,894 men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "smoking status (ever/never-SMHS only)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "quintiles",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "validated food frequency questionnaires (FFQs)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "c84a81d58cac7564074553daad31dcd6da52ddc6a00d469d35440726931e0c1b",
+            "estimate_bundle_digest": "61afc82e7f80261240dd1a0c8f6b7264f436cd46efacde541c9c031a6dcae7ae",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "Shanghai, China",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.21,
+            "effect_type": "HR",
+            "ci_lower": 0.95,
+            "ci_upper": 1.54,
+            "p_value": 0.02,
+            "total_n": 65076,
+            "cases": 714,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5",
+            "reference_group": "Q1",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "age, ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy, total energy intake",
+            "subgroup": "SWHS (Women)",
+            "stratum": "Women",
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women’s Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this analysis of 121,970 study participants (i.e., 65,076 participants of SWHS-714 lung cancer cases and 56,894 participants of SMHS-782 lung cancer cases), we evaluated the association between fatty acids intake and lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Outcome Assessment, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "In a separate analysis by sex (or cohort), no association was observed in neither SWHS nor SMHS ( Tables 2 ). We also found that DHA intake was positively associated with lung cancer risk, particularly in female [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42), and 1.24 (1.05-1.47), P trend =0.001-both cohorts; 1.02 (0.80-1.28), 1.29 (1.03-1.62), 1.30 (1.03-1.64), 1.21 (0.95-1.54), P trend =0.02-female; for quintiles 2 to 5 versus quintile 1; respectively] ( Tables 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "We also found that DHA intake was positively associated with lung cancer risk, particularly in female [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42), and 1.24 (1.05-1.47), P trend =0.001-both cohorts; 1.02 (0.80-1.28), 1.29 (1.03-1.62), 1.30 (1.03-1.64), 1.21 (0.95-1.54), P trend =0.02-female; for quintiles 2 to 5 versus quintile 1; respectively] ( Tables 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "P trend =0.02-female",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "RESULTS, paragraph 3"
+              },
+              "comparison": {
+                "excerpt": "Dietary PUFAs were categorized into quintiles",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "design": {
+                "excerpt": "prospective cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "prospective",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Shanghai, China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Shanghai, China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "65,076 women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "SWHS (never smoking women only)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "quintiles",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "validated food frequency questionnaires (FFQs)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "8fb59dfdf20a82548871011d90356795e0da5c91394be41f05662dfe47371858",
+            "estimate_bundle_digest": "77c98d997517a962770c18568df2c355a8162e7e5b03d9d6a76149a9b6d55f06",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "Shanghai, China",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "a303af13d7be2568a614674661d43ae85352fa04125b3007b2e72756c1289380",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "29905376|Docosahexaenoic acid|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study evaluating dietary docosahexaenoic acid intake and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "a303af13d7be2568a614674661d43ae85352fa04125b3007b2e72756c1289380",
+        "extraction": {
+          "effect_size": 1.24,
+          "effect_type": "HR",
+          "ci_lower": 1.05,
+          "ci_upper": 1.47,
+          "p_value": 0.001,
+          "total_n": 121970,
+          "cases": 1496,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q5",
+          "reference_group": "Q1",
+          "unit": "g/d",
+          "scale": "categorical",
+          "adjusted_model": "age, ever smoking status, smoking packs-year (SMHS only), ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy (SWHS only), total energy intake",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women’s Health Study and Shanghai Men’s Health Study",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "quintiles",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The final sample size for current analysis was 121,970 participants, including 65,076 participants for SWHS and 56,894 participants for SMHS.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Study Population, paragraph 2"
+            },
+            "cases": {
+              "excerpt": "For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Outcome Assessment, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "DHA Q5 ... 1.24 (1.05-1.47)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "1.24 (1.05-1.47)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P trend = 0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Statistical Analysis, paragraph 1"
+            },
+            "design": {
+              "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "ABSTRACT, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "ABSTRACT, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Study Population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Study Population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "ABSTRACT, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Covariates included in the multivariable models were age at entry (continuous scale), smoking status (ever/never-SMHS only), smoking packs-year (continuous scale-SMHS only)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Statistical Analysis, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Statistical Analysis, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary assessment in both cohorts used previously validated semi-quantitative food frequency questionnaires (FFQs)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Dietary Assessment, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.27,
+              "effect_type": "HR",
+              "ci_lower": 1.01,
+              "ci_upper": 1.59,
+              "p_value": 0.02,
+              "total_n": 56894,
+              "cases": 782,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5",
+              "reference_group": "Q1",
+              "unit": "g/d",
+              "scale": "categorical",
+              "adjusted_model": "age, ever smoking status, smoking packs-year, ever drinking status, BMI, physical activity status, vitamin supplemental use, total energy intake",
+              "subgroup": "SMHS (Men)",
+              "stratum": "Men",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Shanghai Men’s Health Study",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "quintiles",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "56,894 participants for SMHS",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "782 in SMHS",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Outcome Assessment, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "DHA SMHS Q5 1.27 (1.01-1.59)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.27 (1.01-1.59)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "P trend 0.02",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Dietary PUFAs were categorized into quintiles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "prospective cohort",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "prospective",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Shanghai, China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Shanghai, China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "56,894 men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "smoking status (ever/never-SMHS only)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "quintiles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "validated food frequency questionnaires (FFQs)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 1.21,
+              "effect_type": "HR",
+              "ci_lower": 0.95,
+              "ci_upper": 1.54,
+              "p_value": 0.02,
+              "total_n": 65076,
+              "cases": 714,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5",
+              "reference_group": "Q1",
+              "unit": "g/d",
+              "scale": "categorical",
+              "adjusted_model": "age, ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy, total energy intake",
+              "subgroup": "SWHS (Women)",
+              "stratum": "Women",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Shanghai Women’s Health Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "quintiles",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "65,076 participants for SWHS",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "714 in SWHS",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Outcome Assessment, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "DHA SWHS Q5 1.21 (0.95-1.54)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.21 (0.95-1.54)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "P trend =0.02-female",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "RESULTS, paragraph 3"
+                },
+                "comparison": {
+                  "excerpt": "Dietary PUFAs were categorized into quintiles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "prospective cohort",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "prospective",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Shanghai, China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Shanghai, China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "65,076 women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "SWHS (never smoking women only)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "quintiles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "validated food frequency questionnaires (FFQs)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 43935,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "66e5a78f51f2d5c18b24538a059b69ddb2b7c6c7dfc672ab198c58e6216978cc",
+      "pmc_source_receipt_digest": "e3d10cae6ed9c2481c0cc2d88b5aeb88f678c94a8db068c549c8229bc29b7c43",
+      "pmc_source_raw_sha256": "dc22efe316fbc0ceb9736aeb8fce966abfb1b2fe3e7c4a54e40f149dd11d50ff",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "f6d8df47cc165804b214d3d603203830b67e0cc05f0df4b4b7e58f711be3702d"
+    },
+    {
+      "context_id": "29905376|Monounsaturated fat (MUFA)|Lung and bronchus cancer",
+      "pmid": "29905376",
+      "pmcid": "PMC6195443",
+      "published_date": "2018-11-01",
+      "title": "A prospective study of dietary polyunsaturated fatty acids intake and lung cancer risk.",
+      "authors": [
+        "Luu HN",
+        "Cai H",
+        "Murff HJ",
+        "Xiang YB",
+        "Cai Q",
+        "Li H",
+        "Gao J",
+        "Yang G",
+        "Lan Q",
+        "Gao YT",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "International journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study evaluating dietary monounsaturated fatty acid intake and incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 121970,
+        "cases": null,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "Prospective cohort",
+        "timing": null,
+        "continent": "Asia",
+        "country": "China",
+        "population": "Shanghai Women's Health Study and Shanghai Men's Health Study participants",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Dietary fatty acid intakes derived from validated food frequency questionnaires at baseline",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies, the Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS) with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "the Shanghai Women's Health Study (SWHS) and Shanghai Men's Health Study (SMHS)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "121,970 study participants (i.e., 65,076 women and 56,894 men)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Dietary fatty acid intakes were derived from data collected at the baseline using validated food frequency questionnaires (FFQs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Total, saturated and monounsaturated fatty acid intakes were not significantly associated with lung cancer risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29905376/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "1fb6bdc0db1e9d063265d483cc1521770b50090db8f228e7c220c43aa429fcc6",
+        "estimate_bundle_digest": "b0ee0cde6cd80176bfa4a65488a7ea909e798613e8ba2cd7c27b663e367a70c6",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "04c5683f7f47f0db58559315f618ccb4681b301b8fa2bc277006ce2ede647342",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.01,
+            "effect_type": "HR",
+            "ci_lower": 0.86,
+            "ci_upper": 1.19,
+            "p_value": 0.6,
+            "total_n": 121970,
+            "cases": 1496,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5",
+            "reference_group": "Q1",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "age, ever smoking status, smoking packs-year (SMHS only), ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy (SWHS only), total energy intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women’s Health Study and Shanghai Men’s Health Study",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The final sample size for current analysis was 121,970 participants, including 65,076 participants for SWHS and 56,894 participants for SMHS.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Outcome Assessment, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "On the other hand, we found a positive association between EPA intake and lung cancer risk in pooled analysis of both cohort [HRs and 95% CIs: 1.01 (0.86-1.18), 1.19 (1.02-1.39), 1.17 (1.00-1.38) and 1.20 (1.02-1.41); P trend =0.005 for quintiles 2 to 5 versus quintile 1]. In a separate analysis by sex (or cohort), no association was observed in neither SWHS nor SMHS ( Tables 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "However, DHA intake was positively associated with lung cancer risk [HRs and 95% CIs: 1.01 (0.86-1.19), 1.20 (1.03-1.41), 1.21 (1.03-1.42) and 1.24 (1.05-1.47), P trend =0.001].",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "P trend 0.60",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "design": {
+                "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Covariates included in the multivariable models were age at entry (continuous scale), smoking status (ever/never-SMHS only), smoking packs-year (continuous scale-SMHS only)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary assessment in both cohorts used previously validated semi-quantitative food frequency questionnaires (FFQs)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Dietary Assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "7b6617edf3021e46b0177a8fbe70413a6c36668eec07a002bbab2e03bb82da70",
+            "estimate_bundle_digest": "6288078abebb6b46c56edd71f6a109d57d23cfed16c72e07f7f31e273d5f3c7a",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.11,
+            "effect_type": "HR",
+            "ci_lower": 0.88,
+            "ci_upper": 1.39,
+            "p_value": 0.14,
+            "total_n": 56894,
+            "cases": 782,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5",
+            "reference_group": "Q1",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "age, ever smoking status, smoking packs-year, ever drinking status, BMI, physical activity status, vitamin supplemental use, total energy intake",
+            "subgroup": "SMHS (Men)",
+            "stratum": "Men",
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Men’s Health Study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this analysis of 121,970 study participants (i.e., 65,076 participants of SWHS-714 lung cancer cases and 56,894 participants of SMHS-782 lung cancer cases), we evaluated the association between fatty acids intake and lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Outcome Assessment, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "1.11 (0.88-1.39)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "1.11 (0.88-1.39)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.14",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Dietary PUFAs were categorized into quintiles",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "design": {
+                "excerpt": "prospective cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "prospective",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Shanghai, China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Shanghai, China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "56,894 men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "smoking status (ever/never-SMHS only)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "quintiles",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "validated food frequency questionnaires (FFQs)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "dc0d3ec79d729ce113ce003190dc19da5504a2d6620314bdce603480dbd5b136",
+            "estimate_bundle_digest": "55e7920d7eba3a4e45b857879be5a444459d80ad24a7a84d7b629d893a43c320",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "Shanghai, China",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.9,
+            "effect_type": "HR",
+            "ci_lower": 0.71,
+            "ci_upper": 1.15,
+            "p_value": 0.38,
+            "total_n": 65076,
+            "cases": 714,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5",
+            "reference_group": "Q1",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "age, ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy, total energy intake",
+            "subgroup": "SWHS (Women)",
+            "stratum": "Women",
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Shanghai Women’s Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this analysis of 121,970 study participants (i.e., 65,076 participants of SWHS-714 lung cancer cases and 56,894 participants of SMHS-782 lung cancer cases), we evaluated the association between fatty acids intake and lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Outcome Assessment, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.90 (0.71-1.15)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "0.90 (0.71-1.15)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "0.38",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "Dietary PUFAs were categorized into quintiles",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "design": {
+                "excerpt": "prospective cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "prospective",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Shanghai, China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Shanghai, China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Study Population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "65,076 women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "SWHS (never smoking women only)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "quintiles",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "METHODS / Statistical Analysis, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "validated food frequency questionnaires (FFQs)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                "location": "ABSTRACT, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "52dc518c475bb300d87a2fbda21001c55bbcd8a9cd053e1061401bdc95a0604a",
+            "estimate_bundle_digest": "145cb8feac59f6a2ab112f5a29918c897281d419f3786b2759057530393adfe0",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "Shanghai, China",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "1fb6bdc0db1e9d063265d483cc1521770b50090db8f228e7c220c43aa429fcc6",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "29905376|Monounsaturated fat (MUFA)|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study evaluating dietary monounsaturated fatty acid intake and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "1fb6bdc0db1e9d063265d483cc1521770b50090db8f228e7c220c43aa429fcc6",
+        "extraction": {
+          "effect_size": 1.01,
+          "effect_type": "HR",
+          "ci_lower": 0.86,
+          "ci_upper": 1.19,
+          "p_value": 0.6,
+          "total_n": 121970,
+          "cases": 1496,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q5",
+          "reference_group": "Q1",
+          "unit": "g/d",
+          "scale": "categorical",
+          "adjusted_model": "age, ever smoking status, smoking packs-year (SMHS only), ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy (SWHS only), total energy intake",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Shanghai Women’s Health Study and Shanghai Men’s Health Study",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "quintiles",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The final sample size for current analysis was 121,970 participants, including 65,076 participants for SWHS and 56,894 participants for SMHS.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Study Population, paragraph 2"
+            },
+            "cases": {
+              "excerpt": "For the current analysis, total incident cases of lung cases diagnosed, after exclusion of 2 years of observation to December 2014, was 1,496 (i.e., 714 in SWHS and 782 in SMHS).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Outcome Assessment, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Monounsaturated Fatty Acid Q5 ... 1.01 (0.86-1.19)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "1.01 (0.86-1.19)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P trend 0.60",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Statistical Analysis, paragraph 1"
+            },
+            "design": {
+              "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "ABSTRACT, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "We prospectively evaluated the association of specific types of dietary PUFA intakes and lung cancer risk in two population-based cohort studies",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "ABSTRACT, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Study Population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "two on-going population-based cohort studies conducted in eight communities of urban Shanghai, China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Study Population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "with a total of 121,970 study participants (i.e., 65,076 women and 56,894 men).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "ABSTRACT, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Covariates included in the multivariable models were age at entry (continuous scale), smoking status (ever/never-SMHS only), smoking packs-year (continuous scale-SMHS only)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Statistical Analysis, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Dietary PUFAs were categorized into quintiles based on the overall distribution of nutrient intakes in individual cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Statistical Analysis, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary assessment in both cohorts used previously validated semi-quantitative food frequency questionnaires (FFQs)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+              "location": "METHODS / Dietary Assessment, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.11,
+              "effect_type": "HR",
+              "ci_lower": 0.88,
+              "ci_upper": 1.39,
+              "p_value": 0.14,
+              "total_n": 56894,
+              "cases": 782,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5",
+              "reference_group": "Q1",
+              "unit": "g/d",
+              "scale": "categorical",
+              "adjusted_model": "age, ever smoking status, smoking packs-year, ever drinking status, BMI, physical activity status, vitamin supplemental use, total energy intake",
+              "subgroup": "SMHS (Men)",
+              "stratum": "Men",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Shanghai Men’s Health Study",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "quintiles",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "56,894 participants for SMHS",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "782 in SMHS",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Outcome Assessment, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "Monounsaturated Fatty Acid SMHS Q5 1.11 (0.88-1.39)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "1.11 (0.88-1.39)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "P trend 0.14",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Dietary PUFAs were categorized into quintiles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "prospective cohort",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "prospective",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Shanghai, China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Shanghai, China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "56,894 men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "smoking status (ever/never-SMHS only)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "quintiles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "validated food frequency questionnaires (FFQs)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.9,
+              "effect_type": "HR",
+              "ci_lower": 0.71,
+              "ci_upper": 1.15,
+              "p_value": 0.38,
+              "total_n": 65076,
+              "cases": 714,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5",
+              "reference_group": "Q1",
+              "unit": "g/d",
+              "scale": "categorical",
+              "adjusted_model": "age, ever drinking status, BMI, physical activity status, vitamin supplemental use, menopausal status, hormone replacement therapy, total energy intake",
+              "subgroup": "SWHS (Women)",
+              "stratum": "Women",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Shanghai Women’s Health Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "quintiles",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "65,076 participants for SWHS",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 2"
+                },
+                "cases": {
+                  "excerpt": "714 in SWHS",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Outcome Assessment, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "Monounsaturated Fatty Acid SWHS Q5 0.90 (0.71-1.15)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.90 (0.71-1.15)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "P trend 0.38",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 2"
+                },
+                "comparison": {
+                  "excerpt": "Dietary PUFAs were categorized into quintiles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "prospective cohort",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "prospective",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Shanghai, China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Shanghai, China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Study Population, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "65,076 women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "SWHS (never smoking women only)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "quintiles",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "METHODS / Statistical Analysis, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "validated food frequency questionnaires (FFQs)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6195443/",
+                  "location": "ABSTRACT, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 43935,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "66e5a78f51f2d5c18b24538a059b69ddb2b7c6c7dfc672ab198c58e6216978cc",
+      "pmc_source_receipt_digest": "e3d10cae6ed9c2481c0cc2d88b5aeb88f678c94a8db068c549c8229bc29b7c43",
+      "pmc_source_raw_sha256": "dc22efe316fbc0ceb9736aeb8fce966abfb1b2fe3e7c4a54e40f149dd11d50ff",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "35b7a77649a89d4583477db66328c1268980de6a8c7cd998cdb8a89ba43a55b7"
+    }
+  ]
+}

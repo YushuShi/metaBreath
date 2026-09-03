@@ -1,0 +1,1029 @@
+{
+  "schema_version": 1,
+  "receipt_id": "74f2b982c5dd97fafb3980686104579041e0ea7c8c2b6a461d8c3d0447288a0a",
+  "requested_at": "2026-09-03T17:49:29.951394-04:00",
+  "received_at": "2026-09-03T17:49:59.616784-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "fa7187cc172ac418b36ec61dbe464d7cb48428828654d299c090dc5664ab1181",
+  "attempt": 3,
+  "context_ids": [
+    "28120396|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "0c122331513356a8c9990228608d6dbc3087869251508f9f81bc96f37402fc6f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12699,
+    "cached_input_tokens": 0,
+    "output_tokens": 5705,
+    "reasoning_tokens": 1912
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.030918",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "0d8601c9-fda3-4704-89cd-1c4a8ea93a6c",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.030918"
+  },
+  "output_sha256": "50d5f81bc809c445f49ce47b03f2a0e7d21e2b191104011fca41de939631f01d",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"28120396|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Large pooled analysis of 22 studies assessing alcohol intake and lung cancer risk among never smokers.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"01865863bf9f4dbb9a600be2affb6c283c1d99ac5338097a8e620f1aade7e1d0\",\n      \"extraction\": {\n        \"effect_size\": 0.91,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.65,\n        \"ci_upper\": 1.29,\n        \"p_value\": null,\n        \"total_n\": 11910,\n        \"cases\": 2548,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"45+ g/day\",\n        \"reference_group\": \"non-drinker\",\n        \"unit\": \"g/day\",\n        \"scale\": \"grams per day\",\n        \"adjusted_model\": \"Adjusted for age group, sex, ethnicity, education, and center/sub-centre.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"North America, Europe, Asia\",\n        \"country\": null,\n        \"population\": \"never-smoking lung cancer patients and controls from ILCCO and SYNERGY\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"45+ g/day vs non-drinker\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation (Table 1).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation (Table 1).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"45+ | 58 (2.3) | 305 (3.3) | 0.91 | 0.65, 1.29\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"45+ | 58 (2.3) | 305 (3.3) | 0.91 | 0.65, 1.29\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": null,\n          \"comparison\": {\n            \"excerpt\": \"Non-drinker | 1338 (52.5) | 3488 (37.3) | 1.00 | Reference ... 45+ | 58 (2.3) | 305 (3.3) | 0.91 | 0.65, 1.29\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"Twenty-two studies from these consortia provided data for this analysis, including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas. All studies were either case-control or analyzed as nested case-control data sets\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Material and Methods, Study populations, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"All studies were either case-control or analyzed as nested case-control data sets\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Material and Methods, Study populations, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Material and Methods, Study populations, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Race/ethnicity | White, European | Black, African-American | Asian | Latino | Other unknown\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 1978 (77.6) 5351 (57.2) | Male 570 (22.4) 4011 (42.8)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"minimizing potential confounding of tobacco consumption by restricting analyses to never smokers\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Abstract\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Amount of alcohol consumption was converted to standardized drink units. These were then converted to grams per day using 12g of alcohol per drink unit\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Material and Methods, Assessments of alcohol consumption, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Consumption of alcohol and tobacco smoking was collected in each study by questionnaire.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n            \"location\": \"Material and Methods, Assessments of alcohol consumption, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.8,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.7,\n            \"ci_upper\": 0.9,\n            \"p_value\": null,\n            \"total_n\": 11910,\n            \"cases\": 2548,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \">0–4.9 g/day\",\n            \"reference_group\": \"non-drinker\",\n            \"unit\": \"g/day\",\n            \"scale\": \"grams per day\",\n            \"adjusted_model\": \"Adjusted for age group, sex, ethnicity, education, and center/sub-centre.\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"North America, Europe, Asia\",\n            \"country\": null,\n            \"population\": \"never-smoking lung cancer patients and controls from ILCCO and SYNERGY\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">0–4.9 g/day vs non-drinker\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation (Table 1).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation (Table 1).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \">0–4.9 | 632 (24.8) | 2607 (27.8) | 0.80 | 0.70, 0.90\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \">0–4.9 | 632 (24.8) | 2607 (27.8) | 0.80 | 0.70, 0.90\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"Non-drinker | 1338 (52.5) | 3488 (37.3) | 1.00 | Reference ... >0–4.9 | 632 (24.8) | 2607 (27.8) | 0.80 | 0.70, 0.90\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"All studies were either case-control or analyzed as nested case-control data sets\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Material and Methods, Study populations, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"All studies were either case-control or analyzed as nested case-control data sets\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Material and Methods, Study populations, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Material and Methods, Study populations, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Race/ethnicity | White, European | Black, African-American | Asian | Latino | Other unknown\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Female 1978 (77.6) 5351 (57.2) | Male 570 (22.4) 4011 (42.8)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"minimizing potential confounding of tobacco consumption by restricting analyses to never smokers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Abstract\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Amount of alcohol consumption was converted to standardized drink units. These were then converted to grams per day using 12g of alcohol per drink unit\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Material and Methods, Assessments of alcohol consumption, paragraph 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Consumption of alcohol and tobacco smoking was collected in each study by questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/\",\n                \"location\": \"Material and Methods, Assessments of alcohol consumption, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "28120396|Alcohol|Lung and bronchus cancer",
+      "pmid": "28120396",
+      "pmcid": "PMC5356930",
+      "published_date": "2017-05-01",
+      "title": "Alcohol and lung cancer risk among never smokers: A pooled analysis from the international lung cancer consortium and the SYNERGY study.",
+      "authors": [
+        "Fehringer G",
+        "Brenner DR",
+        "Zhang ZF",
+        "Lee YA",
+        "Matsuo K",
+        "Ito H",
+        "Lan Q",
+        "Vineis P",
+        "Johansson M",
+        "Overvad K",
+        "Riboli E",
+        "Trichopoulou A",
+        "Sacerdote C",
+        "Stucker I",
+        "Boffetta P",
+        "Brennan P",
+        "Christiani DC",
+        "Hong YC",
+        "Landi MT",
+        "Morgenstern H",
+        "Schwartz AG",
+        "Wenzlaff AS",
+        "Rennert G",
+        "McLaughlin JR",
+        "Harris CC",
+        "Olivo-Marston S",
+        "Orlow I",
+        "Park BJ",
+        "Zauderer M",
+        "Barros Dios JM",
+        "Ruano Raviña A",
+        "Siemiatycki J",
+        "Koushik A",
+        "Lazarus P",
+        "Fernández-Somoano A",
+        "Tardon A",
+        "Le Marchand L",
+        "Brenner H",
+        "Saum KU",
+        "Duell EJ",
+        "Andrew AS",
+        "Szeszenia-Dabrowska N",
+        "Lissowska J",
+        "Zaridze D",
+        "Rudnai P",
+        "Fabianova E",
+        "Mates D",
+        "Foretova L",
+        "Janout V",
+        "Bencko V",
+        "Holcatova I",
+        "Pesatori AC",
+        "Consonni D",
+        "Olsson A",
+        "Straif K",
+        "Hung RJ"
+      ],
+      "journal": "International journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Large pooled analysis of 22 studies assessing alcohol intake and lung cancer risk among never smokers.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.8,
+        "effect_type": "OR",
+        "ci_lower": 0.7,
+        "ci_upper": 0.9,
+        "p_value": 0.0005004284213109624,
+        "total_n": 11910,
+        "cases": 2548,
+        "comparison_type": "category vs non-drinkers",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": ">0-4.9 g alcohol per day",
+        "reference_group": "non-drinkers",
+        "unit": "grams per day",
+        "scale": "ratio",
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": "never smokers",
+        "standard_error": 0.0641120016141221,
+        "design": "pooled analysis of case-control and cohort studies",
+        "timing": null,
+        "continent": "North America, Europe, Asia",
+        "country": null,
+        "population": "never-smoking lung cancer patients and never-smoking controls",
+        "gender": "Mixed",
+        "smoking_status": "never smoker",
+        "exposure_quantification": ">0-4.9 g per day",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Our study included 22 case-control and cohort studies with a total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from North America, Europe and Asia within the International Lung Cancer Consortium (ILCCO) and SYNERGY Consortium.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract; total_n derived from reported group counts 2548 + 9362 = 11910"
+          },
+          "cases": {
+            "excerpt": "Our study included 22 case-control and cohort studies with a total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from North America, Europe and Asia within the International Lung Cancer Consortium (ILCCO) and SYNERGY Consortium.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Alcohol consumption was inversely associated with lung cancer risk with evidence most strongly supporting lower risk for light and moderate drinkers relative to non-drinkers (>0-4.9 g per day: OR = 0.80, 95% CI = 0.70-0.90; 5-9.9 g per day: OR = 0.82, 95% CI = 0.69-0.99; 10-19.9 g per day: OR = 0.79, 95% CI = 0.65-0.96).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Alcohol consumption was inversely associated with lung cancer risk with evidence most strongly supporting lower risk for light and moderate drinkers relative to non-drinkers (>0-4.9 g per day: OR = 0.80, 95% CI = 0.70-0.90; 5-9.9 g per day: OR = 0.82, 95% CI = 0.69-0.99; 10-19.9 g per day: OR = 0.79, 95% CI = 0.65-0.96).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "lower risk for light and moderate drinkers relative to non-drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "Our study included 22 case-control and cohort studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "from North America, Europe and Asia",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "MeSH terms"
+          },
+          "smoking_status": {
+            "excerpt": "restricting analyses to never smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          },
+          "exposure_quantification": {
+            "excerpt": "Alcohol consumption was categorized into amounts consumed (grams per day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Associations by type of alcohol consumed (wine, beer and liquor) were also investigated.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+            "location": "abstract"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "01865863bf9f4dbb9a600be2affb6c283c1d99ac5338097a8e620f1aade7e1d0",
+        "inversion_applied": false,
+        "estimate_identity_digest": "01865863bf9f4dbb9a600be2affb6c283c1d99ac5338097a8e620f1aade7e1d0",
+        "estimate_bundle_digest": "e2d2bce2b543802d43d86bfa1ea220c1c1a93e796ca750367b747bc433bee33e",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "008eb8b42aec706c5d55a601970f7dbd9766e759072166c2e353506c1913778a",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.82,
+            "effect_type": "OR",
+            "ci_lower": 0.69,
+            "ci_upper": 0.99,
+            "p_value": 0.03117709180219143,
+            "total_n": 11910,
+            "cases": 2548,
+            "comparison_type": "category vs non-drinkers",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "5-9.9 g alcohol per day",
+            "reference_group": "non-drinkers",
+            "unit": "grams per day",
+            "scale": "ratio",
+            "adjusted_model": null,
+            "subgroup": null,
+            "stratum": "never smokers",
+            "standard_error": 0.09209693351126805,
+            "design": "pooled analysis of case-control and cohort studies",
+            "timing": null,
+            "continent": "North America, Europe, Asia",
+            "country": null,
+            "population": "never-smoking lung cancer patients and never-smoking controls",
+            "gender": "Mixed",
+            "smoking_status": "never smoker",
+            "exposure_quantification": "5-9.9 g per day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Our study included 22 case-control and cohort studies with a total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from North America, Europe and Asia within the International Lung Cancer Consortium (ILCCO) and SYNERGY Consortium.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract; total_n derived from reported group counts 2548 + 9362 = 11910"
+              },
+              "cases": {
+                "excerpt": "Our study included 22 case-control and cohort studies with a total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from North America, Europe and Asia within the International Lung Cancer Consortium (ILCCO) and SYNERGY Consortium.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "effect_size": {
+                "excerpt": "Alcohol consumption was inversely associated with lung cancer risk with evidence most strongly supporting lower risk for light and moderate drinkers relative to non-drinkers (>0-4.9 g per day: OR = 0.80, 95% CI = 0.70-0.90; 5-9.9 g per day: OR = 0.82, 95% CI = 0.69-0.99; 10-19.9 g per day: OR = 0.79, 95% CI = 0.65-0.96).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "confidence_interval": {
+                "excerpt": "Alcohol consumption was inversely associated with lung cancer risk with evidence most strongly supporting lower risk for light and moderate drinkers relative to non-drinkers (>0-4.9 g per day: OR = 0.80, 95% CI = 0.70-0.90; 5-9.9 g per day: OR = 0.82, 95% CI = 0.69-0.99; 10-19.9 g per day: OR = 0.79, 95% CI = 0.65-0.96).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "lower risk for light and moderate drinkers relative to non-drinkers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "design": {
+                "excerpt": "Our study included 22 case-control and cohort studies",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "timing": null,
+              "continent": {
+                "excerpt": "from North America, Europe and Asia",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "MeSH terms"
+              },
+              "smoking_status": {
+                "excerpt": "restricting analyses to never smokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "exposure_quantification": {
+                "excerpt": "Alcohol consumption was categorized into amounts consumed (grams per day)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "exposure_measurement": {
+                "excerpt": "Alcohol consumption was categorized into amounts consumed (grams per day)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "18f4aa4e60cf2d9155557b3999162ec9b9ac3390410625c88cf3a054d6c51af5",
+            "inversion_applied": false,
+            "estimate_identity_digest": "18f4aa4e60cf2d9155557b3999162ec9b9ac3390410625c88cf3a054d6c51af5",
+            "estimate_bundle_digest": "219c6fa1b418e6b29dd99f9e89eda99e72938010c87873ffcc9b48ef99940842",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "59f55285a786db33546b2047033cdf8bd51107b0f22c901307f3cfb8bb022a36",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.79,
+            "effect_type": "OR",
+            "ci_lower": 0.65,
+            "ci_upper": 0.96,
+            "p_value": 0.017811887741288973,
+            "total_n": 11910,
+            "cases": 2548,
+            "comparison_type": "category vs non-drinkers",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "10-19.9 g alcohol per day",
+            "reference_group": "non-drinkers",
+            "unit": "grams per day",
+            "scale": "ratio",
+            "adjusted_model": null,
+            "subgroup": null,
+            "stratum": "never smokers",
+            "standard_error": 0.09948165493043781,
+            "design": "pooled analysis of case-control and cohort studies",
+            "timing": null,
+            "continent": "North America, Europe, Asia",
+            "country": null,
+            "population": "never-smoking lung cancer patients and never-smoking controls",
+            "gender": "Mixed",
+            "smoking_status": "never smoker",
+            "exposure_quantification": "10-19.9 g per day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Our study included 22 case-control and cohort studies with a total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from North America, Europe and Asia within the International Lung Cancer Consortium (ILCCO) and SYNERGY Consortium.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract; total_n derived from reported group counts 2548 + 9362 = 11910"
+              },
+              "cases": {
+                "excerpt": "Our study included 22 case-control and cohort studies with a total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from North America, Europe and Asia within the International Lung Cancer Consortium (ILCCO) and SYNERGY Consortium.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "effect_size": {
+                "excerpt": "Alcohol consumption was inversely associated with lung cancer risk with evidence most strongly supporting lower risk for light and moderate drinkers relative to non-drinkers (>0-4.9 g per day: OR = 0.80, 95% CI = 0.70-0.90; 5-9.9 g per day: OR = 0.82, 95% CI = 0.69-0.99; 10-19.9 g per day: OR = 0.79, 95% CI = 0.65-0.96).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "confidence_interval": {
+                "excerpt": "Alcohol consumption was inversely associated with lung cancer risk with evidence most strongly supporting lower risk for light and moderate drinkers relative to non-drinkers (>0-4.9 g per day: OR = 0.80, 95% CI = 0.70-0.90; 5-9.9 g per day: OR = 0.82, 95% CI = 0.69-0.99; 10-19.9 g per day: OR = 0.79, 95% CI = 0.65-0.96).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "lower risk for light and moderate drinkers relative to non-drinkers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "design": {
+                "excerpt": "Our study included 22 case-control and cohort studies",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "timing": null,
+              "continent": {
+                "excerpt": "from North America, Europe and Asia",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "MeSH terms"
+              },
+              "smoking_status": {
+                "excerpt": "restricting analyses to never smokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "exposure_quantification": {
+                "excerpt": "Alcohol consumption was categorized into amounts consumed (grams per day)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              },
+              "exposure_measurement": {
+                "excerpt": "Alcohol consumption was categorized into amounts consumed (grams per day)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28120396/",
+                "location": "abstract"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "dd20a08d97b6d4a3d868e754be9ed0536921c40af42f8619c9e6076964257989",
+            "inversion_applied": false,
+            "estimate_identity_digest": "dd20a08d97b6d4a3d868e754be9ed0536921c40af42f8619c9e6076964257989",
+            "estimate_bundle_digest": "292e2c6440181b9e11edf79be58e87706a7ea0af6932cd1f2484124d348d31ce",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "c6087af9ad85062dcac7d67d6a775cd6a4cfa1998fd09c5d12e28ddf2b6adf4d",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.91,
+            "effect_type": "OR",
+            "ci_lower": 0.65,
+            "ci_upper": 1.29,
+            "p_value": 0.5896383049018219,
+            "total_n": 11910,
+            "cases": 2548,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "45+ g/day",
+            "reference_group": "non-drinker",
+            "unit": "g/day",
+            "scale": "grams per day",
+            "adjusted_model": "Adjusted for age group, sex, ethnicity, education, and center/sub-centre.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.1748565636594808,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "North America, Europe, Asia",
+            "country": null,
+            "population": "never-smoking lung cancer patients and controls from ILCCO and SYNERGY",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "45+ g/day vs non-drinker",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation ( Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Results, paragraph 1; total_n derived from reported group counts 2548 + 9362 = 11910"
+              },
+              "cases": {
+                "excerpt": "A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation ( Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Low and moderate amounts of wine drinking were associated with reduced lung cancer risk (>0–4.9 g per day: OR=0.80, 95% CI=0.69–0.94; 20–29g per day: OR=0.62, 95% CI=0.43–0.89), while low amount of liquor drinking was associated with reduced lung cancer risk (0–4.9 g per day: OR=0.77, 95% CI=0.66–0.91).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "0.91 0.65, 1.29",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 2"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "Twenty-two studies from these consortia provided data for this analysis, including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas. All studies were either case-control or analyzed as nested case-control data sets",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Study populations, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "All studies were either case-control or analyzed as nested case-control data sets",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Study populations, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Study populations, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "minimizing potential confounding of tobacco consumption by restricting analyses to never smokers",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Abstract"
+              },
+              "exposure_quantification": {
+                "excerpt": "Amount of alcohol consumption was converted to standardized drink units. These were then converted to grams per day using 12g of alcohol per drink unit",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Assessments of alcohol consumption, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Consumption of alcohol and tobacco smoking was collected in each study by questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Assessments of alcohol consumption, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "81c4766ae51f156c46dd48b268ef29107c5871a89b4f56a0cb67525f8fba60c7",
+            "inversion_applied": false,
+            "estimate_identity_digest": "81c4766ae51f156c46dd48b268ef29107c5871a89b4f56a0cb67525f8fba60c7",
+            "estimate_bundle_digest": "17f15ac50f70da1a9e5f2c21de8c0fe66df3b6b7bf67e186a42e55040c62ed81",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "never-smoking lung cancer patients and controls from ILCCO and SYNERGY",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.8,
+            "effect_type": "OR",
+            "ci_lower": 0.7,
+            "ci_upper": 0.9,
+            "p_value": 0.0005004284213109624,
+            "total_n": 11910,
+            "cases": 2548,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": ">0–4.9 g/day",
+            "reference_group": "non-drinker",
+            "unit": "g/day",
+            "scale": "grams per day",
+            "adjusted_model": "Adjusted for age group, sex, ethnicity, education, and center/sub-centre.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.0641120016141221,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "North America, Europe, Asia",
+            "country": null,
+            "population": "never-smoking lung cancer patients and controls from ILCCO and SYNERGY",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": ">0–4.9 g/day vs non-drinker",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation ( Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Results, paragraph 1; total_n derived from reported group counts 2548 + 9362 = 11910"
+              },
+              "cases": {
+                "excerpt": "A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation ( Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Alcohol consumption was inversely associated with lung cancer risk with evidence most strongly supporting lower risk for light and moderate drinkers relative to non-drinkers (>0–4.9g per day: OR=0.80, 95% CI=0.70–0.90; 5–9.9g per day: OR=0.82, 95% CI=0.69–0.99; 10–19.9g per day: OR=0.79, 95% CI=0.65–0.96).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Low to moderate alcohol consumption was shown to be inversely associated with lung cancer risk when compared to non-drinkers with ORs of 0.80 (95%CI=0.70–0.90), 0.82 (95%CI=0.69–0.99) and 0.79 (95%CI=0.65–0.96) for the consumption of >0–4.9g per day, 5–9.9g per day, and 10–19.9g per day, respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 2"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "All studies were either case-control or analyzed as nested case-control data sets",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Study populations, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "All studies were either case-control or analyzed as nested case-control data sets",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Study populations, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Study populations, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "minimizing potential confounding of tobacco consumption by restricting analyses to never smokers",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Abstract"
+              },
+              "exposure_quantification": {
+                "excerpt": "Amount of alcohol consumption was converted to standardized drink units. These were then converted to grams per day using 12g of alcohol per drink unit",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Assessments of alcohol consumption, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Consumption of alcohol and tobacco smoking was collected in each study by questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                "location": "Material and Methods, Assessments of alcohol consumption, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "47764426d66467b9ae8e7a8f8b58e8e2ec281e0348ad1b25fe45d900eeca3892",
+            "inversion_applied": false,
+            "estimate_identity_digest": "47764426d66467b9ae8e7a8f8b58e8e2ec281e0348ad1b25fe45d900eeca3892",
+            "estimate_bundle_digest": "e1e4092fadea74831d8ca9a85ec9e163cc9675bf4551551761a39e226407f0d7",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "never-smoking lung cancer patients and controls from ILCCO and SYNERGY",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": true,
+      "r2_estimate_identity_digest": "01865863bf9f4dbb9a600be2affb6c283c1d99ac5338097a8e620f1aade7e1d0",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "28120396|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Large pooled analysis of 22 studies assessing alcohol intake and lung cancer risk among never smokers.",
+        "reaffirms_r2_estimate": true,
+        "r2_estimate_identity_digest": "01865863bf9f4dbb9a600be2affb6c283c1d99ac5338097a8e620f1aade7e1d0",
+        "extraction": {
+          "effect_size": 0.91,
+          "effect_type": "OR",
+          "ci_lower": 0.65,
+          "ci_upper": 1.29,
+          "p_value": null,
+          "total_n": 11910,
+          "cases": 2548,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "45+ g/day",
+          "reference_group": "non-drinker",
+          "unit": "g/day",
+          "scale": "grams per day",
+          "adjusted_model": "Adjusted for age group, sex, ethnicity, education, and center/sub-centre.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "North America, Europe, Asia",
+          "country": null,
+          "population": "never-smoking lung cancer patients and controls from ILCCO and SYNERGY",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "45+ g/day vs non-drinker",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation (Table 1).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Results, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation (Table 1).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "45+ | 58 (2.3) | 305 (3.3) | 0.91 | 0.65, 1.29",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "45+ | 58 (2.3) | 305 (3.3) | 0.91 | 0.65, 1.29",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Table 2"
+            },
+            "p_value": null,
+            "comparison": {
+              "excerpt": "Non-drinker | 1338 (52.5) | 3488 (37.3) | 1.00 | Reference ... 45+ | 58 (2.3) | 305 (3.3) | 0.91 | 0.65, 1.29",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "Twenty-two studies from these consortia provided data for this analysis, including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas. All studies were either case-control or analyzed as nested case-control data sets",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Material and Methods, Study populations, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "All studies were either case-control or analyzed as nested case-control data sets",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Material and Methods, Study populations, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Material and Methods, Study populations, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Race/ethnicity | White, European | Black, African-American | Asian | Latino | Other unknown",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "Female 1978 (77.6) 5351 (57.2) | Male 570 (22.4) 4011 (42.8)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "minimizing potential confounding of tobacco consumption by restricting analyses to never smokers",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Abstract"
+            },
+            "exposure_quantification": {
+              "excerpt": "Amount of alcohol consumption was converted to standardized drink units. These were then converted to grams per day using 12g of alcohol per drink unit",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Material and Methods, Assessments of alcohol consumption, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Consumption of alcohol and tobacco smoking was collected in each study by questionnaire.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+              "location": "Material and Methods, Assessments of alcohol consumption, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.8,
+              "effect_type": "OR",
+              "ci_lower": 0.7,
+              "ci_upper": 0.9,
+              "p_value": null,
+              "total_n": 11910,
+              "cases": 2548,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": ">0–4.9 g/day",
+              "reference_group": "non-drinker",
+              "unit": "g/day",
+              "scale": "grams per day",
+              "adjusted_model": "Adjusted for age group, sex, ethnicity, education, and center/sub-centre.",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "North America, Europe, Asia",
+              "country": null,
+              "population": "never-smoking lung cancer patients and controls from ILCCO and SYNERGY",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": ">0–4.9 g/day vs non-drinker",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation (Table 1).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Results, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "A total of 2548 never-smoking lung cancer patients and 9362 never-smoking controls from the 22 studies were included in this investigation (Table 1).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Results, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": ">0–4.9 | 632 (24.8) | 2607 (27.8) | 0.80 | 0.70, 0.90",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": ">0–4.9 | 632 (24.8) | 2607 (27.8) | 0.80 | 0.70, 0.90",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Table 2"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "Non-drinker | 1338 (52.5) | 3488 (37.3) | 1.00 | Reference ... >0–4.9 | 632 (24.8) | 2607 (27.8) | 0.80 | 0.70, 0.90",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "All studies were either case-control or analyzed as nested case-control data sets",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Material and Methods, Study populations, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "All studies were either case-control or analyzed as nested case-control data sets",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Material and Methods, Study populations, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "including 10 studies in North America, 7 studies in Europe and 5 studies in Asia or other areas",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Material and Methods, Study populations, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Race/ethnicity | White, European | Black, African-American | Asian | Latino | Other unknown",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "Female 1978 (77.6) 5351 (57.2) | Male 570 (22.4) 4011 (42.8)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "minimizing potential confounding of tobacco consumption by restricting analyses to never smokers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Abstract"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Amount of alcohol consumption was converted to standardized drink units. These were then converted to grams per day using 12g of alcohol per drink unit",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Material and Methods, Assessments of alcohol consumption, paragraph 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Consumption of alcohol and tobacco smoking was collected in each study by questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356930/",
+                  "location": "Material and Methods, Assessments of alcohol consumption, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 33224,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "d35450802c820bea7078c8944992fff32c6c5e8550499f259f97e7551fd1645e",
+      "pmc_source_receipt_digest": "779fc1b55d7ca49c8f9904f53ddc09ac5923ae76240c0d79fd502a3d670255dd",
+      "pmc_source_raw_sha256": "a4d47c75c96faa9146af9edf6fe9397241f3d4cc691217154ca5a507714eaa16",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "2d296ffbb75d8f0aca271368732dd06bde1f9783baf839608d9c4450855b093e"
+    }
+  ]
+}

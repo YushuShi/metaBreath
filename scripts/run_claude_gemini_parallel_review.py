@@ -1501,6 +1501,7 @@ def _call_gateway_json(
     exposure_weights: dict[str, int],
     validator: Callable[[dict[str, Any]], list[dict[str, Any]]],
     source_sha256: str = "",
+    revalidate_invalid_cache: bool = False,
 ) -> list[dict[str, Any]]:
     """Call Cornell Chat Completions with local strict JSON validation.
 
@@ -1522,7 +1523,10 @@ def _call_gateway_json(
             cached.get("validated_results"), list
         ):
             return cached["validated_results"]
-        if cached.get("validation_status") == "received":
+        if cached.get("validation_status") == "received" or (
+            revalidate_invalid_cache
+            and cached.get("validation_status") == "invalid"
+        ):
             try:
                 payload = dual_screening.json_from_text(cached.get("output_text") or "")
                 results = validator(payload)
@@ -2031,6 +2035,153 @@ def _resolve_problems_by_completed_contexts(
         )
 
 
+def _terminal_r3_source_deferrals(
+    output_dir: Path,
+    gated: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Load decision-free source deferrals still bound to current Claude R2."""
+    packet = load_json(output_dir / "r3_terminal_source_deferrals.json", {})
+    rows: dict[str, dict[str, Any]] = {}
+    for item in packet.get("deferrals", []) if isinstance(packet, dict) else []:
+        if not isinstance(item, dict):
+            raise RuntimeError("Terminal R3 source deferral is malformed")
+        context_id = str(item.get("context_id") or "")
+        if context_id in rows:
+            raise RuntimeError(f"Duplicate terminal R3 source deferral: {context_id}")
+        if (
+            context_id not in gated
+            or item.get("disposition")
+            != "decision_free_deferred_strict_source_unavailable"
+            or item.get("scientific_disposition_created") is not False
+            or item.get("source_claude_r2_context_digest")
+            != stable_digest(gated[context_id])
+        ):
+            raise RuntimeError(
+                f"Terminal R3 source deferral is stale or invalid: {context_id}"
+            )
+        rows[context_id] = item
+    return rows
+
+
+def freeze_retried_r3_source_failures(
+    output_dir: Path,
+    gated: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Freeze twice-failed strict PMC retrievals without a scientific decision."""
+    with _WRITE_LOCK:
+        terminal = _terminal_r3_source_deferrals(output_dir, gated)
+        ledger_path = output_dir / "screening_problem_ledger.json"
+        ledger = load_json(ledger_path, {})
+        unresolved = [
+            item
+            for item in ledger.get("unresolved", [])
+            if isinstance(item, dict)
+        ]
+        progress_packet = load_json(output_dir / "gemini_r3_progress.json", {})
+        completed_context_ids = {
+            str(item.get("context_id"))
+            for item in progress_packet.get("results", [])
+            if (
+                isinstance(item, dict)
+                and item.get("context_id") in gated
+                and item.get("source_claude_r2_context_digest")
+                == stable_digest(gated[str(item["context_id"])])
+            )
+        }
+        retained: list[dict[str, Any]] = []
+        frozen_records: list[dict[str, Any]] = []
+        for record in unresolved:
+            context_ids = [str(value) for value in record.get("context_ids", [])]
+            is_source_failure = (
+                record.get("stage") == "gemini_r3"
+                and int(record.get("attempts") or 0) >= 2
+                and str(record.get("error") or "").startswith(
+                    "No strict complete official PMC source"
+                )
+                and context_ids
+                and all(context_id in gated for context_id in context_ids)
+                and record.get("scientific_disposition_created") is False
+            )
+            if not is_source_failure:
+                retained.append(record)
+                continue
+            if completed_context_ids & set(context_ids):
+                raise RuntimeError(
+                    "A retried source failure overlaps an accepted Gemini result"
+                )
+            for context_id in context_ids:
+                base = gated[context_id]
+                terminal[context_id] = {
+                    "context_id": context_id,
+                    "pmid": base.get("pmid"),
+                    "pmcid": base.get("pmcid"),
+                    "exposure": base.get("exposure"),
+                    "cancer": base.get("cancer"),
+                    "stage": "gemini_r3",
+                    "model": GEMINI_R3_MODEL,
+                    "gate_reasons": base.get("parallel_r3_gate_reasons") or [],
+                    "strict_source_attempts": int(record.get("attempts") or 0),
+                    "strict_source_failure": safe_error(record.get("error") or ""),
+                    "source_claude_r2_context_digest": stable_digest(base),
+                    "disposition": (
+                        "decision_free_deferred_strict_source_unavailable"
+                    ),
+                    "scientific_disposition_created": False,
+                    "reason": (
+                        "Two complete fail-closed attempts found no official PMC "
+                        "source that satisfied exact PMCID/PMID identity and "
+                        "full-article-body validation, so no Gemini decision was made."
+                    ),
+                    "frozen_at": now(),
+                }
+            frozen_records.append(record)
+
+        save_json(
+            output_dir / "r3_terminal_source_deferrals.json",
+            {
+                "schema_version": 1,
+                "updated_at": now(),
+                "decision_free_source_failure_count": len(terminal),
+                "deferrals": sorted(
+                    terminal.values(), key=lambda item: item["context_id"]
+                ),
+                "note": (
+                    "These contexts retain their Claude R2 inclusion and have no "
+                    "fabricated Gemini R3 decision."
+                ),
+            },
+        )
+        if frozen_records:
+            events = [
+                item for item in ledger.get("events", []) if isinstance(item, dict)
+            ]
+            events.extend(
+                {
+                    "event": "frozen_decision_free_source_deferral",
+                    "at": now(),
+                    **record,
+                    "disposition": (
+                        "decision_free_deferred_strict_source_unavailable"
+                    ),
+                    "scientific_disposition_created": False,
+                }
+                for record in frozen_records
+            )
+            save_json(
+                ledger_path,
+                {
+                    "schema_version": 1,
+                    "updated_at": now(),
+                    "unresolved_count": len(retained),
+                    "unresolved": sorted(
+                        retained, key=lambda item: item["work_unit_key"]
+                    ),
+                    "events": events,
+                },
+            )
+        return terminal
+
+
 def _run_units(
     units: list[Any],
     process: Callable[[Any], tuple[str, list[dict[str, Any]]]],
@@ -2473,6 +2624,7 @@ def run_r2(
     output_dir: Path = OUTPUT_DIR,
     *,
     batch_size: int = 8,
+    max_contexts_per_unit: int = R2_MAX_CONTEXTS_PER_UNIT,
     workers: int = 1,
     max_units: int = 0,
     client: OpenAI | None = None,
@@ -2531,6 +2683,7 @@ def run_r2(
         article_by_pmid,
         set(progress),
         batch_size=batch_size,
+        max_contexts_per_unit=max_contexts_per_unit,
     )
     total_pending_units = len(units)
     if max_units > 0:
@@ -2576,6 +2729,7 @@ def run_r2(
             "model": CLAUDE_R2_MODEL,
             "api_style": "chat_completions",
             "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+            "r2_max_contexts_per_unit": max_contexts_per_unit,
             "protocol_version": PROTOCOL_VERSION,
             "source_first_input_digest": first_packet.get("input_digest"),
             "context_input_digests": context_input_digests,
@@ -3492,6 +3646,7 @@ def _validate_r3_payload(
     *,
     text: str,
     pmcid: str,
+    allow_nonpoolable_fallback: bool = False,
 ) -> list[dict[str, Any]]:
     dual_screening._validate_raw_model_response_shape(payload, "full_text")
     return dual_screening.validate_full_text(
@@ -3500,6 +3655,7 @@ def _validate_r3_payload(
         source_text=text,
         source_identifier=pmcid,
         source_url=f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
+        allow_nonpoolable_fallback=allow_nonpoolable_fallback,
     )
 
 
@@ -3552,6 +3708,8 @@ def run_r3(
     client: OpenAI | None = None,
     source_loader: Callable[[Path, str, str], tuple[str, dict[str, Any]]] = _verified_pmc_text,
     resume_after_budget_reset: bool = False,
+    freeze_source_failures: bool = False,
+    allow_nonpoolable_fallback: bool = False,
 ) -> dict[str, Any]:
     _migrate_budget_problem_classification(output_dir)
     _recover_interrupted_active_dispatch(output_dir)
@@ -3565,6 +3723,11 @@ def run_r3(
         for item in r2["results"]
         if isinstance(item, dict) and item.get("full_text_eligible")
     }
+    terminal_source_deferrals = (
+        freeze_retried_r3_source_failures(output_dir, gated)
+        if freeze_source_failures
+        else _terminal_r3_source_deferrals(output_dir, gated)
+    )
     progress_path = output_dir / "gemini_r3_progress.json"
     progress_packet = load_json(progress_path, {})
     progress = {
@@ -3577,6 +3740,8 @@ def run_r3(
             == stable_digest(gated[item["context_id"]])
         )
     }
+    if set(progress) & set(terminal_source_deferrals):
+        raise RuntimeError("A Gemini result overlaps a terminal source deferral")
     source_manifest = load_json(output_dir / "r3_source_manifest.json", {})
     if not isinstance(source_manifest, dict):
         raise RuntimeError("Gemini R3 source manifest is malformed")
@@ -3585,7 +3750,7 @@ def run_r3(
     )
     units = _make_r3_units(
         gated,
-        set(progress),
+        set(progress) | set(terminal_source_deferrals),
         max_contexts_per_unit=max_contexts_per_unit,
     )
     total_pending_units = len(units)
@@ -3620,7 +3785,11 @@ def run_r3(
 
         def validate_and_bind(payload: dict[str, Any]) -> list[dict[str, Any]]:
             rows = _validate_r3_payload(
-                payload, expected, text=text, pmcid=pmcid
+                payload,
+                expected,
+                text=text,
+                pmcid=pmcid,
+                allow_nonpoolable_fallback=allow_nonpoolable_fallback,
             )
             binding = _r3_source_binding(canonical_source)
             for result in rows:
@@ -3643,6 +3812,7 @@ def run_r3(
             exposure_weights=dict(Counter(item["exposure"] for item in expected.values())),
             source_sha256=source_sha256,
             validator=validate_and_bind,
+            revalidate_invalid_cache=allow_nonpoolable_fallback,
         )
         _update_pmc_receipt_index(output_dir)
         # Problem identity intentionally omits the source digest, so a later
@@ -3653,7 +3823,10 @@ def run_r3(
         manifest = load_json(output_dir / "r3_source_manifest.json", {})
         if not isinstance(manifest, dict):
             raise RuntimeError("Gemini R3 source manifest is malformed")
-        complete = len(progress) == len(gated)
+        complete = (
+            (set(progress) | set(terminal_source_deferrals)) == set(gated)
+            and not (set(progress) & set(terminal_source_deferrals))
+        )
         _validate_r3_source_proofs(
             progress.values(), manifest, exact_coverage=complete
         )
@@ -3667,6 +3840,10 @@ def run_r3(
             "protocol_version": PROTOCOL_VERSION,
             "known_gated_contexts": len(gated),
             "completed_contexts": len(progress),
+            "terminal_source_deferral_contexts": len(
+                terminal_source_deferrals
+            ),
+            "nonpoolable_fallback_enabled": allow_nonpoolable_fallback,
             "status": "complete" if complete else "partial",
             "stopped_reason": stopped_reason,
             "budget_restart_required": (
@@ -3677,7 +3854,7 @@ def run_r3(
         }
         save_json(progress_path, packet)
         r2_complete = (output_dir / "claude_r2_results.json").exists()
-        if r2_complete and len(progress) == len(gated):
+        if r2_complete and complete:
             final = dict(packet)
             final["created_at"] = now()
             final["status_counts"] = dict(Counter(item.get("full_text_status") for item in progress.values()))
@@ -3741,7 +3918,11 @@ def run_r3(
     _run_units(units, process, success, error, workers, on_active=active)
     stopped = (
         "r3_complete"
-        if len(progress) == len(gated) and (output_dir / "claude_r2_results.json").exists()
+        if (
+            (set(progress) | set(terminal_source_deferrals)) == set(gated)
+            and not (set(progress) & set(terminal_source_deferrals))
+            and (output_dir / "claude_r2_results.json").exists()
+        )
         else "r3_infrastructure_budget_exhausted_restart_required"
         if budget_exhausted
         else "r3_bounded_max_units" if max_units > 0 and total_pending_units > len(units)
@@ -3978,6 +4159,23 @@ def write_outputs_and_state(output_dir: Path, *, stopped_reason: str) -> dict[st
     ]
     r2_results = [item for item in r2.get("results", []) if isinstance(item, dict)]
     r3_results = [item for item in r3.get("results", []) if isinstance(item, dict)]
+    science_gated = [item for item in r2_results if item.get("needs_full_text")]
+    gated_by_context = {
+        str(item.get("context_id")): item
+        for item in science_gated
+        if item.get("full_text_eligible")
+    }
+    terminal_source_deferrals = list(
+        _terminal_r3_source_deferrals(output_dir, gated_by_context).values()
+    )
+    r3_result_context_ids = {
+        str(item.get("context_id")) for item in r3_results
+    }
+    terminal_source_context_ids = {
+        str(item.get("context_id")) for item in terminal_source_deferrals
+    }
+    if r3_result_context_ids & terminal_source_context_ids:
+        raise RuntimeError("A Gemini result overlaps a terminal source deferral")
     source_manifest = load_json(output_dir / "r3_source_manifest.json", {})
     if not isinstance(source_manifest, dict):
         raise RuntimeError("Gemini R3 source manifest is malformed")
@@ -4049,11 +4247,16 @@ def write_outputs_and_state(output_dir: Path, *, stopped_reason: str) -> dict[st
         "exclusions": claude_exclusions + gemini_exclusions,
         "note": "Operational failures are unresolved work, never exclusions.",
     })
+    all_r3_source_deferrals = no_pmcid_deferrals + terminal_source_deferrals
     save_json(output_dir / "r3_source_deferrals.json", {
         "schema_version": 1,
         "updated_at": now(),
         "decision_free_no_pmcid_count": len(no_pmcid_deferrals),
-        "deferrals": no_pmcid_deferrals,
+        "decision_free_strict_source_failure_count": len(
+            terminal_source_deferrals
+        ),
+        "decision_free_total_count": len(all_r3_source_deferrals),
+        "deferrals": all_r3_source_deferrals,
         "note": "These contexts remain included at R2 and have no fabricated R3 decision.",
     })
     for stage, path in (
@@ -4087,18 +4290,18 @@ def write_outputs_and_state(output_dir: Path, *, stopped_reason: str) -> dict[st
     metadata_operational_problems = int(
         metadata_problem_packet.get("unresolved_count") or 0
     )
-    science_gated = [item for item in r2_results if item.get("needs_full_text")]
-    gated = [item for item in science_gated if item.get("full_text_eligible")]
     complete = bool(
         expected_r2
         and len(r2_results) == expected_r2
-        and len(r3_results) == len(gated)
+        and (r3_result_context_ids | terminal_source_context_ids)
+        == set(gated_by_context)
         and not problems
         and not metadata_operational_problems
     )
     terminal_status = (
         "complete_with_decision_free_source_deferrals"
-        if complete and (no_pmcid_deferrals or r2_source_deferrals)
+        if complete
+        and (all_r3_source_deferrals or r2_source_deferrals)
         else "complete"
         if complete
         else "in_progress"
@@ -4113,7 +4316,9 @@ def write_outputs_and_state(output_dir: Path, *, stopped_reason: str) -> dict[st
             "api_style": "chat_completions",
             "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
             "response_format_omitted": True,
-            "r2_max_contexts_per_unit": R2_MAX_CONTEXTS_PER_UNIT,
+            "r2_max_contexts_per_unit": int(
+                r2.get("r2_max_contexts_per_unit") or R2_MAX_CONTEXTS_PER_UNIT
+            ),
             "r3_default_max_contexts_per_unit": R3_MAX_CONTEXTS_PER_UNIT,
         },
         "catalog_exposures": len(catalog_exposures()),
@@ -4151,12 +4356,15 @@ def write_outputs_and_state(output_dir: Path, *, stopped_reason: str) -> dict[st
         "claude_r2_completed_contexts": len(r2_results),
         "claude_r2_exclusions": len(claude_exclusions),
         "gemini_r3_science_gate_contexts": len(science_gated),
-        "gemini_r3_pmc_eligible_contexts": len(gated),
+        "gemini_r3_pmc_eligible_contexts": len(gated_by_context),
         "gemini_r3_completed_contexts": len(r3_results),
         "gemini_r3_verified_source_manifest_entries": len(source_manifest),
         "gemini_r3_source_manifest_digest": stable_digest(source_manifest),
         "gemini_r3_exclusions": len(gemini_exclusions),
         "gemini_r3_decision_free_no_pmcid_deferrals": len(no_pmcid_deferrals),
+        "gemini_r3_decision_free_source_failure_deferrals": len(
+            terminal_source_deferrals
+        ),
         "interrupted_gateway_attempts_with_unknown_usage_and_billing": len(
             interrupted_receipts
         ),
@@ -4216,6 +4424,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument(
+        "--r2-max-contexts-per-unit",
+        type=int,
+        default=R2_MAX_CONTEXTS_PER_UNIT,
+        help="Hard Claude R2 context ceiling for each deterministic work unit.",
+    )
+    parser.add_argument(
         "--r3-max-contexts-per-unit",
         type=int,
         default=R3_MAX_CONTEXTS_PER_UNIT,
@@ -4236,9 +4450,27 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "permit a stage blocked by a prior 429 budget_exceeded response to retry."
         ),
     )
+    parser.add_argument(
+        "--freeze-source-failures",
+        action="store_true",
+        help=(
+            "After at least two strict JATS/HTML/PDF retrieval failures, freeze "
+            "those PMCID contexts as decision-free source deferrals."
+        ),
+    )
+    parser.add_argument(
+        "--r3-allow-nonpoolable-fallback",
+        action="store_true",
+        help=(
+            "After strict retries, conservatively retain malformed full-text "
+            "dispositions as eligible but not poolable when an audited fallback exists."
+        ),
+    )
     args = parser.parse_args(argv)
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
+    if args.r2_max_contexts_per_unit < 1:
+        parser.error("--r2-max-contexts-per-unit must be positive")
     if not 1 <= args.workers <= 16:
         parser.error("--workers must be between 1 and 16")
     if args.r3_max_contexts_per_unit < 1:
@@ -4266,6 +4498,7 @@ def main(argv: list[str] | None = None) -> int:
             r2 = run_r2(
                 args.output_dir,
                 batch_size=args.batch_size,
+                max_contexts_per_unit=args.r2_max_contexts_per_unit,
                 workers=args.workers,
                 max_units=args.max_units,
                 resume_after_budget_reset=args.resume_after_budget_reset,
@@ -4281,6 +4514,8 @@ def main(argv: list[str] | None = None) -> int:
                 max_units=args.max_units,
                 max_contexts_per_unit=args.r3_max_contexts_per_unit,
                 resume_after_budget_reset=args.resume_after_budget_reset,
+                freeze_source_failures=args.freeze_source_failures,
+                allow_nonpoolable_fallback=args.r3_allow_nonpoolable_fallback,
             )
         state = write_outputs_and_state(args.output_dir, stopped_reason=(
             "status_only"

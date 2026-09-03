@@ -1,0 +1,1193 @@
+{
+  "schema_version": 1,
+  "receipt_id": "09e4558fda471fb738099eb187c85ab9204c4634e2ec175abf105e389575a082",
+  "requested_at": "2026-09-03T17:30:34.403320-04:00",
+  "received_at": "2026-09-03T17:30:58.671366-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "65fffad87c786ba5c48458264c0c15a5a5acd7a9e775a0d6f7030e1a8c1c0d58",
+  "attempt": 1,
+  "context_ids": [
+    "19141639|Processed meat intake|Lung and bronchus cancer",
+    "19141639|Red meat|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "2df0d27f7d940a6b05631cf3345303aa7a46486995614e6238214777013d078b",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17235,
+    "cached_input_tokens": 0,
+    "output_tokens": 4978,
+    "reasoning_tokens": 821
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.031593750000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "23239d8e-6ff6-4a84-b5e9-ebaae8903335",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.031593750000000004"
+  },
+  "output_sha256": "a04e4130ac891ed3978b2677d7e1c0dd06ccd472613b43689794019a9a81118c",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"19141639|Processed meat intake|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Population-based case-control study assessing processed meat intake in relation to incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.7,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.4,\n        \"ci_upper\": 2.1,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 3976,\n        \"cases\": 1903,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Tertile 3 (highest)\",\n        \"reference_group\": \"Tertile 1 (lowest)\",\n        \"unit\": \"frequency per week\",\n        \"scale\": \"tertiles\",\n        \"adjusted_model\": \"Adjusted for age, gender, area of residence, education, bmi, alcohol, smoking intensity in pack-year per day, duration of cigarettes smoking, and years since last cigarettes\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Italy\",\n        \"population\": \"EAGLE study participants from Lombardy, Italy\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"T3 vs T1 (median weekly freq: female 7.7 vs 1.5; male 9.0 vs 1.9)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Of the 4221 cases and controls, 245 participants (198 cases and 47 controls) did not complete the FFQ and were excluded from this analysis, resulting in a study population of 1903 cases and 2073 controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Statistical Analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"resulting in a study population of 1903 cases and 2073 controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Statistical Analysis, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"processed meat weekly frequency of intakes had increased risks of lung cancer (OR = 1.8; 95% CI: 1.5–2.2; p-trend <0.001 and OR = 1.7; 95% CI = 1.4–2.1; p-trend <0.001, respectively)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Results, Fresh Red Meat and Processed Meat, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"OR = 1.7; 95% CI = 1.4–2.1; p-trend <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Results, Fresh Red Meat and Processed Meat, paragraph 1\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p-trend <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Individuals in the highest compared to the lowest tertile of fresh red meat and processed meat weekly frequency of intakes had increased risks of lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Results, Fresh Red Meat and Processed Meat, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"Briefly, EAGLE is a large population-based case-control study conducted in the Lombardy region of Italy\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Study Population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Between April 2002 and February 2005, primary lung cancer cases (n=2101) were recruited from 13 hospitals\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Study Population, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"conducted in the Lombardy region of Italy\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Study Population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"demographic information for virtually all Italians from the catchment area\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Study Population, paragraph 2\"\n          },\n          \"gender\": {\n            \"excerpt\": \"matched to cases on gender, residence, and age\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Particular attention was given to the collection of data on tobacco exposure including active smoking\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Exposure Assessment, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Median, frequency per week (IQR ‡ ) Female 1.5 (1.2) 3.8 (1.5) 7.7 (4.0) Male 1.9 (1.3) 4.5 (1.5) 9.0 (4.4)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary information was obtained at baseline from a short, self-administered 58-item food frequency questionnaire (FFQ)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Exposure Assessment, paragraph 2\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"19141639|Red meat|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Population-based case-control study evaluating fresh red meat intake and lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.8,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.5,\n        \"ci_upper\": 2.2,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 3976,\n        \"cases\": 1903,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Tertile 3 (highest)\",\n        \"reference_group\": \"Tertile 1 (lowest)\",\n        \"unit\": \"frequency per week\",\n        \"scale\": \"tertiles\",\n        \"adjusted_model\": \"Adjusted for age, gender, area of residence, education, bmi, alcohol, smoking intensity in pack-year per day, duration of cigarettes smoking, and years since last cigarettes\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Italy\",\n        \"population\": \"EAGLE study participants from Lombardy, Italy\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"T3 vs T1 (median weekly freq: female 3.5 vs 0.36; male 3.7 vs 0.55)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Of the 4221 cases and controls, 245 participants (198 cases and 47 controls) did not complete the FFQ and were excluded from this analysis, resulting in a study population of 1903 cases and 2073 controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Statistical Analysis, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"resulting in a study population of 1903 cases and 2073 controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Statistical Analysis, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR=1.8; 95% CI=1.5–2.2; p-trend<0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"OR=1.8; 95% CI=1.5–2.2; p-trend<0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p-trend <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Individuals in the highest compared to the lowest tertile of fresh red meat and processed meat weekly frequency of intakes had increased risks of lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Results, Fresh Red Meat and Processed Meat, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"Briefly, EAGLE is a large population-based case-control study conducted in the Lombardy region of Italy\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Study Population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Between April 2002 and February 2005, primary lung cancer cases (n=2101) were recruited from 13 hospitals\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Study Population, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"conducted in the Lombardy region of Italy\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Study Population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"demographic information for virtually all Italians from the catchment area\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Study Population, paragraph 2\"\n          },\n          \"gender\": {\n            \"excerpt\": \"matched to cases on gender, residence, and age\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Particular attention was given to the collection of data on tobacco exposure including active smoking\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Exposure Assessment, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Median, frequency per week (IQR ‡ ) Female 0.36 (0.36) 1.4 (0.7) 3.5 (1.7) Male 0.55 (0.48) 1.7 (0.7) 3.7 (1.8)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary information was obtained at baseline from a short, self-administered 58-item food frequency questionnaire (FFQ)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/\",\n            \"location\": \"Material and Methods, Exposure Assessment, paragraph 2\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "19141639|Processed meat intake|Lung and bronchus cancer",
+      "pmid": "19141639",
+      "pmcid": "PMC2720759",
+      "published_date": "2009-02-01",
+      "title": "Intakes of red meat, processed meat, and meat mutagens increase lung cancer risk.",
+      "authors": [
+        "Lam TK",
+        "Cross AJ",
+        "Consonni D",
+        "Randi G",
+        "Bagnardi V",
+        "Bertazzi PA",
+        "Caporaso NE",
+        "Sinha R",
+        "Subar AF",
+        "Landi MT"
+      ],
+      "journal": "Cancer research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+      "exposure": "Processed meat intake",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study assessing processed meat intake in relation to incident lung cancer risk.",
+      "missing_key_fields": [
+        "total_n",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.7,
+        "effect_type": "OR",
+        "ci_lower": 1.4,
+        "ci_upper": 2.1,
+        "p_value": 2.8978576953844503e-07,
+        "total_n": 3976,
+        "cases": 1903,
+        "comparison_type": "tertile",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest tertile of processed meat intake",
+        "reference_group": "lowest tertile of processed meat intake",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariable unconditional logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.10343687723509759,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "population": "primary lung cancer cases from 13 hospitals in the Lombardy region and matched population controls",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "sex-specific tertiles of processed meat intake",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Diet was assessed in 1,903 cases and 2,073 controls and used in conjunction with a meat mutagen database to estimate intake of heterocyclic amines (HCA) and benzo(a)pyrene (BaP).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods/results; total_n derived from reported group counts 1903 + 2073 = 3976"
+          },
+          "cases": {
+            "excerpt": "Diet was assessed in 1,903 cases and 2,073 controls and used in conjunction with a meat mutagen database to estimate intake of heterocyclic amines (HCA) and benzo(a)pyrene (BaP).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods/results"
+          },
+          "effect_size": {
+            "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR, 1.8; 95% CI, 1.5-2.2; P trend < 0.001 and OR, 1.7; 95% CI, 1.4-2.1; P trend < 0.001, respectively); the risks were strongest among never smokers (OR, 2.4; 95% CI, 1.4-4.0; P trend = 0.001 and OR, 2.5; 95% CI, 1.5-4.2; P trend = 0.001, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR, 1.8; 95% CI, 1.5-2.2; P trend < 0.001 and OR, 1.7; 95% CI, 1.4-2.1; P trend < 0.001, respectively); the risks were strongest among never smokers (OR, 2.4; 95% CI, 1.4-4.0; P trend = 0.001 and OR, 2.5; 95% CI, 1.5-4.2; P trend = 0.001, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Multivariable odds ratios (OR) and 95% confidence intervals (95% CI) for sex-specific tertiles of intake were calculated using unconditional logistic regression",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "Environment And Genetics in Lung cancer Etiology, a population-based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "13 hospitals within the Lombardy region of Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "matched to cases on gender, residence, and age",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "sex-specific tertiles of intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed in 1,903 cases and 2,073 controls and used in conjunction with a meat mutagen database",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "3aa7305cc693c08bae5ed565d8c1bcc225d3517cb6d5ebb14d2a01729e426a54",
+        "inversion_applied": false,
+        "estimate_identity_digest": "3aa7305cc693c08bae5ed565d8c1bcc225d3517cb6d5ebb14d2a01729e426a54",
+        "estimate_bundle_digest": "fabb4e9870eae62fdbc748972126e8c2f111d8a3de3a73ae4bf8e7fa573692f8",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "db25f99743409da24e4f9671e2f395ba4f0f6579c12a2db5869cbe866ef6756a",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 2.5,
+            "effect_type": "OR",
+            "ci_lower": 1.5,
+            "ci_upper": 4.2,
+            "p_value": 0.00048579823965689775,
+            "total_n": null,
+            "cases": null,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest tertile of processed meat intake",
+            "reference_group": "lowest tertile of processed meat intake",
+            "unit": null,
+            "scale": "ratio",
+            "adjusted_model": "multivariable unconditional logistic regression",
+            "subgroup": "never smokers",
+            "stratum": "never smokers",
+            "standard_error": 0.26266284107837323,
+            "design": "case-control",
+            "timing": null,
+            "continent": "Europe",
+            "country": "Italy",
+            "population": "primary lung cancer cases from 13 hospitals in the Lombardy region and matched population controls",
+            "gender": "Mixed",
+            "smoking_status": "never smoker",
+            "exposure_quantification": "sex-specific tertiles of processed meat intake",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": null,
+              "cases": null,
+              "effect_size": {
+                "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR, 1.8; 95% CI, 1.5-2.2; P trend < 0.001 and OR, 1.7; 95% CI, 1.4-2.1; P trend < 0.001, respectively); the risks were strongest among never smokers (OR, 2.4; 95% CI, 1.4-4.0; P trend = 0.001 and OR, 2.5; 95% CI, 1.5-4.2; P trend = 0.001, respectively).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR, 1.8; 95% CI, 1.5-2.2; P trend < 0.001 and OR, 1.7; 95% CI, 1.4-2.1; P trend < 0.001, respectively); the risks were strongest among never smokers (OR, 2.4; 95% CI, 1.4-4.0; P trend = 0.001 and OR, 2.5; 95% CI, 1.5-4.2; P trend = 0.001, respectively).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "highest-versus-lowest tertile",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "a population-based case-control study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              },
+              "timing": null,
+              "continent": {
+                "excerpt": "13 hospitals within the Lombardy region of Italy",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "matched to cases on gender, residence, and age",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": {
+                "excerpt": "the risks were strongest among never smokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, results"
+              },
+              "exposure_quantification": {
+                "excerpt": "sex-specific tertiles of intake",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed in 1,903 cases and 2,073 controls",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "a5aa686e46789f48ba4164e201a7e7f0ab8d30acbce87f2882ed1a89c2a19810",
+            "inversion_applied": false,
+            "estimate_identity_digest": "a5aa686e46789f48ba4164e201a7e7f0ab8d30acbce87f2882ed1a89c2a19810",
+            "estimate_bundle_digest": "8f253cc81cc8f6bce061d0a3296ce8ab24965e34dde9d400b3bf186906fce9c5",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "11c9c0c9fe0dd452363d4d43d9e89c1b995faab40801736adacdc91454fc3793",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.7,
+            "effect_type": "OR",
+            "ci_lower": 1.4,
+            "ci_upper": 2.1,
+            "p_value": 2.8978576953844503e-07,
+            "total_n": 3976,
+            "cases": 1903,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Tertile 3 (highest)",
+            "reference_group": "Tertile 1 (lowest)",
+            "unit": "frequency per week",
+            "scale": "tertiles",
+            "adjusted_model": "Adjusted for age, gender, area of residence, education, bmi, alcohol, smoking intensity in pack-year per day, duration of cigarettes smoking, and years since last cigarettes",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.10343687723509759,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Italy",
+            "population": "EAGLE study participants from Lombardy, Italy",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "T3 vs T1 (median weekly freq: female 7.7 vs 1.5; male 9.0 vs 1.9)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Of the 4221 cases and controls, 245 participants (198 cases and 47 controls) did not complete the FFQ and were excluded from this analysis, resulting in a study population of 1903 cases and 2073 controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Statistical Analysis, paragraph 1; total_n derived from reported group counts 1903 + 2073 = 3976"
+              },
+              "cases": {
+                "excerpt": "Cases (N=1903)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Statistical Analysis, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR=1.8; 95% CI=1.5–2.2; p-trend<0.001 and OR=1.7; 95% CI=1.4–2.1; p-trend<0.001, respectively); the risks were strongest among never smokers (OR=2.4, 95% CI=1.4–4.0, p-trend=0.001 and OR=2.5, 95% CI=1.5–4.2, p-trend=0.001, respectively).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Results, Fresh Red Meat and Processed Meat, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "Individuals in the highest compared to the lowest tertile of fresh red meat and processed meat weekly frequency of intakes had increased risks of lung cancer (OR = 1.8; 95% CI: 1.5–2.2; p-trend <0.001 and OR = 1.7; 95% CI = 1.4–2.1; p-trend <0.001, respectively) ( Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Results, Fresh Red Meat and Processed Meat, paragraph 1"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Individuals in the highest compared to the lowest tertile of fresh red meat and processed meat weekly frequency of intakes had increased risks of lung cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Results, Fresh Red Meat and Processed Meat, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Briefly, EAGLE is a large population-based case-control study conducted in the Lombardy region of Italy",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Study Population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Between April 2002 and February 2005, primary lung cancer cases (n=2101) were recruited from 13 hospitals",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Study Population, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "conducted in the Lombardy region of Italy",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "demographic information for virtually all Italians from the catchment area",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Study Population, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "matched to cases on gender, residence, and age",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Abstract, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Particular attention was given to the collection of data on tobacco exposure including active smoking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Exposure Assessment, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary information was obtained at baseline from a short, self-administered 58-item food frequency questionnaire (FFQ)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Exposure Assessment, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "d2f0f03825e73742847b88def4ebf7c8445f25b0ec47fdea4490b06a13faa9e6",
+            "inversion_applied": false,
+            "estimate_identity_digest": "d2f0f03825e73742847b88def4ebf7c8445f25b0ec47fdea4490b06a13faa9e6",
+            "estimate_bundle_digest": "004cb7c6b4884781ac4ec6edbf67ecaa64cfc95228725774ae8690b053901de4",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "demographic information for virtually all Italians from the catchment area",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "3aa7305cc693c08bae5ed565d8c1bcc225d3517cb6d5ebb14d2a01729e426a54",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19141639|Processed meat intake|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Population-based case-control study assessing processed meat intake in relation to incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.7,
+          "effect_type": "OR",
+          "ci_lower": 1.4,
+          "ci_upper": 2.1,
+          "p_value": "<0.001",
+          "total_n": 3976,
+          "cases": 1903,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Tertile 3 (highest)",
+          "reference_group": "Tertile 1 (lowest)",
+          "unit": "frequency per week",
+          "scale": "tertiles",
+          "adjusted_model": "Adjusted for age, gender, area of residence, education, bmi, alcohol, smoking intensity in pack-year per day, duration of cigarettes smoking, and years since last cigarettes",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "Italy",
+          "population": "EAGLE study participants from Lombardy, Italy",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "T3 vs T1 (median weekly freq: female 7.7 vs 1.5; male 9.0 vs 1.9)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Of the 4221 cases and controls, 245 participants (198 cases and 47 controls) did not complete the FFQ and were excluded from this analysis, resulting in a study population of 1903 cases and 2073 controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Statistical Analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "resulting in a study population of 1903 cases and 2073 controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Statistical Analysis, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "processed meat weekly frequency of intakes had increased risks of lung cancer (OR = 1.8; 95% CI: 1.5–2.2; p-trend <0.001 and OR = 1.7; 95% CI = 1.4–2.1; p-trend <0.001, respectively)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Results, Fresh Red Meat and Processed Meat, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "OR = 1.7; 95% CI = 1.4–2.1; p-trend <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Results, Fresh Red Meat and Processed Meat, paragraph 1"
+            },
+            "p_value": {
+              "excerpt": "p-trend <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Individuals in the highest compared to the lowest tertile of fresh red meat and processed meat weekly frequency of intakes had increased risks of lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Results, Fresh Red Meat and Processed Meat, paragraph 1"
+            },
+            "design": {
+              "excerpt": "Briefly, EAGLE is a large population-based case-control study conducted in the Lombardy region of Italy",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Study Population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Between April 2002 and February 2005, primary lung cancer cases (n=2101) were recruited from 13 hospitals",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Study Population, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "conducted in the Lombardy region of Italy",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Study Population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "demographic information for virtually all Italians from the catchment area",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Study Population, paragraph 2"
+            },
+            "gender": {
+              "excerpt": "matched to cases on gender, residence, and age",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Abstract, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Particular attention was given to the collection of data on tobacco exposure including active smoking",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Exposure Assessment, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Median, frequency per week (IQR ‡ ) Female 1.5 (1.2) 3.8 (1.5) 7.7 (4.0) Male 1.9 (1.3) 4.5 (1.5) 9.0 (4.4)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary information was obtained at baseline from a short, self-administered 58-item food frequency questionnaire (FFQ)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Exposure Assessment, paragraph 2"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41300,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "8bac43d448246c2b454ff93acae5c70e792ec0a7a944542dd09029cb9b6857af",
+      "pmc_source_receipt_digest": "16ca26e536c342033e3df6d9bd611ba922755a5b9092c5d67f05daa3575c7810",
+      "pmc_source_raw_sha256": "927f3b56b5fe1106e8f27e0bb876c556dbca340fcb2c71af6813d58456fe7218",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "463e86be72d6009236efc99037df0905e1058d4091209044acd3c579f20fc45d"
+    },
+    {
+      "context_id": "19141639|Red meat|Lung and bronchus cancer",
+      "pmid": "19141639",
+      "pmcid": "PMC2720759",
+      "published_date": "2009-02-01",
+      "title": "Intakes of red meat, processed meat, and meat mutagens increase lung cancer risk.",
+      "authors": [
+        "Lam TK",
+        "Cross AJ",
+        "Consonni D",
+        "Randi G",
+        "Bagnardi V",
+        "Bertazzi PA",
+        "Caporaso NE",
+        "Sinha R",
+        "Subar AF",
+        "Landi MT"
+      ],
+      "journal": "Cancer research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+      "exposure": "Red meat",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study evaluating fresh red meat intake and lung cancer risk.",
+      "missing_key_fields": [
+        "total_n",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.8,
+        "effect_type": "OR",
+        "ci_lower": 1.5,
+        "ci_upper": 2.2,
+        "p_value": 1.7877957622633009e-09,
+        "total_n": 3976,
+        "cases": 1903,
+        "comparison_type": "tertile",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest tertile of red meat intake",
+        "reference_group": "lowest tertile of red meat intake",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariable unconditional logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.09770390049947347,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "population": "primary lung cancer cases from 13 hospitals in the Lombardy region and matched population controls",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "sex-specific tertiles of red meat intake",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Diet was assessed in 1,903 cases and 2,073 controls and used in conjunction with a meat mutagen database to estimate intake of heterocyclic amines (HCA) and benzo(a)pyrene (BaP).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods/results; total_n derived from reported group counts 1903 + 2073 = 3976"
+          },
+          "cases": {
+            "excerpt": "Diet was assessed in 1,903 cases and 2,073 controls and used in conjunction with a meat mutagen database to estimate intake of heterocyclic amines (HCA) and benzo(a)pyrene (BaP).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods/results"
+          },
+          "effect_size": {
+            "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR, 1.8; 95% CI, 1.5-2.2; P trend < 0.001 and OR, 1.7; 95% CI, 1.4-2.1; P trend < 0.001, respectively); the risks were strongest among never smokers (OR, 2.4; 95% CI, 1.4-4.0; P trend = 0.001 and OR, 2.5; 95% CI, 1.5-4.2; P trend = 0.001, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR, 1.8; 95% CI, 1.5-2.2; P trend < 0.001 and OR, 1.7; 95% CI, 1.4-2.1; P trend < 0.001, respectively); the risks were strongest among never smokers (OR, 2.4; 95% CI, 1.4-4.0; P trend = 0.001 and OR, 2.5; 95% CI, 1.5-4.2; P trend = 0.001, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Multivariable odds ratios (OR) and 95% confidence intervals (95% CI) for sex-specific tertiles of intake were calculated using unconditional logistic regression",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "Environment And Genetics in Lung cancer Etiology, a population-based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "13 hospitals within the Lombardy region of Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "matched to cases on gender, residence, and age",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "sex-specific tertiles of intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed in 1,903 cases and 2,073 controls and used in conjunction with a meat mutagen database",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "4ad38bd67772659231d6bc84599dc7005363ad6dc6220f31708bd6517d4fdd9e",
+        "inversion_applied": false,
+        "estimate_identity_digest": "4ad38bd67772659231d6bc84599dc7005363ad6dc6220f31708bd6517d4fdd9e",
+        "estimate_bundle_digest": "bef93da163496b32c8aee3213f7f0830d97f2717c0a634618f37bb16a216bf6b",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "b245390fa7410e0dfd731a80c3f1b4d1d64c670ab002e9ec41bbeebf08eab412",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 2.4,
+            "effect_type": "OR",
+            "ci_lower": 1.4,
+            "ci_upper": 4.0,
+            "p_value": 0.0010796250948627143,
+            "total_n": null,
+            "cases": null,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest tertile of red meat intake",
+            "reference_group": "lowest tertile of red meat intake",
+            "unit": null,
+            "scale": "ratio",
+            "adjusted_model": "multivariable unconditional logistic regression",
+            "subgroup": "never smokers",
+            "stratum": "never smokers",
+            "standard_error": 0.26781668764822747,
+            "design": "case-control",
+            "timing": null,
+            "continent": "Europe",
+            "country": "Italy",
+            "population": "primary lung cancer cases from 13 hospitals in the Lombardy region and matched population controls",
+            "gender": "Mixed",
+            "smoking_status": "never smoker",
+            "exposure_quantification": "sex-specific tertiles of red meat intake",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": null,
+              "cases": null,
+              "effect_size": {
+                "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR, 1.8; 95% CI, 1.5-2.2; P trend < 0.001 and OR, 1.7; 95% CI, 1.4-2.1; P trend < 0.001, respectively); the risks were strongest among never smokers (OR, 2.4; 95% CI, 1.4-4.0; P trend = 0.001 and OR, 2.5; 95% CI, 1.5-4.2; P trend = 0.001, respectively).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR, 1.8; 95% CI, 1.5-2.2; P trend < 0.001 and OR, 1.7; 95% CI, 1.4-2.1; P trend < 0.001, respectively); the risks were strongest among never smokers (OR, 2.4; 95% CI, 1.4-4.0; P trend = 0.001 and OR, 2.5; 95% CI, 1.5-4.2; P trend = 0.001, respectively).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "highest-versus-lowest tertile",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "a population-based case-control study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              },
+              "timing": null,
+              "continent": {
+                "excerpt": "13 hospitals within the Lombardy region of Italy",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "matched to cases on gender, residence, and age",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": {
+                "excerpt": "the risks were strongest among never smokers",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, results"
+              },
+              "exposure_quantification": {
+                "excerpt": "sex-specific tertiles of intake",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              },
+              "exposure_measurement": {
+                "excerpt": "Diet was assessed in 1,903 cases and 2,073 controls",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19141639/",
+                "location": "abstract, methods"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "5a75fe9068378d3a6936368563fe7d9e6925e08ef51334e7df5db41f02834268",
+            "inversion_applied": false,
+            "estimate_identity_digest": "5a75fe9068378d3a6936368563fe7d9e6925e08ef51334e7df5db41f02834268",
+            "estimate_bundle_digest": "9e4d4f3c275e405c5c6eb4cffe89e12c8888537b80ab2847f3e44774e76b389f",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "8dd9c3a87cb95f1d14499e1427f54547e440a2343b16feb3bcc08dab0660367d",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.8,
+            "effect_type": "OR",
+            "ci_lower": 1.5,
+            "ci_upper": 2.2,
+            "p_value": 1.7877957622633009e-09,
+            "total_n": 3976,
+            "cases": 1903,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Tertile 3 (highest)",
+            "reference_group": "Tertile 1 (lowest)",
+            "unit": "frequency per week",
+            "scale": "tertiles",
+            "adjusted_model": "Adjusted for age, gender, area of residence, education, bmi, alcohol, smoking intensity in pack-year per day, duration of cigarettes smoking, and years since last cigarettes",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.09770390049947347,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Italy",
+            "population": "EAGLE study participants from Lombardy, Italy",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "T3 vs T1 (median weekly freq: female 3.5 vs 0.36; male 3.7 vs 0.55)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Of the 4221 cases and controls, 245 participants (198 cases and 47 controls) did not complete the FFQ and were excluded from this analysis, resulting in a study population of 1903 cases and 2073 controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Statistical Analysis, paragraph 1; total_n derived from reported group counts 1903 + 2073 = 3976"
+              },
+              "cases": {
+                "excerpt": "Cases (N=1903)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Statistical Analysis, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR=1.8; 95% CI=1.5–2.2; p-trend<0.001 and OR=1.7; 95% CI=1.4–2.1; p-trend<0.001, respectively); the risks were strongest among never smokers (OR=2.4, 95% CI=1.4–4.0, p-trend=0.001 and OR=2.5, 95% CI=1.5–4.2, p-trend=0.001, respectively).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Abstract, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "Individuals in the highest compared to the lowest tertile of fresh red meat and processed meat weekly frequency of intakes had increased risks of lung cancer (OR = 1.8; 95% CI: 1.5–2.2; p-trend <0.001 and OR = 1.7; 95% CI = 1.4–2.1; p-trend <0.001, respectively) ( Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Abstract, paragraph 1"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Individuals in the highest compared to the lowest tertile of fresh red meat and processed meat weekly frequency of intakes had increased risks of lung cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Results, Fresh Red Meat and Processed Meat, paragraph 1"
+              },
+              "design": {
+                "excerpt": "Briefly, EAGLE is a large population-based case-control study conducted in the Lombardy region of Italy",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Study Population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Between April 2002 and February 2005, primary lung cancer cases (n=2101) were recruited from 13 hospitals",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Study Population, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "conducted in the Lombardy region of Italy",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "demographic information for virtually all Italians from the catchment area",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Study Population, paragraph 2"
+              },
+              "gender": {
+                "excerpt": "matched to cases on gender, residence, and age",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Abstract, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "Particular attention was given to the collection of data on tobacco exposure including active smoking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Exposure Assessment, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary information was obtained at baseline from a short, self-administered 58-item food frequency questionnaire (FFQ)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+                "location": "Material and Methods, Exposure Assessment, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "94ca1d586f706851db9d0045aeb53472d8b0e9f5e500b12ea68b1551735a3139",
+            "inversion_applied": false,
+            "estimate_identity_digest": "94ca1d586f706851db9d0045aeb53472d8b0e9f5e500b12ea68b1551735a3139",
+            "estimate_bundle_digest": "8cec63de80f8f8b107bb1f5afd64c6ce0de10ef9bd73d5b064ccc2d05f5f2b79",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "demographic information for virtually all Italians from the catchment area",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "4ad38bd67772659231d6bc84599dc7005363ad6dc6220f31708bd6517d4fdd9e",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19141639|Red meat|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Population-based case-control study evaluating fresh red meat intake and lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.8,
+          "effect_type": "OR",
+          "ci_lower": 1.5,
+          "ci_upper": 2.2,
+          "p_value": "<0.001",
+          "total_n": 3976,
+          "cases": 1903,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Tertile 3 (highest)",
+          "reference_group": "Tertile 1 (lowest)",
+          "unit": "frequency per week",
+          "scale": "tertiles",
+          "adjusted_model": "Adjusted for age, gender, area of residence, education, bmi, alcohol, smoking intensity in pack-year per day, duration of cigarettes smoking, and years since last cigarettes",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "Italy",
+          "population": "EAGLE study participants from Lombardy, Italy",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "T3 vs T1 (median weekly freq: female 3.5 vs 0.36; male 3.7 vs 0.55)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Of the 4221 cases and controls, 245 participants (198 cases and 47 controls) did not complete the FFQ and were excluded from this analysis, resulting in a study population of 1903 cases and 2073 controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Statistical Analysis, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "resulting in a study population of 1903 cases and 2073 controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Statistical Analysis, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Red and processed meat were positively associated with lung cancer risk (highest-versus-lowest tertile: OR=1.8; 95% CI=1.5–2.2; p-trend<0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Abstract, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "OR=1.8; 95% CI=1.5–2.2; p-trend<0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Abstract, paragraph 1"
+            },
+            "p_value": {
+              "excerpt": "p-trend <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Individuals in the highest compared to the lowest tertile of fresh red meat and processed meat weekly frequency of intakes had increased risks of lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Results, Fresh Red Meat and Processed Meat, paragraph 1"
+            },
+            "design": {
+              "excerpt": "Briefly, EAGLE is a large population-based case-control study conducted in the Lombardy region of Italy",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Study Population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Between April 2002 and February 2005, primary lung cancer cases (n=2101) were recruited from 13 hospitals",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Study Population, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "conducted in the Lombardy region of Italy",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Study Population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "demographic information for virtually all Italians from the catchment area",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Study Population, paragraph 2"
+            },
+            "gender": {
+              "excerpt": "matched to cases on gender, residence, and age",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Abstract, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "Particular attention was given to the collection of data on tobacco exposure including active smoking",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Exposure Assessment, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Median, frequency per week (IQR ‡ ) Female 0.36 (0.36) 1.4 (0.7) 3.5 (1.7) Male 0.55 (0.48) 1.7 (0.7) 3.7 (1.8)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary information was obtained at baseline from a short, self-administered 58-item food frequency questionnaire (FFQ)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720759/",
+              "location": "Material and Methods, Exposure Assessment, paragraph 2"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41300,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "8bac43d448246c2b454ff93acae5c70e792ec0a7a944542dd09029cb9b6857af",
+      "pmc_source_receipt_digest": "16ca26e536c342033e3df6d9bd611ba922755a5b9092c5d67f05daa3575c7810",
+      "pmc_source_raw_sha256": "927f3b56b5fe1106e8f27e0bb876c556dbca340fcb2c71af6813d58456fe7218",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "69b908fe051de84b82c6aa5e705ddac5f35881c00ef992ff6ff0cece18fb939f"
+    }
+  ]
+}

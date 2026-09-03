@@ -1,0 +1,1871 @@
+{
+  "schema_version": 1,
+  "receipt_id": "4b938b9dcb850c18ab3dff6bb24a139e83197da67e984cb627dc32d117992cf4",
+  "requested_at": "2026-09-03T17:25:19.752218-04:00",
+  "received_at": "2026-09-03T17:26:13.991369-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "6d4a94a64b405c716c385e051722fc1f7e51aedd6b84fceb65ed9673e5526f6b",
+  "attempt": 1,
+  "context_ids": [
+    "38037323|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "8a38ea104ed9b488934896de452757d8e0919ed4014d44a24e7a130bb73a6b4d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18622,
+    "cached_input_tokens": 0,
+    "output_tokens": 11699,
+    "reasoning_tokens": 1193
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.05783775",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "7d4fc429-427c-4bda-ac3b-371909fb54ce",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.05783775"
+  },
+  "output_sha256": "308972ec9d31e2e71cb69cf391577d8973f9dbddd1ccc8b31e54f2936de250b2",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"38037323|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Nationwide cohort study evaluating the association between alcohol consumption and early-onset lung cancer risk with multivariable-adjusted hazard ratios.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.01,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.9,\n        \"ci_upper\": 1.13,\n        \"p_value\": null,\n        \"total_n\": 6794287,\n        \"cases\": 4684,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥30.0 g/day\",\n        \"reference_group\": \"Non-drinker\",\n        \"unit\": \"g/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"South Korea\",\n        \"population\": \"Korean individuals aged 20-39 years in the KNHIS health check-up program\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"≥30.0 g/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Consequently, the analysis included a total of 6,794,287 individuals (Figure 1).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"MATERIALS AND METHODS / Data sources and study participants / paragraph 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"During the follow-up period, 4,684 participants developed lung cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"METHODS / paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"≥30.0 ... 1.01 (0.90, 1.13)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"≥30.0 ... 1.01 (0.90, 1.13)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p interaction =0.011\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Alcohol consumption was also categorized, with options of non-drinker, <10.0 g/day, 10.0–19.9 g/day, 20.0–29.9 g/day, and ≥30.0 g/day\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"analysis of a nationally representative population-based cohort.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"TITLE\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Korean national health check-up program\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"METHODS / paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"METHODS / paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Male 4,077,644 ... Female 2,716,643\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"Table 2 / Sex\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"Table 2 / footnote 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Alcohol consumption (g/day) ... ≥30.0\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"data about health behaviors were gathered through a self-administered questionnaire\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n            \"location\": \"MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.92,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.86,\n            \"ci_upper\": 0.99,\n            \"p_value\": null,\n            \"total_n\": 6794287,\n            \"cases\": 4684,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"<10.0 g/day\",\n            \"reference_group\": \"Non-drinker\",\n            \"unit\": \"g/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"South Korea\",\n            \"population\": \"Korean individuals aged 20-39 years in the KNHIS health check-up program\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"<10.0 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Consequently, the analysis included a total of 6,794,287 individuals (Figure 1).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Data sources and study participants / paragraph 3\"\n              },\n              \"cases\": {\n                \"excerpt\": \"During the follow-up period, 4,684 participants developed lung cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"<10.0 ... 0.92 (0.86, 0.99)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"<10.0 ... 0.92 (0.86, 0.99)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Although mild alcohol consumption (<10 g/day) was associated with lower lung cancer risk (mHR, 0.92; 95% CI, 0.86 to 0.99)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"RESULTS / paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... Non-drinker ... <10.0\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"design\": {\n                \"excerpt\": \"analysis of a nationally representative population-based cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"TITLE\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Male 4,077,644 ... Female 2,716,643\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Sex\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / footnote 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... <10.0\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"data about health behaviors were gathered through a self-administered questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.95,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.87,\n            \"ci_upper\": 1.05,\n            \"p_value\": null,\n            \"total_n\": 6794287,\n            \"cases\": 4684,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"10.0-19.9 g/day\",\n            \"reference_group\": \"Non-drinker\",\n            \"unit\": \"g/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"South Korea\",\n            \"population\": \"Korean individuals aged 20-39 years in the KNHIS health check-up program\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"10.0-19.9 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Consequently, the analysis included a total of 6,794,287 individuals (Figure 1).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Data sources and study participants / paragraph 3\"\n              },\n              \"cases\": {\n                \"excerpt\": \"During the follow-up period, 4,684 participants developed lung cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"10.0-19.9 ... 0.95 (0.87, 1.05)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"10.0-19.9 ... 0.95 (0.87, 1.05)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p interaction =0.011\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... Non-drinker ... 10.0-19.9\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"design\": {\n                \"excerpt\": \"analysis of a nationally representative population-based cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"TITLE\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Male 4,077,644 ... Female 2,716,643\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Sex\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / footnote 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... 10.0-19.9\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"data about health behaviors were gathered through a self-administered questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.96,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.85,\n            \"ci_upper\": 1.09,\n            \"p_value\": null,\n            \"total_n\": 6794287,\n            \"cases\": 4684,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"20.0-29.9 g/day\",\n            \"reference_group\": \"Non-drinker\",\n            \"unit\": \"g/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"South Korea\",\n            \"population\": \"Korean individuals aged 20-39 years in the KNHIS health check-up program\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"20.0-29.9 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Consequently, the analysis included a total of 6,794,287 individuals (Figure 1).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Data sources and study participants / paragraph 3\"\n              },\n              \"cases\": {\n                \"excerpt\": \"During the follow-up period, 4,684 participants developed lung cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"20.0-29.9 ... 0.96 (0.85, 1.09)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"20.0-29.9 ... 0.96 (0.85, 1.09)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p interaction =0.011\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... Non-drinker ... 20.0-29.9\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"design\": {\n                \"excerpt\": \"analysis of a nationally representative population-based cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"TITLE\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Male 4,077,644 ... Female 2,716,643\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Sex\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / footnote 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... 20.0-29.9\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Alcohol consumption (g/day)\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"data about health behaviors were gathered through a self-administered questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.96,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.84,\n            \"ci_upper\": 1.09,\n            \"p_value\": null,\n            \"total_n\": 4077644,\n            \"cases\": 2611,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥30.0 g/day\",\n            \"reference_group\": \"Non-drinker\",\n            \"unit\": \"g/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia\",\n            \"subgroup\": \"Male\",\n            \"stratum\": \"Male\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"South Korea\",\n            \"population\": \"Korean males aged 20-39 years in the KNHIS health check-up program\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"≥30.0 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Male 4,077,644\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Sex\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Male ... 2,611\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Sex\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"≥30.0 ... 376 ... 0.96 (0.84, 1.09)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day) / Male\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"≥30.0 ... 376 ... 0.96 (0.84, 1.09)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day) / Male\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p interaction =0.011\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day) / p interaction\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... Non-drinker ... ≥30.0\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day)\"\n              },\n              \"design\": {\n                \"excerpt\": \"analysis of a nationally representative population-based cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"TITLE\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Male\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Sex / Male\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"The stratified analysis was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / footnote 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... ≥30.0\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day)\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"data about health behaviors were gathered through a self-administered questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.9,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.62,\n            \"ci_upper\": 1.28,\n            \"p_value\": null,\n            \"total_n\": 2716643,\n            \"cases\": 2073,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥30.0 g/day\",\n            \"reference_group\": \"Non-drinker\",\n            \"unit\": \"g/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia\",\n            \"subgroup\": \"Female\",\n            \"stratum\": \"Female\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"South Korea\",\n            \"population\": \"Korean females aged 20-39 years in the KNHIS health check-up program\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"≥30.0 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Female 2,716,643\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Sex\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Female ... 2,073\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 2 / Sex\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"≥30.0 ... 32 ... 0.90 (0.62, 1.28)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day) / Female\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"≥30.0 ... 32 ... 0.90 (0.62, 1.28)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day) / Female\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p interaction =0.011\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day) / p interaction\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... Non-drinker ... ≥30.0\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day)\"\n              },\n              \"design\": {\n                \"excerpt\": \"analysis of a nationally representative population-based cohort.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"TITLE\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"METHODS / paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Female\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Sex / Female\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"The stratified analysis was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / footnote 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol consumption (g/day) ... ≥30.0\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"Table 3 / Alcohol consumption (g/day)\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"data about health behaviors were gathered through a self-administered questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/\",\n                \"location\": \"MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "38037323|Alcohol|Lung and bronchus cancer",
+      "pmid": "38037323",
+      "pmcid": "PMC10876445",
+      "published_date": "2023",
+      "title": "Risk factors for early-onset lung cancer in Korea: analysis of a nationally representative population-based cohort.",
+      "authors": [
+        "Kang J",
+        "Kim T",
+        "Han KD",
+        "Jung JH",
+        "Jeong SM",
+        "Yeo YH",
+        "Jung K",
+        "Lee H",
+        "Cho JH",
+        "Shin DW"
+      ],
+      "journal": "Epidemiology and health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nationwide cohort study evaluating the association between alcohol consumption and early-onset lung cancer risk with multivariable-adjusted hazard ratios.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.92,
+        "effect_type": "HR",
+        "ci_lower": 0.86,
+        "ci_upper": 0.99,
+        "p_value": 0.020242105660562948,
+        "total_n": 6794287,
+        "cases": 4684,
+        "comparison_type": "categorical (intake level vs non-drinkers)",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "mild alcohol consumption (<10 g/day)",
+        "reference_group": "non-drinkers",
+        "unit": "g/day",
+        "scale": "ratio",
+        "adjusted_model": "multivariable Cox regression (multivariable hazard ratio)",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.03591202567788954,
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "Republic of Korea",
+        "population": "individuals aged 20-39 years participating in a Korean national health check-up program from 2009 to 2012",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "<10 g/day",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 6,794,287 individuals aged 20-39 years who participated in a Korean national health check-up program from 2009 to 2012. During the follow-up period, 4,684 participants developed lung cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Although mild alcohol consumption (<10 g/day) was associated with lower lung cancer risk (mHR, 0.92; 95% CI, 0.86 to 0.99), heavier alcohol consumption (≥10 g/day) was not.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Although mild alcohol consumption (<10 g/day) was associated with lower lung cancer risk (mHR, 0.92; 95% CI, 0.86 to 0.99), heavier alcohol consumption (≥10 g/day) was not.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Although mild alcohol consumption (<10 g/day) was associated with lower lung cancer risk (mHR, 0.92; 95% CI, 0.86 to 0.99), heavier alcohol consumption (≥10 g/day) was not.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "Multivariable Cox regression analysis was used to estimate the independent associations of potential risk factors with incident lung cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "who participated in a Korean national health check-up program from 2009 to 2012",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Older age (multivariable hazard ratio [mHR], 1.13; 95% confidence interval [CI], 1.12 to 1.14) and female sex (mHR, 1.62; 95% CI, 1.49 to 1.75) were associated with increased lung cancer risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "mild alcohol consumption (<10 g/day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "who participated in a Korean national health check-up program",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+            "location": "abstract"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "521e78064a756f60b7f042dddfe99ae6f962a8f5a19d18b2405d0890521ce6f0",
+        "inversion_applied": false,
+        "estimate_identity_digest": "521e78064a756f60b7f042dddfe99ae6f962a8f5a19d18b2405d0890521ce6f0",
+        "estimate_bundle_digest": "f4a1e685a8bd56922774c6659e5bad6d3cf92965a99aa79e9bc07b007c4f8544",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "1adbb39b458a723bd62f7d5f648366a03c5a69d9084971ca2a73c76db7c7ae1e",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": null,
+            "effect_type": "HR",
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 6794287,
+            "cases": 4684,
+            "comparison_type": "categorical (intake level vs non-drinkers)",
+            "comparison_direction": null,
+            "comparison_group": "heavier alcohol consumption (≥10 g/day)",
+            "reference_group": "non-drinkers",
+            "unit": "g/day",
+            "scale": "ratio",
+            "adjusted_model": "multivariable Cox regression (multivariable hazard ratio)",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "Republic of Korea",
+            "population": "individuals aged 20-39 years participating in a Korean national health check-up program from 2009 to 2012",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥10 g/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The study included 6,794,287 individuals aged 20-39 years who participated in a Korean national health check-up program from 2009 to 2012. During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              },
+              "cases": {
+                "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              },
+              "effect_size": null,
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "heavier alcohol consumption (≥10 g/day) was not",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              },
+              "design": {
+                "excerpt": "Multivariable Cox regression analysis was used to estimate the independent associations of potential risk factors with incident lung cancer.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              },
+              "timing": {
+                "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              },
+              "continent": {
+                "excerpt": "who participated in a Korean national health check-up program from 2009 to 2012",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "female sex (mHR, 1.62; 95% CI, 1.49 to 1.75) were associated with increased lung cancer risk",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "heavier alcohol consumption (≥10 g/day)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              },
+              "exposure_measurement": {
+                "excerpt": "who participated in a Korean national health check-up program",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38037323/",
+                "location": "abstract"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "3c28df9978282ebaa8be03c0a2bfeaab6bf860b17a1afaa934f1b033e9bd620a",
+            "estimate_bundle_digest": "a7c0cf5f9b82333a12d5dd1e4c53474b79701b3dfcad75b9c4a334b8fd07899d",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "206c4d9f82f79f818b40420b4fac72b26215cdbb63bb7408d086f5fa37674785",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.01,
+            "effect_type": "HR",
+            "ci_lower": 0.9,
+            "ci_upper": 1.13,
+            "p_value": 0.8639172507765177,
+            "total_n": 6794287,
+            "cases": 4684,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥30.0 g/day",
+            "reference_group": "Non-drinker",
+            "unit": "g/day",
+            "scale": "categorical",
+            "adjusted_model": "Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.05805671690326529,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "South Korea",
+            "population": "Korean individuals aged 20-39 years in the KNHIS health check-up program",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥30.0 g/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program from 2009 to 2012. During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Data sources and study participants / paragraph 3"
+              },
+              "cases": {
+                "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Older age (multivariable hazard ratio [mHR], 1.13; 95% confidence interval [CI], 1.12 to 1.14) and female sex (mHR, 1.62; 95% CI, 1.49 to 1.75) were associated with increased lung cancer risk. Current smoking was also associated with elevated risk (<10 pack-years: mHR, 1.12; 95% CI, 1.01 to 1.24; ≥10 pack-years: mHR, 1.30; 95% CI, 1.18 to 1.45), but past smoking was not.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "confidence_interval": {
+                "excerpt": "Diabetes mellitus (mHR, 1.08; 95% CI, 0.90 to 1.30), hypertension (mHR, 1.10; 95% CI, 0.99 to 1.22), and dyslipidemia (mHR, 1.05; 95% CI, 0.94 to 1.17) showed no association with lung cancer risk. However, in model 2, metabolic syndrome was associated with an elevated risk of lung cancer (mHR, 1.13; 95% CI, 1.03 to 1.24).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "p_value": {
+                "excerpt": "p interaction =0.011",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1"
+              },
+              "comparison": {
+                "excerpt": "Alcohol consumption was also categorized, with options of non-drinker, <10.0 g/day, 10.0–19.9 g/day, 20.0–29.9 g/day, and ≥30.0 g/day",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "TITLE"
+              },
+              "timing": {
+                "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Sex"
+              },
+              "smoking_status": {
+                "excerpt": "Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / footnote 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "exposure_measurement": {
+                "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "cfeb0c0fdb468209425a2212febaed8d5af67c40044496612c7499a012976e30",
+            "inversion_applied": false,
+            "estimate_identity_digest": "cfeb0c0fdb468209425a2212febaed8d5af67c40044496612c7499a012976e30",
+            "estimate_bundle_digest": "c38ba5e7913e26236ae0012ec3bf3377b8b455f723382fd5c169f6c460677c26",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.92,
+            "effect_type": "HR",
+            "ci_lower": 0.86,
+            "ci_upper": 0.99,
+            "p_value": 0.020242105660562948,
+            "total_n": 6794287,
+            "cases": 4684,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "<10.0 g/day",
+            "reference_group": "Non-drinker",
+            "unit": "g/day",
+            "scale": "categorical",
+            "adjusted_model": "Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.03591202567788954,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "South Korea",
+            "population": "Korean individuals aged 20-39 years in the KNHIS health check-up program",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "<10.0 g/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program from 2009 to 2012. During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Data sources and study participants / paragraph 3"
+              },
+              "cases": {
+                "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Participants who consumed less than 10 g/day of alcohol displayed a lower risk of developing lung cancer than non-drinkers (mHR, 0.92; 95% CI, 0.86 to 0.99); however, this protective effect was not observed in participants who consumed 10 g/day or more of alcohol.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "confidence_interval": {
+                "excerpt": "Although mild alcohol consumption (<10 g/day) was associated with lower lung cancer risk (mHR, 0.92; 95% CI, 0.86 to 0.99), heavier alcohol consumption (≥10 g/day) was not.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "TITLE"
+              },
+              "timing": {
+                "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Sex"
+              },
+              "smoking_status": {
+                "excerpt": "Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / footnote 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "exposure_measurement": {
+                "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "e1a85f0befb7d1ee714505c9bc0eaee50fe9f8798cd23483adfd9d5c6a6c1c32",
+            "inversion_applied": false,
+            "estimate_identity_digest": "e1a85f0befb7d1ee714505c9bc0eaee50fe9f8798cd23483adfd9d5c6a6c1c32",
+            "estimate_bundle_digest": "c41ccbf1295b3c28bc039d9fec23c5a9215185645fa863a74401b1edf3a98ee8",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.95,
+            "effect_type": "HR",
+            "ci_lower": 0.87,
+            "ci_upper": 1.05,
+            "p_value": 0.28497818514246614,
+            "total_n": 6794287,
+            "cases": 4684,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "10.0-19.9 g/day",
+            "reference_group": "Non-drinker",
+            "unit": "g/day",
+            "scale": "categorical",
+            "adjusted_model": "Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.04797338955875511,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "South Korea",
+            "population": "Korean individuals aged 20-39 years in the KNHIS health check-up program",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "10.0-19.9 g/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program from 2009 to 2012. During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Data sources and study participants / paragraph 3"
+              },
+              "cases": {
+                "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.95 (0.87, 1.05)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "confidence_interval": {
+                "excerpt": "Diabetes mellitus (mHR, 1.08; 95% CI, 0.90 to 1.30), hypertension (mHR, 1.10; 95% CI, 0.99 to 1.22), and dyslipidemia (mHR, 1.05; 95% CI, 0.94 to 1.17) showed no association with lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "p_value": {
+                "excerpt": "p interaction =0.011",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "TITLE"
+              },
+              "timing": {
+                "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Sex"
+              },
+              "smoking_status": {
+                "excerpt": "Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / footnote 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "exposure_measurement": {
+                "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "738fe893d027449d2c2f02195e4080e2d649184620d24924e0bd5d7bb817b1a5",
+            "inversion_applied": false,
+            "estimate_identity_digest": "738fe893d027449d2c2f02195e4080e2d649184620d24924e0bd5d7bb817b1a5",
+            "estimate_bundle_digest": "2ab3990af3fdab6f1dad54c430ad9fe7098e11780d0def7087daca2b8ac7dd37",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.96,
+            "effect_type": "HR",
+            "ci_lower": 0.85,
+            "ci_upper": 1.09,
+            "p_value": 0.5199440577242076,
+            "total_n": 6794287,
+            "cases": 4684,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "20.0-29.9 g/day",
+            "reference_group": "Non-drinker",
+            "unit": "g/day",
+            "scale": "categorical",
+            "adjusted_model": "Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.06344418257185201,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "South Korea",
+            "population": "Korean individuals aged 20-39 years in the KNHIS health check-up program",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "20.0-29.9 g/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program from 2009 to 2012. During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Data sources and study participants / paragraph 3"
+              },
+              "cases": {
+                "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Individuals with obesity (BMI ≥25.0 kg/m 2 ) demonstrated a lower risk of lung cancer relative to the group with a normal BMI (18.5–22.9 kg/m 2 ), with an HR of 0.89 (95% CI, 0.83 to 0.96). No increased or decreased lung cancer risk was observed in the underweight (BMI <18.5 kg/m 2 ) or overweight groups (BMI 23.0–24.9 kg/m 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "confidence_interval": {
+                "excerpt": "0.96 (0.85, 1.09)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "p_value": {
+                "excerpt": "p interaction =0.011",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "TITLE"
+              },
+              "timing": {
+                "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Sex"
+              },
+              "smoking_status": {
+                "excerpt": "Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / footnote 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Alcohol consumption (g/day)"
+              },
+              "exposure_measurement": {
+                "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "ae0ee3adbe3d11fc8ad09dc27946c865242e6ddd0e43241610a4bb0ef7e5db76",
+            "inversion_applied": false,
+            "estimate_identity_digest": "ae0ee3adbe3d11fc8ad09dc27946c865242e6ddd0e43241610a4bb0ef7e5db76",
+            "estimate_bundle_digest": "a667a40d214de19586fe1fa170713ccdae4f2643f5d02f11998b2b2695a3d005",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.96,
+            "effect_type": "HR",
+            "ci_lower": 0.84,
+            "ci_upper": 1.09,
+            "p_value": 0.5390804175252735,
+            "total_n": 4077644,
+            "cases": 2611,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥30.0 g/day",
+            "reference_group": "Non-drinker",
+            "unit": "g/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+            "subgroup": "Male",
+            "stratum": "Male",
+            "standard_error": 0.06646323234530488,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "South Korea",
+            "population": "Korean males aged 20-39 years in the KNHIS health check-up program",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥30.0 g/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "4,077,644 2,611",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Sex"
+              },
+              "cases": {
+                "excerpt": "2,611",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Sex"
+              },
+              "effect_size": {
+                "excerpt": "Individuals with obesity (BMI ≥25.0 kg/m 2 ) demonstrated a lower risk of lung cancer relative to the group with a normal BMI (18.5–22.9 kg/m 2 ), with an HR of 0.89 (95% CI, 0.83 to 0.96). No increased or decreased lung cancer risk was observed in the underweight (BMI <18.5 kg/m 2 ) or overweight groups (BMI 23.0–24.9 kg/m 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day) / Male"
+              },
+              "confidence_interval": {
+                "excerpt": "0.96 (0.84, 1.09)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day) / Male"
+              },
+              "p_value": {
+                "excerpt": "p interaction =0.011",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day) / p interaction"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day)"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "TITLE"
+              },
+              "timing": {
+                "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Male",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Sex / Male"
+              },
+              "smoking_status": {
+                "excerpt": "The stratified analysis was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / footnote 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day)"
+              },
+              "exposure_measurement": {
+                "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "c4ef206c31b6cc7c2a78933054ddc8d2eb88206e3e27464f63967cc04756470f",
+            "inversion_applied": false,
+            "estimate_identity_digest": "c4ef206c31b6cc7c2a78933054ddc8d2eb88206e3e27464f63967cc04756470f",
+            "estimate_bundle_digest": "756f1d2acfb3bd39a2d58fa9578c4dc57d140bdae1cdd1f33304e33dfe8d399f",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.9,
+            "effect_type": "HR",
+            "ci_lower": 0.62,
+            "ci_upper": 1.28,
+            "p_value": 0.5688508234674459,
+            "total_n": 2716643,
+            "cases": 2073,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥30.0 g/day",
+            "reference_group": "Non-drinker",
+            "unit": "g/day",
+            "scale": "categorical",
+            "adjusted_model": "Adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+            "subgroup": "Female",
+            "stratum": "Female",
+            "standard_error": 0.18492581613550355,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "South Korea",
+            "population": "Korean females aged 20-39 years in the KNHIS health check-up program",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "≥30.0 g/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "2,716,643 2,073",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Sex"
+              },
+              "cases": {
+                "excerpt": "2,073",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 2 / Sex"
+              },
+              "effect_size": {
+                "excerpt": "No increased or decreased lung cancer risk was observed in the underweight (BMI <18.5 kg/m 2 ) or overweight groups (BMI 23.0–24.9 kg/m 2 ). Diabetes mellitus (mHR, 1.08; 95% CI, 0.90 to 1.30), hypertension (mHR, 1.10; 95% CI, 0.99 to 1.22), and dyslipidemia (mHR, 1.05; 95% CI, 0.94 to 1.17) showed no association with lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day) / Female"
+              },
+              "confidence_interval": {
+                "excerpt": "0.90 (0.62, 1.28)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day) / Female"
+              },
+              "p_value": {
+                "excerpt": "p interaction =0.011",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day) / p interaction"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day)"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "TITLE"
+              },
+              "timing": {
+                "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "METHODS / paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Female",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Sex / Female"
+              },
+              "smoking_status": {
+                "excerpt": "The stratified analysis was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / footnote 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "Table 3 / Alcohol consumption (g/day)"
+              },
+              "exposure_measurement": {
+                "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "66e628f4222d9bc0b398b34c928db4e929de83168a84bb8e5ffdcca18d683fb6",
+            "inversion_applied": false,
+            "estimate_identity_digest": "66e628f4222d9bc0b398b34c928db4e929de83168a84bb8e5ffdcca18d683fb6",
+            "estimate_bundle_digest": "0e75a1878bf7200797c86ed70a048fa0a8f8584242db316843f04a41f2124fb9",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+            "ethnicity_supporting_text": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "521e78064a756f60b7f042dddfe99ae6f962a8f5a19d18b2405d0890521ce6f0",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "38037323|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Nationwide cohort study evaluating the association between alcohol consumption and early-onset lung cancer risk with multivariable-adjusted hazard ratios.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.01,
+          "effect_type": "HR",
+          "ci_lower": 0.9,
+          "ci_upper": 1.13,
+          "p_value": null,
+          "total_n": 6794287,
+          "cases": 4684,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "≥30.0 g/day",
+          "reference_group": "Non-drinker",
+          "unit": "g/day",
+          "scale": "categorical",
+          "adjusted_model": "Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "South Korea",
+          "population": "Korean individuals aged 20-39 years in the KNHIS health check-up program",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "≥30.0 g/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Consequently, the analysis included a total of 6,794,287 individuals (Figure 1).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "MATERIALS AND METHODS / Data sources and study participants / paragraph 3"
+            },
+            "cases": {
+              "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "METHODS / paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "≥30.0 ... 1.01 (0.90, 1.13)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "Table 2 / Alcohol consumption (g/day)"
+            },
+            "confidence_interval": {
+              "excerpt": "≥30.0 ... 1.01 (0.90, 1.13)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "Table 2 / Alcohol consumption (g/day)"
+            },
+            "p_value": {
+              "excerpt": "p interaction =0.011",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1"
+            },
+            "comparison": {
+              "excerpt": "Alcohol consumption was also categorized, with options of non-drinker, <10.0 g/day, 10.0–19.9 g/day, 20.0–29.9 g/day, and ≥30.0 g/day",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+            },
+            "design": {
+              "excerpt": "analysis of a nationally representative population-based cohort.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "TITLE"
+            },
+            "timing": {
+              "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Korean national health check-up program",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "METHODS / paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "METHODS / paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Male 4,077,644 ... Female 2,716,643",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "Table 2 / Sex"
+            },
+            "smoking_status": {
+              "excerpt": "Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "Table 2 / footnote 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Alcohol consumption (g/day) ... ≥30.0",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "Table 2 / Alcohol consumption (g/day)"
+            },
+            "exposure_measurement": {
+              "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+              "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.92,
+              "effect_type": "HR",
+              "ci_lower": 0.86,
+              "ci_upper": 0.99,
+              "p_value": null,
+              "total_n": 6794287,
+              "cases": 4684,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "<10.0 g/day",
+              "reference_group": "Non-drinker",
+              "unit": "g/day",
+              "scale": "categorical",
+              "adjusted_model": "Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "South Korea",
+              "population": "Korean individuals aged 20-39 years in the KNHIS health check-up program",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "<10.0 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Consequently, the analysis included a total of 6,794,287 individuals (Figure 1).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Data sources and study participants / paragraph 3"
+                },
+                "cases": {
+                  "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "<10.0 ... 0.92 (0.86, 0.99)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "confidence_interval": {
+                  "excerpt": "<10.0 ... 0.92 (0.86, 0.99)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "p_value": {
+                  "excerpt": "Although mild alcohol consumption (<10 g/day) was associated with lower lung cancer risk (mHR, 0.92; 95% CI, 0.86 to 0.99)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "RESULTS / paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol consumption (g/day) ... Non-drinker ... <10.0",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "design": {
+                  "excerpt": "analysis of a nationally representative population-based cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "TITLE"
+                },
+                "timing": {
+                  "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Male 4,077,644 ... Female 2,716,643",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Sex"
+                },
+                "smoking_status": {
+                  "excerpt": "Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / footnote 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol consumption (g/day) ... <10.0",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "exposure_measurement": {
+                  "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.95,
+              "effect_type": "HR",
+              "ci_lower": 0.87,
+              "ci_upper": 1.05,
+              "p_value": null,
+              "total_n": 6794287,
+              "cases": 4684,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "10.0-19.9 g/day",
+              "reference_group": "Non-drinker",
+              "unit": "g/day",
+              "scale": "categorical",
+              "adjusted_model": "Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "South Korea",
+              "population": "Korean individuals aged 20-39 years in the KNHIS health check-up program",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "10.0-19.9 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Consequently, the analysis included a total of 6,794,287 individuals (Figure 1).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Data sources and study participants / paragraph 3"
+                },
+                "cases": {
+                  "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "10.0-19.9 ... 0.95 (0.87, 1.05)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "confidence_interval": {
+                  "excerpt": "10.0-19.9 ... 0.95 (0.87, 1.05)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "p_value": {
+                  "excerpt": "p interaction =0.011",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol consumption (g/day) ... Non-drinker ... 10.0-19.9",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "design": {
+                  "excerpt": "analysis of a nationally representative population-based cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "TITLE"
+                },
+                "timing": {
+                  "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Male 4,077,644 ... Female 2,716,643",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Sex"
+                },
+                "smoking_status": {
+                  "excerpt": "Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / footnote 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol consumption (g/day) ... 10.0-19.9",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "exposure_measurement": {
+                  "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.96,
+              "effect_type": "HR",
+              "ci_lower": 0.85,
+              "ci_upper": 1.09,
+              "p_value": null,
+              "total_n": 6794287,
+              "cases": 4684,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "20.0-29.9 g/day",
+              "reference_group": "Non-drinker",
+              "unit": "g/day",
+              "scale": "categorical",
+              "adjusted_model": "Model 1: adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "South Korea",
+              "population": "Korean individuals aged 20-39 years in the KNHIS health check-up program",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "20.0-29.9 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Consequently, the analysis included a total of 6,794,287 individuals (Figure 1).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Data sources and study participants / paragraph 3"
+                },
+                "cases": {
+                  "excerpt": "During the follow-up period, 4,684 participants developed lung cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "20.0-29.9 ... 0.96 (0.85, 1.09)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "confidence_interval": {
+                  "excerpt": "20.0-29.9 ... 0.96 (0.85, 1.09)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "p_value": {
+                  "excerpt": "p interaction =0.011",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "RESULTS / Risk stratification of lung cancer in young adults by age and sex / paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol consumption (g/day) ... Non-drinker ... 20.0-29.9",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "design": {
+                  "excerpt": "analysis of a nationally representative population-based cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "TITLE"
+                },
+                "timing": {
+                  "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Male 4,077,644 ... Female 2,716,643",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Sex"
+                },
+                "smoking_status": {
+                  "excerpt": "Model 1 was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / footnote 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol consumption (g/day) ... 20.0-29.9",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Alcohol consumption (g/day)"
+                },
+                "exposure_measurement": {
+                  "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.96,
+              "effect_type": "HR",
+              "ci_lower": 0.84,
+              "ci_upper": 1.09,
+              "p_value": null,
+              "total_n": 4077644,
+              "cases": 2611,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥30.0 g/day",
+              "reference_group": "Non-drinker",
+              "unit": "g/day",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+              "subgroup": "Male",
+              "stratum": "Male",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "South Korea",
+              "population": "Korean males aged 20-39 years in the KNHIS health check-up program",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "≥30.0 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Male 4,077,644",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Sex"
+                },
+                "cases": {
+                  "excerpt": "Male ... 2,611",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Sex"
+                },
+                "effect_size": {
+                  "excerpt": "≥30.0 ... 376 ... 0.96 (0.84, 1.09)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day) / Male"
+                },
+                "confidence_interval": {
+                  "excerpt": "≥30.0 ... 376 ... 0.96 (0.84, 1.09)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day) / Male"
+                },
+                "p_value": {
+                  "excerpt": "p interaction =0.011",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day) / p interaction"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol consumption (g/day) ... Non-drinker ... ≥30.0",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day)"
+                },
+                "design": {
+                  "excerpt": "analysis of a nationally representative population-based cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "TITLE"
+                },
+                "timing": {
+                  "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Male",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Sex / Male"
+                },
+                "smoking_status": {
+                  "excerpt": "The stratified analysis was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / footnote 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol consumption (g/day) ... ≥30.0",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day)"
+                },
+                "exposure_measurement": {
+                  "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.9,
+              "effect_type": "HR",
+              "ci_lower": 0.62,
+              "ci_upper": 1.28,
+              "p_value": null,
+              "total_n": 2716643,
+              "cases": 2073,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥30.0 g/day",
+              "reference_group": "Non-drinker",
+              "unit": "g/day",
+              "scale": "categorical",
+              "adjusted_model": "Adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia",
+              "subgroup": "Female",
+              "stratum": "Female",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "South Korea",
+              "population": "Korean females aged 20-39 years in the KNHIS health check-up program",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "≥30.0 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Female 2,716,643",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Sex"
+                },
+                "cases": {
+                  "excerpt": "Female ... 2,073",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 2 / Sex"
+                },
+                "effect_size": {
+                  "excerpt": "≥30.0 ... 32 ... 0.90 (0.62, 1.28)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day) / Female"
+                },
+                "confidence_interval": {
+                  "excerpt": "≥30.0 ... 32 ... 0.90 (0.62, 1.28)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day) / Female"
+                },
+                "p_value": {
+                  "excerpt": "p interaction =0.011",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day) / p interaction"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol consumption (g/day) ... Non-drinker ... ≥30.0",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day)"
+                },
+                "design": {
+                  "excerpt": "analysis of a nationally representative population-based cohort.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "TITLE"
+                },
+                "timing": {
+                  "excerpt": "The study participants were monitored from the date of the first health examination (the index date) to the date of lung cancer diagnosis, the date of death from any other cause, or December 31, 2020",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Outcome definition and follow-up / paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "The study included 6,794,287 individuals aged 20–39 years who participated in a Korean national health check-up program",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "METHODS / paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Female",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Sex / Female"
+                },
+                "smoking_status": {
+                  "excerpt": "The stratified analysis was adjusted for age, sex, income, smoking status, alcohol consumption, physical activity, obesity, diabetes, hypertension, and dyslipidemia.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / footnote 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol consumption (g/day) ... ≥30.0",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "Table 3 / Alcohol consumption (g/day)"
+                },
+                "exposure_measurement": {
+                  "excerpt": "data about health behaviors were gathered through a self-administered questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876445/",
+                  "location": "MATERIALS AND METHODS / Socioeconomic and health behavior factors / paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42236,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "caca32743c2f3792adf58c14c666d86b76e364cfc7b86036df8fa79aa98d17a7",
+      "pmc_source_receipt_digest": "459f079480bd785f3a817e0db30e4709dea8c67fafc20350a5dc49ded19978b4",
+      "pmc_source_raw_sha256": "ded3d307e23c5abd77f41584c4239758a44ef5da75b932c92a648e488a9cd122",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "b762551a56ba68140dd242d5516f014674de04534278987bcb5c33a4683898e4"
+    }
+  ]
+}

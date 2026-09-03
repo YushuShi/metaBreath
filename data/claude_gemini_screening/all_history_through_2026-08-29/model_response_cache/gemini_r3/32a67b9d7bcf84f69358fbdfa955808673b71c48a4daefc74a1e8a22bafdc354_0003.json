@@ -1,0 +1,1000 @@
+{
+  "schema_version": 1,
+  "receipt_id": "c660efb33db58de3b867b301c531f68aaf9120d1e1edca332036431fd9b29919",
+  "requested_at": "2026-09-03T17:47:25.735321-04:00",
+  "received_at": "2026-09-03T17:47:56.849619-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "32a67b9d7bcf84f69358fbdfa955808673b71c48a4daefc74a1e8a22bafdc354",
+  "attempt": 3,
+  "context_ids": [
+    "39711146|Tea|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Tea": 1
+  },
+  "input_digest": "937d8c4543ca3fd9925aabc72aa933b73568be1921ac68d59b6362397d0f8c2c",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17511,
+    "cached_input_tokens": 0,
+    "output_tokens": 6852,
+    "reasoning_tokens": 1457
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03882825",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "7b8d94c2-cb9c-4559-b335-d260eebd8f9f",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.03882825"
+  },
+  "output_sha256": "a30e8af70b2fd1b2e7feb1ec31c5d5135314df1859e68a588d4f0181f44382f8",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39711146|Tea|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This pooled case-control study investigated the association between tea consumption and laryngeal cancer risk, reporting fully adjusted odds ratios.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.38,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.09,\n        \"ci_upper\": 1.74,\n        \"p_value\": null,\n        \"total_n\": 24694,\n        \"cases\": 185,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \">1 cup/day\",\n        \"reference_group\": \"Non-tea drinker\",\n        \"unit\": \"cups/day\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption\",\n        \"subgroup\": null,\n        \"stratum\": \"Daily tea consumption: >1 cup\",\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe, North America, Latin America\",\n        \"country\": \"Multinational\",\n        \"population\": \"INHANCE consortium participants\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">1 cup/day vs non-tea drinker\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A total of 9548 HNC cases and 15,783 controls were included in this analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \">1 cup: Cases 185\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Table 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"but drinking >1 cup was associated with laryngeal cancer (OR, 1.38; 95% CI, 1.09–1.74).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"1.38 (1.09, 1.74)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p for trend <.01\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Daily tea consumption: Non-tea drinker, >0 to ≤1 cup, >1 cup\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Table 3\"\n          },\n          \"design\": {\n            \"excerpt\": \"A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Materials and Methods, paragraph 2\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Materials and Methods, paragraph 2\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female: Cases 1981, Controls 4456; Male: Cases 7567, Controls 11,327\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Never smoker, 1-10, 11-20, 21-30, 31-40, >40\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Daily tea consumption: Non–tea drinker (Reference), >0 to ≤1 cup, >1 cup\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n            \"location\": \"Materials and Methods, paragraph 2\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.89,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.78,\n            \"ci_upper\": 1.02,\n            \"p_value\": null,\n            \"total_n\": 24694,\n            \"cases\": 638,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \">0 to ≤1 cup/day\",\n            \"reference_group\": \"Non-tea drinker\",\n            \"unit\": \"cups/day\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption\",\n            \"subgroup\": null,\n            \"stratum\": \"Daily tea consumption: >0 to ≤1 cup\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe, North America, Latin America\",\n            \"country\": \"Multinational\",\n            \"population\": \"INHANCE consortium participants\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \">0 to ≤1 cup/day vs non-tea drinker\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"A total of 9548 HNC cases and 15,783 controls were included in this analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \">0 to ≤1 cup: Cases 638\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"0.89 (0.78, 1.02)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.89 (0.78, 1.02)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p for trend <.01\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Daily tea consumption: Non-tea drinker, >0 to ≤1 cup, >1 cup\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Materials and Methods, paragraph 2\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Materials and Methods, paragraph 2\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Female: Cases 1981, Controls 4456; Male: Cases 7567, Controls 11,327\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Never smoker, 1-10, 11-20, 21-30, 31-40, >40\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Daily tea consumption: Non–tea drinker (Reference), >0 to ≤1 cup, >1 cup\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Materials and Methods, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.98,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.87,\n            \"ci_upper\": 1.11,\n            \"p_value\": null,\n            \"total_n\": 24694,\n            \"cases\": 834,\n            \"comparison_type\": \"binary\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Drinkers\",\n            \"reference_group\": \"Non-tea drinker\",\n            \"unit\": \"drinker vs non-drinker\",\n            \"scale\": \"nominal\",\n            \"adjusted_model\": \"Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption\",\n            \"subgroup\": null,\n            \"stratum\": \"Tea drinking status: Drinkers\",\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe, North America, Latin America\",\n            \"country\": \"Multinational\",\n            \"population\": \"INHANCE consortium participants\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Drinkers vs Non-tea drinker\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"A total of 9548 HNC cases and 15,783 controls were included in this analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Drinkers: Cases 834\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"0.98 (0.87, 1.11)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.98 (0.87, 1.11)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"p for heterogeneity <.01\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Tea drinking status: Non–tea drinker, Drinkers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Materials and Methods, paragraph 2\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Materials and Methods, paragraph 2\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Female: Cases 1981, Controls 4456; Male: Cases 7567, Controls 11,327\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Never smoker, 1-10, 11-20, 21-30, 31-40, >40\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Tea drinking status: Non–tea drinker (Reference), Drinkers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Table 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/\",\n                \"location\": \"Materials and Methods, paragraph 2\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "39711146|Tea|Laryngeal cancer",
+      "pmid": "39711146",
+      "pmcid": "PMC11733827",
+      "published_date": "2025-01-15",
+      "title": "Coffee and tea consumption and the risk of head and neck cancer: An updated pooled analysis in the International Head and Neck Cancer Epidemiology Consortium.",
+      "authors": [
+        "Nguyen T",
+        "Koric A",
+        "Chang CE",
+        "Barul C",
+        "Radoi L",
+        "Serraino D",
+        "Purdue MP",
+        "Kelsey KT",
+        "McClean MD",
+        "Negri E",
+        "Edefonti V",
+        "Moysich K",
+        "Zhang ZF",
+        "Morgenstern H",
+        "Levi F",
+        "Vaughan TL",
+        "La Vecchia C",
+        "Garavello W",
+        "Hayes RB",
+        "Benhamou S",
+        "Schantz SP",
+        "Yu GP",
+        "Brenner H",
+        "Chuang SC",
+        "Boffetta P",
+        "Hashibe M",
+        "Lee YA"
+      ],
+      "journal": "Cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39711146/",
+      "exposure": "Tea",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This pooled case-control study investigated the association between tea consumption and laryngeal cancer risk, reporting fully adjusted odds ratios.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.38,
+        "effect_type": "OR",
+        "ci_lower": 1.09,
+        "ci_upper": 1.74,
+        "p_value": 0.006945806084025493,
+        "total_n": 25331,
+        "cases": null,
+        "comparison_type": "categorical intake comparison",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": ">1 cup of tea daily",
+        "reference_group": "non-tea drinkers",
+        "unit": "cups per day",
+        "scale": "ratio",
+        "adjusted_model": "adjusted for sociodemographic and lifestyle factors",
+        "subgroup": "laryngeal cancer subsite",
+        "stratum": null,
+        "standard_error": 0.11931530902470704,
+        "design": "pooled case-control analysis",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "population": "head and neck cancer cases and controls from 14 individual-level case-control studies",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "daily tea consumption >1 cup",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual-level case-control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39711146/",
+            "location": "abstract, methods; total_n derived from reported group counts 9548 + 15783 = 25331"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Daily tea consumption of >0 to ≤1 cup was inversely associated with HNC (OR, 0.91; 95% CI, 0.84-0.98) and hypopharyngeal cancer (OR, 0.73; 95% CI, 0.59-0.91), but drinking >1 cup was associated with laryngeal cancer (OR, 1.38; 95% CI, 1.09-1.74). These findings support reduced HNC risk among coffee and tea drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39711146/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Daily tea consumption of >0 to ≤1 cup was inversely associated with HNC (OR, 0.91; 95% CI, 0.84-0.98) and hypopharyngeal cancer (OR, 0.73; 95% CI, 0.59-0.91), but drinking >1 cup was associated with laryngeal cancer (OR, 1.38; 95% CI, 1.09-1.74).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39711146/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39711146/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual-level case-control studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39711146/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "drinking >1 cup was associated with laryngeal cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39711146/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Coffee and tea consumption and the risk of head and neck cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39711146/",
+            "location": "title"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "2c97c9df47ce10fe84bd838aaf441b69132a859858dc8c5591a675fbb4569b44",
+        "inversion_applied": false,
+        "estimate_identity_digest": "2c97c9df47ce10fe84bd838aaf441b69132a859858dc8c5591a675fbb4569b44",
+        "estimate_bundle_digest": "8f20f4c9592247bf87dea5147b6548ab23732de2c6bedf2f166e1b7ac2889541",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "fde444d9a40266b9ec6e62fcbd0613ec59e705bcf990f668aa57f3bad150d7f4",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.38,
+            "effect_type": "OR",
+            "ci_lower": 1.09,
+            "ci_upper": 1.74,
+            "p_value": 0.006945806084025493,
+            "total_n": 24694,
+            "cases": 185,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": ">1 cup/day",
+            "reference_group": "Non-tea drinker",
+            "unit": "cups/day",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption",
+            "subgroup": null,
+            "stratum": "Daily tea consumption: >1 cup",
+            "standard_error": 0.11931530902470704,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Latin America",
+            "country": "Multinational",
+            "population": "INHANCE consortium participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": ">1 cup/day vs non-tea drinker",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Results, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Global cancer statistics 2020: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "Daily tea consumption of >0 to ≤1 cup was inversely associated with the risk of overall HNC (OR, 0.91; 95% CI, 0.84–0.98) and hypopharyngeal cancer (OR, 0.73; 95% CI, 0.59–0.91), but drinking >1 cup was associated with an increased risk of laryngeal cancer (OR, 1.38; 95% CI, 1.09–1.74).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "Daily tea consumption of >0 to ≤1 cup was inversely associated with HNC (OR, 0.91; 95% CI, 0.84–0.98) and hypopharyngeal cancer (OR, 0.73; 95% CI, 0.59–0.91), but drinking >1 cup was associated with laryngeal cancer (OR, 1.38; 95% CI, 1.09–1.74).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              },
+              "ethnicity": {
+                "excerpt": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Results, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "4d8de74b8e9e82fafe8672ab1bab60f24d30e6ad0ec486dacd1ea976d663c72b",
+            "inversion_applied": false,
+            "estimate_identity_digest": "4d8de74b8e9e82fafe8672ab1bab60f24d30e6ad0ec486dacd1ea976d663c72b",
+            "estimate_bundle_digest": "c2d9904c6133175514befbecd828ee4bec08d05e380fa954710a61b5a76d7760",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.89,
+            "effect_type": "OR",
+            "ci_lower": 0.78,
+            "ci_upper": 1.02,
+            "p_value": 0.08860253758731447,
+            "total_n": 24694,
+            "cases": 638,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": ">0 to ≤1 cup/day",
+            "reference_group": "Non-tea drinker",
+            "unit": "cups/day",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption",
+            "subgroup": null,
+            "stratum": "Daily tea consumption: >0 to ≤1 cup",
+            "standard_error": 0.0684359479844302,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Latin America",
+            "country": "Multinational",
+            "population": "INHANCE consortium participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": ">0 to ≤1 cup/day vs non-tea drinker",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Results, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "638",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "However, drinking >4 cups of caffeinated coffee daily was associated with a decreased risk of HNC (OR, 0.83; 95% CI, 0.69–1.00), oral cavity (OR, 0.70; 95% CI, 0.55–0.89), and oropharyngeal cancers (OR, 0.78; 95% CI, 0.61–0.99).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "0.89 (0.78, 1.02) d",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              },
+              "ethnicity": {
+                "excerpt": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Results, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "d2cc28f2235eabdfd0d553e480c39fdd5c8f1ce6261951e801a2fb01313a9e70",
+            "inversion_applied": false,
+            "estimate_identity_digest": "d2cc28f2235eabdfd0d553e480c39fdd5c8f1ce6261951e801a2fb01313a9e70",
+            "estimate_bundle_digest": "11f80197266fe94fb24ae24294b2d6b81162dc6983a8b21276e895e7f209e567",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.98,
+            "effect_type": "OR",
+            "ci_lower": 0.87,
+            "ci_upper": 1.11,
+            "p_value": 0.7451314266700171,
+            "total_n": 24694,
+            "cases": 834,
+            "comparison_type": "binary",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Drinkers",
+            "reference_group": "Non-tea drinker",
+            "unit": "drinker vs non-drinker",
+            "scale": "nominal",
+            "adjusted_model": "Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption",
+            "subgroup": null,
+            "stratum": "Tea drinking status: Drinkers",
+            "standard_error": 0.06214963248799736,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe, North America, Latin America",
+            "country": "Multinational",
+            "population": "INHANCE consortium participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Drinkers vs Non-tea drinker",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Results, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "834",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "Tea drinkers had a reduced risk of hypopharyngeal cancer (OR, 0.71; 95% CI, 0.59–0.87) compared with non–tea drinkers (Table 3 ). Daily tea consumption of >0 to ≤1 cup was inversely associated with the risk of overall HNC (OR, 0.91; 95% CI, 0.84–0.98) and hypopharyngeal cancer (OR, 0.73; 95% CI, 0.59–0.91), but drinking >1 cup was associated with an increased risk of laryngeal cancer (OR, 1.38; 95% CI, 1.09–1.74).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "0.98 (0.87, 1.11)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              },
+              "ethnicity": {
+                "excerpt": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Results, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                "location": "Materials and Methods, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "7b201a64c431545e126b70f5957ce0a1b8be121cc4d69650ff3a76138c1889e8",
+            "inversion_applied": false,
+            "estimate_identity_digest": "7b201a64c431545e126b70f5957ce0a1b8be121cc4d69650ff3a76138c1889e8",
+            "estimate_bundle_digest": "c3ddfe1d8fe50c72bda01a49b69b969d2d59f9648625a0cd16749dcf6eb99839",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "2c97c9df47ce10fe84bd838aaf441b69132a859858dc8c5591a675fbb4569b44",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "39711146|Tea|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This pooled case-control study investigated the association between tea consumption and laryngeal cancer risk, reporting fully adjusted odds ratios.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.38,
+          "effect_type": "OR",
+          "ci_lower": 1.09,
+          "ci_upper": 1.74,
+          "p_value": null,
+          "total_n": 24694,
+          "cases": 185,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": ">1 cup/day",
+          "reference_group": "Non-tea drinker",
+          "unit": "cups/day",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption",
+          "subgroup": null,
+          "stratum": "Daily tea consumption: >1 cup",
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Europe, North America, Latin America",
+          "country": "Multinational",
+          "population": "INHANCE consortium participants",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": ">1 cup/day vs non-tea drinker",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A total of 9548 HNC cases and 15,783 controls were included in this analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Results, paragraph 1"
+            },
+            "cases": {
+              "excerpt": ">1 cup: Cases 185",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Table 3"
+            },
+            "effect_size": {
+              "excerpt": "but drinking >1 cup was associated with laryngeal cancer (OR, 1.38; 95% CI, 1.09–1.74).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Abstract, Results"
+            },
+            "confidence_interval": {
+              "excerpt": "1.38 (1.09, 1.74)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "p for trend <.01",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Daily tea consumption: Non-tea drinker, >0 to ≤1 cup, >1 cup",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Table 3"
+            },
+            "design": {
+              "excerpt": "A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Materials and Methods, paragraph 2"
+            },
+            "continent": {
+              "excerpt": "The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Materials and Methods, paragraph 2"
+            },
+            "ethnicity": {
+              "excerpt": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Results, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Female: Cases 1981, Controls 4456; Male: Cases 7567, Controls 11,327",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Never smoker, 1-10, 11-20, 21-30, 31-40, >40",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Daily tea consumption: Non–tea drinker (Reference), >0 to ≤1 cup, >1 cup",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+              "location": "Materials and Methods, paragraph 2"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.89,
+              "effect_type": "OR",
+              "ci_lower": 0.78,
+              "ci_upper": 1.02,
+              "p_value": null,
+              "total_n": 24694,
+              "cases": 638,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": ">0 to ≤1 cup/day",
+              "reference_group": "Non-tea drinker",
+              "unit": "cups/day",
+              "scale": "ordinal",
+              "adjusted_model": "Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption",
+              "subgroup": null,
+              "stratum": "Daily tea consumption: >0 to ≤1 cup",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe, North America, Latin America",
+              "country": "Multinational",
+              "population": "INHANCE consortium participants",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": ">0 to ≤1 cup/day vs non-tea drinker",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A total of 9548 HNC cases and 15,783 controls were included in this analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Results, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": ">0 to ≤1 cup: Cases 638",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "0.89 (0.78, 1.02)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.89 (0.78, 1.02)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "p for trend <.01",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "Daily tea consumption: Non-tea drinker, >0 to ≤1 cup, >1 cup",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Materials and Methods, paragraph 2"
+                },
+                "continent": {
+                  "excerpt": "The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Materials and Methods, paragraph 2"
+                },
+                "ethnicity": {
+                  "excerpt": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Results, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Female: Cases 1981, Controls 4456; Male: Cases 7567, Controls 11,327",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Never smoker, 1-10, 11-20, 21-30, 31-40, >40",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Daily tea consumption: Non–tea drinker (Reference), >0 to ≤1 cup, >1 cup",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Materials and Methods, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 0.98,
+              "effect_type": "OR",
+              "ci_lower": 0.87,
+              "ci_upper": 1.11,
+              "p_value": null,
+              "total_n": 24694,
+              "cases": 834,
+              "comparison_type": "binary",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Drinkers",
+              "reference_group": "Non-tea drinker",
+              "unit": "drinker vs non-drinker",
+              "scale": "nominal",
+              "adjusted_model": "Adjusted for study center, age, sex, race/ethnicity, education, body mass index, daily cigarette consumption, duration of cigarette consumption, duration of cigar usage, duration of pipe usage, daily alcohol consumption, fruit consumption, and vegetable consumption",
+              "subgroup": null,
+              "stratum": "Tea drinking status: Drinkers",
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe, North America, Latin America",
+              "country": "Multinational",
+              "population": "INHANCE consortium participants",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Drinkers vs Non-tea drinker",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A total of 9548 HNC cases and 15,783 controls were included in this analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Results, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Drinkers: Cases 834",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "0.98 (0.87, 1.11)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.98 (0.87, 1.11)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "p for heterogeneity <.01",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "Tea drinking status: Non–tea drinker, Drinkers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "A pooled analysis of 9548 HNC cases and 15,783 controls from 14 individual‐level case‐control studies was conducted from the International Head and Neck Cancer Epidemiology consortium.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Materials and Methods, paragraph 2"
+                },
+                "continent": {
+                  "excerpt": "The caffeinated coffee and tea analyses included seven studies from Europe, six studies from North America, and one study from Latin America.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Materials and Methods, paragraph 2"
+                },
+                "ethnicity": {
+                  "excerpt": "Of the cases, 92.9% were non‐Hispanic White individuals and 79.3% were males (Table 1 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Results, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Female: Cases 1981, Controls 4456; Male: Cases 7567, Controls 11,327",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Never smoker, 1-10, 11-20, 21-30, 31-40, >40",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Tea drinking status: Non–tea drinker (Reference), Drinkers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Table 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "All questionnaires were similar in asking participants to recall their prior consumption of caffeinated coffee, decaffeinated coffee, and tea in cups per day/week/month/year.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11733827/",
+                  "location": "Materials and Methods, paragraph 2"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 46267,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "fad11fda6bd62777b6427f9d0d6c8e08943fd91fefea9274bca310f8368e6df8",
+      "pmc_source_receipt_digest": "cfde34193ec482c1ecfc2782bed29b56c365c32cba6394fc1a268e01b08501d6",
+      "pmc_source_raw_sha256": "f7af6674fcf0badb82b6968a74f6750dbd10567084409ece1af74ec95b5168f1",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "8fe8c8f5110cd8ed9074f91fd162f572320f301fb9d49be59b61c44e208f2a49"
+    }
+  ]
+}

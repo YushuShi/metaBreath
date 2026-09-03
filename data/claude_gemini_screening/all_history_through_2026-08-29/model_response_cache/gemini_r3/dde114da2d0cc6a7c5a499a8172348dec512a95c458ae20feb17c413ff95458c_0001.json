@@ -1,0 +1,822 @@
+{
+  "schema_version": 1,
+  "receipt_id": "cbff811108ca77051ed4c4ba35c2a5601efc25530cfe936790ba880061dcab9a",
+  "requested_at": "2026-09-03T17:28:12.433158-04:00",
+  "received_at": "2026-09-03T17:28:55.775055-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "dde114da2d0cc6a7c5a499a8172348dec512a95c458ae20feb17c413ff95458c",
+  "attempt": 1,
+  "context_ids": [
+    "42291353|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "3ce15eda1ff38358ad679e8824177cd8f7898393b460d3ffb3668d1c303b7600",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18135,
+    "cached_input_tokens": 0,
+    "output_tokens": 8896,
+    "reasoning_tokens": 1031
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.04696125",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "90d600a2-f01e-4281-80f9-4e752d9d1fbd",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.04696125"
+  },
+  "output_sha256": "529e346afec3a15b14759ae721b1df2c22652901e8f1f377ee15c954eece7a0d",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"42291353|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Large nationwide population-based cohort study examining alcohol intake and incident lung cancer risk with fully adjusted multivariable hazard ratios.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.12,\n        \"effect_type\": \"aHR\",\n        \"ci_lower\": 1.02,\n        \"ci_upper\": 1.22,\n        \"p_value\": null,\n        \"total_n\": 2650867,\n        \"cases\": 16540,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Heavy (males: ≥30 g/day; females: ≥20 g/day)\",\n        \"reference_group\": \"None\",\n        \"unit\": \"g/day\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Multivariable model adjusted for age, sex, income, BMI, regular exercise, IFG/DM, hypertension, dyslipidemia, CKD, depression, TB history, COPD\",\n        \"subgroup\": \"never-smokers\",\n        \"stratum\": \"never-smokers; Heavy vs None\",\n        \"standard_error\": null,\n        \"design\": \"prospective_cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"South Korea\",\n        \"population\": \"Korean National Health Information Database participants who underwent health examination in 2012\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"males: ≥30 g/day; females: ≥20 g/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"After exclusions, 2,650,867 never-smokers and 269,320 heavy smokers were included.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Study population, paragraph 4\"\n          },\n          \"cases\": {\n            \"excerpt\": \"During follow-up, we identified newly developed lung cancers in 16,540 never-smokers and 9,895 heavy smokers\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Study population, paragraph 4\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Heavy | 1.12 (1.02–1.22)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Table 3, Alcohol intake\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Heavy | 1.12 (1.02–1.22)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Table 3, Alcohol intake\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"All P values were two-tailed, and statistical significance was defined as P<0.05.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Measurements, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"We screened individuals who underwent the national health examination in 2012. We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Follow-up began one year after the index date and continued until December 2022, with endpoints being lung cancer diagnosis, censoring, or death.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Study population, paragraph 4\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Data source, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Data source, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Females | 1,922,373 (72.5) ... Males | 728,494 (27.5)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Table 1, Sex\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"For the never-smoker subset, we identified 2,927,449 individuals with no history of tobacco smoking or less than 100 cigarettes smoked in their lifetime.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Study population, paragraph 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Measurements, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Anthropometric and lifestyle information was derived from health examination records.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n            \"location\": \"Methods, Measurements, paragraph 2\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.96,\n            \"effect_type\": \"aHR\",\n            \"ci_lower\": 0.92,\n            \"ci_upper\": 1.0,\n            \"p_value\": null,\n            \"total_n\": 2650867,\n            \"cases\": 16540,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Mild (males: 1–29.9 g/day; females: 1–19.9 g/day)\",\n            \"reference_group\": \"None\",\n            \"unit\": \"g/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariable model adjusted for age, sex, income, BMI, regular exercise, IFG/DM, hypertension, dyslipidemia, CKD, depression, TB history, COPD\",\n            \"subgroup\": \"never-smokers\",\n            \"stratum\": \"never-smokers; Mild vs None\",\n            \"standard_error\": null,\n            \"design\": \"prospective_cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"South Korea\",\n            \"population\": \"Korean National Health Information Database participants who underwent health examination in 2012\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"males: 1–29.9 g/day; females: 1–19.9 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"After exclusions, 2,650,867 never-smokers and 269,320 heavy smokers were included.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \"During follow-up, we identified newly developed lung cancers in 16,540 never-smokers and 9,895 heavy smokers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Mild | 0.96 (0.92–1.00)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 3, Alcohol intake\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Mild | 0.96 (0.92–1.00)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 3, Alcohol intake\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"All P values were two-tailed, and statistical significance was defined as P<0.05.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"We screened individuals who underwent the national health examination in 2012. We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Follow-up began one year after the index date and continued until December 2022, with endpoints being lung cancer diagnosis, censoring, or death.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Data source, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Data source, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Females | 1,922,373 (72.5) ... Males | 728,494 (27.5)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 1, Sex\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"For the never-smoker subset, we identified 2,927,449 individuals with no history of tobacco smoking or less than 100 cigarettes smoked in their lifetime.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Anthropometric and lifestyle information was derived from health examination records.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.01,\n            \"effect_type\": \"aHR\",\n            \"ci_lower\": 0.97,\n            \"ci_upper\": 1.06,\n            \"p_value\": null,\n            \"total_n\": 269320,\n            \"cases\": 9895,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Mild (males: 1–29.9 g/day; females: 1–19.9 g/day)\",\n            \"reference_group\": \"None\",\n            \"unit\": \"g/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariable model adjusted for age, sex, income, BMI, smoking status/pack-years, regular exercise, IFG/DM, hypertension, dyslipidemia, CKD, depression, TB history, COPD\",\n            \"subgroup\": \"heavy smokers\",\n            \"stratum\": \"heavy smokers; Mild vs None\",\n            \"standard_error\": null,\n            \"design\": \"prospective_cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"South Korea\",\n            \"population\": \"Korean National Health Information Database participants who underwent health examination in 2012\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"males: 1–29.9 g/day; females: 1–19.9 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"After exclusions, 2,650,867 never-smokers and 269,320 heavy smokers were included.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \"During follow-up, we identified newly developed lung cancers in 16,540 never-smokers and 9,895 heavy smokers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Mild | 1.01 (0.97–1.06)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 4, Alcohol intake\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Mild | 1.01 (0.97–1.06)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 4, Alcohol intake\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"All P values were two-tailed, and statistical significance was defined as P<0.05.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"We screened individuals who underwent the national health examination in 2012. We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Follow-up began one year after the index date and continued until December 2022, with endpoints being lung cancer diagnosis, censoring, or death.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Data source, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Data source, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Females | 3,259 (1.2) ... Males | 266,061 (98.8)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 2, Sex\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"For the heavy smoker subset, we included only individuals aged ≥40 years to ensure the possibility of ≥30 pack-years of smoking history\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 3\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Anthropometric and lifestyle information was derived from health examination records.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.02,\n            \"effect_type\": \"aHR\",\n            \"ci_lower\": 0.96,\n            \"ci_upper\": 1.07,\n            \"p_value\": null,\n            \"total_n\": 269320,\n            \"cases\": 9895,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Heavy (males: ≥30 g/day; females: ≥20 g/day)\",\n            \"reference_group\": \"None\",\n            \"unit\": \"g/day\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariable model adjusted for age, sex, income, BMI, smoking status/pack-years, regular exercise, IFG/DM, hypertension, dyslipidemia, CKD, depression, TB history, COPD\",\n            \"subgroup\": \"heavy smokers\",\n            \"stratum\": \"heavy smokers; Heavy vs None\",\n            \"standard_error\": null,\n            \"design\": \"prospective_cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"South Korea\",\n            \"population\": \"Korean National Health Information Database participants who underwent health examination in 2012\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"males: ≥30 g/day; females: ≥20 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"After exclusions, 2,650,867 never-smokers and 269,320 heavy smokers were included.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \"During follow-up, we identified newly developed lung cancers in 16,540 never-smokers and 9,895 heavy smokers\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Heavy | 1.02 (0.96–1.07)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 4, Alcohol intake\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Heavy | 1.02 (0.96–1.07)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 4, Alcohol intake\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"All P values were two-tailed, and statistical significance was defined as P<0.05.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 1\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"We screened individuals who underwent the national health examination in 2012. We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Follow-up began one year after the index date and continued until December 2022, with endpoints being lung cancer diagnosis, censoring, or death.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 4\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Data source, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Data source, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Females | 3,259 (1.2) ... Males | 266,061 (98.8)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Table 2, Sex\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"For the heavy smoker subset, we included only individuals aged ≥40 years to ensure the possibility of ≥30 pack-years of smoking history\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Study population, paragraph 3\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Anthropometric and lifestyle information was derived from health examination records.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/\",\n                \"location\": \"Methods, Measurements, paragraph 2\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "42291353|Alcohol|Lung and bronchus cancer",
+      "pmid": "42291353",
+      "pmcid": "PMC13263853",
+      "published_date": "2026-05-31",
+      "title": "Comparative analysis of lung cancer risk factors between never-smokers and heavy smokers: a nationwide population-based study in Korea.",
+      "authors": [
+        "Chung C",
+        "Lee KN",
+        "Shin DW",
+        "Lee SW",
+        "Han K"
+      ],
+      "journal": "Translational lung cancer research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full text reports an effect measure outside the supported OR, RR, IRR, or HR set, so the article is eligible but not poolable.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "comparison_type"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 2650867,
+        "cases": 16540,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariable Cox proportional hazards model",
+        "subgroup": "never-smokers",
+        "stratum": "never smokers",
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "Korea",
+        "population": "individuals who underwent the national health examination in 2012",
+        "gender": "Mixed",
+        "smoking_status": "never smoker",
+        "exposure_quantification": null,
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022. Newly diagnosed lung cancer cases were identified as follows: (I) 16,540 among never-smokers and (II) 9,895 among heavy smokers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Newly diagnosed lung cancer cases were identified as follows: (I) 16,540 among never-smokers and (II) 9,895 among heavy smokers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "a nationwide population-based study in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "followed them until December 2022",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "a nationwide population-based study in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Lung cancer risk increased with older age, male sex",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+            "location": "abstract, results"
+          },
+          "smoking_status": {
+            "excerpt": "2,650,867 never-smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+            "location": "abstract, methods"
+          },
+          "exposure_quantification": null,
+          "exposure_measurement": {
+            "excerpt": "Lung cancer risk increased with older age, male sex, lower income, alcohol intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "f51b78d7bda0f500d550120ee3ab73e9b60dec17f2bc5420adcde54f354abe37",
+        "estimate_bundle_digest": "c14d3f736a173791bdec03e9ed6a3b2b23829b8057a837bdfd45bc32f077c4f0",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "ca4a31b208191df77280b139a4d51cd40d32321bd17157c3eb49ce1248b20c4a",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "additional_records": [
+          {
+            "effect_size": null,
+            "effect_type": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 269320,
+            "cases": 9895,
+            "comparison_type": null,
+            "comparison_direction": null,
+            "comparison_group": null,
+            "reference_group": null,
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Multivariable Cox proportional hazards model",
+            "subgroup": "heavy smokers (≥30 pack-years)",
+            "stratum": "heavy smokers with ≥30 pack-years",
+            "standard_error": null,
+            "design": "cohort",
+            "timing": "prospective",
+            "continent": "Asia",
+            "country": "Korea",
+            "population": "individuals who underwent the national health examination in 2012",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": null,
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022. Newly diagnosed lung cancer cases were identified as follows: (I) 16,540 among never-smokers and (II) 9,895 among heavy smokers.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+                "location": "abstract, methods"
+              },
+              "cases": {
+                "excerpt": "Newly diagnosed lung cancer cases were identified as follows: (I) 16,540 among never-smokers and (II) 9,895 among heavy smokers.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+                "location": "abstract, methods"
+              },
+              "effect_size": null,
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": null,
+              "design": {
+                "excerpt": "a nationwide population-based study in Korea",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+                "location": "title"
+              },
+              "timing": {
+                "excerpt": "followed them until December 2022",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+                "location": "abstract, methods"
+              },
+              "continent": {
+                "excerpt": "a nationwide population-based study in Korea",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "Most risk factors were more pronounced in younger (<65 years) and male populations.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+                "location": "abstract, results"
+              },
+              "smoking_status": {
+                "excerpt": "heavy smokers with ≥30 pack-years",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+                "location": "abstract, methods"
+              },
+              "exposure_quantification": null,
+              "exposure_measurement": {
+                "excerpt": "Lung cancer risk increased with older age, male sex, lower income, alcohol intake",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42291353/",
+                "location": "abstract, results"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "cc35bd11e3bb7cb513a24ab787ab338dbaf92427081f202f2e635807074f0027",
+            "estimate_bundle_digest": "fbdf26026c560424c991eb4f207e000319d46950bc523d69aec5c69172466642",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "c715e28cf221c728fdf70df7d8e5f4d4f4522651014ec119ca8bd1f8bdb8e3ce",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "additional_records": []
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "f51b78d7bda0f500d550120ee3ab73e9b60dec17f2bc5420adcde54f354abe37",
+      "r3_estimate_source": null,
+      "r3_model_result": {
+        "context_id": "42291353|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Large nationwide population-based cohort study examining alcohol intake and incident lung cancer risk with fully adjusted multivariable hazard ratios.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.12,
+          "effect_type": "aHR",
+          "ci_lower": 1.02,
+          "ci_upper": 1.22,
+          "p_value": null,
+          "total_n": 2650867,
+          "cases": 16540,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Heavy (males: ≥30 g/day; females: ≥20 g/day)",
+          "reference_group": "None",
+          "unit": "g/day",
+          "scale": "categorical",
+          "adjusted_model": "Multivariable model adjusted for age, sex, income, BMI, regular exercise, IFG/DM, hypertension, dyslipidemia, CKD, depression, TB history, COPD",
+          "subgroup": "never-smokers",
+          "stratum": "never-smokers; Heavy vs None",
+          "standard_error": null,
+          "design": "prospective_cohort",
+          "timing": "prospective",
+          "continent": "Asia",
+          "country": "South Korea",
+          "population": "Korean National Health Information Database participants who underwent health examination in 2012",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "males: ≥30 g/day; females: ≥20 g/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "After exclusions, 2,650,867 never-smokers and 269,320 heavy smokers were included.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Study population, paragraph 4"
+            },
+            "cases": {
+              "excerpt": "During follow-up, we identified newly developed lung cancers in 16,540 never-smokers and 9,895 heavy smokers",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Study population, paragraph 4"
+            },
+            "effect_size": {
+              "excerpt": "Heavy | 1.12 (1.02–1.22)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Table 3, Alcohol intake"
+            },
+            "confidence_interval": {
+              "excerpt": "Heavy | 1.12 (1.02–1.22)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Table 3, Alcohol intake"
+            },
+            "p_value": {
+              "excerpt": "All P values were two-tailed, and statistical significance was defined as P<0.05.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "comparison": {
+              "excerpt": "Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Measurements, paragraph 2"
+            },
+            "design": {
+              "excerpt": "We screened individuals who underwent the national health examination in 2012. We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "Follow-up began one year after the index date and continued until December 2022, with endpoints being lung cancer diagnosis, censoring, or death.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Study population, paragraph 4"
+            },
+            "continent": {
+              "excerpt": "Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Data source, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Data source, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Females | 1,922,373 (72.5) ... Males | 728,494 (27.5)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Table 1, Sex"
+            },
+            "smoking_status": {
+              "excerpt": "For the never-smoker subset, we identified 2,927,449 individuals with no history of tobacco smoking or less than 100 cigarettes smoked in their lifetime.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Study population, paragraph 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Measurements, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Anthropometric and lifestyle information was derived from health examination records.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+              "location": "Methods, Measurements, paragraph 2"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.96,
+              "effect_type": "aHR",
+              "ci_lower": 0.92,
+              "ci_upper": 1.0,
+              "p_value": null,
+              "total_n": 2650867,
+              "cases": 16540,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Mild (males: 1–29.9 g/day; females: 1–19.9 g/day)",
+              "reference_group": "None",
+              "unit": "g/day",
+              "scale": "categorical",
+              "adjusted_model": "Multivariable model adjusted for age, sex, income, BMI, regular exercise, IFG/DM, hypertension, dyslipidemia, CKD, depression, TB history, COPD",
+              "subgroup": "never-smokers",
+              "stratum": "never-smokers; Mild vs None",
+              "standard_error": null,
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "South Korea",
+              "population": "Korean National Health Information Database participants who underwent health examination in 2012",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "males: 1–29.9 g/day; females: 1–19.9 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "After exclusions, 2,650,867 never-smokers and 269,320 heavy smokers were included.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "cases": {
+                  "excerpt": "During follow-up, we identified newly developed lung cancers in 16,540 never-smokers and 9,895 heavy smokers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "effect_size": {
+                  "excerpt": "Mild | 0.96 (0.92–1.00)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 3, Alcohol intake"
+                },
+                "confidence_interval": {
+                  "excerpt": "Mild | 0.96 (0.92–1.00)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 3, Alcohol intake"
+                },
+                "p_value": {
+                  "excerpt": "All P values were two-tailed, and statistical significance was defined as P<0.05.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Statistical analysis, paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                },
+                "design": {
+                  "excerpt": "We screened individuals who underwent the national health examination in 2012. We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "Follow-up began one year after the index date and continued until December 2022, with endpoints being lung cancer diagnosis, censoring, or death.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "continent": {
+                  "excerpt": "Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Data source, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Data source, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Females | 1,922,373 (72.5) ... Males | 728,494 (27.5)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 1, Sex"
+                },
+                "smoking_status": {
+                  "excerpt": "For the never-smoker subset, we identified 2,927,449 individuals with no history of tobacco smoking or less than 100 cigarettes smoked in their lifetime.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Anthropometric and lifestyle information was derived from health examination records.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 1.01,
+              "effect_type": "aHR",
+              "ci_lower": 0.97,
+              "ci_upper": 1.06,
+              "p_value": null,
+              "total_n": 269320,
+              "cases": 9895,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Mild (males: 1–29.9 g/day; females: 1–19.9 g/day)",
+              "reference_group": "None",
+              "unit": "g/day",
+              "scale": "categorical",
+              "adjusted_model": "Multivariable model adjusted for age, sex, income, BMI, smoking status/pack-years, regular exercise, IFG/DM, hypertension, dyslipidemia, CKD, depression, TB history, COPD",
+              "subgroup": "heavy smokers",
+              "stratum": "heavy smokers; Mild vs None",
+              "standard_error": null,
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "South Korea",
+              "population": "Korean National Health Information Database participants who underwent health examination in 2012",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "males: 1–29.9 g/day; females: 1–19.9 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "After exclusions, 2,650,867 never-smokers and 269,320 heavy smokers were included.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "cases": {
+                  "excerpt": "During follow-up, we identified newly developed lung cancers in 16,540 never-smokers and 9,895 heavy smokers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "effect_size": {
+                  "excerpt": "Mild | 1.01 (0.97–1.06)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 4, Alcohol intake"
+                },
+                "confidence_interval": {
+                  "excerpt": "Mild | 1.01 (0.97–1.06)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 4, Alcohol intake"
+                },
+                "p_value": {
+                  "excerpt": "All P values were two-tailed, and statistical significance was defined as P<0.05.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Statistical analysis, paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                },
+                "design": {
+                  "excerpt": "We screened individuals who underwent the national health examination in 2012. We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "Follow-up began one year after the index date and continued until December 2022, with endpoints being lung cancer diagnosis, censoring, or death.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "continent": {
+                  "excerpt": "Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Data source, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Data source, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Females | 3,259 (1.2) ... Males | 266,061 (98.8)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 2, Sex"
+                },
+                "smoking_status": {
+                  "excerpt": "For the heavy smoker subset, we included only individuals aged ≥40 years to ensure the possibility of ≥30 pack-years of smoking history",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 3"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Anthropometric and lifestyle information was derived from health examination records.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 1.02,
+              "effect_type": "aHR",
+              "ci_lower": 0.96,
+              "ci_upper": 1.07,
+              "p_value": null,
+              "total_n": 269320,
+              "cases": 9895,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Heavy (males: ≥30 g/day; females: ≥20 g/day)",
+              "reference_group": "None",
+              "unit": "g/day",
+              "scale": "categorical",
+              "adjusted_model": "Multivariable model adjusted for age, sex, income, BMI, smoking status/pack-years, regular exercise, IFG/DM, hypertension, dyslipidemia, CKD, depression, TB history, COPD",
+              "subgroup": "heavy smokers",
+              "stratum": "heavy smokers; Heavy vs None",
+              "standard_error": null,
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "Asia",
+              "country": "South Korea",
+              "population": "Korean National Health Information Database participants who underwent health examination in 2012",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "males: ≥30 g/day; females: ≥20 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "After exclusions, 2,650,867 never-smokers and 269,320 heavy smokers were included.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "cases": {
+                  "excerpt": "During follow-up, we identified newly developed lung cancers in 16,540 never-smokers and 9,895 heavy smokers",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "effect_size": {
+                  "excerpt": "Heavy | 1.02 (0.96–1.07)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 4, Alcohol intake"
+                },
+                "confidence_interval": {
+                  "excerpt": "Heavy | 1.02 (0.96–1.07)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 4, Alcohol intake"
+                },
+                "p_value": {
+                  "excerpt": "All P values were two-tailed, and statistical significance was defined as P<0.05.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Statistical analysis, paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                },
+                "design": {
+                  "excerpt": "We screened individuals who underwent the national health examination in 2012. We identified two groups: (I) 2,650,867 never-smokers and (II) 269,320 heavy smokers (≥30 pack-years) and followed them until December 2022.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Abstract, Methods"
+                },
+                "timing": {
+                  "excerpt": "Follow-up began one year after the index date and continued until December 2022, with endpoints being lung cancer diagnosis, censoring, or death.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 4"
+                },
+                "continent": {
+                  "excerpt": "Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Data source, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Study data were obtained from the Korean National Health Information Database, a comprehensive nationwide database managed by the National Health Insurance Service (NHIS).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Data source, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Females | 3,259 (1.2) ... Males | 266,061 (98.8)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Table 2, Sex"
+                },
+                "smoking_status": {
+                  "excerpt": "For the heavy smoker subset, we included only individuals aged ≥40 years to ensure the possibility of ≥30 pack-years of smoking history",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Study population, paragraph 3"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol intake was categorized as none, mild (males: 1–29.9 g/day; females: 1–19.9 g/day), or heavy (males: ≥30 g/day; females: ≥20 g/day).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Anthropometric and lifestyle information was derived from health examination records.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13263853/",
+                  "location": "Methods, Measurements, paragraph 2"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": true,
+      "full_text_pooling_block": "unsupported_effect_measure",
+      "full_text_characters_reviewed": 39750,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "757464b8f3c7bf6b1cafbec81c0bedcedce8cda46cb1a39362b005c7f19bcd38",
+      "pmc_source_receipt_digest": "53b0a48f2e707f01c05b0c3137a4868485ea25414ec771bb1284b658f9e53df6",
+      "pmc_source_raw_sha256": "32b34139cebcb44ce4bb32a18777ae45bdf2929921d8a0ecb0044e67ec0efbec",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "5aafd3ee0695506f1566261c2d4e8a5d56ffb4a865a153ec77eb03d85843e5ca"
+    }
+  ]
+}

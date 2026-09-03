@@ -1,0 +1,755 @@
+{
+  "schema_version": 1,
+  "receipt_id": "933881d77e95d4becaed1e582ce0893af95a71c0569e46a59711df38f198e901",
+  "requested_at": "2026-09-03T17:50:54.887637-04:00",
+  "received_at": "2026-09-03T17:51:25.466848-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3d5fc1e3149cf80fb7e0c45d7e210f50ff385f3535deae3842c0959998b1b871",
+  "attempt": 1,
+  "context_ids": [
+    "34590122|Multivitamin|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Multivitamin": 1
+  },
+  "input_digest": "27e1b2b24fb88a5325a467f3e31430a16802bcb80caead8436b0b5bf8cd45435",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 14525,
+    "cached_input_tokens": 0,
+    "output_tokens": 6413,
+    "reasoning_tokens": 2983
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0349425",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "dc947ce3-3c22-48c2-a68e-9a51b26870b7",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0349425"
+  },
+  "output_sha256": "441202655f28599dcc62f18448debd8cce2eddb381e973e8242f87eedd0f41cb",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"34590122|Multivitamin|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"The prospective cohort study evaluates multivitamin use and incident lung cancer risk with complete quantitative risk estimates and case counts.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.07,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.96,\n        \"ci_upper\": 1.2,\n        \"p_value\": \"0.003\",\n        \"total_n\": 291782,\n        \"cases\": 8771,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \">7 times/week (>1 daily)\",\n        \"reference_group\": \"Never\",\n        \"unit\": \"times/week\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"age, BMI, education, self-reported health, physical activity, marital status, smoking status, race, alcohol use, diabetes, calcium supplement use, and Healthy Eating Index-2015 score\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NIH-AARP Diet and Health Study\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"frequency (>7 times/week vs never)\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"An analytical cohort of 291,782 men and 197,822 women (total 489,604) was derived after excluding persons with the following\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Lung, n = 8771\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Table 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"1.07 (0.96–1.20)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.96–1.20\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P -trend = 0.003\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Frequency of multivitamin use, number of times per week: Never vs >7\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer in a large, well-characterized cohort\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Abstract, Objectives\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Abstract, Objectives\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Multivitamins are among the most commonly used supplements in the United States\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Abstract, Background\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Non-Hispanic White, %\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"HRs and 95% CIs for total and site-specific cancers according to the frequency of multivitamin use in men\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Table 2\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"smoking status (never, former with ≤20 cigarettes/day, former with >20 cigarettes/day, current with ≤20 cigarettes/day, or current with >20 cigarettes/day)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Frequency of multivitamin use, number of times per week\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Multivitamin use was assessed by a baseline questionnaire.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n            \"location\": \"Abstract, Methods\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.02,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.9,\n            \"ci_upper\": 1.16,\n            \"p_value\": \"0.13\",\n            \"total_n\": 197822,\n            \"cases\": 5487,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \">7 times/week (>1 daily)\",\n            \"reference_group\": \"Never\",\n            \"unit\": \"times/week\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"age, BMI, education, self-reported health, physical activity, marital status, smoking status, race, alcohol use, diabetes, calcium supplement use, and Healthy Eating Index-2015 score\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"NIH-AARP Diet and Health Study\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"frequency (>7 times/week vs never)\",\n            \"exposure_subtype\": \"supplement\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"An analytical cohort of 291,782 men and 197,822 women (total 489,604) was derived after excluding persons with the following\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Lung, n = 5487\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Table 3\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"1.02 (0.90–1.16)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Table 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"0.90–1.16\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P -trend = 0.13\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Table 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Frequency of multivitamin use, number of times per week: Never vs >7\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Table 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer in a large, well-characterized cohort\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Abstract, Objectives\"\n              },\n              \"timing\": {\n                \"excerpt\": \"We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Abstract, Objectives\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Multivitamins are among the most commonly used supplements in the United States\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Abstract, Background\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Non-Hispanic White, %\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"HRs and 95% CIs for total and site-specific cancers according to the frequency of multivitamin use in women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"smoking status (never, former with ≤20 cigarettes/day, former with >20 cigarettes/day, current with ≤20 cigarettes/day, or current with >20 cigarettes/day)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Frequency of multivitamin use, number of times per week\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Table 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Multivitamin use was assessed by a baseline questionnaire.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/\",\n                \"location\": \"Abstract, Methods\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "34590122|Multivitamin|Lung and bronchus cancer",
+      "pmid": "34590122",
+      "pmcid": "PMC8754570",
+      "published_date": "2022-01-11",
+      "title": "Multivitamin Use and Overall and Site-Specific Cancer Risks in the National Institutes of Health-AARP Diet and Health Study.",
+      "authors": [
+        "Lim JE",
+        "Weinstein SJ",
+        "Liao LM",
+        "Sinha R",
+        "Huang J",
+        "Albanes D"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+      "exposure": "Multivitamin",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The prospective cohort study evaluates multivitamin use and incident lung cancer risk with complete quantitative risk estimates and case counts.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.07,
+        "effect_type": "HR",
+        "ci_lower": 0.96,
+        "ci_upper": 1.2,
+        "p_value": 0.2346172156890055,
+        "total_n": 489640,
+        "cases": null,
+        "comparison_type": "multivitamin users vs nonusers",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "men consuming 1 or more multivitamins daily",
+        "reference_group": "nonusers",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "adjusted for age, BMI, smoking, physical activity, the Healthy Eating Index 2015 score, and use of single-vitamin/-mineral supplements",
+        "subgroup": "men",
+        "stratum": "men",
+        "standard_error": 0.05692542135323345,
+        "design": "prospective cohort",
+        "timing": null,
+        "continent": "North America",
+        "country": "United States",
+        "population": "NIH-AARP Diet and Health Study participants ages 50-71",
+        "gender": "Male",
+        "smoking_status": "NA",
+        "exposure_quantification": "multivitamin use assessed by baseline questionnaire; 1 or more multivitamins daily vs nonuse",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer in a large, well-characterized cohort to ascertain potential preventive or harmful relationships. We examined 489,640 participants ages 50-71 in the NIH-American Association of Retired Persons (AARP) Diet and Health Study who were enrolled from 1995 to 1998.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "A slightly higher overall cancer risk was observed in men (but not women) who consumed 1 or more multivitamins daily compared to nonusers [HRs, 1.02 (95% CI: 1.01-1.04) and 1.03 (95% CI: 1.00-1.07), respectively; P-trend = 0.002]. The latter reflected higher risks for prostate cancer (HR, 1.04; 95% CI: 0.98-1.10; P-trend = 0.005), lung cancer (HR, 1.07; 95% CI: 0.96-1.20; P-trend = 0.003), and leukemia (HR, 1.26; 95% CI: 1.02-1.57; P-trend = 0.003).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "The latter reflected higher risks for prostate cancer (HR, 1.04; 95% CI: 0.98-1.10; P-trend = 0.005), lung cancer (HR, 1.07; 95% CI: 0.96-1.20; P-trend = 0.003), and leukemia (HR, 1.26; 95% CI: 1.02-1.57; P-trend = 0.003).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "A slightly higher overall cancer risk was observed in men (but not women) who consumed 1 or more multivitamins daily compared to nonusers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer in a large, well-characterized cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "in the NIH-American Association of Retired Persons (AARP) Diet and Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "A slightly higher overall cancer risk was observed in men (but not women)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Multivitamin use was assessed by a baseline questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Multivitamin use was assessed by a baseline questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34590122/",
+            "location": "abstract"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "78a6a4c1e3efb63b91891f4bca189aa972005d5f4c414f9801f5fa3b1f446e08",
+        "inversion_applied": false,
+        "estimate_identity_digest": "78a6a4c1e3efb63b91891f4bca189aa972005d5f4c414f9801f5fa3b1f446e08",
+        "estimate_bundle_digest": "4cc9999655be7a27d003359077cdb600252f0b4ef64597c5b83ee7e282dce5c6",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "ee30ae7239fec3eb5266a71731a283cdbbf3a1d8c915b2632f89a92269baf989",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.07,
+            "effect_type": "HR",
+            "ci_lower": 0.96,
+            "ci_upper": 1.2,
+            "p_value": 0.003,
+            "total_n": 291782,
+            "cases": 8771,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": ">7 times/week (>1 daily)",
+            "reference_group": "Never",
+            "unit": "times/week",
+            "scale": "ordinal",
+            "adjusted_model": "age, BMI, education, self-reported health, physical activity, marital status, smoking status, race, alcohol use, diabetes, calcium supplement use, and Healthy Eating Index-2015 score",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "frequency (>7 times/week vs never)",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "An analytical cohort of 291,782 men and 197,822 women (total 489,604) was derived after excluding persons with the following: questionnaires completed by proxy ( n = 15,760); previous diagnoses of cancer, except nonmelanoma skin cancer ( n = 51,334); self-reported end-stage kidney disease ( n = 997); only a death record for a cancer diagnosis ( n = 4254); caloric intake of more than 2 IQRs from the median ( n = 4372); or 0 years of follow-up ( n = 77; Supplemental Figure 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Lung, n = 8771",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 2"
+              },
+              "effect_size": {
+                "excerpt": "A slightly higher overall cancer risk was observed in men (but not women) who consumed 1 or more multivitamins daily compared to nonusers [HRs, 1.02 (95% CI: 1.01–1.04) and 1.03 (95% CI: 1.00–1.07), respectively; P -trend = 0.002]. The latter reflected higher risks for prostate cancer (HR, 1.04; 95% CI: 0.98–1.10; P -trend = 0.005), lung cancer (HR, 1.07; 95% CI: 0.96–1.20; P -trend = 0.003), and leukemia (HR, 1.26; 95% CI: 1.02–1.57; P -trend = 0.003).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "The latter reflected higher risks for prostate cancer (HR, 1.04; 95% CI: 0.98–1.10; P -trend = 0.005), lung cancer (HR, 1.07; 95% CI: 0.96–1.20; P -trend = 0.003), and leukemia (HR, 1.26; 95% CI: 1.02–1.57; P -trend = 0.003).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "P -trend = 0.003",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer in a large, well-characterized cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Abstract, Objectives"
+              },
+              "timing": {
+                "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Abstract, Objectives"
+              },
+              "continent": {
+                "excerpt": "Multivitamins are among the most commonly used supplements in the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Abstract, Background"
+              },
+              "ethnicity": {
+                "excerpt": "Non-Hispanic White, %",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "HRs and 95% CIs for total and site-specific cancers according to the frequency of multivitamin use in men",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 2"
+              },
+              "smoking_status": {
+                "excerpt": "smoking status (never, former with ≤20 cigarettes/day, former with >20 cigarettes/day, current with ≤20 cigarettes/day, or current with >20 cigarettes/day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Methods, Statistical analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Frequency of multivitamin use, number of times per week",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Multivitamin use was assessed by a baseline questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Abstract, Methods"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "af8029f7b97d1e5aa347aefab983d16687503f36603020eee073323503ad829e",
+            "estimate_bundle_digest": "2a257d17f2cecfd7029a8a47f186cc8d5f69afa67ba25113b1dcf8a73504789d",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Non-Hispanic White, %",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.02,
+            "effect_type": "HR",
+            "ci_lower": 0.9,
+            "ci_upper": 1.16,
+            "p_value": 0.13,
+            "total_n": 197822,
+            "cases": 5487,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": ">7 times/week (>1 daily)",
+            "reference_group": "Never",
+            "unit": "times/week",
+            "scale": "ordinal",
+            "adjusted_model": "age, BMI, education, self-reported health, physical activity, marital status, smoking status, race, alcohol use, diabetes, calcium supplement use, and Healthy Eating Index-2015 score",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "frequency (>7 times/week vs never)",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "An analytical cohort of 291,782 men and 197,822 women (total 489,604) was derived after excluding persons with the following: questionnaires completed by proxy ( n = 15,760); previous diagnoses of cancer, except nonmelanoma skin cancer ( n = 51,334); self-reported end-stage kidney disease ( n = 997); only a death record for a cancer diagnosis ( n = 4254); caloric intake of more than 2 IQRs from the median ( n = 4372); or 0 years of follow-up ( n = 77; Supplemental Figure 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Lung, n = 5487",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "A slightly higher overall cancer risk was observed in men (but not women) who consumed 1 or more multivitamins daily compared to nonusers [HRs, 1.02 (95% CI: 1.01–1.04) and 1.03 (95% CI: 1.00–1.07), respectively; P -trend = 0.002]. The latter reflected higher risks for prostate cancer (HR, 1.04; 95% CI: 0.98–1.10; P -trend = 0.005), lung cancer (HR, 1.07; 95% CI: 0.96–1.20; P -trend = 0.003), and leukemia (HR, 1.26; 95% CI: 1.02–1.57; P -trend = 0.003).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.02 (0.90–1.16)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.13",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 3"
+              },
+              "design": {
+                "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer in a large, well-characterized cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Abstract, Objectives"
+              },
+              "timing": {
+                "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Abstract, Objectives"
+              },
+              "continent": {
+                "excerpt": "Multivitamins are among the most commonly used supplements in the United States",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Abstract, Background"
+              },
+              "ethnicity": {
+                "excerpt": "Non-Hispanic White, %",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "HRs and 95% CIs for total and site-specific cancers according to the frequency of multivitamin use in women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "smoking status (never, former with ≤20 cigarettes/day, former with >20 cigarettes/day, current with ≤20 cigarettes/day, or current with >20 cigarettes/day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Methods, Statistical analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Frequency of multivitamin use, number of times per week",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Multivitamin use was assessed by a baseline questionnaire.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                "location": "Abstract, Methods"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "fecfaddcd8fcf4d892b0487696fd61f2fd8d5d3364bf850eb9cff156aafb57ab",
+            "estimate_bundle_digest": "8c3511e6506fbe187fc252cded2af3ef5ee62ec7191a7bcb8161a1947f892d18",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Non-Hispanic White, %",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "78a6a4c1e3efb63b91891f4bca189aa972005d5f4c414f9801f5fa3b1f446e08",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "34590122|Multivitamin|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "The prospective cohort study evaluates multivitamin use and incident lung cancer risk with complete quantitative risk estimates and case counts.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.07,
+          "effect_type": "HR",
+          "ci_lower": 0.96,
+          "ci_upper": 1.2,
+          "p_value": "0.003",
+          "total_n": 291782,
+          "cases": 8771,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": ">7 times/week (>1 daily)",
+          "reference_group": "Never",
+          "unit": "times/week",
+          "scale": "ordinal",
+          "adjusted_model": "age, BMI, education, self-reported health, physical activity, marital status, smoking status, race, alcohol use, diabetes, calcium supplement use, and Healthy Eating Index-2015 score",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NIH-AARP Diet and Health Study",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": "frequency (>7 times/week vs never)",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "An analytical cohort of 291,782 men and 197,822 women (total 489,604) was derived after excluding persons with the following",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Lung, n = 8771",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Table 2"
+            },
+            "effect_size": {
+              "excerpt": "1.07 (0.96–1.20)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.96–1.20",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P -trend = 0.003",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Frequency of multivitamin use, number of times per week: Never vs >7",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer in a large, well-characterized cohort",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Abstract, Objectives"
+            },
+            "timing": {
+              "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Abstract, Objectives"
+            },
+            "continent": {
+              "excerpt": "Multivitamins are among the most commonly used supplements in the United States",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Abstract, Background"
+            },
+            "ethnicity": {
+              "excerpt": "Non-Hispanic White, %",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "HRs and 95% CIs for total and site-specific cancers according to the frequency of multivitamin use in men",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Table 2"
+            },
+            "smoking_status": {
+              "excerpt": "smoking status (never, former with ≤20 cigarettes/day, former with >20 cigarettes/day, current with ≤20 cigarettes/day, or current with >20 cigarettes/day)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Methods, Statistical analysis, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Frequency of multivitamin use, number of times per week",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Table 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Multivitamin use was assessed by a baseline questionnaire.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+              "location": "Abstract, Methods"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.02,
+              "effect_type": "HR",
+              "ci_lower": 0.9,
+              "ci_upper": 1.16,
+              "p_value": "0.13",
+              "total_n": 197822,
+              "cases": 5487,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": ">7 times/week (>1 daily)",
+              "reference_group": "Never",
+              "unit": "times/week",
+              "scale": "ordinal",
+              "adjusted_model": "age, BMI, education, self-reported health, physical activity, marital status, smoking status, race, alcohol use, diabetes, calcium supplement use, and Healthy Eating Index-2015 score",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "NIH-AARP Diet and Health Study",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "frequency (>7 times/week vs never)",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "An analytical cohort of 291,782 men and 197,822 women (total 489,604) was derived after excluding persons with the following",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Lung, n = 5487",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Table 3"
+                },
+                "effect_size": {
+                  "excerpt": "1.02 (0.90–1.16)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.90–1.16",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "P -trend = 0.13",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "Frequency of multivitamin use, number of times per week: Never vs >7",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Table 3"
+                },
+                "design": {
+                  "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer in a large, well-characterized cohort",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Abstract, Objectives"
+                },
+                "timing": {
+                  "excerpt": "We prospectively examined the association between multivitamin use and risks of overall and site-specific cancer",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Abstract, Objectives"
+                },
+                "continent": {
+                  "excerpt": "Multivitamins are among the most commonly used supplements in the United States",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Abstract, Background"
+                },
+                "ethnicity": {
+                  "excerpt": "Non-Hispanic White, %",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "HRs and 95% CIs for total and site-specific cancers according to the frequency of multivitamin use in women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "smoking status (never, former with ≤20 cigarettes/day, former with >20 cigarettes/day, current with ≤20 cigarettes/day, or current with >20 cigarettes/day)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Methods, Statistical analysis, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Frequency of multivitamin use, number of times per week",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Table 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Multivitamin use was assessed by a baseline questionnaire.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754570/",
+                  "location": "Abstract, Methods"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 30721,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "0e78ce58da301c3bedbe722f91f7d4400ea56be26f5076edc6efa4ddb99542f1",
+      "pmc_source_receipt_digest": "c0b91fe956c47bec678ac4c5368b667a696d61ca274b52d1ca7d5c4efa4a000f",
+      "pmc_source_raw_sha256": "d6fe5537fa886385b6ad62f9ad2eb4a5514b609dd64db2069f2c151fdc745830",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "65c6587b09c739ac8914ce6341ea3e721dc492881a93fd691731140cdc7a8d8a"
+    }
+  ]
+}

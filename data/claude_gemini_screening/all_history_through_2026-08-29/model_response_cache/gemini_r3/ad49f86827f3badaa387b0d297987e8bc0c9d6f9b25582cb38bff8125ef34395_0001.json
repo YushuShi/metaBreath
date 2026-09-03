@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "receipt_id": "a0b50029cccad376eaf547c658885a22d366b7554af3858dc0cb423735f579b3",
+  "requested_at": "2026-09-03T17:37:03.334820-04:00",
+  "received_at": "2026-09-03T17:37:20.229517-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "ad49f86827f3badaa387b0d297987e8bc0c9d6f9b25582cb38bff8125ef34395",
+  "attempt": 1,
+  "context_ids": [
+    "24338499|Beta-carotene|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Beta-carotene": 1
+  },
+  "input_digest": "b2310064e9e5a9ec93d77a4e7a8b7bd2dbcb327614fee4392f7d7f279b2af08b",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13377,
+    "cached_input_tokens": 0,
+    "output_tokens": 2884,
+    "reasoning_tokens": 791
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.020847749999999998",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "b0ba7636-c55a-4e22-8435-1ffbaf5dbbfe",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.020847749999999998"
+  },
+  "output_sha256": "6eba51d6bd1d7a426ba3fa22a21109f9004a3c4437a578412514763f6df0b77d",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"24338499|Beta-carotene|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Post-intervention 18-year follow-up of the randomized ATBC trial evaluating supplemental beta-carotene and incident lung cancer in male smokers.\",\n      \"reaffirms_r2_estimate\": true,\n      \"r2_estimate_identity_digest\": \"f4c5b412b26c481cc8857863c83ed8dd88ec10975c440609e7858fc67305e662\",\n      \"extraction\": {\n        \"effect_size\": 1.04,\n        \"effect_type\": \"RR\",\n        \"ci_lower\": 0.96,\n        \"ci_upper\": 1.11,\n        \"p_value\": null,\n        \"total_n\": 25283,\n        \"cases\": 2881,\n        \"comparison_type\": \"dichotomous\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"β-carotene recipients (20 mg daily)\",\n        \"reference_group\": \"nonrecipients\",\n        \"unit\": \"mg/day\",\n        \"scale\": \"20 mg daily\",\n        \"adjusted_model\": \"Poisson regression model according to 2x2 factorial design\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"RCT\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Finland\",\n        \"population\": \"Male smokers aged 50–69 years from southwestern Finland followed 18 years post-intervention\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"20 mg daily\",\n        \"exposure_subtype\": \"supplement\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"During the 18-year post-trial follow-up, 2,881 incident lung cancers were ascertained among the 25,283 participants who had no lung cancer diagnosed through the end of the intervention period.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Results, Cancer incidence, paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"During the 18-year post-trial follow-up, 2,881 incident lung cancers were ascertained among the 25,283 participants who had no lung cancer diagnosed through the end of the intervention period.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Results, Cancer incidence, paragraph 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Relative risk (RR) for lung cancer (n=2,881) was 1.04 (95% confidence interval [CI], 0.96–1.11) among β-carotene recipients compared with nonrecipients.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Abstract, Results, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Relative risk (RR) for lung cancer (n=2,881) was 1.04 (95% confidence interval [CI], 0.96–1.11) among β-carotene recipients compared with nonrecipients.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Abstract, Results, paragraph 1\"\n          },\n          \"p_value\": null,\n          \"comparison\": {\n            \"excerpt\": \"We similarly estimated the RR and 95% CIs according to the 2 × 2 factorial design; i.e., participants who either received α-tocopherol supplementation... and similarly for the groups who either received or did not receive β-carotene supplementation.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Statistical analysis, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"The ATBC Study was a randomized, double-blinded, placebo-controlled trial testing the effect of α-tocopherol and β-carotene supplementation on the incidence of lung cancer and other cancers in male smokers.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Material and methods, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"To determine the post-intervention effects of α-tocopherol and β-carotene, 25,563 men were followed 18 years for cancer incidence and all causes of mortality through national registers.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The participants (n = 29,133) were recruited from the total male population aged 50–69 years living in southwestern Finland\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Material and methods, paragraph 1\"\n          },\n          \"ethnicity\": null,\n          \"gender\": {\n            \"excerpt\": \"In the Alpha-Tocopherol, Beta-Carotene Cancer Prevention (ATBC) Study among 29,133 Finnish male smokers aged 50–69 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"In the Alpha-Tocopherol, Beta-Carotene Cancer Prevention (ATBC) Study among 29,133 Finnish male smokers aged 50–69 years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"whereas β-carotene (20 mg) increased risk of lung cancer and overall mortality.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Subjects who were eligible and willing to participate in the trial were randomly assigned to one of the four intervention regimens: α-tocopherol (dl-α-tocopheryl acetate 50 mg daily) alone, β-carotene (20 mg daily) alone, both α-tocopherol and β-carotene, or placebo.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/\",\n            \"location\": \"Material and methods, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"rct\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"Yes\",\n          \"q13\": \"Yes\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "24338499|Beta-carotene|Lung and bronchus cancer",
+      "pmid": "24338499",
+      "pmcid": "PMC3991754",
+      "published_date": "2014-07-01",
+      "title": "Effects of α-tocopherol and β-carotene supplementation on cancer incidence and mortality: 18-year postintervention follow-up of the Alpha-tocopherol, Beta-carotene Cancer Prevention Study.",
+      "authors": [
+        "Virtamo J",
+        "Taylor PR",
+        "Kontto J",
+        "Männistö S",
+        "Utriainen M",
+        "Weinstein SJ",
+        "Huttunen J",
+        "Albanes D"
+      ],
+      "journal": "International journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+      "exposure": "Beta-carotene",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Post-intervention 18-year follow-up of the randomized ATBC trial evaluating supplemental beta-carotene and incident lung cancer in male smokers.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.04,
+        "effect_type": "RR",
+        "ci_lower": 0.96,
+        "ci_upper": 1.11,
+        "p_value": 0.28961665020321736,
+        "total_n": 25563,
+        "cases": 2881,
+        "comparison_type": "supplement recipients vs nonrecipients",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "β-carotene recipients",
+        "reference_group": "nonrecipients",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": "post-trial (postintervention) period",
+        "standard_error": 0.03703690756301525,
+        "design": "randomized controlled trial, postintervention follow-up",
+        "timing": "18-year postintervention follow-up for cancer incidence",
+        "continent": "Europe",
+        "country": "Finland",
+        "population": "Finnish male smokers aged 50-69 years",
+        "gender": "Male",
+        "smoking_status": "current smoker",
+        "exposure_quantification": "β-carotene 20 mg daily for a median of 6.1 years",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "To determine the postintervention effects of α-tocopherol and β-carotene, 25,563 men were followed 18 years for cancer incidence and all causes of mortality through national registers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Relative risk (RR) for lung cancer (n = 2,881) was 1.04 (95% confidence interval [CI], 0.96-1.11) among β-carotene recipients compared with nonrecipients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Relative risk (RR) for lung cancer (n = 2,881) was 1.04 (95% confidence interval [CI], 0.96-1.11) among β-carotene recipients compared with nonrecipients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Relative risk (RR) for lung cancer (n = 2,881) was 1.04 (95% confidence interval [CI], 0.96-1.11) among β-carotene recipients compared with nonrecipients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "among β-carotene recipients compared with nonrecipients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In the Alpha-Tocopherol, Beta-Carotene Cancer Prevention Study among 29,133 Finnish male smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "To determine the postintervention effects of α-tocopherol and β-carotene, 25,563 men were followed 18 years for cancer incidence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "29,133 Finnish male smokers aged 50-69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, background"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Finnish male smokers aged 50-69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, background"
+          },
+          "smoking_status": {
+            "excerpt": "29,133 Finnish male smokers aged 50-69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, background"
+          },
+          "exposure_quantification": {
+            "excerpt": "β-carotene (20 mg) increased risk of lung cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, background"
+          },
+          "exposure_measurement": {
+            "excerpt": "daily α-tocopherol (50 mg) for a median of 6.1 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24338499/",
+            "location": "abstract, background"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "f4c5b412b26c481cc8857863c83ed8dd88ec10975c440609e7858fc67305e662",
+        "inversion_applied": false,
+        "estimate_identity_digest": "f4c5b412b26c481cc8857863c83ed8dd88ec10975c440609e7858fc67305e662",
+        "estimate_bundle_digest": "dae499a4544f12a44c999e462900fd76cd60a14964cc5e7a8a8ae125bcc6b55b",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "bb8bfc85b573bf901937ffa1f61414cb92dc291e49c62457a649941e9499cca8",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.04,
+            "effect_type": "RR",
+            "ci_lower": 0.96,
+            "ci_upper": 1.11,
+            "p_value": 0.28961665020321736,
+            "total_n": 25283,
+            "cases": 2881,
+            "comparison_type": "dichotomous",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "β-carotene recipients (20 mg daily)",
+            "reference_group": "nonrecipients",
+            "unit": "mg/day",
+            "scale": "20 mg daily",
+            "adjusted_model": "Poisson regression model according to 2x2 factorial design",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.03703690756301525,
+            "design": "RCT",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "Finland",
+            "population": "Male smokers aged 50–69 years from southwestern Finland followed 18 years post-intervention",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "20 mg daily",
+            "exposure_subtype": "supplement",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "During the 18-year post-trial follow-up, 2,881 incident lung cancers were ascertained among the 25,283 participants who had no lung cancer diagnosed through the end of the intervention period.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Results, Cancer incidence, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "During the 18-year post-trial follow-up, 2,881 incident lung cancers were ascertained among the 25,283 participants who had no lung cancer diagnosed through the end of the intervention period.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Results, Cancer incidence, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "The 18-year post-trial lung cancer incidence did not differ between α-tocopherol recipients and nonrecipients (RR, 1.01; 95% CI, 0.94–1.09) or between β-carotene recipients and nonrecipients (RR, 1.04; 95% CI, 0.96–1.11) ( Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Abstract, Results, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "Relative risk (RR) for lung cancer (n=2,881) was 1.04 (95% confidence interval [CI], 0.96–1.11) among β-carotene recipients compared with nonrecipients.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Abstract, Results, paragraph 1"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Statistical analysis, paragraph 2"
+              },
+              "design": {
+                "excerpt": "The ATBC Study was a randomized, double-blinded, placebo-controlled trial testing the effect of α-tocopherol and β-carotene supplementation on the incidence of lung cancer and other cancers in male smokers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Material and methods, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "To determine the post-intervention effects of α-tocopherol and β-carotene, 25,563 men were followed 18 years for cancer incidence and all causes of mortality through national registers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Abstract, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The participants (n = 29,133) were recruited from the total male population aged 50–69 years living in southwestern Finland",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Material and methods, paragraph 1"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "In the Alpha-Tocopherol, Beta-Carotene Cancer Prevention (ATBC) Study among 29,133 Finnish male smokers aged 50–69 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Abstract, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "In the Alpha-Tocopherol, Beta-Carotene Cancer Prevention (ATBC) Study among 29,133 Finnish male smokers aged 50–69 years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Abstract, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "whereas β-carotene (20 mg) increased risk of lung cancer and overall mortality.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Abstract, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Subjects who were eligible and willing to participate in the trial were randomly assigned to one of the four intervention regimens: α-tocopherol (dl-α-tocopheryl acetate 50 mg daily) alone, β-carotene (20 mg daily) alone, both α-tocopherol and β-carotene, or placebo.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+                "location": "Material and methods, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "df8f5b339cf1b5a015044def288338470058fbf14deae12192d29a85ba9acfcf",
+            "inversion_applied": false,
+            "estimate_identity_digest": "df8f5b339cf1b5a015044def288338470058fbf14deae12192d29a85ba9acfcf",
+            "estimate_bundle_digest": "3b72b6457c87595ad3cbcf082b1107d3089b2ffc7b00c653ff29210b837b17a4",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": true,
+      "r2_estimate_identity_digest": "f4c5b412b26c481cc8857863c83ed8dd88ec10975c440609e7858fc67305e662",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "24338499|Beta-carotene|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Post-intervention 18-year follow-up of the randomized ATBC trial evaluating supplemental beta-carotene and incident lung cancer in male smokers.",
+        "reaffirms_r2_estimate": true,
+        "r2_estimate_identity_digest": "f4c5b412b26c481cc8857863c83ed8dd88ec10975c440609e7858fc67305e662",
+        "extraction": {
+          "effect_size": 1.04,
+          "effect_type": "RR",
+          "ci_lower": 0.96,
+          "ci_upper": 1.11,
+          "p_value": null,
+          "total_n": 25283,
+          "cases": 2881,
+          "comparison_type": "dichotomous",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "β-carotene recipients (20 mg daily)",
+          "reference_group": "nonrecipients",
+          "unit": "mg/day",
+          "scale": "20 mg daily",
+          "adjusted_model": "Poisson regression model according to 2x2 factorial design",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "RCT",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "Finland",
+          "population": "Male smokers aged 50–69 years from southwestern Finland followed 18 years post-intervention",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": "20 mg daily",
+          "exposure_subtype": "supplement",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "During the 18-year post-trial follow-up, 2,881 incident lung cancers were ascertained among the 25,283 participants who had no lung cancer diagnosed through the end of the intervention period.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Results, Cancer incidence, paragraph 2"
+            },
+            "cases": {
+              "excerpt": "During the 18-year post-trial follow-up, 2,881 incident lung cancers were ascertained among the 25,283 participants who had no lung cancer diagnosed through the end of the intervention period.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Results, Cancer incidence, paragraph 2"
+            },
+            "effect_size": {
+              "excerpt": "Relative risk (RR) for lung cancer (n=2,881) was 1.04 (95% confidence interval [CI], 0.96–1.11) among β-carotene recipients compared with nonrecipients.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Abstract, Results, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "Relative risk (RR) for lung cancer (n=2,881) was 1.04 (95% confidence interval [CI], 0.96–1.11) among β-carotene recipients compared with nonrecipients.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Abstract, Results, paragraph 1"
+            },
+            "p_value": null,
+            "comparison": {
+              "excerpt": "We similarly estimated the RR and 95% CIs according to the 2 × 2 factorial design; i.e., participants who either received α-tocopherol supplementation... and similarly for the groups who either received or did not receive β-carotene supplementation.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Statistical analysis, paragraph 2"
+            },
+            "design": {
+              "excerpt": "The ATBC Study was a randomized, double-blinded, placebo-controlled trial testing the effect of α-tocopherol and β-carotene supplementation on the incidence of lung cancer and other cancers in male smokers.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Material and methods, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "To determine the post-intervention effects of α-tocopherol and β-carotene, 25,563 men were followed 18 years for cancer incidence and all causes of mortality through national registers.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Abstract, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The participants (n = 29,133) were recruited from the total male population aged 50–69 years living in southwestern Finland",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Material and methods, paragraph 1"
+            },
+            "ethnicity": null,
+            "gender": {
+              "excerpt": "In the Alpha-Tocopherol, Beta-Carotene Cancer Prevention (ATBC) Study among 29,133 Finnish male smokers aged 50–69 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Abstract, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "In the Alpha-Tocopherol, Beta-Carotene Cancer Prevention (ATBC) Study among 29,133 Finnish male smokers aged 50–69 years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Abstract, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "whereas β-carotene (20 mg) increased risk of lung cancer and overall mortality.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Abstract, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Subjects who were eligible and willing to participate in the trial were randomly assigned to one of the four intervention regimens: α-tocopherol (dl-α-tocopheryl acetate 50 mg daily) alone, β-carotene (20 mg daily) alone, both α-tocopherol and β-carotene, or placebo.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991754/",
+              "location": "Material and methods, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "rct",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "Yes",
+            "q13": "Yes"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 32180,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "065a87dee7a7f0fe2a1f831a68e1bd89dbbb27c95a3b4822479584c5c25285fd",
+      "pmc_source_receipt_digest": "54e2624da78214e29798c40c3fd6ff820756bc4417293bf511b938e1a1989db2",
+      "pmc_source_raw_sha256": "7a105ce8c4d07724be078d3173b101cf710333416cff645c1a70d6416cf32b65",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "dc2dfc12245730156c3513e8febf50abe1bc6163597ed8b7a70978b765782b94"
+    }
+  ]
+}

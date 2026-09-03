@@ -1,0 +1,1993 @@
+{
+  "schema_version": 1,
+  "receipt_id": "01a7e17c4c03e67eef551de1783ad792c8644745c2863ebd0d43f6906247c625",
+  "requested_at": "2026-09-03T17:48:00.249063-04:00",
+  "received_at": "2026-09-03T17:49:11.742426-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "cae5e9baee3bda7cd96ae56ae51d5c867e66a6673381ff36b844cdbf99b3627d",
+  "attempt": 1,
+  "context_ids": [
+    "15516476|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "0cd5756b38fea1c5377feb20c8a106838ad84df7220ee682b77a82f7335630b1",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12763,
+    "cached_input_tokens": 0,
+    "output_tokens": 13601,
+    "reasoning_tokens": 2314
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.060576000000000005",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "3680491a-7d9d-4d54-86f5-17f4b7907165",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.060576000000000005"
+  },
+  "output_sha256": "d2203a4c91b59508759f2f13c38755c06b2da1bdcf6c140557f465fdaeaed544",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"15516476|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Hospital-based case-control study providing fully adjusted odds ratios for the association between alcohol/wine intake and lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"10a78303d92898e615b4f5c0c7a46a2c8879f6aa62ae436093c8e33d3e324a0d\",\n      \"extraction\": {\n        \"effect_size\": 0.43,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.19,\n        \"ci_upper\": 0.96,\n        \"p_value\": null,\n        \"total_n\": 319,\n        \"cases\": 132,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Red wine drinkers\",\n        \"reference_group\": \"Non-drinkers\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Spain\",\n        \"population\": \"Hospital patients in Santiago de Compostela Public Health District\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Red wine consumption vs non-drinkers\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"cases\": {\n            \"excerpt\": \"One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Red wine consumption, on the other hand, had an OR of 0.43 (95% CI 0.19 to 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Red 47 101 0.55 (0.30 to 1.01) 0.43 (0.19 to 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Red wine consumption, on the other hand, had an OR of 0.43 (95% CI 0.19 to 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Taking non-drinkers as the reference, consumption of red wine was inversely associated with the development of lung cancer which became more pronounced in the multivariate analysis with a final odds ratio (OR) of 0.43 (95% CI 0.19 to 0.96).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Results, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex (% men) Cases 118 (89.4) Controls 164 (87.7)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Discussion, paragraph 7\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"In the first model the type of wine (classified into ‘‘non-drinkers’’, ‘‘white’’, ‘‘red’’, ‘‘rosé’’, and ‘‘all types’’) was taken as the independent variable.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Methods, Statistical analysis, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n            \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.87,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.77,\n            \"ci_upper\": 0.99,\n            \"p_value\": null,\n            \"total_n\": 276,\n            \"cases\": null,\n            \"comparison_type\": \"continuous\",\n            \"comparison_direction\": \"per_unit_increase\",\n            \"comparison_group\": \"Per daily glass of red wine\",\n            \"reference_group\": \"Non-drinkers/baseline\",\n            \"unit\": \"glass/day\",\n            \"scale\": \"linear continuous\",\n            \"adjusted_model\": \"Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets), and total alcohol intake\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Spain\",\n            \"population\": \"Hospital patients in Santiago de Compostela Public Health District\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Daily number of glasses of red wine\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"For these purposes, we excluded 43 subjects who reported drinking any type of wine indiscriminately, thereby yielding a total of 276 subjects for inclusion in the final statistical analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Results, paragraph 3\"\n              },\n              \"cases\": {\n                \"excerpt\": \"One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"with each daily glass of red wine having an inverse association with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Red wine 0.90 (0.82 to 0.99) 0.87 (0.77 to 0.99)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"with each daily glass of red wine having an inverse association with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"On average, the odds ratio per daily glass of red wine consumed was 0.87 (95% CI 0.77 to 0.99).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Discussion, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex (% men) Cases 118 (89.4) Controls 164 (87.7)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Discussion, paragraph 7\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"In terms of the daily number of glasses, white wine appeared to increase the risk (OR 1.20) and the confidence interval did not include 1. Consumption of red wine, on the other hand, was associated with a slight but statistically significant reduction in the development of lung cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Results, paragraph 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.47,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.49,\n            \"ci_upper\": 4.38,\n            \"p_value\": null,\n            \"total_n\": 319,\n            \"cases\": 132,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"White wine drinkers\",\n            \"reference_group\": \"Non-drinkers\",\n            \"unit\": null,\n            \"scale\": null,\n            \"adjusted_model\": \"Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Spain\",\n            \"population\": \"Hospital patients in Santiago de Compostela Public Health District\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"White wine consumption vs non-drinkers\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"cases\": {\n                \"excerpt\": \"One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"White 26 9 3.41 (1.41 to 8.29) 1.47 (0.49 to 4.38)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"White 26 9 3.41 (1.41 to 8.29) 1.47 (0.49 to 4.38)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Consumption of white wine, on the other hand, did not show a statistically significant association.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Results, paragraph 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"White 26 9 3.41 (1.41 to 8.29) 1.47 (0.49 to 4.38)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex (% men) Cases 118 (89.4) Controls 164 (87.7)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Discussion, paragraph 7\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"In the first model the type of wine (classified into ‘‘non-drinkers’’, ‘‘white’’, ‘‘red’’, ‘‘rosé’’, and ‘‘all types’’) was taken as the independent variable.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Statistical analysis, paragraph 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.2,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 1.01,\n            \"ci_upper\": 1.42,\n            \"p_value\": null,\n            \"total_n\": 276,\n            \"cases\": null,\n            \"comparison_type\": \"continuous\",\n            \"comparison_direction\": \"per_unit_increase\",\n            \"comparison_group\": \"Per daily glass of white wine\",\n            \"reference_group\": \"Non-drinkers/baseline\",\n            \"unit\": \"glass/day\",\n            \"scale\": \"linear continuous\",\n            \"adjusted_model\": \"Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets), and total alcohol intake\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Spain\",\n            \"population\": \"Hospital patients in Santiago de Compostela Public Health District\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Daily number of glasses of white wine\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"For these purposes, we excluded 43 subjects who reported drinking any type of wine indiscriminately, thereby yielding a total of 276 subjects for inclusion in the final statistical analysis.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Results, paragraph 3\"\n              },\n              \"cases\": {\n                \"excerpt\": \"One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"A very slight but significant association was observed between the risk of lung cancer and white wine consumption (odds ratio (OR) 1.20 for each daily glass).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"White wine 1.29 (1.12 to 1.49) 1.20 (1.01 to 1.42)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"A very slight but significant association was observed between the risk of lung cancer and white wine consumption (odds ratio (OR) 1.20 for each daily glass).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"In terms of the daily number of glasses, white wine appeared to increase the risk (OR 1.20) and the confidence interval did not include 1.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Results, paragraph 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex (% men) Cases 118 (89.4) Controls 164 (87.7)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Discussion, paragraph 7\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"In terms of the daily number of glasses, white wine appeared to increase the risk (OR 1.20) and the confidence interval did not include 1.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Results, paragraph 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.1,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.59,\n            \"ci_upper\": 2.08,\n            \"p_value\": null,\n            \"total_n\": 319,\n            \"cases\": 132,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Beer drinkers\",\n            \"reference_group\": \"Beer non-drinkers\",\n            \"unit\": null,\n            \"scale\": null,\n            \"adjusted_model\": \"Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Spain\",\n            \"population\": \"Hospital patients in Santiago de Compostela Public Health District\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Beer consumption vs non-drinkers\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"cases\": {\n                \"excerpt\": \"One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Consumption of beer appeared to produce no risk for lung cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Results, paragraph 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex (% men) Cases 118 (89.4) Controls 164 (87.7)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Discussion, paragraph 7\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"We also asked for the daily consumption of beer and the weekly consumption of the following spirits: whisky, rum, gin, brandy, and aguardiente\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.64,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.79,\n            \"ci_upper\": 3.4,\n            \"p_value\": null,\n            \"total_n\": 319,\n            \"cases\": 132,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Spirits drinkers\",\n            \"reference_group\": \"Spirits non-drinkers\",\n            \"unit\": null,\n            \"scale\": null,\n            \"adjusted_model\": \"Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case_control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"Spain\",\n            \"population\": \"Hospital patients in Santiago de Compostela Public Health District\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Spirits consumption vs non-drinkers\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"cases\": {\n                \"excerpt\": \"One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"With regard to the consumption of spirits, the crude analysis suggested a positive association with lung cancer which disappeared on adjustment for other confounding variables.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Results, paragraph 2\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 2\"\n              },\n              \"design\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex (% men) Cases 118 (89.4) Controls 164 (87.7)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Discussion, paragraph 7\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"We also asked for the daily consumption of beer and the weekly consumption of the following spirits: whisky, rum, gin, brandy, and aguardiente\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 3\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/\",\n                \"location\": \"Methods, Design, subjects, and settings, paragraph 2\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "15516476|Alcohol|Lung and bronchus cancer",
+      "pmid": "15516476",
+      "pmcid": "PMC1746864",
+      "published_date": "2004-11-01",
+      "title": "Type of wine and risk of lung cancer: a case-control study in Spain.",
+      "authors": [
+        "Ruano-Ravina A",
+        "Figueiras A",
+        "Barros-Dios JM"
+      ],
+      "journal": "Thorax",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Hospital-based case-control study providing fully adjusted odds ratios for the association between alcohol/wine intake and lung cancer risk.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.2,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 319,
+        "cases": 132,
+        "comparison_type": "per each daily glass of white wine",
+        "comparison_direction": "per_unit_increase",
+        "comparison_group": "each additional daily glass of white wine",
+        "reference_group": "one fewer daily glass of white wine",
+        "unit": "per daily glass",
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": "1999-2000",
+        "continent": "Europe",
+        "country": "Spain",
+        "population": "hospital based case-control subjects",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "glasses of white wine per day",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999-2000.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999-2000.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "A very slight but significant association was observed between the risk of lung cancer and white wine consumption (odds ratio (OR) 1.20 for each daily glass).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "abstract"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "odds ratio (OR) 1.20 for each daily glass",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A hospital based case-control study was conducted on 319 subjects",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "in 1999-2000",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "Type of wine and risk of lung cancer: a case-control study in Spain.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "MeSH terms"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "All subjects were interviewed about their lifestyles with particular reference to alcohol consumption and tobacco use.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "10a78303d92898e615b4f5c0c7a46a2c8879f6aa62ae436093c8e33d3e324a0d",
+        "estimate_bundle_digest": "ab434a8af40da6150f3e5043b58a9ef759b9dc4456e1ea3081fba296c9ae6812",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "6161c2de0368265ae4e8e3758c74149de355f3f618c2f165118a1f197709b4de",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.43,
+            "effect_type": "OR",
+            "ci_lower": 0.19,
+            "ci_upper": 0.96,
+            "p_value": 0.041124150537915856,
+            "total_n": 319,
+            "cases": 132,
+            "comparison_type": "red wine consumption versus no red wine consumption",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "red wine consumers",
+            "reference_group": "non-consumers of red wine",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": null,
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.41324973955619426,
+            "design": "case-control",
+            "timing": "1999-2000",
+            "continent": "Europe",
+            "country": "Spain",
+            "population": "hospital based case-control subjects",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "red wine consumption (yes vs no)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999-2000.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "cases": {
+                "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999-2000.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "effect_size": {
+                "excerpt": "Red wine consumption, on the other hand, had an OR of 0.43 (95% CI 0.19 to 0.96), with each daily glass of red wine having an inverse association with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "confidence_interval": {
+                "excerpt": "Red wine consumption, on the other hand, had an OR of 0.43 (95% CI 0.19 to 0.96), with each daily glass of red wine having an inverse association with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Red wine consumption, on the other hand, had an OR of 0.43",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "design": {
+                "excerpt": "A hospital based case-control study was conducted",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "timing": {
+                "excerpt": "in 1999-2000",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "continent": {
+                "excerpt": "a case-control study in Spain",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "MeSH terms"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "Red wine consumption",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "exposure_measurement": {
+                "excerpt": "All subjects were interviewed about their lifestyles with particular reference to alcohol consumption",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "6eabb93581c18ab2d86799d7497f761af78c625015da1d10c041068a459873ef",
+            "inversion_applied": false,
+            "estimate_identity_digest": "6eabb93581c18ab2d86799d7497f761af78c625015da1d10c041068a459873ef",
+            "estimate_bundle_digest": "101b6628f4b2080797cfc93b4008b625210f13134353ce629dc6e8b07bc2f96e",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "e2278682c0a3d05610ded36222bbe3c6a0862f5f7bebbe4bcb0fe246d5f30c66",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.87,
+            "effect_type": "OR",
+            "ci_lower": 0.77,
+            "ci_upper": 0.99,
+            "p_value": 0.029842959289389764,
+            "total_n": 319,
+            "cases": 132,
+            "comparison_type": "per each daily glass of red wine",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "each additional daily glass of red wine",
+            "reference_group": "one fewer daily glass of red wine",
+            "unit": "per daily glass",
+            "scale": null,
+            "adjusted_model": null,
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.06411200161412207,
+            "design": "case-control",
+            "timing": "1999-2000",
+            "continent": "Europe",
+            "country": "Spain",
+            "population": "hospital based case-control subjects",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "glasses of red wine per day",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999-2000.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "cases": {
+                "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999-2000.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "effect_size": {
+                "excerpt": "Red wine consumption, on the other hand, had an OR of 0.43 (95% CI 0.19 to 0.96), with each daily glass of red wine having an inverse association with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "confidence_interval": {
+                "excerpt": "Red wine consumption, on the other hand, had an OR of 0.43 (95% CI 0.19 to 0.96), with each daily glass of red wine having an inverse association with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "each daily glass of red wine having an inverse association with the development of lung cancer",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "design": {
+                "excerpt": "A hospital based case-control study was conducted",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "timing": {
+                "excerpt": "in 1999-2000",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "continent": {
+                "excerpt": "a case-control study in Spain",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "MeSH terms"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "each daily glass of red wine",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              },
+              "exposure_measurement": {
+                "excerpt": "All subjects were interviewed about their lifestyles with particular reference to alcohol consumption",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15516476/",
+                "location": "abstract"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "ff2eff37afb9a215b7cc71f93900b754adbb55d947b147f8ac1c0731f5835cb1",
+            "inversion_applied": false,
+            "estimate_identity_digest": "ff2eff37afb9a215b7cc71f93900b754adbb55d947b147f8ac1c0731f5835cb1",
+            "estimate_bundle_digest": "19ba89ac3898ee4dbd7914f22c08fedcf84a2d6e8d4ad6d3a7898a2005fcf609",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "207a7301299dc7f6d39b399276d4a161ef3ea107f22aefbef72fcfe96bb866ae",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.43,
+            "effect_type": "OR",
+            "ci_lower": 0.19,
+            "ci_upper": 0.96,
+            "p_value": 0.041124150537915856,
+            "total_n": 319,
+            "cases": 132,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Red wine drinkers",
+            "reference_group": "Non-drinkers",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.41324973955619426,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Spain",
+            "population": "Hospital patients in Santiago de Compostela Public Health District",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Red wine consumption vs non-drinkers",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Correspondence to: Methods: A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "cases": {
+                "excerpt": "resulting from poor control for categorised confounders18 or a The 132 cases with cancer had the following histological",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "Santiago de Compostela, had an OR of 0.43 (95% CI 0.19 to 0.96), with each daily glass of red wine having an inverse association",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "Santiago de Compostela, had an OR of 0.43 (95% CI 0.19 to 0.96), with each daily glass of red wine having an inverse association",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Results"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 2"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Discussion, paragraph 7"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Statistical analysis, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "9f39ee05b26a460a8f05e36b17e96923046e36cca7c6bba69a9d51bd0ada36f6",
+            "inversion_applied": false,
+            "estimate_identity_digest": "9f39ee05b26a460a8f05e36b17e96923046e36cca7c6bba69a9d51bd0ada36f6",
+            "estimate_bundle_digest": "088d512c8ce8a7ca2f6193f864498a2cfdff94bb4c9a8193c54b70d9d1be397d",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Spain",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.87,
+            "effect_type": "OR",
+            "ci_lower": 0.77,
+            "ci_upper": 0.99,
+            "p_value": 0.029842959289389764,
+            "total_n": 276,
+            "cases": null,
+            "comparison_type": "continuous",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "Per daily glass of red wine",
+            "reference_group": "Non-drinkers/baseline",
+            "unit": "glass/day",
+            "scale": "linear continuous",
+            "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets), and total alcohol intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.06411200161412207,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Spain",
+            "population": "Hospital patients in Santiago de Compostela Public Health District",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Daily number of glasses of red wine",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "indiscriminately, thereby yielding a total of 276 subjects for wine.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 3"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "Spain; mrbarros@usc.es with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)). There was no apparent association",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "Spain; mrbarros@usc.es with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Results"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Discussion, paragraph 1"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Discussion, paragraph 7"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "6bcc19413ac57f1731edbabc845b2a5b0c226154906d15c80b351fb90f6340fa",
+            "inversion_applied": false,
+            "estimate_identity_digest": "6bcc19413ac57f1731edbabc845b2a5b0c226154906d15c80b351fb90f6340fa",
+            "estimate_bundle_digest": "f3e6830705327567cc6b2ff5aed1c61fa52e8f4fff43b0c876d9b654cea0bdbb",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Spain",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.47,
+            "effect_type": "OR",
+            "ci_lower": 0.49,
+            "ci_upper": 4.38,
+            "p_value": 0.49053135731734415,
+            "total_n": 319,
+            "cases": 132,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "White wine drinkers",
+            "reference_group": "Non-drinkers",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.5587854240035545,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Spain",
+            "population": "Hospital patients in Santiago de Compostela Public Health District",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "White wine consumption vs non-drinkers",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Correspondence to: Methods: A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "cases": {
+                "excerpt": "resulting from poor control for categorised confounders18 or a The 132 cases with cancer had the following histological",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "White 26 9 3.41 (1.41 to 8.29) 1.47 (0.49 to 4.38)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Crude OR* (95% CI) Adjusted OR\u0001 (95% CI) women25 found a risk of 2.60 (95% CI 1.55 to 4.38) for those",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 2"
+              },
+              "comparison": {
+                "excerpt": "White 26 9 3.41 (1.41 to 8.29) 1.47 (0.49 to 4.38)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Discussion, paragraph 7"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Statistical analysis, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "4fe8658ae5e79deaf613fe5e2c7d87ff9115d77751a9e7c86a300cc09209449a",
+            "inversion_applied": false,
+            "estimate_identity_digest": "4fe8658ae5e79deaf613fe5e2c7d87ff9115d77751a9e7c86a300cc09209449a",
+            "estimate_bundle_digest": "6ad23d93b4a2079433c7cabbc3278b6aad7908c7331662937b6d59330918819f",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Spain",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.2,
+            "effect_type": "OR",
+            "ci_lower": 1.01,
+            "ci_upper": 1.42,
+            "p_value": 0.035934960467393605,
+            "total_n": 276,
+            "cases": null,
+            "comparison_type": "continuous",
+            "comparison_direction": "per_unit_increase",
+            "comparison_group": "Per daily glass of white wine",
+            "reference_group": "Non-drinkers/baseline",
+            "unit": "glass/day",
+            "scale": "linear continuous",
+            "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets), and total alcohol intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.0869165309790004,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Spain",
+            "population": "Hospital patients in Santiago de Compostela Public Health District",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Daily number of glasses of white wine",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "indiscriminately, thereby yielding a total of 276 subjects for wine.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 3"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "glasses, white wine appeared to increase the risk (OR 1.20) cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Results"
+              },
+              "confidence_interval": {
+                "excerpt": "White wine` 1.29 (1.12 to 1.49) 1.20 (1.01 to 1.42) stressed that these results were not adjusted for tobacco",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Results"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 3"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Discussion, paragraph 7"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "9aa76920e1d9becd5fdc6092b6fbeed4083d6149e05131112d1bc924b6521ad7",
+            "inversion_applied": false,
+            "estimate_identity_digest": "9aa76920e1d9becd5fdc6092b6fbeed4083d6149e05131112d1bc924b6521ad7",
+            "estimate_bundle_digest": "13c28314801f95ebe82fd85cd03ddcb6918be688e8746c5f45e3909e9895888d",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Spain",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.1,
+            "effect_type": "OR",
+            "ci_lower": 0.59,
+            "ci_upper": 2.08,
+            "p_value": 0.7668368430835047,
+            "total_n": 319,
+            "cases": 132,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Beer drinkers",
+            "reference_group": "Beer non-drinkers",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.3214346400582672,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Spain",
+            "population": "Hospital patients in Santiago de Compostela Public Health District",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Beer consumption vs non-drinkers",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Correspondence to: Methods: A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "cases": {
+                "excerpt": "resulting from poor control for categorised confounders18 or a The 132 cases with cancer had the following histological",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 2"
+              },
+              "comparison": {
+                "excerpt": "Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Discussion, paragraph 7"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "1341cb9615fa48e5bb173c3e178e979886899032fb2909780f2bd8b3ffbf58d7",
+            "inversion_applied": false,
+            "estimate_identity_digest": "1341cb9615fa48e5bb173c3e178e979886899032fb2909780f2bd8b3ffbf58d7",
+            "estimate_bundle_digest": "1157d791b837143a77965199f137519da3ec728539225291c556c81e5cf948b2",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Spain",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.64,
+            "effect_type": "OR",
+            "ci_lower": 0.79,
+            "ci_upper": 3.4,
+            "p_value": 0.18396077019560048,
+            "total_n": 319,
+            "cases": 132,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Spirits drinkers",
+            "reference_group": "Spirits non-drinkers",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.3723277000637558,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Spain",
+            "population": "Hospital patients in Santiago de Compostela Public Health District",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Spirits consumption vs non-drinkers",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Correspondence to: Methods: A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "cases": {
+                "excerpt": "resulting from poor control for categorised confounders18 or a The 132 cases with cancer had the following histological",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Results, paragraph 2"
+              },
+              "comparison": {
+                "excerpt": "Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Discussion, paragraph 7"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                "location": "Methods, Design, subjects, and settings, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "7e17badad90ef334cf1db11b10a899eb2fe7d2746face569c67106e275cd370c",
+            "inversion_applied": false,
+            "estimate_identity_digest": "7e17badad90ef334cf1db11b10a899eb2fe7d2746face569c67106e275cd370c",
+            "estimate_bundle_digest": "d72cffd9dc55ec902ef02376c900b8afdd4b762cfeaac1357fc6d01fe54e70e1",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Spain",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "10a78303d92898e615b4f5c0c7a46a2c8879f6aa62ae436093c8e33d3e324a0d",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "15516476|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Hospital-based case-control study providing fully adjusted odds ratios for the association between alcohol/wine intake and lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "10a78303d92898e615b4f5c0c7a46a2c8879f6aa62ae436093c8e33d3e324a0d",
+        "extraction": {
+          "effect_size": 0.43,
+          "effect_type": "OR",
+          "ci_lower": 0.19,
+          "ci_upper": 0.96,
+          "p_value": null,
+          "total_n": 319,
+          "cases": 132,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Red wine drinkers",
+          "reference_group": "Non-drinkers",
+          "unit": null,
+          "scale": null,
+          "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "Spain",
+          "population": "Hospital patients in Santiago de Compostela Public Health District",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Red wine consumption vs non-drinkers",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Abstract, Methods"
+            },
+            "cases": {
+              "excerpt": "One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Methods, Design, subjects, and settings, paragraph 2"
+            },
+            "effect_size": {
+              "excerpt": "Red wine consumption, on the other hand, had an OR of 0.43 (95% CI 0.19 to 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Abstract, Results"
+            },
+            "confidence_interval": {
+              "excerpt": "Red 47 101 0.55 (0.30 to 1.01) 0.43 (0.19 to 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Red wine consumption, on the other hand, had an OR of 0.43 (95% CI 0.19 to 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Abstract, Results"
+            },
+            "comparison": {
+              "excerpt": "Taking non-drinkers as the reference, consumption of red wine was inversely associated with the development of lung cancer which became more pronounced in the multivariate analysis with a final odds ratio (OR) of 0.43 (95% CI 0.19 to 0.96).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Results, paragraph 2"
+            },
+            "design": {
+              "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Methods, Design, subjects, and settings, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Methods, Design, subjects, and settings, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Methods, Design, subjects, and settings, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Sex (% men) Cases 118 (89.4) Controls 164 (87.7)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Discussion, paragraph 7"
+            },
+            "exposure_quantification": {
+              "excerpt": "In the first model the type of wine (classified into ‘‘non-drinkers’’, ‘‘white’’, ‘‘red’’, ‘‘rosé’’, and ‘‘all types’’) was taken as the independent variable.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Methods, Statistical analysis, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+              "location": "Methods, Design, subjects, and settings, paragraph 2"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.87,
+              "effect_type": "OR",
+              "ci_lower": 0.77,
+              "ci_upper": 0.99,
+              "p_value": null,
+              "total_n": 276,
+              "cases": null,
+              "comparison_type": "continuous",
+              "comparison_direction": "per_unit_increase",
+              "comparison_group": "Per daily glass of red wine",
+              "reference_group": "Non-drinkers/baseline",
+              "unit": "glass/day",
+              "scale": "linear continuous",
+              "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets), and total alcohol intake",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe",
+              "country": "Spain",
+              "population": "Hospital patients in Santiago de Compostela Public Health District",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Daily number of glasses of red wine",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "For these purposes, we excluded 43 subjects who reported drinking any type of wine indiscriminately, thereby yielding a total of 276 subjects for inclusion in the final statistical analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Results, paragraph 3"
+                },
+                "cases": {
+                  "excerpt": "One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                },
+                "effect_size": {
+                  "excerpt": "with each daily glass of red wine having an inverse association with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Results"
+                },
+                "confidence_interval": {
+                  "excerpt": "Red wine 0.90 (0.82 to 0.99) 0.87 (0.77 to 0.99)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "with each daily glass of red wine having an inverse association with the development of lung cancer (OR 0.87 (95% CI 0.77 to 0.99)).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Results"
+                },
+                "comparison": {
+                  "excerpt": "On average, the odds ratio per daily glass of red wine consumed was 0.87 (95% CI 0.77 to 0.99).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Discussion, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Methods"
+                },
+                "continent": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Sex (% men) Cases 118 (89.4) Controls 164 (87.7)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Discussion, paragraph 7"
+                },
+                "exposure_quantification": {
+                  "excerpt": "In terms of the daily number of glasses, white wine appeared to increase the risk (OR 1.20) and the confidence interval did not include 1. Consumption of red wine, on the other hand, was associated with a slight but statistically significant reduction in the development of lung cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Results, paragraph 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 1.47,
+              "effect_type": "OR",
+              "ci_lower": 0.49,
+              "ci_upper": 4.38,
+              "p_value": null,
+              "total_n": 319,
+              "cases": 132,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "White wine drinkers",
+              "reference_group": "Non-drinkers",
+              "unit": null,
+              "scale": null,
+              "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe",
+              "country": "Spain",
+              "population": "Hospital patients in Santiago de Compostela Public Health District",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "White wine consumption vs non-drinkers",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Methods"
+                },
+                "cases": {
+                  "excerpt": "One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                },
+                "effect_size": {
+                  "excerpt": "White 26 9 3.41 (1.41 to 8.29) 1.47 (0.49 to 4.38)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "White 26 9 3.41 (1.41 to 8.29) 1.47 (0.49 to 4.38)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "Consumption of white wine, on the other hand, did not show a statistically significant association.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Results, paragraph 2"
+                },
+                "comparison": {
+                  "excerpt": "White 26 9 3.41 (1.41 to 8.29) 1.47 (0.49 to 4.38)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Methods"
+                },
+                "continent": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Sex (% men) Cases 118 (89.4) Controls 164 (87.7)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Discussion, paragraph 7"
+                },
+                "exposure_quantification": {
+                  "excerpt": "In the first model the type of wine (classified into ‘‘non-drinkers’’, ‘‘white’’, ‘‘red’’, ‘‘rosé’’, and ‘‘all types’’) was taken as the independent variable.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Statistical analysis, paragraph 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 1.2,
+              "effect_type": "OR",
+              "ci_lower": 1.01,
+              "ci_upper": 1.42,
+              "p_value": null,
+              "total_n": 276,
+              "cases": null,
+              "comparison_type": "continuous",
+              "comparison_direction": "per_unit_increase",
+              "comparison_group": "Per daily glass of white wine",
+              "reference_group": "Non-drinkers/baseline",
+              "unit": "glass/day",
+              "scale": "linear continuous",
+              "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets), and total alcohol intake",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe",
+              "country": "Spain",
+              "population": "Hospital patients in Santiago de Compostela Public Health District",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Daily number of glasses of white wine",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "For these purposes, we excluded 43 subjects who reported drinking any type of wine indiscriminately, thereby yielding a total of 276 subjects for inclusion in the final statistical analysis.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Results, paragraph 3"
+                },
+                "cases": {
+                  "excerpt": "One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                },
+                "effect_size": {
+                  "excerpt": "A very slight but significant association was observed between the risk of lung cancer and white wine consumption (odds ratio (OR) 1.20 for each daily glass).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Results"
+                },
+                "confidence_interval": {
+                  "excerpt": "White wine 1.29 (1.12 to 1.49) 1.20 (1.01 to 1.42)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "A very slight but significant association was observed between the risk of lung cancer and white wine consumption (odds ratio (OR) 1.20 for each daily glass).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Results"
+                },
+                "comparison": {
+                  "excerpt": "In terms of the daily number of glasses, white wine appeared to increase the risk (OR 1.20) and the confidence interval did not include 1.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Results, paragraph 3"
+                },
+                "design": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Methods"
+                },
+                "continent": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Sex (% men) Cases 118 (89.4) Controls 164 (87.7)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Discussion, paragraph 7"
+                },
+                "exposure_quantification": {
+                  "excerpt": "In terms of the daily number of glasses, white wine appeared to increase the risk (OR 1.20) and the confidence interval did not include 1.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Results, paragraph 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 1.1,
+              "effect_type": "OR",
+              "ci_lower": 0.59,
+              "ci_upper": 2.08,
+              "p_value": null,
+              "total_n": 319,
+              "cases": 132,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Beer drinkers",
+              "reference_group": "Beer non-drinkers",
+              "unit": null,
+              "scale": null,
+              "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe",
+              "country": "Spain",
+              "population": "Hospital patients in Santiago de Compostela Public Health District",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Beer consumption vs non-drinkers",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Methods"
+                },
+                "cases": {
+                  "excerpt": "One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                },
+                "effect_size": {
+                  "excerpt": "Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "Consumption of beer appeared to produce no risk for lung cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Results, paragraph 2"
+                },
+                "comparison": {
+                  "excerpt": "Drinkers 56 76 1.08 (0.67 to 1.74) 1.10 (0.59 to 2.08)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Methods"
+                },
+                "continent": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Sex (% men) Cases 118 (89.4) Controls 164 (87.7)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Discussion, paragraph 7"
+                },
+                "exposure_quantification": {
+                  "excerpt": "We also asked for the daily consumption of beer and the weekly consumption of the following spirits: whisky, rum, gin, brandy, and aguardiente",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                }
+              }
+            },
+            {
+              "effect_size": 1.64,
+              "effect_type": "OR",
+              "ci_lower": 0.79,
+              "ci_upper": 3.4,
+              "p_value": null,
+              "total_n": 319,
+              "cases": 132,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Spirits drinkers",
+              "reference_group": "Spirits non-drinkers",
+              "unit": null,
+              "scale": null,
+              "adjusted_model": "Adjusted for age, sex, occupation, smoking habit (total lifelong tobacco consumption in thousands of packets) and total alcohol intake",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case_control",
+              "timing": "retrospective",
+              "continent": "Europe",
+              "country": "Spain",
+              "population": "Hospital patients in Santiago de Compostela Public Health District",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Spirits consumption vs non-drinkers",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Methods"
+                },
+                "cases": {
+                  "excerpt": "One hundred and thirty two cases with an anatomically and pathologically confirmed diagnosis of primary broncho-pulmonary cancer (ICD 162, 9th revision) were enrolled in the study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                },
+                "effect_size": {
+                  "excerpt": "Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "confidence_interval": {
+                  "excerpt": "Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "p_value": {
+                  "excerpt": "With regard to the consumption of spirits, the crude analysis suggested a positive association with lung cancer which disappeared on adjustment for other confounding variables.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Results, paragraph 2"
+                },
+                "comparison": {
+                  "excerpt": "Drinkers 47 40 2.22 (1.32 to 3.74) 1.64 (0.79 to 3.40)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 2"
+                },
+                "design": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "A hospital based case-control study was conducted on 319 subjects (132 cases, 187 controls) in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Abstract, Methods"
+                },
+                "continent": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "A hospital based case-control study was conducted in the Santiago de Compostela Public Health District in north-west Spain in 1999–2000.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Sex (% men) Cases 118 (89.4) Controls 164 (87.7)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "It was included non-parametrically as a continuous variable, thereby reducing the possibility of residual confounding still further.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Discussion, paragraph 7"
+                },
+                "exposure_quantification": {
+                  "excerpt": "We also asked for the daily consumption of beer and the weekly consumption of the following spirits: whisky, rum, gin, brandy, and aguardiente",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 3"
+                },
+                "exposure_measurement": {
+                  "excerpt": "All subjects were interviewed at the same hospital using a questionnaire which asked about smoking habit, occupation, type and amount of wine consumed, and intake of beer and spirits.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1746864/",
+                  "location": "Methods, Design, subjects, and settings, paragraph 2"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42219,
+      "pmc_source_format": "pmc_pdf",
+      "pmc_source_sha256": "4f0a9008c8df369e294777f5bfaf28dac06af446bb97f8260799ad9b5a6f1abd",
+      "pmc_source_receipt_digest": "0d5bff2c28d1539874a11c77b041d0d63b2da18a5be3c4e9ca8f54f2d26e9452",
+      "pmc_source_raw_sha256": "bb1d98803c5775f3c443515f7de828b09b04a2d707a89b551b71462d6d87ae8d",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "f099805727d32ac8a3a5cd82efbdeb06a1e2e5980808b83cd8d70f5aea86a577"
+    }
+  ]
+}

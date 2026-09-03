@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "receipt_id": "965742b1b8593519907e5982d6cd40cbf9975a2e6503b1b4448f939d52ff36b3",
+  "requested_at": "2026-09-03T17:30:10.793376-04:00",
+  "received_at": "2026-09-03T17:30:30.285919-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "0d86904588606bf0b91d0c4eff4d694d588b61bcee6db0d4f82e0e67b4f91d2b",
+  "attempt": 1,
+  "context_ids": [
+    "12189548|Alcohol|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "74d498f9e2272d9b62d8eed78b7858908051c411d79d29d28fee90a2057327c4",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 6785,
+    "cached_input_tokens": 0,
+    "output_tokens": 3437,
+    "reasoning_tokens": 1268
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0179775",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "bc7ac178-43bc-4ffe-a045-025cb2cc24ff",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0179775"
+  },
+  "output_sha256": "9008ffc96b72d0bf3631f7a230e3a65c40d023ccdaecd791bceb01ac46cbd4c0",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"12189548|Alcohol|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Hospital-based case-control study investigating the association between alcohol drinking and laryngeal cancer risk in non-smokers.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 2.46,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.98,\n        \"ci_upper\": 6.2,\n        \"p_value\": null,\n        \"total_n\": 200,\n        \"cases\": 40,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \">=8 drinks/day\",\n        \"reference_group\": \"<8 drinks/day\",\n        \"unit\": \"drinks/day\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Conditional logistic regression adjusted for matching variables (study, sex, age, study center) and education\",\n        \"subgroup\": \"Non-smokers\",\n        \"stratum\": \"Non-smokers\",\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Italy, Switzerland\",\n        \"population\": \"Hospital-based incident laryngeal cancer cases and controls from Italy and Switzerland\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">=8 drinks per day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"comprising 40 non-smoking and 68 non-drinking cases, and 160 non-smoking and 161 non-drinking controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Forty non-smoking cases (median age 60 years, range 30–72) and 68 non-drinking ones (median age 61 years, range 42–74) were identified in the two studies, and included in the present analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"PATIENTS AND METHODS, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"The multivariate odds ratio was 2.46 for heavy drinkers non-smokers\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"RESULTS, paragraph 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"When the reference category was set at subjects drinking <3 drinks per day, the OR were below unit until seven drinks, and the trend in risk was not significant.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"RESULTS, paragraph 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"RESULTS, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The first study, conducted between 1986 and 1992 in the province of Pordenone and the greater Milan area, northern Italy, included 162 subjects with incident, histologically confirmed cancer of the larynx... The second one was conducted between 1992 and 2000\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"PATIENTS AND METHODS, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The first study, conducted between 1986 and 1992 in the province of Pordenone and the greater Milan area, northern Italy... and in the Swiss Canton of Vaud\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"PATIENTS AND METHODS, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Distribution of non-smoking and non-drinking laryngeal cancer cases and controls by age, sex, and education. Italy and Switzerland 1986–2000\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"Table 1, title\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland, comprising 40 non-smoking and 68 non-drinking cases\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"RESULTS, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Structured questionnaires were administered to study subjects during their hospital stay; information was collected on socio-demographic characteristics, anthropometric variables, and various lifestyle habits, including tobacco smoking and alcohol drinking.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/\",\n            \"location\": \"PATIENTS AND METHODS, paragraph 2\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "12189548|Alcohol|Laryngeal cancer",
+      "pmid": "12189548",
+      "pmcid": "PMC2376150",
+      "published_date": "2002-08-27",
+      "title": "Cancer of the larynx in non-smoking alcohol drinkers and in non-drinking tobacco smokers.",
+      "authors": [
+        "Bosetti C",
+        "Gallus S",
+        "Franceschi S",
+        "Levi F",
+        "Bertuzzi M",
+        "Negri E",
+        "Talamini R",
+        "La Vecchia C"
+      ],
+      "journal": "British journal of cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+      "exposure": "Alcohol",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Hospital-based case-control study investigating the association between alcohol drinking and laryngeal cancer risk in non-smokers.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 2.46,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 200,
+        "cases": 40,
+        "comparison_type": "heavy drinkers versus non/lighter drinkers among non-smokers",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "heavy drinkers (non-smokers)",
+        "reference_group": "non-drinkers/lower drinkers (non-smokers)",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariate",
+        "subgroup": "non-smokers",
+        "stratum": "never smokers",
+        "standard_error": null,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy; Switzerland",
+        "population": null,
+        "gender": "Mixed",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "heavy drinkers",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case-control studies from Italy and Switzerland, comprising 40 non-smoking and 68 non-drinking cases, and 160 non-smoking and 161 non-drinking controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract; total_n derived from reported group counts 40 + 160 = 200"
+          },
+          "cases": {
+            "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case-control studies from Italy and Switzerland, comprising 40 non-smoking and 68 non-drinking cases, and 160 non-smoking and 161 non-drinking controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract"
+          },
+          "effect_size": {
+            "excerpt": "The multivariate odds ratio was 2.46 for heavy drinkers non-smokers, and 9.38 for current smokers non-drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The multivariate odds ratio was 2.46 for heavy drinkers non-smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract"
+          },
+          "design": {
+            "excerpt": "two case-control studies from Italy and Switzerland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "two case-control studies from Italy and Switzerland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "MeSH terms"
+          },
+          "smoking_status": {
+            "excerpt": "2.46 for heavy drinkers non-smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract"
+          },
+          "exposure_quantification": {
+            "excerpt": "heavy drinkers non-smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12189548/",
+            "location": "Abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "36f51dd4521c466bc70967391ba09527f0e31a7798f79c129a7854d8345fa548",
+        "estimate_bundle_digest": "89183f84d32fba4d89548aa03ca3dd1e7299f332478127732e6e94f05e8f42cd",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "735494459bc2554d4a83bc9def6a9a53e6932994d5da802bd6fd814788513337",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 2.46,
+            "effect_type": "OR",
+            "ci_lower": 0.98,
+            "ci_upper": 6.2,
+            "p_value": 0.05577879672298368,
+            "total_n": 200,
+            "cases": 40,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": ">=8 drinks/day",
+            "reference_group": "<8 drinks/day",
+            "unit": "drinks/day",
+            "scale": "ordinal",
+            "adjusted_model": "Conditional logistic regression adjusted for matching variables (study, sex, age, study center) and education",
+            "subgroup": "Non-smokers",
+            "stratum": "Non-smokers",
+            "standard_error": 0.4706086473832516,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Europe",
+            "country": "Italy, Switzerland",
+            "population": "Hospital-based incident laryngeal cancer cases and controls from Italy and Switzerland",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": ">=8 drinks per day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Non-smoking cases included 20 glottis, two supraglottis and 18 other or unspecified laryngeal cancers; non-drinking ones included 21 glottis, 12 supraglottis and 35 other or unspecified laryngeal cancers. They were matched on study, sex, age and study center to 160 non-smoking controls (median age 60 years, range 31–79) and 161 non-drinking controls (median age 59 years, range 40–77), selected from a database of 4781 patients, admitted to the same network of hospitals as cases, for a wide spectrum of acute, non-neoplastic conditions, unrelated to alcohol consumption and tobacco use.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "Abstract, paragraph 1; total_n derived from reported group counts 160 + 40 = 200"
+              },
+              "cases": {
+                "excerpt": "The second one was conducted between 1992 and 2000 in the province of Pordenone and the greater Milan area, Italy, and in the Swiss Canton of Vaud, on 527 incident, histologically confirmed laryngeal cancer cases. Forty non-smoking cases (median age 60 years, range 30–72) and 68 non-drinking ones (median age 61 years, range 42–74) were identified in the two studies, and included in the present analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "PATIENTS AND METHODS, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight. There was no evidence of an increased risk for lower levels of alcohol intake.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "Abstract, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "RESULTS, paragraph 2"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "RESULTS, paragraph 2"
+              },
+              "design": {
+                "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "Abstract, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "PATIENTS AND METHODS, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "Abstract, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "PATIENTS AND METHODS, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Distribution of non-smoking and non-drinking laryngeal cancer cases and controls by age, sex, and education. Italy and Switzerland 1986–2000",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "Table 1, title"
+              },
+              "smoking_status": {
+                "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland, comprising 40 non-smoking and 68 non-drinking cases",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "Abstract, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "RESULTS, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "Structured questionnaires were administered to study subjects during their hospital stay; information was collected on socio-demographic characteristics, anthropometric variables, and various lifestyle habits, including tobacco smoking and alcohol drinking.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+                "location": "PATIENTS AND METHODS, paragraph 2"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "df06aadc142a28515c0aa4bfbae52f10785baa87be5568d2790076e6e566cd08",
+            "inversion_applied": false,
+            "estimate_identity_digest": "df06aadc142a28515c0aa4bfbae52f10785baa87be5568d2790076e6e566cd08",
+            "estimate_bundle_digest": "d94a951395c80ddb9618c49d3b53587f95476effb6e6c8a1062cd28e4d37e9fd",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "White",
+            "ethnicity_basis": "Population imputation: stated White/European population -> White",
+            "ethnicity_supporting_text": "Italy, Switzerland",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "36f51dd4521c466bc70967391ba09527f0e31a7798f79c129a7854d8345fa548",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "12189548|Alcohol|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Hospital-based case-control study investigating the association between alcohol drinking and laryngeal cancer risk in non-smokers.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 2.46,
+          "effect_type": "OR",
+          "ci_lower": 0.98,
+          "ci_upper": 6.2,
+          "p_value": null,
+          "total_n": 200,
+          "cases": 40,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": ">=8 drinks/day",
+          "reference_group": "<8 drinks/day",
+          "unit": "drinks/day",
+          "scale": "ordinal",
+          "adjusted_model": "Conditional logistic regression adjusted for matching variables (study, sex, age, study center) and education",
+          "subgroup": "Non-smokers",
+          "stratum": "Non-smokers",
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "Italy, Switzerland",
+          "population": "Hospital-based incident laryngeal cancer cases and controls from Italy and Switzerland",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": ">=8 drinks per day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "comprising 40 non-smoking and 68 non-drinking cases, and 160 non-smoking and 161 non-drinking controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "Abstract, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Forty non-smoking cases (median age 60 years, range 30–72) and 68 non-drinking ones (median age 61 years, range 42–74) were identified in the two studies, and included in the present analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "PATIENTS AND METHODS, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "The multivariate odds ratio was 2.46 for heavy drinkers non-smokers",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "Abstract, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "RESULTS, paragraph 2"
+            },
+            "p_value": {
+              "excerpt": "When the reference category was set at subjects drinking <3 drinks per day, the OR were below unit until seven drinks, and the trend in risk was not significant.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "RESULTS, paragraph 2"
+            },
+            "comparison": {
+              "excerpt": "In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "RESULTS, paragraph 2"
+            },
+            "design": {
+              "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "Abstract, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "The first study, conducted between 1986 and 1992 in the province of Pordenone and the greater Milan area, northern Italy, included 162 subjects with incident, histologically confirmed cancer of the larynx... The second one was conducted between 1992 and 2000",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "PATIENTS AND METHODS, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "Abstract, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "The first study, conducted between 1986 and 1992 in the province of Pordenone and the greater Milan area, northern Italy... and in the Swiss Canton of Vaud",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "PATIENTS AND METHODS, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Distribution of non-smoking and non-drinking laryngeal cancer cases and controls by age, sex, and education. Italy and Switzerland 1986–2000",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "Table 1, title"
+            },
+            "smoking_status": {
+              "excerpt": "The separate effect of alcohol and tobacco on laryngeal cancer was analysed in two case–control studies from Italy and Switzerland, comprising 40 non-smoking and 68 non-drinking cases",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "Abstract, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "In non-smokers, the OR was 2.46 (95% CI: 0.98–6.20) for ⩾8 drinks of alcohol per day, compared to less than eight.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "RESULTS, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "Structured questionnaires were administered to study subjects during their hospital stay; information was collected on socio-demographic characteristics, anthropometric variables, and various lifestyle habits, including tobacco smoking and alcohol drinking.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376150/",
+              "location": "PATIENTS AND METHODS, paragraph 2"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 10225,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "c761b37f9eaa6331f19b0a2a5326aaf720df039142f2e4d5379b63b7a9f2448d",
+      "pmc_source_receipt_digest": "89b8906fd93b2c0b6e20498ca18d82637c41155662b0c5a1443ddaa9a288e247",
+      "pmc_source_raw_sha256": "098a1a0910927850e3fb00f91b1b867943fb1b74a57312bc1471b019b63459b3",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "14ac3021f229bff403b0014766468d744e04d67e5a0bac303df587fd2e52b87d"
+    }
+  ]
+}

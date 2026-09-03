@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "receipt_id": "c75a21aaf04c5e62122d12900f98caf997f1b17bcd1d7575dc364bffba5aca7d",
+  "requested_at": "2026-09-03T17:01:42.192007-04:00",
+  "received_at": "2026-09-03T17:02:30.327241-04:00",
+  "stage": "claude_r2",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "claude-opus-5",
+  "model_reported": "claude-opus-5",
+  "work_unit_key": "b935615d74c6fb3817902c6ac8d8eb1356d4c6e062ce89e044fb2d6f6178c295",
+  "attempt": 1,
+  "context_ids": [
+    "37255940|DASH diet|Lung and bronchus cancer",
+    "37283769|Vitamin C|Lung squamous cell carcinoma",
+    "37298489|Kava|Lung and bronchus cancer",
+    "37301124|Lycopene|Lung and bronchus cancer",
+    "37302807|Alcohol|Laryngeal cancer",
+    "37306154|Alcohol|Laryngeal cancer",
+    "37329182|Dairy|Lung and bronchus cancer",
+    "37341175|Calcium|Lung and bronchus cancer",
+    "37341175|Calcium|Non-small cell lung cancer",
+    "37341175|Calcium|Small cell lung cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 2,
+    "Calcium": 3,
+    "Dairy": 1,
+    "DASH diet": 1,
+    "Kava": 1,
+    "Lycopene": 1,
+    "Vitamin C": 1
+  },
+  "input_digest": "c3836d8789f1648591d3bb7e5618487c3470dda988b1ca96182b67b88e2db7e2",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15102,
+    "cached_input_tokens": 0,
+    "output_tokens": 4810,
+    "reasoning_tokens": 0
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.19576000000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "98635bc9-409f-4554-8724-6cb653ae0a5c",
+    "x-litellm-model-id": "4d7a2985c303c2049ae4f7acb2e8b7373a3eca1696c6524d6e06f3f38a6ae9e9",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.19576000000000002"
+  },
+  "output_sha256": "cb7ecf9fdae0e2b5530e68a5ebfb8f23500c1558cea8f7117fbde572a20d83f9",
+  "validation_status": "invalid",
+  "scientific_result_accepted": false,
+  "validation_error": "model response omitted contexts: ['37329182|Dairy|Lung and bronchus cancer']",
+  "output_text": "{\"results\":[{\"context_id\":\"37255940|DASH diet|Lung and bronchus cancer\",\"eligibility\":\"INCLUDE\",\"exclusion_code\":null,\"reason\":\"Prospective PLCO cohort analysis reporting adjusted hazard ratios for incident lung cancer by quartile of DASH dietary pattern adherence, matching the requested exposure and cancer incidence outcome.\",\"extraction\":{\"effect_size\":0.647,\"effect_type\":\"HR\",\"ci_lower\":0.557,\"ci_upper\":0.752,\"p_value\":null,\"total_n\":98459,\"cases\":1642,\"comparison_type\":\"quartile 4 versus quartile 1 of DASH score\",\"comparison_direction\":\"higher_vs_lower\",\"comparison_group\":\"Highest quartile of DASH score (quartile 4)\",\"reference_group\":\"Lowest quartile of DASH score (quartile 1)\",\"unit\":null,\"scale\":\"quartiles of DASH score\",\"adjusted_model\":\"Fully adjusted model (model 2 for fully confounding factors)\",\"subgroup\":null,\"stratum\":null,\"standard_error\":null,\"design\":\"prospective cohort\",\"timing\":\"mean follow-up period of 8.84 (1.94) years\",\"continent\":\"North America\",\"country\":\"United States\",\"population\":\"Participants of the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial\",\"gender\":\"Mixed\",\"smoking_status\":\"NA\",\"exposure_quantification\":\"DASH score calculated based on 8 dietary components, analyzed in quartiles\",\"exposure_subtype\":\"mixed_or_unclear\",\"exposure_measurement_type\":\"dietary_intake\",\"needs_inversion\":false,\"evidence\":{\"sample_size\":{\"excerpt\":\"The study involved 98,459 individuals in total.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, results\"},\"cases\":{\"excerpt\":\"Lung cancer was identified in 1642 cases over 869807.9 person-years of follow-up\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, results\"},\"effect_size\":{\"excerpt\":\"HR<sub>quartile 4 versus 1</sub>: 0.647\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, results\"},\"confidence_interval\":{\"excerpt\":\"95% CI: 0.557, 0.752\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, results\"},\"p_value\":null,\"comparison\":{\"excerpt\":\"Participants in the highest quartile in the fully adjusted model had a relatively decreased risk of developing lung cancer in comparison to those in the lowest quartile\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, results\"},\"design\":{\"excerpt\":\"results from a large prospective study\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"title\"},\"timing\":{\"excerpt\":\"along with the mean follow-up period of 8.84 (1.94) years\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, results\"},\"continent\":{\"excerpt\":\"The risk of lung cancer was inversely associated with DASH scores in the US population.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, conclusions\"},\"ethnicity\":null,\"gender\":{\"excerpt\":\"The data of participants were retrieved from the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, methods\"},\"smoking_status\":null,\"exposure_quantification\":{\"excerpt\":\"A DASH score was calculated based on 8 dietary components to reflect adherence to DASH, with greater scores representing higher adherence.\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, methods\"},\"exposure_measurement\":{\"excerpt\":\"A DASH score was calculated based on 8 dietary components to reflect adherence to DASH\",\"source\":\"abstract\",\"url\":\"https://pubmed.ncbi.nlm.nih.gov/37255940/\",\"location\":\"abstract, methods\"}},\"additional_records\":[]},\"jbi\":{\"checklist_type\":\"cohort\",\"answers\":{\"q1\":\"Yes\",\"q2\":\"Yes\",\"q3\":\"Yes\",\"q4\":\"Yes\",\"q5\":\"Yes\",\"q6\":\"Yes\",\"q7\":\"Yes\",\"q8\":\"Yes\",\"q9\":\"Unclear\",\"q10\":\"Unclear\",\"q11\":\"Yes\",\"q12\":\"NA\",\"q13\":\"NA\"}}},{\"context_id\":\"37283769|Vitamin C|Lung squamous cell carcinoma\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-GENETIC-FOCUS\",\"reason\":\"Vitamin C exposure is represented by a gene-expression-based genetically predicted index analyzed against survival, tumor mutational burden and immunotypes, providing no population-wide vitamin C estimate for lung squamous cell carcinoma incidence.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"37298489|Kava|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-REVIEW\",\"reason\":\"The article is a narrative review of epidemiological, preclinical, and limited clinical data on kava for lung cancer prevention rather than an original human study.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"37301124|Lycopene|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-ANIMAL\",\"reason\":\"The study administered a lycopene-layered double hydroxide composite only to cultured J774A.1 cells and C57BL/6 mice, with no human cancer incidence data.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"37302807|Alcohol|Laryngeal cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-COMPOUND\",\"reason\":\"The burden estimates for larynx cancer are attributed jointly to tobacco and alcohol with no alcohol-specific incidence effect estimate that can be separated.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"37306154|Alcohol|Laryngeal cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"This Bayesian age-period-cohort modeling study of larynx cancer trends mentions alcohol use only incidentally as a contributor to mortality burden, without any alcohol exposure-incidence estimate.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"37341175|Calcium|Lung and bronchus cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"Calcium appears only as the calcium signaling pathway in an RNA-sequencing analysis of LGALS1 silencing, not as a nutritional exposure.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"37341175|Calcium|Non-small cell lung cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"Calcium is referenced solely as a signaling pathway enriched among differentially expressed genes in A549 cells, which is a different concept from nutritional calcium exposure.\",\"extraction\":null,\"jbi\":null},{\"context_id\":\"37341175|Calcium|Small cell lung cancer\",\"eligibility\":\"EXCLUDE\",\"exclusion_code\":\"S2-EXPOSURE-MISMATCH\",\"reason\":\"The article studies LGALS1-related transcriptomics and alternative splicing with calcium mentioned only as a signaling pathway, providing no nutritional calcium exposure or small cell lung cancer incidence data.\",\"extraction\":null,\"jbi\":null}]}"
+}

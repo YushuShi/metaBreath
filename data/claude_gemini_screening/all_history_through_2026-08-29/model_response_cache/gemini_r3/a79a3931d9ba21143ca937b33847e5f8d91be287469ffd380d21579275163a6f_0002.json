@@ -1,0 +1,2233 @@
+{
+  "schema_version": 1,
+  "receipt_id": "2d0923dc61c2031daa58a4eaf2ecb5b771ecd9c52ad78b89c9a7c507afccef74",
+  "requested_at": "2026-09-03T17:32:24.245528-04:00",
+  "received_at": "2026-09-03T17:33:29.726162-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "a79a3931d9ba21143ca937b33847e5f8d91be287469ffd380d21579275163a6f",
+  "attempt": 2,
+  "context_ids": [
+    "19531680|Selenium|Lung and bronchus cancer",
+    "19531680|Vitamin A|Lung and bronchus cancer",
+    "19531680|Vitamin E|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Selenium": 1,
+    "Vitamin A": 1,
+    "Vitamin E": 1
+  },
+  "input_digest": "28c5996c3c761530b20eb0e09292e171a16b5e8b4999682e10fc98f8dd56bfb2",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17778,
+    "cached_input_tokens": 0,
+    "output_tokens": 13461,
+    "reasoning_tokens": 1234
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.06381225",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "fb82f1e7-2713-4bcd-bc79-522fe26adc35",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.06381225"
+  },
+  "output_sha256": "d91825a793e867947b79ce530c39021b40ab6829a7de62cfacb3901bbbfb02bf",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"19531680|Selenium|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This nested case-control study within the Multiethnic Cohort evaluated serum selenium and lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.7,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.37,\n        \"ci_upper\": 1.33,\n        \"p_value\": 0.3,\n        \"total_n\": 403,\n        \"cases\": 133,\n        \"comparison_type\": \"tertile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Tertile 3 (median 0.15 ug/g sodium)\",\n        \"reference_group\": \"Tertile 1 (median 0.12 ug/g sodium)\",\n        \"unit\": \"ug/g sodium\",\n        \"scale\": \"tertiles\",\n        \"adjusted_model\": \"age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets\",\n        \"subgroup\": null,\n        \"stratum\": \"Men\",\n        \"standard_error\": null,\n        \"design\": \"nested case-control\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Multiethnic Cohort Study participants in Hawaii and Los Angeles\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"tertiles of concentration levels (median level 0.15 vs 0.12 ug/g of sodium)\",\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Serum Selenium (μg/g,of sodium) ... No. of cases/ no. of controls † 49/85, 44/91, 40/94\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Serum Selenium (μg/g,of sodium) ... No. of cases/ no. of controls † 49/85, 44/91, 40/94\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Serum Selenium (μg/g,of sodium) ... Fully adjusted OR § 1.00 0.74 (0.40-1.38) 0.70 (0.37-1.33)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Serum Selenium (μg/g,of sodium) ... Fully adjusted OR § 1.00 0.74 (0.40-1.38) 0.70 (0.37-1.33)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Serum Selenium (μg/g,of sodium) ... P trend * ... Fully adjusted OR § 0.30\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Statistical analyses, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Selection of cases and controls, paragraph 2\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Statistical analyses, paragraph 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Serum Selenium (μg/g,of sodium) Median level 0.12 0.13 0.15\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"The procedures and associated quality control practices for analyzing serum selenium level adjusted for sodium via neutron activation analysis have recently been described ( 16 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Laboratory assays, paragraph 2\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.98,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.42,\n            \"ci_upper\": 2.29,\n            \"p_value\": 0.91,\n            \"total_n\": 213,\n            \"cases\": 71,\n            \"comparison_type\": \"tertile\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Tertile 3 (median 0.15 ug/g sodium)\",\n            \"reference_group\": \"Tertile 1 (median 0.12 ug/g sodium)\",\n            \"unit\": \"ug/g sodium\",\n            \"scale\": \"tertiles\",\n            \"adjusted_model\": \"age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets\",\n            \"subgroup\": null,\n            \"stratum\": \"Women\",\n            \"standard_error\": null,\n            \"design\": \"nested case-control\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Multiethnic Cohort Study participants in Hawaii and Los Angeles\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"tertiles of concentration levels (median level 0.15 vs 0.12 ug/g of sodium)\",\n            \"exposure_subtype\": \"human_biomarker\",\n            \"exposure_measurement_type\": \"human_biospecimen\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Serum selenium (μg/g of sodium) ... No. of cases/ no. of controls † 24/46, 21/51, 26/45\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Serum selenium (μg/g of sodium) ... No. of cases/ no. of controls † 24/46, 21/51, 26/45\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Serum selenium (μg/g of sodium) ... Fully adjusted OR § 1.00 0.64 (0.26-1.60) 0.98 (0.42-2.29)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Serum selenium (μg/g of sodium) ... Fully adjusted OR § 1.00 0.64 (0.26-1.60) 0.98 (0.42-2.29)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Serum selenium (μg/g of sodium) ... P trend * ... Fully adjusted OR § 0.91\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Statistical analyses, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Selection of cases and controls, paragraph 2\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Statistical analyses, paragraph 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Serum selenium (μg/g of sodium) Median level 0.12 0.13 0.15\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The procedures and associated quality control practices for analyzing serum selenium level adjusted for sodium via neutron activation analysis have recently been described ( 16 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Laboratory assays, paragraph 2\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"19531680|Vitamin A|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This nested case-control study evaluated prediagnostic circulating retinol levels and lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.26,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.57,\n        \"ci_upper\": 2.77,\n        \"p_value\": 0.61,\n        \"total_n\": 350,\n        \"cases\": 116,\n        \"comparison_type\": \"tertile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Tertile 3 (median 1804 ng/mL)\",\n        \"reference_group\": \"Tertile 1 (median 890 ng/mL)\",\n        \"unit\": \"ng/mL\",\n        \"scale\": \"tertiles\",\n        \"adjusted_model\": \"age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets\",\n        \"subgroup\": null,\n        \"stratum\": \"Men\",\n        \"standard_error\": null,\n        \"design\": \"nested case-control\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Multiethnic Cohort Study participants in Hawaii and Los Angeles\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"tertiles of concentration levels (median level 1804 vs 890 ng/mL)\",\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Retinol ... No. of cases/ no. of controls † 36/81, 40/77, 40/76\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Retinol ... No. of cases/ no. of controls † 36/81, 40/77, 40/76\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Retinol ... Fully adjusted OR § 1.00 1.22 (0.62-2.40) 1.26 (0.57-2.77)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Retinol ... Fully adjusted OR § 1.00 1.22 (0.62-2.40) 1.26 (0.57-2.77)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Retinol ... P trend * ... Fully adjusted OR § 0.61\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Statistical analyses, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Selection of cases and controls, paragraph 2\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Statistical analyses, paragraph 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Retinol Median level 890 1,202 1,804\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Plasma concentrations of tocopherols, retinoids, and carotenoids were determined by high-pressure liquid chromatography with photo diode array detection slightly modified from our earlier protocol ( 14 , 15 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Laboratory assays, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.77,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.29,\n            \"ci_upper\": 2.06,\n            \"p_value\": 0.63,\n            \"total_n\": 195,\n            \"cases\": 65,\n            \"comparison_type\": \"tertile\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Tertile 3 (median 1712 ng/mL)\",\n            \"reference_group\": \"Tertile 1 (median 777 ng/mL)\",\n            \"unit\": \"ng/mL\",\n            \"scale\": \"tertiles\",\n            \"adjusted_model\": \"age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets\",\n            \"subgroup\": null,\n            \"stratum\": \"Women\",\n            \"standard_error\": null,\n            \"design\": \"nested case-control\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Multiethnic Cohort Study participants in Hawaii and Los Angeles\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"tertiles of concentration levels (median level 1712 vs 777 ng/mL)\",\n            \"exposure_subtype\": \"human_biomarker\",\n            \"exposure_measurement_type\": \"human_biospecimen\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Retinol ... No. of cases/ no. of controls † 23/42, 23/43, 19/45\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Retinol ... No. of cases/ no. of controls † 23/42, 23/43, 19/45\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Retinol ... Fully adjusted OR § 1.00 0.78 (0.30-2.01) 0.77 (0.29-2.06)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Retinol ... Fully adjusted OR § 1.00 0.78 (0.30-2.01) 0.77 (0.29-2.06)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Retinol ... P trend * ... Fully adjusted OR § 0.63\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Statistical analyses, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Selection of cases and controls, paragraph 2\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Statistical analyses, paragraph 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Retinol Median level 777 1,107 1,712\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Plasma concentrations of tocopherols, retinoids, and carotenoids were determined by high-pressure liquid chromatography with photo diode array detection slightly modified from our earlier protocol ( 14 , 15 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Laboratory assays, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"19531680|Vitamin E|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This nested case-control study evaluated prediagnostic circulating levels of alpha-tocopherol and total tocopherols with lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.0,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.54,\n        \"ci_upper\": 1.87,\n        \"p_value\": 0.76,\n        \"total_n\": 350,\n        \"cases\": 116,\n        \"comparison_type\": \"tertile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Tertile 3 (median 20212 ng/mL)\",\n        \"reference_group\": \"Tertile 1 (median 9135 ng/mL)\",\n        \"unit\": \"ng/mL\",\n        \"scale\": \"tertiles\",\n        \"adjusted_model\": \"age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets\",\n        \"subgroup\": null,\n        \"stratum\": \"Men\",\n        \"standard_error\": null,\n        \"design\": \"nested case-control\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Multiethnic Cohort Study participants in Hawaii and Los Angeles\",\n        \"gender\": \"Male\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"tertiles of concentration levels (median level 20212 vs 9135 ng/mL)\",\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Alpha-tocopherol ... No. of cases/ no. of controls † 45/72, 29/87, 42/75\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Alpha-tocopherol ... No. of cases/ no. of controls † 45/72, 29/87, 42/75\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Alpha-tocopherol ... Fully adjusted OR § 1.00 0.57 (0.30-1.08) 1.00 (0.54-1.87)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Alpha-tocopherol ... Fully adjusted OR § 1.00 0.57 (0.30-1.08) 1.00 (0.54-1.87)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Alpha-tocopherol ... P trend * ... Fully adjusted OR § 0.76\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Statistical analyses, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Abstract\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Selection of cases and controls, paragraph 2\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Statistical analyses, paragraph 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Alpha-tocopherol Median level 9,135 13,249 20,212\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Table 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Carotenoids and tocopherols (α-, γ + β, δ-tocopherol) were quantitated by absorbance at 450 nm and 295 nm, respectively.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n            \"location\": \"Methods, Laboratory assays, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.79,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.32,\n            \"ci_upper\": 1.94,\n            \"p_value\": 0.7,\n            \"total_n\": 195,\n            \"cases\": 65,\n            \"comparison_type\": \"tertile\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Tertile 3 (median 22756 ng/mL)\",\n            \"reference_group\": \"Tertile 1 (median 9346 ng/mL)\",\n            \"unit\": \"ng/mL\",\n            \"scale\": \"tertiles\",\n            \"adjusted_model\": \"age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets\",\n            \"subgroup\": null,\n            \"stratum\": \"Women\",\n            \"standard_error\": null,\n            \"design\": \"nested case-control\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Multiethnic Cohort Study participants in Hawaii and Los Angeles\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"tertiles of concentration levels (median level 22756 vs 9346 ng/mL)\",\n            \"exposure_subtype\": \"human_biomarker\",\n            \"exposure_measurement_type\": \"human_biospecimen\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Alpha-tocopherol (μg/mL) ... No. of cases/ no. of controls † 25/40, 21/45, 19/45\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Alpha-tocopherol (μg/mL) ... No. of cases/ no. of controls † 25/40, 21/45, 19/45\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Alpha-tocopherol (μg/mL) ... Fully adjusted OR § 1.00 0.74 (0.31-1.76) 0.79 (0.32-1.94)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Alpha-tocopherol (μg/mL) ... Fully adjusted OR § 1.00 0.74 (0.31-1.76) 0.79 (0.32-1.94)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Alpha-tocopherol (μg/mL) ... P trend * ... Fully adjusted OR § 0.70\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Statistical analyses, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Abstract\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Selection of cases and controls, paragraph 2\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Statistical analyses, paragraph 2\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alpha-tocopherol (μg/mL) Median level 9,346 13,678 22,756\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Table 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Carotenoids and tocopherols (α-, γ + β, δ-tocopherol) were quantitated by absorbance at 450 nm and 295 nm, respectively.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/\",\n                \"location\": \"Methods, Laboratory assays, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "19531680|Selenium|Lung and bronchus cancer",
+      "pmid": "19531680",
+      "pmcid": "PMC2755047",
+      "published_date": "2009-07-01",
+      "title": "Association of plasma micronutrient levels and urinary isoprostane with risk of lung cancer: the multiethnic cohort study.",
+      "authors": [
+        "Epplein M",
+        "Franke AA",
+        "Cooney RV",
+        "Morris JS",
+        "Wilkens LR",
+        "Goodman MT",
+        "Murphy SP",
+        "Henderson BE",
+        "Kolonel LN",
+        "Le Marchand L"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+      "exposure": "Selenium",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study within the Multiethnic Cohort evaluated serum selenium and lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 621,
+        "cases": 207,
+        "comparison_type": "tertiles of serum selenium",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "conditional logistic regression matched on age, sex, ethnicity, study location, smoking status, date/time of collection, and hours of fasting",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "nested case-control",
+        "timing": "prediagnostic",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Multiethnic Cohort Study participants in Hawaii and California",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "serum selenium concentration (tertiles)",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "strong reductions in risk were seen with increasing tertiles of each plasma carotenoid, with the ORs for the third tertile, compared with the first tertile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "We measured prediagnositic circulating levels of individual tocopherols and carotenoids, retinol, and serum selenium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "study location (Hawaii or California)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "matched to 414 controls on age, sex, ethnicity",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "No associations were found among women for carotenoids or among either sex for tocopherols, selenium, and retinol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, results"
+          },
+          "smoking_status": {
+            "excerpt": "matched to 414 controls on age, sex, ethnicity, study location (Hawaii or California), smoking status",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "exposure_quantification": {
+            "excerpt": "serum selenium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "We measured prediagnositic circulating levels of individual tocopherols and carotenoids, retinol, and serum selenium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "f459a79f32f515cefc5b1e5fd897a55004c2703aa74c255207a2149ebf69bb20",
+        "estimate_bundle_digest": "392b4589e8b656fc4936a552bd870cc29864a3fb021d4301f9ca73b6a1dc9c94",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "47975c400446cb62ee675ca735627d5b21bebded7323094c9829745b9dec017d",
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "matched to 414 controls on age, sex, ethnicity",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.7,
+            "effect_type": "OR",
+            "ci_lower": 0.37,
+            "ci_upper": 1.33,
+            "p_value": 0.3,
+            "total_n": 403,
+            "cases": 133,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Tertile 3 (median 0.15 ug/g sodium)",
+            "reference_group": "Tertile 1 (median 0.12 ug/g sodium)",
+            "unit": "ug/g sodium",
+            "scale": "tertiles",
+            "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+            "subgroup": null,
+            "stratum": "Men",
+            "standard_error": null,
+            "design": "nested case-control",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "tertiles of concentration levels (median level 0.15 vs 0.12 ug/g of sodium)",
+            "exposure_subtype": "human_biomarker",
+            "exposure_measurement_type": "human_biospecimen",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "cases": {
+                "excerpt": "Male Cases n=133",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "effect_size": {
+                "excerpt": "According to the report produced by the World Cancer Research Fund in 2007, published evidence indicates that: fruit and foods containing carotenoids probably protect against lung cancer; and non-starchy vegetables, foods containing selenium or quercetin, and selenium supplements may protect against lung cancer ( 4 ). A recent systematic review of carotenoids and lung cancer risk found that the pooled relative risk of lung cancer comparing the highest with the lowest category of total dietary carotenoid intake was 0.79 (95% CI: 0.71, 0.87), whereas the pooled relative risk for circulating levels of carotenoids was even lower at 0.70, but not statistically significant (95% CI: 0.44, 1.11) ( 5 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "0.70 (0.37-1.33)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.30",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Selection of cases and controls, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Serum Selenium (μg/g,of sodium) Median level 0.12 0.13 0.15",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "The procedures and associated quality control practices for analyzing serum selenium level adjusted for sodium via neutron activation analysis have recently been described ( 16 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Laboratory assays, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "172309c4f6b63a340a158d59107ca488c3dcf7786066c94ebb6ca27a15348a26",
+            "estimate_bundle_digest": "dc467492cb12b1f51989588729a4c8505bccf5ec2a11b519604c5d4917c3780d",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.98,
+            "effect_type": "OR",
+            "ci_lower": 0.42,
+            "ci_upper": 2.29,
+            "p_value": 0.91,
+            "total_n": 213,
+            "cases": 71,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Tertile 3 (median 0.15 ug/g sodium)",
+            "reference_group": "Tertile 1 (median 0.12 ug/g sodium)",
+            "unit": "ug/g sodium",
+            "scale": "tertiles",
+            "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+            "subgroup": null,
+            "stratum": "Women",
+            "standard_error": null,
+            "design": "nested case-control",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "tertiles of concentration levels (median level 0.15 vs 0.12 ug/g of sodium)",
+            "exposure_subtype": "human_biomarker",
+            "exposure_measurement_type": "human_biospecimen",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In contrast, only 31% (66 of 213) of our female participants reported 20 or more pack-years of smoking, and the mean pack-years of smoking for women in our study was 27 for cases and 12 for controls (34 for cases and 17 for controls for both sexes combined).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "cases": {
+                "excerpt": "Cases n=71",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "effect_size": {
+                "excerpt": "A doubling in risk was seen for men in the second and third tertiles, compared to the first tertile of urinary 15-isoprostane F2t (OR=2.31, 95% CI: 1.02-5.25 and OR=2.16, 95% CI: 0.98-4.78).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "0.98 (0.42-2.29)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "0.91",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Selection of cases and controls, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Serum selenium (μg/g of sodium) Median level 0.12 0.13 0.15",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "The procedures and associated quality control practices for analyzing serum selenium level adjusted for sodium via neutron activation analysis have recently been described ( 16 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Laboratory assays, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "dd9ae8a788194ededf262d3d9756d7de9c950250f1dcac2c6c11a9a406efa22e",
+            "estimate_bundle_digest": "c79a828a5e4a633c9afc4e225d95daedbfba54bf4491d7b7c085bf29aa94cb90",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "f459a79f32f515cefc5b1e5fd897a55004c2703aa74c255207a2149ebf69bb20",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19531680|Selenium|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This nested case-control study within the Multiethnic Cohort evaluated serum selenium and lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.7,
+          "effect_type": "OR",
+          "ci_lower": 0.37,
+          "ci_upper": 1.33,
+          "p_value": 0.3,
+          "total_n": 403,
+          "cases": 133,
+          "comparison_type": "tertile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Tertile 3 (median 0.15 ug/g sodium)",
+          "reference_group": "Tertile 1 (median 0.12 ug/g sodium)",
+          "unit": "ug/g sodium",
+          "scale": "tertiles",
+          "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+          "subgroup": null,
+          "stratum": "Men",
+          "standard_error": null,
+          "design": "nested case-control",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": "tertiles of concentration levels (median level 0.15 vs 0.12 ug/g of sodium)",
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Serum Selenium (μg/g,of sodium) ... No. of cases/ no. of controls † 49/85, 44/91, 40/94",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "cases": {
+              "excerpt": "Serum Selenium (μg/g,of sodium) ... No. of cases/ no. of controls † 49/85, 44/91, 40/94",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "effect_size": {
+              "excerpt": "Serum Selenium (μg/g,of sodium) ... Fully adjusted OR § 1.00 0.74 (0.40-1.38) 0.70 (0.37-1.33)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "Serum Selenium (μg/g,of sodium) ... Fully adjusted OR § 1.00 0.74 (0.40-1.38) 0.70 (0.37-1.33)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "Serum Selenium (μg/g,of sodium) ... P trend * ... Fully adjusted OR § 0.30",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Statistical analyses, paragraph 1"
+            },
+            "design": {
+              "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Selection of cases and controls, paragraph 2"
+            },
+            "continent": {
+              "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Statistical analyses, paragraph 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "Serum Selenium (μg/g,of sodium) Median level 0.12 0.13 0.15",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "The procedures and associated quality control practices for analyzing serum selenium level adjusted for sodium via neutron activation analysis have recently been described ( 16 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Laboratory assays, paragraph 2"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.98,
+              "effect_type": "OR",
+              "ci_lower": 0.42,
+              "ci_upper": 2.29,
+              "p_value": 0.91,
+              "total_n": 213,
+              "cases": 71,
+              "comparison_type": "tertile",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Tertile 3 (median 0.15 ug/g sodium)",
+              "reference_group": "Tertile 1 (median 0.12 ug/g sodium)",
+              "unit": "ug/g sodium",
+              "scale": "tertiles",
+              "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+              "subgroup": null,
+              "stratum": "Women",
+              "standard_error": null,
+              "design": "nested case-control",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "tertiles of concentration levels (median level 0.15 vs 0.12 ug/g of sodium)",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Serum selenium (μg/g of sodium) ... No. of cases/ no. of controls † 24/46, 21/51, 26/45",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "cases": {
+                  "excerpt": "Serum selenium (μg/g of sodium) ... No. of cases/ no. of controls † 24/46, 21/51, 26/45",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "effect_size": {
+                  "excerpt": "Serum selenium (μg/g of sodium) ... Fully adjusted OR § 1.00 0.64 (0.26-1.60) 0.98 (0.42-2.29)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "Serum selenium (μg/g of sodium) ... Fully adjusted OR § 1.00 0.64 (0.26-1.60) 0.98 (0.42-2.29)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "Serum selenium (μg/g of sodium) ... P trend * ... Fully adjusted OR § 0.91",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Statistical analyses, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Selection of cases and controls, paragraph 2"
+                },
+                "continent": {
+                  "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "smoking_status": {
+                  "excerpt": "Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Statistical analyses, paragraph 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Serum selenium (μg/g of sodium) Median level 0.12 0.13 0.15",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The procedures and associated quality control practices for analyzing serum selenium level adjusted for sodium via neutron activation analysis have recently been described ( 16 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Laboratory assays, paragraph 2"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41494,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "14ad666752c27b4d8f70e2fb04e073e48dbe6614c6227b82623f4ccfbbaee04a",
+      "pmc_source_receipt_digest": "a143095108af4d9341afc491792dfe559eab5c4cd308f045a3a2c712f238492c",
+      "pmc_source_raw_sha256": "c38074de87ae45ad20555cf015a3e8666f55184a02932e11d767847d3e853274",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "f0314b5ccac931fa28e60484c25e3b5247422cdc21dd06b71608c15e2d95f102"
+    },
+    {
+      "context_id": "19531680|Vitamin A|Lung and bronchus cancer",
+      "pmid": "19531680",
+      "pmcid": "PMC2755047",
+      "published_date": "2009-07-01",
+      "title": "Association of plasma micronutrient levels and urinary isoprostane with risk of lung cancer: the multiethnic cohort study.",
+      "authors": [
+        "Epplein M",
+        "Franke AA",
+        "Cooney RV",
+        "Morris JS",
+        "Wilkens LR",
+        "Goodman MT",
+        "Murphy SP",
+        "Henderson BE",
+        "Kolonel LN",
+        "Le Marchand L"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+      "exposure": "Vitamin A",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study evaluated prediagnostic circulating retinol levels and lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 621,
+        "cases": 207,
+        "comparison_type": "tertiles of plasma retinol",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "conditional logistic regression matched on age, sex, ethnicity, study location, smoking status, date/time of collection, and hours of fasting",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "nested case-control",
+        "timing": "prediagnostic",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Multiethnic Cohort Study participants in Hawaii and California",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "plasma retinol concentration (tertiles)",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the ORs for the third tertile, compared with the first tertile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "We measured prediagnositic circulating levels of individual tocopherols and carotenoids, retinol, and serum selenium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "study location (Hawaii or California)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "matched to 414 controls on age, sex, ethnicity",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "No associations were found among women for carotenoids or among either sex for tocopherols, selenium, and retinol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, results"
+          },
+          "smoking_status": {
+            "excerpt": "matched to 414 controls on age, sex, ethnicity, study location (Hawaii or California), smoking status",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "exposure_quantification": {
+            "excerpt": "prediagnositic circulating levels of individual tocopherols and carotenoids, retinol",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "We measured prediagnositic circulating levels of individual tocopherols and carotenoids, retinol, and serum selenium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ad8df27e7d7ab9262dadb7947fec628663a83f09e4dc1a9e712d9cbbe69458ad",
+        "estimate_bundle_digest": "07c4b6b066d276fa41c6973c5c5cbdb232a2db1e41370497dba8a322a336d90b",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "cc165f23ce1d2e658eb33ba1e066d6e133ed0ecfe21a34996cac61fdc10268ba",
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "matched to 414 controls on age, sex, ethnicity",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.26,
+            "effect_type": "OR",
+            "ci_lower": 0.57,
+            "ci_upper": 2.77,
+            "p_value": 0.61,
+            "total_n": 350,
+            "cases": 116,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Tertile 3 (median 1804 ng/mL)",
+            "reference_group": "Tertile 1 (median 890 ng/mL)",
+            "unit": "ng/mL",
+            "scale": "tertiles",
+            "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+            "subgroup": null,
+            "stratum": "Men",
+            "standard_error": null,
+            "design": "nested case-control",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "tertiles of concentration levels (median level 1804 vs 890 ng/mL)",
+            "exposure_subtype": "human_biomarker",
+            "exposure_measurement_type": "human_biospecimen",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "cases": {
+                "excerpt": "Overall, cases averaged a larger number of pack-years than controls (38 versus 20 for men, 27 versus 12 for women) and were somewhat less likely to be long-term supplement users than controls (44% versus 48% for men, 45% versus 51% for women), but were similar to controls in terms of physical activity and body mass index ( Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3; cases derived from reported group counts 38 + 27 + 51 = 116"
+              },
+              "effect_size": {
+                "excerpt": "1.26 (0.57-2.77)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.26 (0.57-2.77)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "However, the ATBC study also found significant inverse associations with baseline serum retinol (p for trend < 0.0001), the only other biomarker measured in the study, whereas we found no association with plasma retinol (p for trend = 0.61), even when limiting our analyses to male smokers (p for trend = 0.92), as in the ATBC.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Selection of cases and controls, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Retinol Median level 890 1,202 1,804",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Plasma concentrations of tocopherols, retinoids, and carotenoids were determined by high-pressure liquid chromatography with photo diode array detection slightly modified from our earlier protocol ( 14 , 15 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Laboratory assays, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "3a8a3aeba3c313e359d805d35390410f10b70308a24dcdb5412eb005c629928d",
+            "estimate_bundle_digest": "bec19d036aabd04ad821a57547b2c478930a9abe018861cfc5c9efbc69d92cf6",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.77,
+            "effect_type": "OR",
+            "ci_lower": 0.29,
+            "ci_upper": 2.06,
+            "p_value": 0.63,
+            "total_n": 195,
+            "cases": 65,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Tertile 3 (median 1712 ng/mL)",
+            "reference_group": "Tertile 1 (median 777 ng/mL)",
+            "unit": "ng/mL",
+            "scale": "tertiles",
+            "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+            "subgroup": null,
+            "stratum": "Women",
+            "standard_error": null,
+            "design": "nested case-control",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "tertiles of concentration levels (median level 1712 vs 777 ng/mL)",
+            "exposure_subtype": "human_biomarker",
+            "exposure_measurement_type": "human_biospecimen",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The resulting multivariate-adjusted ORs were 4.07 (95% CI: 0.93-17.8) and 3.78 (95% CI: 0.77-18.4), respectively. As an exploratory analysis to attempt to understand the difference in the association of plasma carotenoids and lung cancer risk by sex, we stratified by histologic type (adenocarcinoma versus not adenocarcinoma) among all study subjects, as the female cases in our study were more likely to have adenocarinomas than the male cases (51% versus 39%, respectively) (see Table 5 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4; total_n derived from reported group counts 95 + 95 + 5 = 195"
+              },
+              "cases": {
+                "excerpt": "52/65",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "effect_size": {
+                "excerpt": "0.77 (0.29-2.06)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "0.77 (0.29-2.06)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "0.63",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Selection of cases and controls, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Retinol Median level 777 1,107 1,712",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Plasma concentrations of tocopherols, retinoids, and carotenoids were determined by high-pressure liquid chromatography with photo diode array detection slightly modified from our earlier protocol ( 14 , 15 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Laboratory assays, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "79feebf0809dfcc3f2bd425e5c56d5eb916444953fd42c06b42361780600acd0",
+            "estimate_bundle_digest": "b98345610c1aae7d009a73a5202df194b8700bee35ca63a44b902d7d49e19ee9",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "ad8df27e7d7ab9262dadb7947fec628663a83f09e4dc1a9e712d9cbbe69458ad",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19531680|Vitamin A|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This nested case-control study evaluated prediagnostic circulating retinol levels and lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.26,
+          "effect_type": "OR",
+          "ci_lower": 0.57,
+          "ci_upper": 2.77,
+          "p_value": 0.61,
+          "total_n": 350,
+          "cases": 116,
+          "comparison_type": "tertile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Tertile 3 (median 1804 ng/mL)",
+          "reference_group": "Tertile 1 (median 890 ng/mL)",
+          "unit": "ng/mL",
+          "scale": "tertiles",
+          "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+          "subgroup": null,
+          "stratum": "Men",
+          "standard_error": null,
+          "design": "nested case-control",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": "tertiles of concentration levels (median level 1804 vs 890 ng/mL)",
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Retinol ... No. of cases/ no. of controls † 36/81, 40/77, 40/76",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "cases": {
+              "excerpt": "Retinol ... No. of cases/ no. of controls † 36/81, 40/77, 40/76",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "effect_size": {
+              "excerpt": "Retinol ... Fully adjusted OR § 1.00 1.22 (0.62-2.40) 1.26 (0.57-2.77)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "Retinol ... Fully adjusted OR § 1.00 1.22 (0.62-2.40) 1.26 (0.57-2.77)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "Retinol ... P trend * ... Fully adjusted OR § 0.61",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Statistical analyses, paragraph 1"
+            },
+            "design": {
+              "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Selection of cases and controls, paragraph 2"
+            },
+            "continent": {
+              "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Statistical analyses, paragraph 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "Retinol Median level 890 1,202 1,804",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "Plasma concentrations of tocopherols, retinoids, and carotenoids were determined by high-pressure liquid chromatography with photo diode array detection slightly modified from our earlier protocol ( 14 , 15 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Laboratory assays, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.77,
+              "effect_type": "OR",
+              "ci_lower": 0.29,
+              "ci_upper": 2.06,
+              "p_value": 0.63,
+              "total_n": 195,
+              "cases": 65,
+              "comparison_type": "tertile",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Tertile 3 (median 1712 ng/mL)",
+              "reference_group": "Tertile 1 (median 777 ng/mL)",
+              "unit": "ng/mL",
+              "scale": "tertiles",
+              "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+              "subgroup": null,
+              "stratum": "Women",
+              "standard_error": null,
+              "design": "nested case-control",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "tertiles of concentration levels (median level 1712 vs 777 ng/mL)",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Retinol ... No. of cases/ no. of controls † 23/42, 23/43, 19/45",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "cases": {
+                  "excerpt": "Retinol ... No. of cases/ no. of controls † 23/42, 23/43, 19/45",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "effect_size": {
+                  "excerpt": "Retinol ... Fully adjusted OR § 1.00 0.78 (0.30-2.01) 0.77 (0.29-2.06)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "Retinol ... Fully adjusted OR § 1.00 0.78 (0.30-2.01) 0.77 (0.29-2.06)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "Retinol ... P trend * ... Fully adjusted OR § 0.63",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Statistical analyses, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Selection of cases and controls, paragraph 2"
+                },
+                "continent": {
+                  "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "smoking_status": {
+                  "excerpt": "Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Statistical analyses, paragraph 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Retinol Median level 777 1,107 1,712",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Plasma concentrations of tocopherols, retinoids, and carotenoids were determined by high-pressure liquid chromatography with photo diode array detection slightly modified from our earlier protocol ( 14 , 15 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Laboratory assays, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41494,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "14ad666752c27b4d8f70e2fb04e073e48dbe6614c6227b82623f4ccfbbaee04a",
+      "pmc_source_receipt_digest": "a143095108af4d9341afc491792dfe559eab5c4cd308f045a3a2c712f238492c",
+      "pmc_source_raw_sha256": "c38074de87ae45ad20555cf015a3e8666f55184a02932e11d767847d3e853274",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "94618ded458729a1ad57c9be24466ae5002008a15e445a5aeb7a4d69a57b9f64"
+    },
+    {
+      "context_id": "19531680|Vitamin E|Lung and bronchus cancer",
+      "pmid": "19531680",
+      "pmcid": "PMC2755047",
+      "published_date": "2009-07-01",
+      "title": "Association of plasma micronutrient levels and urinary isoprostane with risk of lung cancer: the multiethnic cohort study.",
+      "authors": [
+        "Epplein M",
+        "Franke AA",
+        "Cooney RV",
+        "Morris JS",
+        "Wilkens LR",
+        "Goodman MT",
+        "Murphy SP",
+        "Henderson BE",
+        "Kolonel LN",
+        "Le Marchand L"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+      "exposure": "Vitamin E",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study evaluated prediagnostic circulating levels of alpha-tocopherol and total tocopherols with lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 621,
+        "cases": 207,
+        "comparison_type": "tertiles of plasma tocopherols",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "conditional logistic regression matched on age, sex, ethnicity, study location, smoking status, date/time of collection, and hours of fasting",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "nested case-control",
+        "timing": "prediagnostic",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Multiethnic Cohort Study participants in Hawaii and California",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "plasma tocopherol concentrations (tertiles)",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the ORs for the third tertile, compared with the first tertile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "We measured prediagnositic circulating levels of individual tocopherols and carotenoids, retinol, and serum selenium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "study location (Hawaii or California)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "matched to 414 controls on age, sex, ethnicity",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "No associations were found among women for carotenoids or among either sex for tocopherols, selenium, and retinol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, results"
+          },
+          "smoking_status": {
+            "excerpt": "matched to 414 controls on age, sex, ethnicity, study location (Hawaii or California), smoking status",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "exposure_quantification": {
+            "excerpt": "prediagnositic circulating levels of individual tocopherols",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "We measured prediagnositic circulating levels of individual tocopherols and carotenoids, retinol, and serum selenium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19531680/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "caf7f58546924f52fe5ba24df5b6cbf70978bdca08a36ed8b9587b02f5e7918d",
+        "estimate_bundle_digest": "3cf18b92606d4efd4861379cfa53704b56af14145dd2378c9d19e02c572b27bd",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "786ce5e1188863132e4c88581825f2bf72ef670088d0fd21262f0f393b37f1fd",
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "matched to 414 controls on age, sex, ethnicity",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.0,
+            "effect_type": "OR",
+            "ci_lower": 0.54,
+            "ci_upper": 1.87,
+            "p_value": 0.76,
+            "total_n": 350,
+            "cases": 116,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Tertile 3 (median 20212 ng/mL)",
+            "reference_group": "Tertile 1 (median 9135 ng/mL)",
+            "unit": "ng/mL",
+            "scale": "tertiles",
+            "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+            "subgroup": null,
+            "stratum": "Men",
+            "standard_error": null,
+            "design": "nested case-control",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "tertiles of concentration levels (median level 20212 vs 9135 ng/mL)",
+            "exposure_subtype": "human_biomarker",
+            "exposure_measurement_type": "human_biospecimen",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "cases": {
+                "excerpt": "Overall, cases averaged a larger number of pack-years than controls (38 versus 20 for men, 27 versus 12 for women) and were somewhat less likely to be long-term supplement users than controls (44% versus 48% for men, 45% versus 51% for women), but were similar to controls in terms of physical activity and body mass index ( Table 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3; cases derived from reported group counts 38 + 27 + 51 = 116"
+              },
+              "effect_size": {
+                "excerpt": "However, the differing histology distributions did not account for the difference in risk among men and women, as within each histologic group, there was still a significant interaction between sex and both α-carotene and β-carotene (p for interaction = 0.01 for both adenocarinomas and non-adenocarcinomas). Stratification by smoking status (ever versus never) or by long term supplement use (> 1 year) did not provide evidence for effect modification (data not shown).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "confidence_interval": {
+                "excerpt": "1.00 (0.54-1.87)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "p_value": {
+                "excerpt": "0.76",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "comparison": {
+                "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Selection of cases and controls, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Alpha-tocopherol Median level 9,135 13,249 20,212",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 3"
+              },
+              "exposure_measurement": {
+                "excerpt": "Carotenoids and tocopherols (α-, γ + β, δ-tocopherol) were quantitated by absorbance at 450 nm and 295 nm, respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Laboratory assays, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "60bc81ac8f6874a4d8925fffda1786708ad239a5bc667f93e29f23193e71e8c1",
+            "estimate_bundle_digest": "bd3acce3b7a614bf44ff53c26a64509a1dcc2331005046ff693f0c2e0f184a4c",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.79,
+            "effect_type": "OR",
+            "ci_lower": 0.32,
+            "ci_upper": 1.94,
+            "p_value": 0.7,
+            "total_n": 195,
+            "cases": 65,
+            "comparison_type": "tertile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Tertile 3 (median 22756 ng/mL)",
+            "reference_group": "Tertile 1 (median 9346 ng/mL)",
+            "unit": "ng/mL",
+            "scale": "tertiles",
+            "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+            "subgroup": null,
+            "stratum": "Women",
+            "standard_error": null,
+            "design": "nested case-control",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "tertiles of concentration levels (median level 22756 vs 9346 ng/mL)",
+            "exposure_subtype": "human_biomarker",
+            "exposure_measurement_type": "human_biospecimen",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The resulting multivariate-adjusted ORs were 4.07 (95% CI: 0.93-17.8) and 3.78 (95% CI: 0.77-18.4), respectively. As an exploratory analysis to attempt to understand the difference in the association of plasma carotenoids and lung cancer risk by sex, we stratified by histologic type (adenocarcinoma versus not adenocarcinoma) among all study subjects, as the female cases in our study were more likely to have adenocarinomas than the male cases (51% versus 39%, respectively) (see Table 5 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4; total_n derived from reported group counts 95 + 95 + 5 = 195"
+              },
+              "cases": {
+                "excerpt": "52/65",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "effect_size": {
+                "excerpt": "According to the report produced by the World Cancer Research Fund in 2007, published evidence indicates that: fruit and foods containing carotenoids probably protect against lung cancer; and non-starchy vegetables, foods containing selenium or quercetin, and selenium supplements may protect against lung cancer ( 4 ). A recent systematic review of carotenoids and lung cancer risk found that the pooled relative risk of lung cancer comparing the highest with the lowest category of total dietary carotenoid intake was 0.79 (95% CI: 0.71, 0.87), whereas the pooled relative risk for circulating levels of carotenoids was even lower at 0.70, but not statistically significant (95% CI: 0.44, 1.11) ( 5 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "0.79 (0.32-1.94)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "0.70",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Abstract"
+              },
+              "timing": {
+                "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Selection of cases and controls, paragraph 2"
+              },
+              "continent": {
+                "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Statistical analyses, paragraph 2"
+              },
+              "exposure_quantification": {
+                "excerpt": "Alpha-tocopherol (μg/mL) Median level 9,346 13,678 22,756",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Carotenoids and tocopherols (α-, γ + β, δ-tocopherol) were quantitated by absorbance at 450 nm and 295 nm, respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                "location": "Methods, Laboratory assays, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "55411a935973bc2c4f8b36f4a2c4f551c4983b8b6f92074f14d29ec366d7a7e7",
+            "estimate_bundle_digest": "b199d5ffd3294854d8237bab63fba2c9b95164f949b36d26eb1c49aac1a281b2",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "caf7f58546924f52fe5ba24df5b6cbf70978bdca08a36ed8b9587b02f5e7918d",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "19531680|Vitamin E|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This nested case-control study evaluated prediagnostic circulating levels of alpha-tocopherol and total tocopherols with lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.0,
+          "effect_type": "OR",
+          "ci_lower": 0.54,
+          "ci_upper": 1.87,
+          "p_value": 0.76,
+          "total_n": 350,
+          "cases": 116,
+          "comparison_type": "tertile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Tertile 3 (median 20212 ng/mL)",
+          "reference_group": "Tertile 1 (median 9135 ng/mL)",
+          "unit": "ng/mL",
+          "scale": "tertiles",
+          "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+          "subgroup": null,
+          "stratum": "Men",
+          "standard_error": null,
+          "design": "nested case-control",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+          "gender": "Male",
+          "smoking_status": "NA",
+          "exposure_quantification": "tertiles of concentration levels (median level 20212 vs 9135 ng/mL)",
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Alpha-tocopherol ... No. of cases/ no. of controls † 45/72, 29/87, 42/75",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "cases": {
+              "excerpt": "Alpha-tocopherol ... No. of cases/ no. of controls † 45/72, 29/87, 42/75",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "effect_size": {
+              "excerpt": "Alpha-tocopherol ... Fully adjusted OR § 1.00 0.57 (0.30-1.08) 1.00 (0.54-1.87)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "confidence_interval": {
+              "excerpt": "Alpha-tocopherol ... Fully adjusted OR § 1.00 0.57 (0.30-1.08) 1.00 (0.54-1.87)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "p_value": {
+              "excerpt": "Alpha-tocopherol ... P trend * ... Fully adjusted OR § 0.76",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "comparison": {
+              "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Statistical analyses, paragraph 1"
+            },
+            "design": {
+              "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Abstract"
+            },
+            "timing": {
+              "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Selection of cases and controls, paragraph 2"
+            },
+            "continent": {
+              "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among men across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Statistical analyses, paragraph 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "Alpha-tocopherol Median level 9,135 13,249 20,212",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Table 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "Carotenoids and tocopherols (α-, γ + β, δ-tocopherol) were quantitated by absorbance at 450 nm and 295 nm, respectively.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+              "location": "Methods, Laboratory assays, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.79,
+              "effect_type": "OR",
+              "ci_lower": 0.32,
+              "ci_upper": 1.94,
+              "p_value": 0.7,
+              "total_n": 195,
+              "cases": 65,
+              "comparison_type": "tertile",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Tertile 3 (median 22756 ng/mL)",
+              "reference_group": "Tertile 1 (median 9346 ng/mL)",
+              "unit": "ng/mL",
+              "scale": "tertiles",
+              "adjusted_model": "age at specimen collection, fasting hours, pack-years, pack-years squared, years of schooling, family history of lung cancer, and matched sets",
+              "subgroup": null,
+              "stratum": "Women",
+              "standard_error": null,
+              "design": "nested case-control",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Multiethnic Cohort Study participants in Hawaii and Los Angeles",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "tertiles of concentration levels (median level 22756 vs 9346 ng/mL)",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Alpha-tocopherol (μg/mL) ... No. of cases/ no. of controls † 25/40, 21/45, 19/45",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "cases": {
+                  "excerpt": "Alpha-tocopherol (μg/mL) ... No. of cases/ no. of controls † 25/40, 21/45, 19/45",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "effect_size": {
+                  "excerpt": "Alpha-tocopherol (μg/mL) ... Fully adjusted OR § 1.00 0.74 (0.31-1.76) 0.79 (0.32-1.94)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "Alpha-tocopherol (μg/mL) ... Fully adjusted OR § 1.00 0.74 (0.31-1.76) 0.79 (0.32-1.94)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "Alpha-tocopherol (μg/mL) ... P trend * ... Fully adjusted OR § 0.70",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Biomarker variables were categorized into tertiles based on the sex-specific distribution of cases and controls combined and were represented in the models as two dummy variables (with the lowest tertile as the reference group).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Statistical analyses, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "The present case-control study, nested within the Multiethnic Cohort Study, examined the associations of biomarkers of fruit and vegetable intake (individual plasma micronutrient levels), serum selenium and a urinary biomarker for total lipid peroxidation with lung cancer risk.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Abstract"
+                },
+                "timing": {
+                  "excerpt": "Cases for this nested case-control study were individuals who had contributed blood to the biorepository subcohort prior to their diagnosis of lung cancer, and whose diagnoses was reported in the 2006 SEER tumor linkage.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Selection of cases and controls, paragraph 2"
+                },
+                "continent": {
+                  "excerpt": "The Multiethnic Cohort Study, which recruited more than 215,000 individuals in Hawaii and Los Angeles, California from 1993-1996, has been described in detail previously ( 13 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "and targeted the five racial/ethnic groups of African Americans, Caucasians, Japanese Americans, Latinos, and Native Hawaiians.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Odds ratios and 95% confidence intervals for risk of lung cancer among women across tertiles of plasma tocopherols, carotenoids, and retinol, serum selenium and urinary 15-isoprostane F 2t",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "smoking_status": {
+                  "excerpt": "Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status in every R3 record.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Statistical analyses, paragraph 2"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alpha-tocopherol (μg/mL) Median level 9,346 13,678 22,756",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Table 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Carotenoids and tocopherols (α-, γ + β, δ-tocopherol) were quantitated by absorbance at 450 nm and 295 nm, respectively.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755047/",
+                  "location": "Methods, Laboratory assays, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 41494,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "14ad666752c27b4d8f70e2fb04e073e48dbe6614c6227b82623f4ccfbbaee04a",
+      "pmc_source_receipt_digest": "a143095108af4d9341afc491792dfe559eab5c4cd308f045a3a2c712f238492c",
+      "pmc_source_raw_sha256": "c38074de87ae45ad20555cf015a3e8666f55184a02932e11d767847d3e853274",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "6d11db512e837c1e1134fb76c84b1841ce273728ccc27b362f0a7ececbd46e05"
+    }
+  ]
+}

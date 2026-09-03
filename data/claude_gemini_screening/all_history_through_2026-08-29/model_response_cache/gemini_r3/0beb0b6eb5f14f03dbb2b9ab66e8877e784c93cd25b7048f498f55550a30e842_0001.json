@@ -1,0 +1,780 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3aa2b401b68de45f255c376e1bcb08b9dff21287decf1178d2cb3a1854b365a0",
+  "requested_at": "2026-09-03T17:36:18.407557-04:00",
+  "received_at": "2026-09-03T17:36:47.802162-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "0beb0b6eb5f14f03dbb2b9ab66e8877e784c93cd25b7048f498f55550a30e842",
+  "attempt": 1,
+  "context_ids": [
+    "23516596|Selenium|Laryngeal cancer",
+    "23516596|Selenium|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Selenium": 2
+  },
+  "input_digest": "55a4d547c855f10e3ead49c1750f31038059b097f21a2f17d965c17d2b816326",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 10996,
+    "cached_input_tokens": 0,
+    "output_tokens": 5440,
+    "reasoning_tokens": 844
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.028647000000000002",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "5c32cdd5-3ec8-4d83-911d-37a9856da717",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.028647000000000002"
+  },
+  "output_sha256": "a952ed18445e7c7305ad017188cfbd94c9fbc7cc64f310ae699cd4ea7a9f9029",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"23516596|Selenium|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Case-control study reporting odds ratios for serum selenium levels and laryngeal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.23,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.09,\n        \"ci_upper\": 0.56,\n        \"p_value\": 0.001,\n        \"total_n\": 174,\n        \"cases\": 87,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \">80 µg/l\",\n        \"reference_group\": \"≤60 µg/l\",\n        \"unit\": \"µg/l\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Matched for year of birth (+/-3 years), sex, number of lung/laryngeal cancers and total cancers among first-degree relatives, and smoking pack-years; conditional logistic regression\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Poland\",\n        \"population\": \"Hospital-based laryngeal cancer cases and matched population-based controls in West Pomerania, Poland\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"serum selenium >80 vs <=60 ug/l\",\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"It was possible to find a suitable control for 86 of the 95 lung cancer cases and for 87 of the 113 laryngeal cancer cases.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Materials and Methods / Study Participants / Paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Materials and Methods / Measurement of Selenium Level / Paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Compared to a serum selenium value in the lowest category (≤60 µg/l) a selenium level in the highest category (>80 µg/l) was associated with a risk reduction of 77% (OR 0.23; 95% CI 0.09 to 0.56; p = 0.001) for laryngeal cancer ( Table 4 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 6\"\n          },\n          \"design\": {\n            \"excerpt\": \"We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Purpose / Paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Selenium levels in the cases were measured after diagnosis but before treatment.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Methods / Paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Purpose / Paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"All exons and the flanking regions were sequenced in 50 unrelated Polish individuals.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Materials and Methods / Sequencing of Selenoprotein Genes / Paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex M (%) 73 (83.9%) 74 (85.1%) F (%) 14 (16.1%) 13 (14.9%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Table 2\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking (past/current) No (%) 1 (1.2%)/43 (49.4%) Yes (%) 86 (98.8%)/44 (50.6%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Table 2\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Materials and Methods / Measurement of Selenium Level / Paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"No\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"23516596|Selenium|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Case-control study reporting odds ratios for serum selenium levels and lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.1,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.03,\n        \"ci_upper\": 0.34,\n        \"p_value\": 0.0002,\n        \"total_n\": 172,\n        \"cases\": 86,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \">80 µg/l\",\n        \"reference_group\": \"≤60 µg/l\",\n        \"unit\": \"µg/l\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Matched for year of birth (+/-3 years), sex, number of lung/laryngeal cancers and total cancers among first-degree relatives, and smoking pack-years; conditional logistic regression\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"Poland\",\n        \"population\": \"Hospital-based lung cancer cases and matched population-based controls in West Pomerania, Poland\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"serum selenium >80 vs <=60 ug/l\",\n        \"exposure_subtype\": \"human_biomarker\",\n        \"exposure_measurement_type\": \"human_biospecimen\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"It was possible to find a suitable control for 86 of the 95 lung cancer cases and for 87 of the 113 laryngeal cancer cases.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Materials and Methods / Study Participants / Paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Materials and Methods / Measurement of Selenium Level / Paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 3\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 3\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 3\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Compared to a serum selenium value in the lowest category (≤60 µg/l) a selenium level in the highest category (>80 µg/l) was associated with a risk reduction of 90% (OR 0.10; 95% CI 0.03 to 0.34; p = 0.0002) for lung cancer ( Table 3 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 5\"\n          },\n          \"design\": {\n            \"excerpt\": \"We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Purpose / Paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Selenium levels in the cases were measured after diagnosis but before treatment.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Methods / Paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Purpose / Paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"All exons and the flanking regions were sequenced in 50 unrelated Polish individuals.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Materials and Methods / Sequencing of Selenoprotein Genes / Paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex n (%) M (%) 41 (47.7%) F (%) 45 (52.3%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking (past/current) No (%) 10 (11.6%)/60 (69.8%) Yes (%) 76 * (88.4%)/26 (30.2%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Results / Paragraph 3\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/\",\n            \"location\": \"Materials and Methods / Measurement of Selenium Level / Paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"No\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "23516596|Selenium|Laryngeal cancer",
+      "pmid": "23516596",
+      "pmcid": "PMC3596323",
+      "published_date": "2013",
+      "title": "A low selenium level is associated with lung and laryngeal cancers.",
+      "authors": [
+        "Jaworska K",
+        "Gupta S",
+        "Durda K",
+        "Muszyńska M",
+        "Sukiennicki G",
+        "Jaworowska E",
+        "Grodzki T",
+        "Sulikowski M",
+        "Waloszczyk P",
+        "Wójcik J",
+        "Lubiński J",
+        "Cybulski C",
+        "Dębniak T",
+        "Lener M",
+        "Morawski AW",
+        "Krzystolik K",
+        "Narod SA",
+        "Sun P",
+        "Lubiński J",
+        "Jakubowska A"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23516596/",
+      "exposure": "Selenium",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting odds ratios for serum selenium levels and laryngeal cancer risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "case-control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Poland",
+        "population": "Hospital-based laryngeal cancer cases and matched population-based controls in West Pomerania, Poland",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "serum selenium >80 vs <=60 ug/l",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases (n = 87) Controls (n = 87)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Materials and Methods / Study Participants / Paragraph 2; total_n derived from reported group counts 87 + 87 = 174"
+          },
+          "cases": {
+            "excerpt": "Cases (n = 87)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Materials and Methods / Measurement of Selenium Level / Paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "Compared to a serum selenium value in the lowest category (≤60 µg/l) a selenium level in the highest category (>80 µg/l) was associated with a risk reduction of 77% (OR 0.23; 95% CI 0.09 to 0.56; p = 0.001) for laryngeal cancer ( Table 4 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 3"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 3"
+          },
+          "p_value": {
+            "excerpt": "0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 3"
+          },
+          "comparison": {
+            "excerpt": "Compared to a serum selenium value in the lowest category (≤60 µg/l) a selenium level in the highest category (>80 µg/l) was associated with a risk reduction of 77% (OR 0.23; 95% CI 0.09 to 0.56; p = 0.001) for laryngeal cancer ( Table 4 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 6"
+          },
+          "design": {
+            "excerpt": "We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Purpose / Paragraph 1"
+          },
+          "timing": {
+            "excerpt": "Selenium levels in the cases were measured after diagnosis but before treatment.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Methods / Paragraph 1"
+          },
+          "continent": {
+            "excerpt": "We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Purpose / Paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "All exons and the flanking regions were sequenced in 50 unrelated Polish individuals.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Materials and Methods / Sequencing of Selenoprotein Genes / Paragraph 1"
+          },
+          "gender": {
+            "excerpt": "Sex M (%) 73 (83.9%) 74 (85.1%) F (%) 14 (16.1%) 13 (14.9%)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Table 2"
+          },
+          "smoking_status": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Table 2"
+          },
+          "exposure_quantification": {
+            "excerpt": "Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 3"
+          },
+          "exposure_measurement": {
+            "excerpt": "Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Materials and Methods / Measurement of Selenium Level / Paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "5212ebd9e0a66e1791d2995a70c84f9458b58c7bf1fa4980b126a9c38a631bd8",
+        "estimate_bundle_digest": "92a4201f096fe68dc89834811019813689b73851330d7b72e56c85ed3fdad8de",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "White",
+        "ethnicity_basis": "Population imputation: stated White/European population -> White",
+        "ethnicity_supporting_text": "All exons and the flanking regions were sequenced in 50 unrelated Polish individuals.",
+        "effect_type": "OR",
+        "effect_size": 0.23,
+        "comparison_type": "categorical",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": ">80 µg/l",
+        "reference_group": "≤60 µg/l",
+        "unit": "µg/l",
+        "scale": "ordinal",
+        "adjusted_model": "Matched for year of birth (+/-3 years), sex, number of lung/laryngeal cancers and total cancers among first-degree relatives, and smoking pack-years; conditional logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 174,
+        "cases": 87,
+        "ci_lower": 0.09,
+        "ci_upper": 0.56,
+        "standard_error": null,
+        "p_value": 0.001,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "ef1fcd51cfc7538d2581941b5d4229494f9bbd72b648ae164fa1efe6d857ffe3",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "No",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "ef1fcd51cfc7538d2581941b5d4229494f9bbd72b648ae164fa1efe6d857ffe3",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "23516596|Selenium|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Case-control study reporting odds ratios for serum selenium levels and laryngeal cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.23,
+          "effect_type": "OR",
+          "ci_lower": 0.09,
+          "ci_upper": 0.56,
+          "p_value": 0.001,
+          "total_n": 174,
+          "cases": 87,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": ">80 µg/l",
+          "reference_group": "≤60 µg/l",
+          "unit": "µg/l",
+          "scale": "ordinal",
+          "adjusted_model": "Matched for year of birth (+/-3 years), sex, number of lung/laryngeal cancers and total cancers among first-degree relatives, and smoking pack-years; conditional logistic regression",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "Poland",
+          "population": "Hospital-based laryngeal cancer cases and matched population-based controls in West Pomerania, Poland",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "serum selenium >80 vs <=60 ug/l",
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "It was possible to find a suitable control for 86 of the 95 lung cancer cases and for 87 of the 113 laryngeal cancer cases.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Materials and Methods / Study Participants / Paragraph 2"
+            },
+            "cases": {
+              "excerpt": "Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Materials and Methods / Measurement of Selenium Level / Paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 3"
+            },
+            "confidence_interval": {
+              "excerpt": "0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 3"
+            },
+            "p_value": {
+              "excerpt": "0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 3"
+            },
+            "comparison": {
+              "excerpt": "Compared to a serum selenium value in the lowest category (≤60 µg/l) a selenium level in the highest category (>80 µg/l) was associated with a risk reduction of 77% (OR 0.23; 95% CI 0.09 to 0.56; p = 0.001) for laryngeal cancer ( Table 4 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 6"
+            },
+            "design": {
+              "excerpt": "We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Purpose / Paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Selenium levels in the cases were measured after diagnosis but before treatment.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Methods / Paragraph 1"
+            },
+            "continent": {
+              "excerpt": "We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Purpose / Paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "All exons and the flanking regions were sequenced in 50 unrelated Polish individuals.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Materials and Methods / Sequencing of Selenoprotein Genes / Paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Sex M (%) 73 (83.9%) 74 (85.1%) F (%) 14 (16.1%) 13 (14.9%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Table 2"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking (past/current) No (%) 1 (1.2%)/43 (49.4%) Yes (%) 86 (98.8%)/44 (50.6%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Table 2"
+            },
+            "exposure_quantification": {
+              "excerpt": "Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Materials and Methods / Measurement of Selenium Level / Paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "No",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 22948,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "2741c0b24ac3c9049e5eb054efdf23e537481ecb0d9537970c3f2e611bb17482",
+      "pmc_source_receipt_digest": "5b661ff77e8fb3fc0ba90cec99f4c1e2c1a7561b2f2ce31ee164ba154b6e3578",
+      "pmc_source_raw_sha256": "b8ce444aa79fc9aa0f1226b7233e80b6efb577c1804c6de11d257fb425c2212e",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "717cc1a577529540323b0fff82d7ebf73dbac8480ab14d18487299db81f5485c"
+    },
+    {
+      "context_id": "23516596|Selenium|Lung and bronchus cancer",
+      "pmid": "23516596",
+      "pmcid": "PMC3596323",
+      "published_date": "2013",
+      "title": "A low selenium level is associated with lung and laryngeal cancers.",
+      "authors": [
+        "Jaworska K",
+        "Gupta S",
+        "Durda K",
+        "Muszyńska M",
+        "Sukiennicki G",
+        "Jaworowska E",
+        "Grodzki T",
+        "Sulikowski M",
+        "Waloszczyk P",
+        "Wójcik J",
+        "Lubiński J",
+        "Cybulski C",
+        "Dębniak T",
+        "Lener M",
+        "Morawski AW",
+        "Krzystolik K",
+        "Narod SA",
+        "Sun P",
+        "Lubiński J",
+        "Jakubowska A"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23516596/",
+      "exposure": "Selenium",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting odds ratios for serum selenium levels and lung cancer risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "case-control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Poland",
+        "population": "Hospital-based lung cancer cases and matched population-based controls in West Pomerania, Poland",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "serum selenium >80 vs <=60 ug/l",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases (n = 86) Controls (n = 86)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Materials and Methods / Study Participants / Paragraph 2; total_n derived from reported group counts 86 + 86 = 172"
+          },
+          "cases": {
+            "excerpt": "Cases (n = 86)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Materials and Methods / Measurement of Selenium Level / Paragraph 1"
+          },
+          "effect_size": {
+            "excerpt": "Compared to a serum selenium value in the lowest category (≤60 µg/l) a selenium level in the highest category (>80 µg/l) was associated with a risk reduction of 90% (OR 0.10; 95% CI 0.03 to 0.34; p = 0.0002) for lung cancer ( Table 3 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 3"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 3"
+          },
+          "p_value": {
+            "excerpt": "0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 3"
+          },
+          "comparison": {
+            "excerpt": "Compared to a serum selenium value in the lowest category (≤60 µg/l) a selenium level in the highest category (>80 µg/l) was associated with a risk reduction of 90% (OR 0.10; 95% CI 0.03 to 0.34; p = 0.0002) for lung cancer ( Table 3 ).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 5"
+          },
+          "design": {
+            "excerpt": "We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Purpose / Paragraph 1"
+          },
+          "timing": {
+            "excerpt": "Selenium levels in the cases were measured after diagnosis but before treatment.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Methods / Paragraph 1"
+          },
+          "continent": {
+            "excerpt": "We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Purpose / Paragraph 1"
+          },
+          "ethnicity": {
+            "excerpt": "All exons and the flanking regions were sequenced in 50 unrelated Polish individuals.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Materials and Methods / Sequencing of Selenoprotein Genes / Paragraph 1"
+          },
+          "gender": {
+            "excerpt": "Sex n (%) M (%) 41 (47.7%) F (%) 45 (52.3%)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Table 1"
+          },
+          "smoking_status": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Table 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Results / Paragraph 3"
+          },
+          "exposure_measurement": {
+            "excerpt": "Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+            "location": "Materials and Methods / Measurement of Selenium Level / Paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "de7d274cc84d4274c0d40db32a3a868f8775c2c5c2a7e0bac0a6cae6d9e7aba7",
+        "estimate_bundle_digest": "0a7c2b513a16643186313dc034569c5a31cc816a2cc2d8d46311d2a9ffc55f2d",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "White",
+        "ethnicity_basis": "Population imputation: stated White/European population -> White",
+        "ethnicity_supporting_text": "All exons and the flanking regions were sequenced in 50 unrelated Polish individuals.",
+        "effect_type": "OR",
+        "effect_size": 0.1,
+        "comparison_type": "categorical",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": ">80 µg/l",
+        "reference_group": "≤60 µg/l",
+        "unit": "µg/l",
+        "scale": "ordinal",
+        "adjusted_model": "Matched for year of birth (+/-3 years), sex, number of lung/laryngeal cancers and total cancers among first-degree relatives, and smoking pack-years; conditional logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 172,
+        "cases": 86,
+        "ci_lower": 0.03,
+        "ci_upper": 0.34,
+        "standard_error": null,
+        "p_value": 0.0002,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "368921bd709861b7af2eadbf3bfb6373df72ec0f4043e55247e68755ee2a5235",
+        "additional_records": []
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "No",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "368921bd709861b7af2eadbf3bfb6373df72ec0f4043e55247e68755ee2a5235",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "23516596|Selenium|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Case-control study reporting odds ratios for serum selenium levels and lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.1,
+          "effect_type": "OR",
+          "ci_lower": 0.03,
+          "ci_upper": 0.34,
+          "p_value": 0.0002,
+          "total_n": 172,
+          "cases": 86,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": ">80 µg/l",
+          "reference_group": "≤60 µg/l",
+          "unit": "µg/l",
+          "scale": "ordinal",
+          "adjusted_model": "Matched for year of birth (+/-3 years), sex, number of lung/laryngeal cancers and total cancers among first-degree relatives, and smoking pack-years; conditional logistic regression",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Europe",
+          "country": "Poland",
+          "population": "Hospital-based lung cancer cases and matched population-based controls in West Pomerania, Poland",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "serum selenium >80 vs <=60 ug/l",
+          "exposure_subtype": "human_biomarker",
+          "exposure_measurement_type": "human_biospecimen",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "It was possible to find a suitable control for 86 of the 95 lung cancer cases and for 87 of the 113 laryngeal cancer cases.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Materials and Methods / Study Participants / Paragraph 2"
+            },
+            "cases": {
+              "excerpt": "Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Materials and Methods / Measurement of Selenium Level / Paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 3"
+            },
+            "confidence_interval": {
+              "excerpt": "0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 3"
+            },
+            "p_value": {
+              "excerpt": "0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 3"
+            },
+            "comparison": {
+              "excerpt": "Compared to a serum selenium value in the lowest category (≤60 µg/l) a selenium level in the highest category (>80 µg/l) was associated with a risk reduction of 90% (OR 0.10; 95% CI 0.03 to 0.34; p = 0.0002) for lung cancer ( Table 3 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 5"
+            },
+            "design": {
+              "excerpt": "We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Purpose / Paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Selenium levels in the cases were measured after diagnosis but before treatment.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Methods / Paragraph 1"
+            },
+            "continent": {
+              "excerpt": "We conducted a case-control study in Szczecin, a region of northwestern Poland, on 95 cases of lung cancer, 113 cases of laryngeal cancer and corresponding healthy controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Purpose / Paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "All exons and the flanking regions were sequenced in 50 unrelated Polish individuals.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Materials and Methods / Sequencing of Selenoprotein Genes / Paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Sex n (%) M (%) 41 (47.7%) F (%) 45 (52.3%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking (past/current) No (%) 10 (11.6%)/60 (69.8%) Yes (%) 76 * (88.4%)/26 (30.2%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Compared to a serum selenium value below 60 µg/l, a selenium level above 80 µg/l was associated with an odds ratio of 0.10 (95% CI 0.03 to 0.34; p = 0.0002) for lung cancer and 0.23 (95% CI 0. 09 to 0.56; p = 0.001) for laryngeal cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Results / Paragraph 3"
+            },
+            "exposure_measurement": {
+              "excerpt": "Selenium concentration in blood plasma was determined in 86 lung cancer and 87 laryngeal cancer pairs using graphite furnace atomic absorption spectrometry (GFAAS).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596323/",
+              "location": "Materials and Methods / Measurement of Selenium Level / Paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "No",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 22948,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "2741c0b24ac3c9049e5eb054efdf23e537481ecb0d9537970c3f2e611bb17482",
+      "pmc_source_receipt_digest": "5b661ff77e8fb3fc0ba90cec99f4c1e2c1a7561b2f2ce31ee164ba154b6e3578",
+      "pmc_source_raw_sha256": "b8ce444aa79fc9aa0f1226b7233e80b6efb577c1804c6de11d257fb425c2212e",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "16ac4c279c0b37afdc3d9b8ba62cdca322ea1eac5b6597a8c1ce982feaa7236c"
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "receipt_id": "a140a03d50810bc3041a605d1bdc6870e9898863b35bdeeaeb49a021276a69e4",
+  "requested_at": "2026-09-03T17:48:26.573168-04:00",
+  "received_at": "2026-09-03T17:48:59.356598-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "4b5a7db5d8311501d6685261440eff705e5e2c77f15926b9b15ed1dbd6b585b7",
+  "attempt": 2,
+  "context_ids": [
+    "2817164|Alcohol|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "cf5616d5e17e22355aed2e9fb7009673f9515877999c0861e2c463fa919b8d6c",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 12779,
+    "cached_input_tokens": 0,
+    "output_tokens": 5387,
+    "reasoning_tokens": 3616
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0297855",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "fd91b66b-4116-4b06-ad65-227266e4355b",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0297855"
+  },
+  "output_sha256": "548c65f78b9588a1d240f7a0f7875c833d963966704d90119daf01fb74510a8f",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"2817164|Alcohol|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Population-based case-control study evaluating the association between alcoholic beverage consumption and laryngeal cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.2,\n        \"effect_type\": \"RR\",\n        \"ci_lower\": 0.8,\n        \"ci_upper\": 1.8,\n        \"p_value\": null,\n        \"total_n\": 1260,\n        \"cases\": 125,\n        \"comparison_type\": \"extreme_quantiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \">=7 drinks/week\",\n        \"reference_group\": \"<=1 drink/week\",\n        \"unit\": \"drinks/week\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Controlled for tobacco use and total alcohol consumption\",\n        \"subgroup\": \"Supraglottic laryngeal cancer\",\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Residents of the Boston Standard Metropolitan Statistical Area\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \">=7 drinks/week vs <=1 drink/week\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"We interviewed 384 cases (or spouses, for deceased cases), and compared their responses with those of 876 controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Cases were classified according to site of tumor into three major categories, hypopharyngeal (84 cases), supraglottic (125) and glottic (175)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Results, paragraph 5\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Supraglottis ... Dark Liquor ... RR 1.2\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Table 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"90% Cl ... 0.8, 1.8\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Table 1\"\n          },\n          \"p_value\": null,\n          \"comparison\": {\n            \"excerpt\": \"TABLE 1-Relative Risk Estimates for Consuming Seven or More Drinks per Week of Light and Dark Liquor, Relative to Consuming One Drink or Less, with 90%h Cl, for Three Anatomic Sites, Controlling for Tobacco Use and Total Alcohol Consumption\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Table 1 title\"\n          },\n          \"design\": {\n            \"excerpt\": \"we conducted an epidemiologic study of laryngeal and hypopharyngeal cancer. We interviewed 384 cases (or spouses, for deceased cases), and compared their responses with those of 876 controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Abstract, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The study population comprised all residents of the Boston Standard Metropolitan Statistical Area during the period January 1, 1982 through December 31, 1984.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The study population comprised all residents of the Boston Standard Metropolitan Statistical Area\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"ethnicity\": null,\n          \"gender\": {\n            \"excerpt\": \"identifying the next resident ofthe same sex born in either the same calendar year as the case subject or one year earlier or later.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Methods, paragraph 3\"\n          },\n          \"smoking_status\": null,\n          \"exposure_quantification\": {\n            \"excerpt\": \"Consuming Seven or More Drinks per Week of Light and Dark Liquor, Relative to Consuming One Drink or Less\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Table 1 title\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Those subjects who agreed were interviewed at home using a completely structured interview form. The interviewers were not told that the specific focus of the study concerned alcoholic beverages. The interview covered demographic data, medical history, occupational history, tobacco intake, certain dietary factors, drugs, mouthwashes and gargles, and other items. We obtained detailed data about timing, intensity, and type of exposure to alcoholic beverages and tobacco products.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/\",\n            \"location\": \"Methods, paragraph 4\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "2817164|Alcohol|Laryngeal cancer",
+      "pmid": "2817164",
+      "pmcid": "PMC1349805",
+      "published_date": "1989-11-01",
+      "title": "Carcinogenicity of dark liquor.",
+      "authors": [
+        "Rothman KJ",
+        "Cann CI",
+        "Fried MP"
+      ],
+      "journal": "American journal of public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2817164/",
+      "exposure": "Alcohol",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study evaluating the association between alcoholic beverage consumption and laryngeal cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 1260,
+        "cases": 384,
+        "comparison_type": "dark liquor consumption versus light liquor consumption",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": "laryngeal cancer",
+        "stratum": null,
+        "standard_error": null,
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "population": "laryngeal and hypopharyngeal cancer cases and controls",
+        "gender": "NA",
+        "smoking_status": "NA",
+        "exposure_quantification": "high consumption of dark liquor versus comparable consumption of light liquor",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We interviewed 384 cases (or spouses, for deceased cases), and compared their responses with those of 876 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2817164/",
+            "location": "abstract, methods; total_n derived from reported group counts 384 + 876 = 1260"
+          },
+          "cases": {
+            "excerpt": "We interviewed 384 cases (or spouses, for deceased cases), and compared their responses with those of 876 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2817164/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "For laryngeal cancer, consumption of dark liquor had a smaller effect, and there was little distinction between the effects of dark and light liquor.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2817164/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "we conducted an epidemiologic study of laryngeal and hypopharyngeal cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2817164/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "We classed distilled liquors as dark or light, a rough division according to content of potentially carcinogenic compounds in the beverages.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2817164/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "those who reported high consumption of dark liquor",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2817164/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "6b3ff9fb7216718e6794f5a002b839502140d44a314a876d4ac83934954e3b44",
+        "estimate_bundle_digest": "3dcd1500db740d248cebd09474fbfa862f0128db2281d654d0945cde673516e1",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "7ee86a1fbae836aae047296a77356c1272dd014bd671203fb0bab2835076cb6f",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.2,
+            "effect_type": "RR",
+            "ci_lower": 0.8,
+            "ci_upper": 1.8,
+            "p_value": 0.37814574388228794,
+            "total_n": 1260,
+            "cases": 125,
+            "comparison_type": "extreme_quantiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": ">=7 drinks/week",
+            "reference_group": "<=1 drink/week",
+            "unit": "drinks/week",
+            "scale": "categorical",
+            "adjusted_model": "Controlled for tobacco use and total alcohol consumption",
+            "subgroup": "Supraglottic laryngeal cancer",
+            "stratum": null,
+            "standard_error": 0.20687375447019515,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Residents of the Boston Standard Metropolitan Statistical Area",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": ">=7 drinks/week vs <=1 drink/week",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We interviewed 384 cases (or spouses, for dark liquor had a smaller effect, and there was little distinction deceased cases), and compared their responses with those of 876 between the effects of dark and light liquor.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Abstract, paragraph 1; total_n derived from reported group counts 384 + 876 = 1260"
+              },
+              "cases": {
+                "excerpt": "glottic (125) and glottic (175), and the above analyses were added to the models in Tables 3 and 4, the effect of heavy",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Results, paragraph 5"
+              },
+              "effect_size": {
+                "excerpt": "Hypopharynx 1.0 0.6,1.7 1.6 1.0, 2.5 RR (larynx cases) 1.0 1.4a 0.9a 5.2a 5.2a 8.0a Supraglottis 1.2 0.7,1.8 1.2 0.8,1.8 1.0 1.0b 1.5b",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Table 1"
+              },
+              "confidence_interval": {
+                "excerpt": "Supraglottis 1.2 0.7,1.8 1.2 0.8,1.8 1.0 1.0b 1.5b",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Table 1"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Table 1 title"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Abstract, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Methods, paragraph 1"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Methods, paragraph 3"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Table 1 title"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+                "location": "Methods, paragraph 4"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "74f6cfbc22ed42d8f751548bc6abd30e5c8fce999c255dea538cf429f870cb2b",
+            "inversion_applied": false,
+            "estimate_identity_digest": "74f6cfbc22ed42d8f751548bc6abd30e5c8fce999c255dea538cf429f870cb2b",
+            "estimate_bundle_digest": "d19a7743928e54eeb87dbc73427c7311edc4ca66d67f4ea8cdbb0ce5cdcde468",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "6b3ff9fb7216718e6794f5a002b839502140d44a314a876d4ac83934954e3b44",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "2817164|Alcohol|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Population-based case-control study evaluating the association between alcoholic beverage consumption and laryngeal cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.2,
+          "effect_type": "RR",
+          "ci_lower": 0.8,
+          "ci_upper": 1.8,
+          "p_value": null,
+          "total_n": 1260,
+          "cases": 125,
+          "comparison_type": "extreme_quantiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": ">=7 drinks/week",
+          "reference_group": "<=1 drink/week",
+          "unit": "drinks/week",
+          "scale": "categorical",
+          "adjusted_model": "Controlled for tobacco use and total alcohol consumption",
+          "subgroup": "Supraglottic laryngeal cancer",
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Residents of the Boston Standard Metropolitan Statistical Area",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": ">=7 drinks/week vs <=1 drink/week",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "We interviewed 384 cases (or spouses, for deceased cases), and compared their responses with those of 876 controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Abstract, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Cases were classified according to site of tumor into three major categories, hypopharyngeal (84 cases), supraglottic (125) and glottic (175)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Results, paragraph 5"
+            },
+            "effect_size": {
+              "excerpt": "Supraglottis ... Dark Liquor ... RR 1.2",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Table 1"
+            },
+            "confidence_interval": {
+              "excerpt": "90% Cl ... 0.8, 1.8",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Table 1"
+            },
+            "p_value": null,
+            "comparison": {
+              "excerpt": "TABLE 1-Relative Risk Estimates for Consuming Seven or More Drinks per Week of Light and Dark Liquor, Relative to Consuming One Drink or Less, with 90%h Cl, for Three Anatomic Sites, Controlling for Tobacco Use and Total Alcohol Consumption",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Table 1 title"
+            },
+            "design": {
+              "excerpt": "we conducted an epidemiologic study of laryngeal and hypopharyngeal cancer. We interviewed 384 cases (or spouses, for deceased cases), and compared their responses with those of 876 controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Abstract, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "The study population comprised all residents of the Boston Standard Metropolitan Statistical Area during the period January 1, 1982 through December 31, 1984.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The study population comprised all residents of the Boston Standard Metropolitan Statistical Area",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Methods, paragraph 1"
+            },
+            "ethnicity": null,
+            "gender": {
+              "excerpt": "identifying the next resident ofthe same sex born in either the same calendar year as the case subject or one year earlier or later.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Methods, paragraph 3"
+            },
+            "smoking_status": null,
+            "exposure_quantification": {
+              "excerpt": "Consuming Seven or More Drinks per Week of Light and Dark Liquor, Relative to Consuming One Drink or Less",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Table 1 title"
+            },
+            "exposure_measurement": {
+              "excerpt": "Those subjects who agreed were interviewed at home using a completely structured interview form. The interviewers were not told that the specific focus of the study concerned alcoholic beverages. The interview covered demographic data, medical history, occupational history, tobacco intake, certain dietary factors, drugs, mouthwashes and gargles, and other items. We obtained detailed data about timing, intensity, and type of exposure to alcoholic beverages and tobacco products.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1349805/",
+              "location": "Methods, paragraph 4"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 42478,
+      "pmc_source_format": "pmc_pdf",
+      "pmc_source_sha256": "761c98e4af821f677a10d3932bea67052eb9be593bb22e96eb9181b955348b8a",
+      "pmc_source_receipt_digest": "f6844d419ad3afce980336097b89bc3b0aeafa47b77b6f547e9d9a606ac662d4",
+      "pmc_source_raw_sha256": "29547cce41dbef5693660e63db323104367d382c59945c7a3cd073beb1bf74df",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "ba7cb8bdc648587dcdfbb726f5a004876d9bd89cd1400f484d39499278acddf9"
+    }
+  ]
+}

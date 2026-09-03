@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "receipt_id": "27debdfbb9d8df1911d3e5138945698614a4c0c43bb8ae1cfdd867e569ffb564",
+  "requested_at": "2026-09-03T17:25:00.623664-04:00",
+  "received_at": "2026-09-03T17:25:18.535700-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "56ecd16adb2c39b3f78542ca949de04e8e9e82c5a52a001382b782878851e810",
+  "attempt": 2,
+  "context_ids": [
+    "37226220|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "68fafad3ed37b8b4a51d2601b221e89f5c2a67f855ffb8bc6f29761c8796e36a",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 14673,
+    "cached_input_tokens": 0,
+    "output_tokens": 3224,
+    "reasoning_tokens": 1087
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02309475",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "2c260540-a9db-4c5f-bc77-eae41a191fbb",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02309475"
+  },
+  "output_sha256": "9ae6e3bab04746f8028b321632db3b79ff7d6181136a6b5829a1a98766443ff9",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"37226220|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Multicenter case-control study assessing the association between alcohol consumption and risk of lung cancer.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"fd722ce7e869b9cda08cab8c249cd99bb228e72cbf96270f1a1133e7fb8fdf18\",\n      \"extraction\": {\n        \"effect_size\": 1.295,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.156,\n        \"ci_upper\": 1.451,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 14604,\n        \"cases\": 7124,\n        \"comparison_type\": \"dichotomous\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Yes\",\n        \"reference_group\": \"No\",\n        \"unit\": null,\n        \"scale\": null,\n        \"adjusted_model\": \"Multivariate conditional logistic regression adjusting for age, sex, marriage, related disease, smoking situation, alcohol consumption, family history of cancer, profession, and five-year average PM2.5\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case_control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"North China multicenter case-control study in 11 cities\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Alcohol consumption (Yes vs No)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Alcohol consumption Yes OR 1.295 95%CI 1.156 1.451\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Alcohol consumption Yes OR 1.295 95%CI 1.156 1.451\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Alcohol consumption P-value 0.000 Yes 0.000 1.295\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Alcohol consumption Yes ... No 1.00 reference\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"Cases and matched controls were from a large case–control study of lung cancer by the Fourth Hospital of Hebei Medical University.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Methods, Study subjects, paragraph 2\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Participants were recruited between March 15th, 2005, and June 7th, 2018, in Shijiazhuang City, Baoding City, Tangshan City...\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Methods, Study subjects, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Participants and controls were recruited in 11 cities of North China.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Controls were frequency-matched on age (± 5 years), sex, and ethnicity with cases group.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Methods, Study subjects, paragraph 3\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Males accounted 56.48% (4103 cases for the case group, and 4145 cases for the control group) and females 43.52% (3021 cases for the case group, and 3335 cases for the control group) of total participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Results, Characteristics of the participants, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"The investigators conducted questionnaires on participants and controls. Participants’ basic information (sex, age, marital status, occupation), smoking history, alcohol consumption...\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Methods, Data collection and measurements, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Alcohol consumption Yes 1823(25.6) 1203(16.1) No 5301(74.4) 6277(83.9)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"The investigators conducted questionnaires on participants and controls. Participants’ basic information (sex, age, marital status, occupation), smoking history, alcohol consumption, history of lung-related diseases and family history of cancer were collected.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/\",\n            \"location\": \"Methods, Data collection and measurements, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "37226220|Alcohol|Lung and bronchus cancer",
+      "pmid": "37226220",
+      "pmcid": "PMC10210434",
+      "published_date": "2023-05-24",
+      "title": "Lung cancer risk and exposure to air pollution: a multicenter North China case-control study involving 14604 subjects.",
+      "authors": [
+        "Li D",
+        "Shi J",
+        "Liang D",
+        "Ren M",
+        "He Y"
+      ],
+      "journal": "BMC pulmonary medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Multicenter case-control study assessing the association between alcohol consumption and risk of lung cancer.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 14604,
+        "cases": 7124,
+        "comparison_type": "consistent alcohol consumption versus other drinking status",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "multivariate conditional logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": "retrospective exposure history collected at diagnosis",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Participants and controls recruited in 11 cities of North China",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "consistent alcohol consumption (self-reported drinking history)",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, results"
+          },
+          "cases": {
+            "excerpt": "The nomogram model and the calibration curve were developed to predict lung cancer probability for the probability of lung cancer. There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "people who had been drinking consistently, people with family history of cancer and PM2.5 exposure were proven to be a risk factor for lung cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Demographic variables and risk factors were compared between cases and matched controls using a univariate conditional logistic regression model.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Participants' basic information (sex, age, marital status, occupation, height, and weight), blood type, smoking history, alcohol consumption, history of lung-related diseases and family history of cancer were collected.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Participants and controls were recruited in 11 cities of North China.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "The risk of lung cancer varied with sex, smoking status and air pollution.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "people who had been drinking consistently",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "blood type, smoking history, alcohol consumption, history of lung-related diseases and family history of cancer were collected",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "fd722ce7e869b9cda08cab8c249cd99bb228e72cbf96270f1a1133e7fb8fdf18",
+        "estimate_bundle_digest": "cce332b38b7a83a445ae23693d376b3298d08f73f6296f83604940ff543340b6",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "d99c119df657dcf8bdcc21663946741aedd9ec81dae13b3adc042a3679a50749",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": null,
+            "effect_type": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 14604,
+            "cases": 7124,
+            "comparison_type": "consistent alcohol consumption versus other drinking status",
+            "comparison_direction": null,
+            "comparison_group": null,
+            "reference_group": null,
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "multivariate conditional logistic regression",
+            "subgroup": "men",
+            "stratum": "male",
+            "standard_error": null,
+            "design": "case-control",
+            "timing": "retrospective exposure history collected at diagnosis",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Participants and controls recruited in 11 cities of North China",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "consistent alcohol consumption (self-reported drinking history)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "cases": {
+                "excerpt": "The nomogram model and the calibration curve were developed to predict lung cancer probability for the probability of lung cancer. There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "effect_size": null,
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Consistent alcohol consumption, persistent smoking and smoking quit were risk factors for lung cancer in men.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "Demographic variables and risk factors were compared between cases and matched controls using a univariate conditional logistic regression model.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, methods"
+              },
+              "timing": null,
+              "continent": {
+                "excerpt": "Participants and controls were recruited in 11 cities of North China.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, methods"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "Consistent alcohol consumption, persistent smoking and smoking quit were risk factors for lung cancer in men.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "Consistent alcohol consumption",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "alcohol consumption, history of lung-related diseases and family history of cancer were collected",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, methods"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "70acc2c812909fc3e5f748f17d4343bb9012d7404061df82709805efef6f157b",
+            "estimate_bundle_digest": "1e849d95e4a1e92b3bacc6eb1ac4f3ac926838c37ab84523bf17b262e9ff8f40",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "47aefa59cd742360b1d1c23caa479cb54e2e88eaa5ed90a924651f7be90362c9",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": null,
+            "effect_type": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 14604,
+            "cases": 7124,
+            "comparison_type": "consistent alcohol consumption versus other drinking status",
+            "comparison_direction": null,
+            "comparison_group": null,
+            "reference_group": null,
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "multivariate conditional logistic regression",
+            "subgroup": "never smokers",
+            "stratum": "never smokers",
+            "standard_error": null,
+            "design": "case-control",
+            "timing": "retrospective exposure history collected at diagnosis",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Participants and controls recruited in 11 cities of North China",
+            "gender": "Mixed",
+            "smoking_status": "never smoker",
+            "exposure_quantification": "consistent alcohol consumption (self-reported drinking history)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "cases": {
+                "excerpt": "The nomogram model and the calibration curve were developed to predict lung cancer probability for the probability of lung cancer. There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "effect_size": null,
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Consistent alcohol consumption added risk for lung cancer in never smokers.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "Multivariate conditional logistic regression models were applied to estimate the odds ratio (OR) and 95% confidence interval (CI) for risk factors",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, methods"
+              },
+              "timing": null,
+              "continent": {
+                "excerpt": "Participants and controls were recruited in 11 cities of North China.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, methods"
+              },
+              "ethnicity": null,
+              "gender": null,
+              "smoking_status": {
+                "excerpt": "Consistent alcohol consumption added risk for lung cancer in never smokers.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "exposure_quantification": {
+                "excerpt": "Consistent alcohol consumption",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "alcohol consumption, history of lung-related diseases and family history of cancer were collected",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37226220/",
+                "location": "abstract, methods"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "c1da2ca4b8b66d04511f23f7db72d122a70e30daebb33f8f6ada5dbc63dd4184",
+            "estimate_bundle_digest": "c40b70575244ec5e86d0d8331e3dbae2dba36fc7f846228ea7af446826ee9dd6",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "046588d3e0958d729941c502c4ddc60c872973d6803fa60837f0feeb009fe478",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 1.295,
+            "effect_type": "OR",
+            "ci_lower": 1.156,
+            "ci_upper": 1.451,
+            "p_value": 8.256347683444494e-06,
+            "total_n": 14604,
+            "cases": 7124,
+            "comparison_type": "dichotomous",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Yes",
+            "reference_group": "No",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Multivariate conditional logistic regression adjusting for age, sex, marriage, related disease, smoking situation, alcohol consumption, family history of cancer, profession, and five-year average PM2.5",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.057982494944978015,
+            "design": "case_control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "North China multicenter case-control study in 11 cities",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Alcohol consumption (Yes vs No)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Results, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Results, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "People younger than 40 years old (OR, 1.767; 95% CI,1.450–2.153) and 40–50 years old (OR, 1.630; 95% CI,1.436–1.850), people who were smoking (OR, 2.630; 95% CI, 2.364–2.925) and quit smoking (OR, 4.232; 95% CI, 3.505–5.110), people who had been drinking consistently (OR, 1.295; 95% CI,1.156–1.451), people with family history of cancer (OR, 2.785; 95% CI,2.462–3.150) and PM2.5 pollution exposure (OR, 1.062; 95% CI,1.059–1.065) were proven to be a risk factor for lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "People younger than 40 years old (OR, 1.767; 95% CI,1.450–2.153) and 40–50 years old (OR, 1.630; 95% CI,1.436–1.850), people who were smoking (OR, 2.630; 95% CI, 2.364–2.925) and quit smoking (OR, 4.232; 95% CI, 3.505–5.110), people who had been drinking consistently (OR, 1.295; 95% CI,1.156–1.451), people with family history of cancer (OR, 2.785; 95% CI,2.462–3.150) and PM2.5 pollution exposure (OR, 1.062; 95% CI,1.059–1.065) were proven to be a risk factor for lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Table 2"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "Cases and matched controls were from a large case–control study of lung cancer by the Fourth Hospital of Hebei Medical University.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Methods, Study subjects, paragraph 2"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Methods, Study subjects, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Participants and controls were recruited in 11 cities of North China.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Controls were frequency-matched on age (± 5 years), sex, and ethnicity with cases group.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Methods, Study subjects, paragraph 3"
+              },
+              "gender": {
+                "excerpt": "Males accounted 56.48% (4103 cases for the case group, and 4145 cases for the control group) and females 43.52% (3021 cases for the case group, and 3335 cases for the control group) of total participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Results, Characteristics of the participants, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Methods, Data collection and measurements, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Table 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "The investigators conducted questionnaires on participants and controls. Participants’ basic information (sex, age, marital status, occupation), smoking history, alcohol consumption, history of lung-related diseases and family history of cancer were collected.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+                "location": "Methods, Data collection and measurements, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "528ba457c5ee396caebdbdcf29823d9f2db6d51f7134bc7aaf2509003cef380e",
+            "inversion_applied": false,
+            "estimate_identity_digest": "528ba457c5ee396caebdbdcf29823d9f2db6d51f7134bc7aaf2509003cef380e",
+            "estimate_bundle_digest": "db695b91c543a27af8d5c364057b584fd3d807483ec1312496658b6728df0e42",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "Controls were frequency-matched on age (± 5 years), sex, and ethnicity with cases group.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "fd722ce7e869b9cda08cab8c249cd99bb228e72cbf96270f1a1133e7fb8fdf18",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "37226220|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Multicenter case-control study assessing the association between alcohol consumption and risk of lung cancer.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "fd722ce7e869b9cda08cab8c249cd99bb228e72cbf96270f1a1133e7fb8fdf18",
+        "extraction": {
+          "effect_size": 1.295,
+          "effect_type": "OR",
+          "ci_lower": 1.156,
+          "ci_upper": 1.451,
+          "p_value": "<0.001",
+          "total_n": 14604,
+          "cases": 7124,
+          "comparison_type": "dichotomous",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Yes",
+          "reference_group": "No",
+          "unit": null,
+          "scale": null,
+          "adjusted_model": "Multivariate conditional logistic regression adjusting for age, sex, marriage, related disease, smoking situation, alcohol consumption, family history of cancer, profession, and five-year average PM2.5",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case_control",
+          "timing": "retrospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "North China multicenter case-control study in 11 cities",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Alcohol consumption (Yes vs No)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Results, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "There was a total of 14604 subjects, comprising 7124 lung cancer cases and 7480 healthy controls included in the study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Results, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Alcohol consumption Yes OR 1.295 95%CI 1.156 1.451",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "Alcohol consumption Yes OR 1.295 95%CI 1.156 1.451",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Alcohol consumption P-value 0.000 Yes 0.000 1.295",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Alcohol consumption Yes ... No 1.00 reference",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "Cases and matched controls were from a large case–control study of lung cancer by the Fourth Hospital of Hebei Medical University.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Methods, Study subjects, paragraph 2"
+            },
+            "timing": {
+              "excerpt": "Participants were recruited between March 15th, 2005, and June 7th, 2018, in Shijiazhuang City, Baoding City, Tangshan City...",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Methods, Study subjects, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Participants and controls were recruited in 11 cities of North China.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Controls were frequency-matched on age (± 5 years), sex, and ethnicity with cases group.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Methods, Study subjects, paragraph 3"
+            },
+            "gender": {
+              "excerpt": "Males accounted 56.48% (4103 cases for the case group, and 4145 cases for the control group) and females 43.52% (3021 cases for the case group, and 3335 cases for the control group) of total participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Results, Characteristics of the participants, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "The investigators conducted questionnaires on participants and controls. Participants’ basic information (sex, age, marital status, occupation), smoking history, alcohol consumption...",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Methods, Data collection and measurements, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Alcohol consumption Yes 1823(25.6) 1203(16.1) No 5301(74.4) 6277(83.9)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "The investigators conducted questionnaires on participants and controls. Participants’ basic information (sex, age, marital status, occupation), smoking history, alcohol consumption, history of lung-related diseases and family history of cancer were collected.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210434/",
+              "location": "Methods, Data collection and measurements, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 36364,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "0da1fe3f548a2349caf7c7fb34348c2d53bba21fd192778485d03cea18ff24b2",
+      "pmc_source_receipt_digest": "3477b977b94a6ffc47bfaaf4f3cc66ddf808b0421a208f99c44b33624180961f",
+      "pmc_source_raw_sha256": "eaea1ab519d65d3c09fe75db5aa09d286f653b4e112faffa23275c4cdf1be898",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "7251555201c4b78bc7d1c0ccdbd13dfc401076ef02a6656990954d4186b973dc"
+    }
+  ]
+}

@@ -141,6 +141,22 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
             expected, articles, set(units[0]["context_ids"]), batch_size=1
         )
         self.assertEqual(sum(len(unit["context_ids"]) for unit in remaining), 13)
+        single_context_units = review._make_r2_units(
+            expected,
+            articles,
+            set(units[0]["context_ids"]),
+            batch_size=1,
+            max_contexts_per_unit=1,
+        )
+        self.assertEqual(
+            [len(unit["context_ids"]) for unit in single_context_units],
+            [1] * 13,
+        )
+        self.assertEqual(
+            review.parse_args(["--r2-max-contexts-per-unit", "1"])
+            .r2_max_contexts_per_unit,
+            1,
+        )
 
         gated = {
             context_id: {
@@ -215,6 +231,98 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
                 review._register_r3_source(
                     output, "PMC123", "123", changed_text, changed_receipt
                 )
+
+    def test_twice_failed_strict_source_can_be_frozen_decision_free(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            context_id = "1|Vitamin B6|Lung and bronchus cancer"
+            gated = {
+                context_id: {
+                    "context_id": context_id,
+                    "pmid": "1",
+                    "pmcid": "PMC1",
+                    "exposure": "Vitamin B6",
+                    "cancer": "Lung and bronchus cancer",
+                    "parallel_r3_gate_reasons": [
+                        "JBI remains Fair after Claude R2"
+                    ],
+                }
+            }
+            for _ in range(2):
+                review._record_problem(
+                    output,
+                    stage="gemini_r3",
+                    model=review.GEMINI_R3_MODEL,
+                    work_unit_key="source-unit",
+                    context_ids=[context_id],
+                    error=(
+                        "No strict complete official PMC source for PMC1/1; "
+                        "JATS=invalid; HTML=invalid; PDF=invalid"
+                    ),
+                )
+            terminal = review.freeze_retried_r3_source_failures(output, gated)
+            self.assertEqual(set(terminal), {context_id})
+            self.assertFalse(terminal[context_id]["scientific_disposition_created"])
+            self.assertEqual(review._make_r3_units(gated, set(terminal)), [])
+            ledger = review.load_json(
+                output / "screening_problem_ledger.json", {}
+            )
+            self.assertEqual(ledger["unresolved_count"], 0)
+            self.assertEqual(
+                ledger["events"][-1]["event"],
+                "frozen_decision_free_source_deferral",
+            )
+            self.assertTrue(
+                review.parse_args(["--freeze-source-failures"])
+                .freeze_source_failures
+            )
+            self.assertTrue(
+                review.parse_args(["--r3-allow-nonpoolable-fallback"])
+                .r3_allow_nonpoolable_fallback
+            )
+
+    def test_source_freeze_refuses_accepted_result_overlap(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            context_id = "1|Vitamin B6|Lung and bronchus cancer"
+            gated = {
+                context_id: {
+                    "context_id": context_id,
+                    "pmid": "1",
+                    "pmcid": "PMC1",
+                    "exposure": "Vitamin B6",
+                    "cancer": "Lung and bronchus cancer",
+                }
+            }
+            for _ in range(2):
+                review._record_problem(
+                    output,
+                    stage="gemini_r3",
+                    model=review.GEMINI_R3_MODEL,
+                    work_unit_key="source-unit",
+                    context_ids=[context_id],
+                    error="No strict complete official PMC source for PMC1/1",
+                )
+            review.save_json(
+                output / "gemini_r3_progress.json",
+                {
+                    "results": [
+                        {
+                            "context_id": context_id,
+                            "source_claude_r2_context_digest": review.stable_digest(
+                                gated[context_id]
+                            ),
+                        }
+                    ]
+                },
+            )
+            with self.assertRaisesRegex(
+                RuntimeError, "overlaps an accepted Gemini result"
+            ):
+                review.freeze_retried_r3_source_failures(output, gated)
+            self.assertFalse(
+                (output / "r3_terminal_source_deferrals.json").exists()
+            )
 
     def test_invalid_model_response_receipt_and_cost_are_retained(self):
         class RawResponse:
@@ -294,6 +402,48 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
         self.assertEqual(
             costs["invalid_or_unaccepted_receipts_retained_for_cost"], 1
         )
+
+    def test_operator_can_revalidate_invalid_cache_without_gateway_call(self):
+        context_id = "1|Vitamin B6|Lung and bronchus cancer"
+        source_sha256 = "a" * 64
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            cache_dir = output / "model_response_cache" / "gemini_r3"
+            cache_dir.mkdir(parents=True)
+            key = review._work_unit_key(
+                "gemini_r3", [context_id], source_sha256
+            )
+            cache_path = cache_dir / f"{key}_0001.json"
+            review.save_json(
+                cache_path,
+                {
+                    "validation_status": "invalid",
+                    "validation_error": "old policy rejected this payload",
+                    "output_text": '{"accepted":true}',
+                },
+            )
+
+            def validator(payload):
+                self.assertEqual(payload, {"accepted": True})
+                return [{"context_id": context_id}]
+
+            results = review._call_gateway_json(
+                SimpleNamespace(),
+                output_dir=output,
+                stage="gemini_r3",
+                model=review.GEMINI_R3_MODEL,
+                system="system",
+                prompt="prompt",
+                context_ids=[context_id],
+                exposure_weights={"Vitamin B6": 1},
+                validator=validator,
+                source_sha256=source_sha256,
+                revalidate_invalid_cache=True,
+            )
+            cached = review.load_json(cache_path, {})
+        self.assertEqual(results, [{"context_id": context_id}])
+        self.assertEqual(cached["validation_status"], "valid")
+        self.assertTrue(cached["scientific_result_accepted"])
 
     def test_jats_preformat_ocr_is_preserved_as_complete_body_text(self):
         ocr = "Historical full article OCR sentence. " * 220

@@ -1,0 +1,949 @@
+{
+  "schema_version": 1,
+  "receipt_id": "c1bc23c91deb0a77b6b43d3e04dbf7c42e469afe6ddc83917e88a77235fbb2a8",
+  "requested_at": "2026-09-03T17:29:22.970528-04:00",
+  "received_at": "2026-09-03T17:29:55.062034-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "0bb9d8dfd327636cfaf0c658dfbd9009dde08f86243e3521f3c1cd0ac093deb6",
+  "attempt": 1,
+  "context_ids": [
+    "18076279|Processed meat intake|Lung and bronchus cancer",
+    "18076279|Red meat|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Processed meat intake": 1,
+    "Red meat": 1
+  },
+  "input_digest": "169fb395bbd30805e50fd15ba87ee74582dd5ec664274a0754fd8b3f83a6b284",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15703,
+    "cached_input_tokens": 0,
+    "output_tokens": 6166,
+    "reasoning_tokens": 2004
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03489975",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "63d6553b-68b4-4c36-8e2e-fc1d93641716",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.03489975"
+  },
+  "output_sha256": "b1b30787d4b20be74112fbd454242b20d1ae4a999c9af2fa1b85610d459494e1",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"18076279|Processed meat intake|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"The full text provides multivariable-adjusted hazard ratios and 95% confidence intervals for processed meat intake and incident lung cancer in the prospective NIH-AARP cohort.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.16,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.06,\n        \"ci_upper\": 1.26,\n        \"p_value\": 0.001,\n        \"total_n\": 494036,\n        \"cases\": null,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile (Q5)\",\n        \"reference_group\": \"lowest quintile (Q1)\",\n        \"unit\": \"g/1,000 kcal\",\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"multivariate nutrient density adjusted Cox proportional hazards model\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NIH-AARP Diet and Health Study cohort\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"quintiles (median of Q1 to Q5: 1.6 to 22.6 g/1,000 kcal)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"After all exclusions, our analytic cohort consisted of 494,036 persons (294,724 men and 199,312 women).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Statistical Analysis, paragraph 1\"\n          },\n          \"cases\": null,\n          \"effect_size\": {\n            \"excerpt\": \"Individuals in the highest quintile, compared with those in the lowest quintile, of processed meat intake were at elevated risk for colorectal (HR = 1.20; 95% CI = 1.09–1.32; p for trend < 0.001) and lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001) ( Table 3 ).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Processed Meat, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Processed Meat, paragraph 1\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Processed Meat, paragraph 1\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Individuals in the highest quintile, compared with those in the lowest quintile, of processed meat intake were at elevated risk for colorectal... and lung cancer\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Processed Meat, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"The NIH-AARP Diet and Health Study is a large prospective cohort of men and women, aged 50–71 y\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Study Population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We prospectively investigated red and processed meat intake in relation to cancer incidence in a cohort of approximately half a million men and women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Introduction, paragraph 3\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from six states in the United States (California, Florida, Louisiana, New Jersey, North Carolina, and Pennsylvania) and two metropolitan areas (Atlanta, Georgia; and Detroit, Michigan).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Study Population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Our findings are strictly generalizable to US whites over 50 y old, but may readily extend to other populations\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Discussion, paragraph 14\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Risks are reported for both sexes combined, unless there was a statistically significant interaction between meat intake and sex.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Statistical Analysis, paragraph 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"The risks for lung cancer associated with both red and processed meat intake were apparent across all categories of smoking.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Processed Meat, paragraph 7\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"The medians of extreme quintiles ranged from 9.8 to 62.7 g/1,000 kcal for red meat and 1.6 to 22.6 g/1,000 kcal for processed meat.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"A 124-item food frequency questionnaire (FFQ), based on the Diet History Questionnaire... developed at the National Cancer Institute, was completed at baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Dietary Assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"18076279|Red meat|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"The full text provides multivariable-adjusted hazard ratios and 95% confidence intervals for red meat intake and incident lung cancer in the prospective NIH-AARP cohort.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.2,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 1.1,\n        \"ci_upper\": 1.31,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 494036,\n        \"cases\": null,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"highest quintile (Q5)\",\n        \"reference_group\": \"lowest quintile (Q1)\",\n        \"unit\": \"g/1,000 kcal\",\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"multivariate nutrient density adjusted Cox proportional hazards model\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NIH-AARP Diet and Health Study cohort\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"quintiles (median of Q1 to Q5: 9.8 to 62.7 g/1,000 kcal)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"After all exclusions, our analytic cohort consisted of 494,036 persons (294,724 men and 199,312 women).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Statistical Analysis, paragraph 1\"\n          },\n          \"cases\": null,\n          \"effect_size\": {\n            \"excerpt\": \"Individuals in the highest quintile of red meat intake, compared with those in lowest, had a statistically significant elevated risk of several malignancies ( Table 2 ), including esophageal... and lung (HR = 1.20; 95% CI = 1.10–1.31; p for trend < 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Red Meat, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"lung (HR = 1.20; 95% CI = 1.10–1.31; p for trend < 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Red Meat, paragraph 1\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"lung (HR = 1.20; 95% CI = 1.10–1.31; p for trend < 0.001)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Red Meat, paragraph 1\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Individuals in the highest quintile of red meat intake, compared with those in lowest, had a statistically significant elevated risk\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Red Meat, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"The NIH-AARP Diet and Health Study is a large prospective cohort of men and women, aged 50–71 y\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Study Population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We prospectively investigated red and processed meat intake in relation to cancer incidence in a cohort of approximately half a million men and women\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Introduction, paragraph 3\"\n          },\n          \"continent\": {\n            \"excerpt\": \"from six states in the United States (California, Florida, Louisiana, New Jersey, North Carolina, and Pennsylvania) and two metropolitan areas (Atlanta, Georgia; and Detroit, Michigan).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Study Population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Our findings are strictly generalizable to US whites over 50 y old, but may readily extend to other populations\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Discussion, paragraph 14\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Risks are reported for both sexes combined, unless there was a statistically significant interaction between meat intake and sex.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Statistical Analysis, paragraph 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"The risks for lung cancer associated with both red and processed meat intake were apparent across all categories of smoking.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, Processed Meat, paragraph 7\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"The medians of extreme quintiles ranged from 9.8 to 62.7 g/1,000 kcal for red meat and 1.6 to 22.6 g/1,000 kcal for processed meat.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Red meat intake was calculated from the frequency of consumption and portion size information of all types of beef, pork, and lamb; this included bacon, beef, cold cuts, ham, hamburger, hot dogs, liver, pork, sausage, and steak.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/\",\n            \"location\": \"Materials and Methods, Dietary Assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "18076279|Processed meat intake|Lung and bronchus cancer",
+      "pmid": "18076279",
+      "pmcid": "PMC2121107",
+      "published_date": "2007-12-01",
+      "title": "A prospective study of red and processed meat intake in relation to cancer risk.",
+      "authors": [
+        "Cross AJ",
+        "Leitzmann MF",
+        "Gail MH",
+        "Hollenbeck AR",
+        "Schatzkin A",
+        "Sinha R"
+      ],
+      "journal": "PLoS medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+      "exposure": "Processed meat intake",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full text provides multivariable-adjusted hazard ratios and 95% confidence intervals for processed meat intake and incident lung cancer in the prospective NIH-AARP cohort.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.16,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 500000,
+        "cases": null,
+        "comparison_type": "highest vs lowest quintile of processed meat intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quintile of processed meat intake",
+        "reference_group": "lowest quintile of processed meat intake",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "population": "NIH-AARP Diet and Health Study participants aged 50-71 y",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quintiles of processed meat intake from a food frequency questionnaire",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The National Institutes of Health (NIH)-AARP (formerly the American Association for Retired Persons) Diet and Health Study is a cohort of approximately 500,000 people aged 50-71 y at baseline (1995-1996).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "individuals in the highest quintile of processed meat intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A prospective study of red and processed meat intake in relation to cancer risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "During up to 8.2 y of follow-up, 53,396 incident cancers were ascertained.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "The National Institutes of Health (NIH)-AARP (formerly the American Association for Retired Persons) Diet and Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "a cohort of approximately 500,000 people aged 50-71 y at baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "within quintiles of red and processed meat intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Meat intake was estimated from a food frequency questionnaire administered at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4687f9d2fc73a479f4d7c5321382b4aee6c31bf6394d229003c1b125b9c36bfe",
+        "estimate_bundle_digest": "a5707dd1b054a1d6a44b2d6b6e04a62239b642aebf333d093b54608263af8595",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "31474adba6e82575edb76c61f282c7fdcc2e4d249a1b39199f2ecbe8861021da",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.16,
+            "effect_type": "HR",
+            "ci_lower": 1.06,
+            "ci_upper": 1.26,
+            "p_value": 0.001,
+            "total_n": 494036,
+            "cases": null,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest quintile (Q5)",
+            "reference_group": "lowest quintile (Q1)",
+            "unit": "g/1,000 kcal",
+            "scale": "quintiles",
+            "adjusted_model": "multivariate nutrient density adjusted Cox proportional hazards model",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles (median of Q1 to Q5: 1.6 to 22.6 g/1,000 kcal)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After all exclusions, our analytic cohort consisted of 494,036 persons (294,724 men and 199,312 women).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Statistical Analysis, paragraph 1"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "Individuals in the highest quintile, compared with those in the lowest quintile, of processed meat intake were at elevated risk for colorectal (HR = 1.20; 95% CI = 1.09–1.32; p for trend < 0.001) and lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001) ( Table 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Processed Meat, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "Individuals in the highest quintile, compared with those in the lowest quintile, of processed meat intake were at elevated risk for colorectal (HR = 1.20; 95% CI = 1.09–1.32; p for trend < 0.001) and lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001) ( Table 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Processed Meat, paragraph 1"
+              },
+              "p_value": {
+                "excerpt": "lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Processed Meat, paragraph 1"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Processed Meat, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The NIH-AARP Diet and Health Study is a large prospective cohort of men and women, aged 50–71 y",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Study Population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "We prospectively investigated red and processed meat intake in relation to cancer incidence in a cohort of approximately half a million men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Introduction, paragraph 3"
+              },
+              "continent": {
+                "excerpt": "from six states in the United States (California, Florida, Louisiana, New Jersey, North Carolina, and Pennsylvania) and two metropolitan areas (Atlanta, Georgia; and Detroit, Michigan).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Our findings are strictly generalizable to US whites over 50 y old, but may readily extend to other populations",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Discussion, paragraph 14"
+              },
+              "gender": {
+                "excerpt": "Risks are reported for both sexes combined, unless there was a statistically significant interaction between meat intake and sex.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Statistical Analysis, paragraph 3"
+              },
+              "smoking_status": {
+                "excerpt": "The risks for lung cancer associated with both red and processed meat intake were apparent across all categories of smoking.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Processed Meat, paragraph 7"
+              },
+              "exposure_quantification": {
+                "excerpt": "The medians of extreme quintiles ranged from 9.8 to 62.7 g/1,000 kcal for red meat and 1.6 to 22.6 g/1,000 kcal for processed meat.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Dietary Assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "9ab778c0406386dc782a7226bc37737bce8940fe4ae82bdb9f01d3e4cf2941ab",
+            "estimate_bundle_digest": "9334013b42802bd3ebc5f36a2d36bfb14de8bf1fe1c0543d523033ecffc4a493",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Our findings are strictly generalizable to US whites over 50 y old, but may readily extend to other populations",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "4687f9d2fc73a479f4d7c5321382b4aee6c31bf6394d229003c1b125b9c36bfe",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "18076279|Processed meat intake|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "The full text provides multivariable-adjusted hazard ratios and 95% confidence intervals for processed meat intake and incident lung cancer in the prospective NIH-AARP cohort.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.16,
+          "effect_type": "HR",
+          "ci_lower": 1.06,
+          "ci_upper": 1.26,
+          "p_value": 0.001,
+          "total_n": 494036,
+          "cases": null,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "highest quintile (Q5)",
+          "reference_group": "lowest quintile (Q1)",
+          "unit": "g/1,000 kcal",
+          "scale": "quintiles",
+          "adjusted_model": "multivariate nutrient density adjusted Cox proportional hazards model",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NIH-AARP Diet and Health Study cohort",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "quintiles (median of Q1 to Q5: 1.6 to 22.6 g/1,000 kcal)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "After all exclusions, our analytic cohort consisted of 494,036 persons (294,724 men and 199,312 women).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Statistical Analysis, paragraph 1"
+            },
+            "cases": null,
+            "effect_size": {
+              "excerpt": "Individuals in the highest quintile, compared with those in the lowest quintile, of processed meat intake were at elevated risk for colorectal (HR = 1.20; 95% CI = 1.09–1.32; p for trend < 0.001) and lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001) ( Table 3 ).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Processed Meat, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Processed Meat, paragraph 1"
+            },
+            "p_value": {
+              "excerpt": "lung cancer (HR = 1.16; 95% CI = 1.06–1.26; p for trend = 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Processed Meat, paragraph 1"
+            },
+            "comparison": {
+              "excerpt": "Individuals in the highest quintile, compared with those in the lowest quintile, of processed meat intake were at elevated risk for colorectal... and lung cancer",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Processed Meat, paragraph 1"
+            },
+            "design": {
+              "excerpt": "The NIH-AARP Diet and Health Study is a large prospective cohort of men and women, aged 50–71 y",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Study Population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "We prospectively investigated red and processed meat intake in relation to cancer incidence in a cohort of approximately half a million men and women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Introduction, paragraph 3"
+            },
+            "continent": {
+              "excerpt": "from six states in the United States (California, Florida, Louisiana, New Jersey, North Carolina, and Pennsylvania) and two metropolitan areas (Atlanta, Georgia; and Detroit, Michigan).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Study Population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Our findings are strictly generalizable to US whites over 50 y old, but may readily extend to other populations",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Discussion, paragraph 14"
+            },
+            "gender": {
+              "excerpt": "Risks are reported for both sexes combined, unless there was a statistically significant interaction between meat intake and sex.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Statistical Analysis, paragraph 3"
+            },
+            "smoking_status": {
+              "excerpt": "The risks for lung cancer associated with both red and processed meat intake were apparent across all categories of smoking.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Processed Meat, paragraph 7"
+            },
+            "exposure_quantification": {
+              "excerpt": "The medians of extreme quintiles ranged from 9.8 to 62.7 g/1,000 kcal for red meat and 1.6 to 22.6 g/1,000 kcal for processed meat.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "A 124-item food frequency questionnaire (FFQ), based on the Diet History Questionnaire... developed at the National Cancer Institute, was completed at baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Dietary Assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 51728,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "d1cff1d0456e98e8ed69890375c54293b4e7c0567bb26d4d76c48122a757caee",
+      "pmc_source_receipt_digest": "18673254275a4db3021bf4a888f0e2c0718c609af33db5d19830efc854392722",
+      "pmc_source_raw_sha256": "99711bf80d3c3654443c3c48b378fd5e5f9f164b3392fabc0d8d06fe83a2357e",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "1cecddcb0e065a717f72579a790021fa4c23e76670c2fcc3a572a7fce9392120"
+    },
+    {
+      "context_id": "18076279|Red meat|Lung and bronchus cancer",
+      "pmid": "18076279",
+      "pmcid": "PMC2121107",
+      "published_date": "2007-12-01",
+      "title": "A prospective study of red and processed meat intake in relation to cancer risk.",
+      "authors": [
+        "Cross AJ",
+        "Leitzmann MF",
+        "Gail MH",
+        "Hollenbeck AR",
+        "Schatzkin A",
+        "Sinha R"
+      ],
+      "journal": "PLoS medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+      "exposure": "Red meat",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The full text provides multivariable-adjusted hazard ratios and 95% confidence intervals for red meat intake and incident lung cancer in the prospective NIH-AARP cohort.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 500000,
+        "cases": null,
+        "comparison_type": "highest vs lowest quintile of red meat intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quintile of red meat intake",
+        "reference_group": "lowest quintile of red meat intake",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "population": "NIH-AARP Diet and Health Study participants aged 50-71 y",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "quintiles of red meat intake from a food frequency questionnaire",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The National Institutes of Health (NIH)-AARP (formerly the American Association for Retired Persons) Diet and Health Study is a cohort of approximately 500,000 people aged 50-71 y at baseline (1995-1996).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Statistically significant elevated risks (ranging from 20% to 60%) were evident for esophageal, colorectal, liver, and lung cancer, comparing individuals in the highest with those in the lowest quintile of red meat intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "comparing individuals in the highest with those in the lowest quintile of red meat intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A prospective study of red and processed meat intake in relation to cancer risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "During up to 8.2 y of follow-up, 53,396 incident cancers were ascertained.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "The National Institutes of Health (NIH)-AARP (formerly the American Association for Retired Persons) Diet and Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "a cohort of approximately 500,000 people aged 50-71 y at baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "within quintiles of red and processed meat intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Meat intake was estimated from a food frequency questionnaire administered at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18076279/",
+            "location": "abstract, methods"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "de735326bbfdc0e7f416a876309c5050748dbd41f64d642ab5347b1a448f072a",
+        "estimate_bundle_digest": "5d8b3cd27f2401583d6e32c40d382b85a1d6765fac56f6deb33581ad665cff68",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "51c7b11f5410d823f98134534d06a74e2e41a691d5ce172dee6f55a3ca8a485f",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.2,
+            "effect_type": "HR",
+            "ci_lower": 1.1,
+            "ci_upper": 1.31,
+            "p_value": 4.3036289183511636e-05,
+            "total_n": 494036,
+            "cases": null,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest quintile (Q5)",
+            "reference_group": "lowest quintile (Q1)",
+            "unit": "g/1,000 kcal",
+            "scale": "quintiles",
+            "adjusted_model": "multivariate nutrient density adjusted Cox proportional hazards model",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.044571471411434194,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NIH-AARP Diet and Health Study cohort",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "quintiles (median of Q1 to Q5: 9.8 to 62.7 g/1,000 kcal)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After all exclusions, our analytic cohort consisted of 494,036 persons (294,724 men and 199,312 women).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Statistical Analysis, paragraph 1"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "The positive association for red meat intake and colorectal cancer was due more to cancer of the rectum ( n = 1,418; HR = 1.45; 95% CI = 1.20–1.75; p for trend < 0.001) than the colon ( n = 3,689; HR = 1.17; 95% CI = 1.05–1.31; p for trend < 0.001), and this difference in risk was marginally statistically significant ( p for heterogeneity = 0.06). Additional fine control for smoking did not alter the associations for cancers of the esophagus, colorectum, liver, lung, or larynx.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Red Meat, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "Individuals in the highest quintile of red meat intake, compared with those in lowest, had a statistically significant elevated risk of several malignancies ( Table 2 ), including esophageal (HR = 1.51; 95% CI = 1.09–2.08; p for trend = 0.13), colorectal (HR = 1.24; 95% CI = 1.12–1.36; p for trend < 0.001, liver (HR = 1.61; 95% CI = 1.12–2.31; p for trend = 0.04), lung (HR = 1.20; 95% CI = 1.10–1.31; p for trend < 0.001), and borderline statistical significance for laryngeal cancer (HR = 1.43; 95% CI = 0.99–2.07; p for trend = 0.09).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Red Meat, paragraph 1"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Individuals in the highest quintile of red meat intake, compared with those in lowest, had a statistically significant elevated risk",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Red Meat, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The NIH-AARP Diet and Health Study is a large prospective cohort of men and women, aged 50–71 y",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Study Population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "We prospectively investigated red and processed meat intake in relation to cancer incidence in a cohort of approximately half a million men and women",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Introduction, paragraph 3"
+              },
+              "continent": {
+                "excerpt": "from six states in the United States (California, Florida, Louisiana, New Jersey, North Carolina, and Pennsylvania) and two metropolitan areas (Atlanta, Georgia; and Detroit, Michigan).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Study Population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Our findings are strictly generalizable to US whites over 50 y old, but may readily extend to other populations",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Discussion, paragraph 14"
+              },
+              "gender": {
+                "excerpt": "Risks are reported for both sexes combined, unless there was a statistically significant interaction between meat intake and sex.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Statistical Analysis, paragraph 3"
+              },
+              "smoking_status": {
+                "excerpt": "The risks for lung cancer associated with both red and processed meat intake were apparent across all categories of smoking.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, Processed Meat, paragraph 7"
+              },
+              "exposure_quantification": {
+                "excerpt": "The medians of extreme quintiles ranged from 9.8 to 62.7 g/1,000 kcal for red meat and 1.6 to 22.6 g/1,000 kcal for processed meat.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Results, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Red meat intake was calculated from the frequency of consumption and portion size information of all types of beef, pork, and lamb; this included bacon, beef, cold cuts, ham, hamburger, hot dogs, liver, pork, sausage, and steak.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+                "location": "Materials and Methods, Dietary Assessment, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "ea8b61f4148bc573bc079e1918e269960138b86309803295648e9cf84928f31d",
+            "inversion_applied": false,
+            "estimate_identity_digest": "ea8b61f4148bc573bc079e1918e269960138b86309803295648e9cf84928f31d",
+            "estimate_bundle_digest": "3e7de73aaba7bc7fb84ba748dd128012712944fb00f33851dab96ccbd9132e23",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Our findings are strictly generalizable to US whites over 50 y old, but may readily extend to other populations",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, effect_size, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "de735326bbfdc0e7f416a876309c5050748dbd41f64d642ab5347b1a448f072a",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "18076279|Red meat|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "The full text provides multivariable-adjusted hazard ratios and 95% confidence intervals for red meat intake and incident lung cancer in the prospective NIH-AARP cohort.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.2,
+          "effect_type": "HR",
+          "ci_lower": 1.1,
+          "ci_upper": 1.31,
+          "p_value": "<0.001",
+          "total_n": 494036,
+          "cases": null,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "highest quintile (Q5)",
+          "reference_group": "lowest quintile (Q1)",
+          "unit": "g/1,000 kcal",
+          "scale": "quintiles",
+          "adjusted_model": "multivariate nutrient density adjusted Cox proportional hazards model",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NIH-AARP Diet and Health Study cohort",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "quintiles (median of Q1 to Q5: 9.8 to 62.7 g/1,000 kcal)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "After all exclusions, our analytic cohort consisted of 494,036 persons (294,724 men and 199,312 women).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Statistical Analysis, paragraph 1"
+            },
+            "cases": null,
+            "effect_size": {
+              "excerpt": "Individuals in the highest quintile of red meat intake, compared with those in lowest, had a statistically significant elevated risk of several malignancies ( Table 2 ), including esophageal... and lung (HR = 1.20; 95% CI = 1.10–1.31; p for trend < 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Red Meat, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "lung (HR = 1.20; 95% CI = 1.10–1.31; p for trend < 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Red Meat, paragraph 1"
+            },
+            "p_value": {
+              "excerpt": "lung (HR = 1.20; 95% CI = 1.10–1.31; p for trend < 0.001)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Red Meat, paragraph 1"
+            },
+            "comparison": {
+              "excerpt": "Individuals in the highest quintile of red meat intake, compared with those in lowest, had a statistically significant elevated risk",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Red Meat, paragraph 1"
+            },
+            "design": {
+              "excerpt": "The NIH-AARP Diet and Health Study is a large prospective cohort of men and women, aged 50–71 y",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Study Population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "We prospectively investigated red and processed meat intake in relation to cancer incidence in a cohort of approximately half a million men and women",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Introduction, paragraph 3"
+            },
+            "continent": {
+              "excerpt": "from six states in the United States (California, Florida, Louisiana, New Jersey, North Carolina, and Pennsylvania) and two metropolitan areas (Atlanta, Georgia; and Detroit, Michigan).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Study Population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Our findings are strictly generalizable to US whites over 50 y old, but may readily extend to other populations",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Discussion, paragraph 14"
+            },
+            "gender": {
+              "excerpt": "Risks are reported for both sexes combined, unless there was a statistically significant interaction between meat intake and sex.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Statistical Analysis, paragraph 3"
+            },
+            "smoking_status": {
+              "excerpt": "The risks for lung cancer associated with both red and processed meat intake were apparent across all categories of smoking.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, Processed Meat, paragraph 7"
+            },
+            "exposure_quantification": {
+              "excerpt": "The medians of extreme quintiles ranged from 9.8 to 62.7 g/1,000 kcal for red meat and 1.6 to 22.6 g/1,000 kcal for processed meat.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Results, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Red meat intake was calculated from the frequency of consumption and portion size information of all types of beef, pork, and lamb; this included bacon, beef, cold cuts, ham, hamburger, hot dogs, liver, pork, sausage, and steak.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2121107/",
+              "location": "Materials and Methods, Dietary Assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 51728,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "d1cff1d0456e98e8ed69890375c54293b4e7c0567bb26d4d76c48122a757caee",
+      "pmc_source_receipt_digest": "18673254275a4db3021bf4a888f0e2c0718c609af33db5d19830efc854392722",
+      "pmc_source_raw_sha256": "99711bf80d3c3654443c3c48b378fd5e5f9f164b3392fabc0d8d06fe83a2357e",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "a738b3bbf3ead0a9cf8ee53b63f818e61b5df4e9c900f9cf282b61b1fb39732c"
+    }
+  ]
+}

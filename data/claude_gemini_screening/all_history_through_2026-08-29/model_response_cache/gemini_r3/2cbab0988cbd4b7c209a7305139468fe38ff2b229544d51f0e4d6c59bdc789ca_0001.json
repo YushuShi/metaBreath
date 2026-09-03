@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "receipt_id": "3376e8f3bd33f4f4897021e76d0ab12a5de269da16fe6f067d74b3db6b198bc9",
+  "requested_at": "2026-09-03T17:26:03.563709-04:00",
+  "received_at": "2026-09-03T17:26:22.083233-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "2cbab0988cbd4b7c209a7305139468fe38ff2b229544d51f0e4d6c59bdc789ca",
+  "attempt": 1,
+  "context_ids": [
+    "39420376|Low-fat diet|Laryngeal cancer"
+  ],
+  "exposure_weights": {
+    "Low-fat diet": 1
+  },
+  "input_digest": "50b7f0eaa6fee270312c4053eae4402c99d1d371329f80b0bf29ea5ae9daa551",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 28951,
+    "cached_input_tokens": 0,
+    "output_tokens": 3359,
+    "reasoning_tokens": 1259
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0343095",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "cd44bd45-3385-4de3-93e3-24b143a58dcd",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.0343095"
+  },
+  "output_sha256": "8e48a8df1396f4d7790cdc5ecc5b7ad9cf0b70f0bf1b28ab3031a2f7e713c156",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39420376|Low-fat diet|Laryngeal cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"The study is a prospective cohort analysis from the PLCO trial evaluating adherence to a low-fat dietary pattern in relation to incident larynx cancer.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.46,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.22,\n        \"ci_upper\": 0.96,\n        \"p_value\": \"0.039\",\n        \"total_n\": 98287,\n        \"cases\": 96,\n        \"comparison_type\": \"categorical_quantiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quartile 4 (≥ 21)\",\n        \"reference_group\": \"Quartile 1 (≤ 10)\",\n        \"unit\": \"points\",\n        \"scale\": \"score\",\n        \"adjusted_model\": \"Model 2: Adjusted for age, sex, race, educational level, trial group, energy intake from diet, BMI, family history of HNC, smoker, alcohol intake, aspirin use, history of hypertension, history of diabetes, and physical activity\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"USA\",\n        \"population\": \"Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial participants\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Quartile 4 (score >= 21) vs Quartile 1 (score <= 10)\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Larynx cancer 98,287\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"including 161 cases of oral cavity and pharynx cancer, and 96 cases of larynx cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Results, Association between LFD score and risk of HNC, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Quartile 4 (≥ 21) 20,805 9 188546.9 0.24 (0.12, 0.49) 0.35 (0.17, 0.73) 0.46 (0.22, 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.46 (0.22, 0.96)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P for trend < 0.001 0.003 0.039\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Quartile 4 (≥ 21) ... Quartile 1 (≤ 10)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"We conducted this prospective study utilizing data from the Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Introduction, paragraph 4\"\n          },\n          \"timing\": {\n            \"excerpt\": \"In the present study, we aimed to prospectively examine the association between LFD score, incorporating intakes of carbohydrates, fat, and protein, and the risk of HNC.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Introduction, paragraph 4\"\n          },\n          \"continent\": {\n            \"excerpt\": \"the National Cancer Institute (NCI) of USA conducted a randomized controlled trial named Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Methods, Study population and exclusion criteria, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Non-Hispanic White 89,811 (91.22%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Male 47,218 (47.96%) Female 51,241 (52.04%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoker Never 47,233 (47.97%) Current or former 51,226 (52.03%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Quartile 1(≤ 10) Quartile 2(11–15) Quartile 3(16–20) Quartile 4(≥ 21)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"dietary data were collected using dietary history questionnaire (DHQ) and supplemental questionnaires (SQX).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/\",\n            \"location\": \"Methods, Study population and exclusion criteria, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "39420376|Low-fat diet|Laryngeal cancer",
+      "pmid": "39420376",
+      "pmcid": "PMC11484361",
+      "published_date": "2024-10-17",
+      "title": "Adherence to a low-fat dietary pattern reduces head and neck cancer risk: evidence from the PLCO trial.",
+      "authors": [
+        "Wang R",
+        "Luo H",
+        "Ye Y",
+        "Xiang L",
+        "Chen Q"
+      ],
+      "journal": "Nutrition journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+      "exposure": "Low-fat diet",
+      "cancer": "Laryngeal cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The study is a prospective cohort analysis from the PLCO trial evaluating adherence to a low-fat dietary pattern in relation to incident larynx cancer.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.46,
+        "effect_type": "HR",
+        "ci_lower": 0.22,
+        "ci_upper": 0.96,
+        "p_value": 0.03882288712474739,
+        "total_n": 98459,
+        "cases": null,
+        "comparison_type": "quartile 4 vs quartile 1 of low-fat dietary score",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile of LFD score (Q4)",
+        "reference_group": "lowest quartile of LFD score (Q1)",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "fully adjusted model",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.37585020687389376,
+        "design": "prospective cohort",
+        "timing": "average of 8.8 years of follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "population": "participants of the PLCO Cancer Screening Trial",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "LFD score quartiles (higher scores indicating greater adherence)",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among 98,459 participants of PLCO trial, 268 cases with HNC were identified during an average of 8.8 years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Q1</sub>: 0.60; 95% CI: 0.40-0.90; P for trend = 0.026) and larynx cancer (HR<sub>Q4 vs. Q1</sub>: 0.46; 95% CI: 0.22-0.96; P for trend = 0.039).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "Q1</sub>: 0.46; 95% CI: 0.22-0.96; P for trend = 0.039).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "participants in the highest compared with the lowest quartiles of LFD score",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "268 cases with HNC were identified during an average of 8.8 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract results"
+          },
+          "continent": {
+            "excerpt": "may lower the risk of HNC in the US population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract conclusion"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "MeSH terms"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "LFD score was used to assess adherence to an LFD pattern, with higher scores indicating greater adherence.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Low-fat dietary (LFD) pattern refers to a dietary structure with reduced fat intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39420376/",
+            "location": "abstract background"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "1c25236a6b7e4e8fc7d1d6352dc2445107262f0673aec1dfb47303efad2ef3ca",
+        "inversion_applied": false,
+        "estimate_identity_digest": "1c25236a6b7e4e8fc7d1d6352dc2445107262f0673aec1dfb47303efad2ef3ca",
+        "estimate_bundle_digest": "3df58e0f265176b7f14c28caa44bb60efa0ddfa31531d0a893aaa0084a25cf68",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "0e1fcc468a44bbd79038cab3d0e251e1793fe49acaaa6d2815366e8fe811a9c7",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.46,
+            "effect_type": "HR",
+            "ci_lower": 0.22,
+            "ci_upper": 0.96,
+            "p_value": 0.03882288712474739,
+            "total_n": 98287,
+            "cases": 96,
+            "comparison_type": "categorical_quantiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quartile 4 (≥ 21)",
+            "reference_group": "Quartile 1 (≤ 10)",
+            "unit": "points",
+            "scale": "score",
+            "adjusted_model": "Model 2: Adjusted for age, sex, race, educational level, trial group, energy intake from diet, BMI, family history of HNC, smoker, alcohol intake, aspirin use, history of hypertension, history of diabetes, and physical activity",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.37585020687389376,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "USA",
+            "population": "Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Quartile 4 (score >= 21) vs Quartile 1 (score <= 10)",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "of Hazard ratio (95% confidence interval) Quartiles of LFD score Participants Cases Person-years Unadjusted Model 1 a Model 2 b HNC 98,459 268 Quartile 1 (≤ 10) 26,715 101 232483.5 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (11–15) 26,151 69 229877.9 0.69 (0.51, 0.94) 0.71 (0.52, 0.96) 0.75 (0.56, 1.03) Quartile 3 (16–20) 24,764 65 220840.0 0.68 (0.50, 0.92) 0.75 (0.55, 1.03) 0.85 (0.62, 1.16) Quartile 4 (≥ 21) 20,829 33 188678.3 0.40 (0.27, 0.59) 0.51 (0.34, 0.75) 0.60 (0.40, 0.90) P for trend < 0.001 0.001 0.026 Oral Cavity and Pharynx cancer 98,352 161 Quartile 1 (≤ 10) 26,669 55 232261.3 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (11–15) 26,127 45 229760.9 0.83 (0.56, 1.22) 0.84 (0.57, 1.24) 0.88 (0.59, 1.31) Quartile 3 (16–20) 24,736 37 220692.6 0.71 (0.47, 1.07) 0.75 (0.49, 1.14) 0.82 (0.54, 1.25) Quartile 4 (≥ 21) 20,820 24 188639.7 0.53 (0.33, 0.86) 0.62 (0.38, 1.00) 0.70 (0.43, 1.15) P for trend 0.007 0.039 0.147 Larynx cancer 98,287 96 Quartile 1 (≤ 10) 26,660 46 232228.3 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (11–15) 26,100 18 229634.0 0.40 (0.23, 0.68) 0.41 (0.24, 0.71) 0.45 (0.26, 0.78) Quartile 3 (16–20) 24,722 23 220613.7 0.53 (0.32, 0.87) 0.62 (0.38, 1.03) 0.75 (0.45, 1.24) Quartile 4 (≥ 21) 20,805 9 188546.9 0.24 (0.12, 0.49) 0.35 (0.17, 0.73) 0.46 (0.22, 0.96) P for trend < 0.001 0.003 0.039 a: Adjusted for age (years), sex (male, female) and race (white, non-white) b: Adjusted for model 1 plus educational level (college below, college graduate, postgraduate), trial group (intervention, control), energy intake from diet (kcal/day), BMI (kg/m2), family history of HNC (no, yes, possibly), smoker (never, current or former), alcohol intake (no, yes), aspirin use (no, yes), history of hypertension (no, yes), history of diabetes (no, yes), and physical activity (min/week)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Table 2"
+              },
+              "cases": {
+                "excerpt": "Over a mean (standard deviation) follow-up time of 8.84 (1.94) years, representing 869,807.9 person-years, 268 incident HNC cases were ascertained, including 161 cases of oral cavity and pharynx cancer, and 96 cases of larynx cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Results, Association between LFD score and risk of HNC, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "of Hazard ratio (95% confidence interval) Quartiles of LFD score Participants Cases Person-years Unadjusted Model 1 a Model 2 b HNC 98,459 268 Quartile 1 (≤ 10) 26,715 101 232483.5 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (11–15) 26,151 69 229877.9 0.69 (0.51, 0.94) 0.71 (0.52, 0.96) 0.75 (0.56, 1.03) Quartile 3 (16–20) 24,764 65 220840.0 0.68 (0.50, 0.92) 0.75 (0.55, 1.03) 0.85 (0.62, 1.16) Quartile 4 (≥ 21) 20,829 33 188678.3 0.40 (0.27, 0.59) 0.51 (0.34, 0.75) 0.60 (0.40, 0.90) P for trend < 0.001 0.001 0.026 Oral Cavity and Pharynx cancer 98,352 161 Quartile 1 (≤ 10) 26,669 55 232261.3 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (11–15) 26,127 45 229760.9 0.83 (0.56, 1.22) 0.84 (0.57, 1.24) 0.88 (0.59, 1.31) Quartile 3 (16–20) 24,736 37 220692.6 0.71 (0.47, 1.07) 0.75 (0.49, 1.14) 0.82 (0.54, 1.25) Quartile 4 (≥ 21) 20,820 24 188639.7 0.53 (0.33, 0.86) 0.62 (0.38, 1.00) 0.70 (0.43, 1.15) P for trend 0.007 0.039 0.147 Larynx cancer 98,287 96 Quartile 1 (≤ 10) 26,660 46 232228.3 1.00 (reference) 1.00 (reference) 1.00 (reference) Quartile 2 (11–15) 26,100 18 229634.0 0.40 (0.23, 0.68) 0.41 (0.24, 0.71) 0.45 (0.26, 0.78) Quartile 3 (16–20) 24,722 23 220613.7 0.53 (0.32, 0.87) 0.62 (0.38, 1.03) 0.75 (0.45, 1.24) Quartile 4 (≥ 21) 20,805 9 188546.9 0.24 (0.12, 0.49) 0.35 (0.17, 0.73) 0.46 (0.22, 0.96) P for trend < 0.001 0.003 0.039 a: Adjusted for age (years), sex (male, female) and race (white, non-white) b: Adjusted for model 1 plus educational level (college below, college graduate, postgraduate), trial group (intervention, control), energy intake from diet (kcal/day), BMI (kg/m2), family history of HNC (no, yes, possibly), smoker (never, current or former), alcohol intake (no, yes), aspirin use (no, yes), history of hypertension (no, yes), history of diabetes (no, yes), and physical activity (min/week) Association of LFD scores with the risk of HNC and its subtypes",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "Q1 : 0.46; 95% CI: 0.22–0.96; P for trend = 0.039).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Table 2"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Table 2"
+              },
+              "design": {
+                "excerpt": "We conducted this prospective study utilizing data from the Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Introduction, paragraph 4"
+              },
+              "timing": {
+                "excerpt": "In the present study, we aimed to prospectively examine the association between LFD score, incorporating intakes of carbohydrates, fat, and protein, and the risk of HNC.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Introduction, paragraph 4"
+              },
+              "continent": {
+                "excerpt": "the National Cancer Institute (NCI) of USA conducted a randomized controlled trial named Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Methods, Study population and exclusion criteria, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Non-Hispanic White 89,811 (91.22%)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Quartile 1(≤ 10) Quartile 2(11–15) Quartile 3(16–20) Quartile 4(≥ 21)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Table 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "dietary data were collected using dietary history questionnaire (DHQ) and supplemental questionnaires (SQX).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+                "location": "Methods, Study population and exclusion criteria, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "c296a43f4c34adf15d8a10d28bbccb987afbf67af4b7bf7e57e8e69174b93868",
+            "inversion_applied": false,
+            "estimate_identity_digest": "c296a43f4c34adf15d8a10d28bbccb987afbf67af4b7bf7e57e8e69174b93868",
+            "estimate_bundle_digest": "36eb010a0b352212798b36c12a413747f504259731207555ea0b27c428b2d68b",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Non-Hispanic White 89,811 (91.22%)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "1c25236a6b7e4e8fc7d1d6352dc2445107262f0673aec1dfb47303efad2ef3ca",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "39420376|Low-fat diet|Laryngeal cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "The study is a prospective cohort analysis from the PLCO trial evaluating adherence to a low-fat dietary pattern in relation to incident larynx cancer.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.46,
+          "effect_type": "HR",
+          "ci_lower": 0.22,
+          "ci_upper": 0.96,
+          "p_value": "0.039",
+          "total_n": 98287,
+          "cases": 96,
+          "comparison_type": "categorical_quantiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quartile 4 (≥ 21)",
+          "reference_group": "Quartile 1 (≤ 10)",
+          "unit": "points",
+          "scale": "score",
+          "adjusted_model": "Model 2: Adjusted for age, sex, race, educational level, trial group, energy intake from diet, BMI, family history of HNC, smoker, alcohol intake, aspirin use, history of hypertension, history of diabetes, and physical activity",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "USA",
+          "population": "Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial participants",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Quartile 4 (score >= 21) vs Quartile 1 (score <= 10)",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Larynx cancer 98,287",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 2"
+            },
+            "cases": {
+              "excerpt": "including 161 cases of oral cavity and pharynx cancer, and 96 cases of larynx cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Results, Association between LFD score and risk of HNC, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Quartile 4 (≥ 21) 20,805 9 188546.9 0.24 (0.12, 0.49) 0.35 (0.17, 0.73) 0.46 (0.22, 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.46 (0.22, 0.96)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "P for trend < 0.001 0.003 0.039",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "Quartile 4 (≥ 21) ... Quartile 1 (≤ 10)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 2"
+            },
+            "design": {
+              "excerpt": "We conducted this prospective study utilizing data from the Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Introduction, paragraph 4"
+            },
+            "timing": {
+              "excerpt": "In the present study, we aimed to prospectively examine the association between LFD score, incorporating intakes of carbohydrates, fat, and protein, and the risk of HNC.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Introduction, paragraph 4"
+            },
+            "continent": {
+              "excerpt": "the National Cancer Institute (NCI) of USA conducted a randomized controlled trial named Prostate, Lung, Colorectal and Ovarian (PLCO) Cancer Screening Trial.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Methods, Study population and exclusion criteria, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Non-Hispanic White 89,811 (91.22%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "Male 47,218 (47.96%) Female 51,241 (52.04%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoker Never 47,233 (47.97%) Current or former 51,226 (52.03%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Quartile 1(≤ 10) Quartile 2(11–15) Quartile 3(16–20) Quartile 4(≥ 21)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Table 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "dietary data were collected using dietary history questionnaire (DHQ) and supplemental questionnaires (SQX).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484361/",
+              "location": "Methods, Study population and exclusion criteria, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 60674,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "9d528edad952ff6eaf2d61c8d46d48fd925ef6282ed7fc69fbdc81219fe14276",
+      "pmc_source_receipt_digest": "b9d2d865c16ba41b61878f15aad275018712d2efcc54cbc3deaf3c15a5cca8cc",
+      "pmc_source_raw_sha256": "9fefb4f2754db19be61a39b8cf44a73eae82ccba496cc78ae1dbefe57bc3f352",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "e1ef8394e96c6b0fbd80e19749c208e761cf0d0baeb6a9090fc7e38cf9490b75"
+    }
+  ]
+}

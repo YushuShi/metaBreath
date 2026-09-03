@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "receipt_id": "dd439e19661fa59f5f875c0bd098f22176343d8ccd647ab39c8a77455a3dc8c4",
+  "requested_at": "2026-09-03T17:39:29.561075-04:00",
+  "received_at": "2026-09-03T17:39:52.534140-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "a8699f82f75c0c8c9372d9955ed50fe9a40b3f30968aee6d10ccaa5c6cbf3d81",
+  "attempt": 1,
+  "context_ids": [
+    "27294725|Mediterranean diet|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Mediterranean diet": 1
+  },
+  "input_digest": "b474491d15066d2a76b6c6239265f028075e8f5d7d24c419038ec093bf8389d8",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 15776,
+    "cached_input_tokens": 0,
+    "output_tokens": 3803,
+    "reasoning_tokens": 1753
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.02609325",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "48411d00-f291-4dbd-99d7-c8af49b25d5d",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.02609325"
+  },
+  "output_sha256": "327f9d324121db70df4c439e364f5779c2df0d523dda91d1baca1d2cc6d16bec",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"27294725|Mediterranean diet|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating the association between Mediterranean Diet Score and incident lung cancer in the Melbourne Collaborative Cohort Study.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"1486888abdcc944a850c09d8f65edaf682c35a384133526de4c64fd6b3d24265\",\n      \"extraction\": {\n        \"effect_size\": 0.64,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.45,\n        \"ci_upper\": 0.9,\n        \"p_value\": 0.005,\n        \"total_n\": 35303,\n        \"cases\": 403,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"7-9\",\n        \"reference_group\": \"0-3\",\n        \"unit\": \"score\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for pack-years, years since quit smoking, smoking status, country of birth, education, BMI, physical activity, sex, SEIFA quintile, energy (includes an interaction between smoking status and country of birth)\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Oceania\",\n        \"country\": \"Australia\",\n        \"population\": \"Melbourne Collaborative Cohort Study (MCCS)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"MDS score 7-9 vs 0-3\",\n        \"exposure_subtype\": \"mixed_or_unclear\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"After these exclusions 35,303 participants remained for analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Materials and methods / Study population, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"A total of 403 incident lung cancer cases were identified over an average 18-year follow-up.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"The MDS was inversely associated with lung cancer risk overall [HR 7–9 vs 0–3 = 0.64 (0.45, 0.90); P trend = 0.005]\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"HR 7–9 vs 0–3 = 0.64 (0.45, 0.90)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P trend = 0.005\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"7–9 vs 0–3\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Results, paragraph 4\"\n          },\n          \"design\": {\n            \"excerpt\": \"The MCCS is a prospective cohort study of 41,514 residents (17,045 men) of Melbourne, Australia aged between 27 and 75 years at baseline\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Materials and methods / Study population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"To investigate prospectively the associations of Dietary Inflammatory Index (DII) and Mediterranean Diet Score (MDS) with lung cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Purpose, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"residents (17,045 men) of Melbourne, Australia\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Materials and methods / Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Italian and Greek migrants were deliberately recruited to extend the range of lifestyle exposures.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Materials and methods / Study population, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"We used data from men and women aged 40–69 years at recruitment in 1990–1994\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"All models were adjusted for smoking status (never, former, current), pack-years\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Materials and methods / Statistical analysis, paragraph 4\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"MDS categories 0–3, 4–6, 7–9\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Table 1 / Table 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"At baseline, participants completed a 121-item food frequency questionnaire (FFQ) that was developed from a study of weighed food records in 810 Melbournians of similar demographics to the cohort\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/\",\n            \"location\": \"Materials and methods / Dietary assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "27294725|Mediterranean diet|Lung and bronchus cancer",
+      "pmid": "27294725",
+      "pmcid": "PMC5550291",
+      "published_date": "2016-07-01",
+      "title": "Dietary inflammatory index, Mediterranean diet score, and lung cancer: a prospective study.",
+      "authors": [
+        "Hodge AM",
+        "Bassett JK",
+        "Shivappa N",
+        "Hébert JR",
+        "English DR",
+        "Giles GG",
+        "Severi G"
+      ],
+      "journal": "Cancer causes & control : CCC",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating the association between Mediterranean Diet Score and incident lung cancer in the Melbourne Collaborative Cohort Study.",
+      "missing_key_fields": [
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.64,
+        "effect_type": "HR",
+        "ci_lower": 0.45,
+        "ci_upper": 0.9,
+        "p_value": 0.011607088040897598,
+        "total_n": 35303,
+        "cases": 403,
+        "comparison_type": "MDS 7-9 vs 0-3",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Mediterranean Diet Score 7-9",
+        "reference_group": "Mediterranean Diet Score 0-3",
+        "unit": null,
+        "scale": "Mediterranean Diet Score category",
+        "adjusted_model": "adjusted for smoking status and other risk factors, with age as the time metric",
+        "subgroup": "overall cohort",
+        "stratum": null,
+        "standard_error": 0.17682650957553359,
+        "design": "cohort",
+        "timing": "pre-diagnosis",
+        "continent": "Oceania",
+        "country": "Australia",
+        "population": "men and women aged 40-69 years at recruitment in the Melbourne Collaborative Cohort Study",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Mediterranean Diet Score categories 7-9 versus 0-3",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We used data from men and women aged 40-69 years at recruitment in 1990-1994, who were participants in the Melbourne Collaborative Cohort Study (n = 35,303). A total of 403 incident lung cancer cases were identified over an average 18-year follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 403 incident lung cancer cases were identified over an average 18-year follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "The MDS was inversely associated with lung cancer risk overall [HR7-9 vs 0-3 = 0.64 (0.45, 0.90); Ptrend = 0.005] and for current smokers (HR7-9 vs 0-3 = 0.38 (0.19, 0.75); Ptrend = 0.005) (p interaction between MDS categories and smoking status = 0.31).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The MDS was inversely associated with lung cancer risk overall [HR7-9 vs 0-3 = 0.64 (0.45, 0.90); Ptrend = 0.005] and for current smokers (HR7-9 vs 0-3 = 0.38 (0.19, 0.75); Ptrend = 0.005) (p interaction between MDS categories and smoking status = 0.31).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "HR7-9 vs 0-3 = 0.64 (0.45, 0.90)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "To investigate prospectively the associations of Dietary Inflammatory Index (DII) and Mediterranean Diet Score (MDS) with lung cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, objective"
+          },
+          "timing": {
+            "excerpt": "men and women aged 40-69 years at recruitment in 1990-1994",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "participants in the Melbourne Collaborative Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "We used data from men and women aged 40-69 years at recruitment",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "HR7-9 vs 0-3",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "a high MDS reflects a 'healthier' diet",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "1486888abdcc944a850c09d8f65edaf682c35a384133526de4c64fd6b3d24265",
+        "inversion_applied": false,
+        "estimate_identity_digest": "1486888abdcc944a850c09d8f65edaf682c35a384133526de4c64fd6b3d24265",
+        "estimate_bundle_digest": "af54cf63de797f65178fa9bdc22dee86be9b04e53d7f09a0acffba4fbf55e91e",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "5c1fa79176c65e061c4b94013be01c95ffd81fc862964a4cb8fe8ca51fb946e7",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.38,
+            "effect_type": "HR",
+            "ci_lower": 0.19,
+            "ci_upper": 0.75,
+            "p_value": 0.005738469506216477,
+            "total_n": 35303,
+            "cases": null,
+            "comparison_type": "MDS 7-9 vs 0-3",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Mediterranean Diet Score 7-9",
+            "reference_group": "Mediterranean Diet Score 0-3",
+            "unit": null,
+            "scale": "Mediterranean Diet Score category",
+            "adjusted_model": "adjusted for smoking status and other risk factors, with age as the time metric",
+            "subgroup": "current smokers",
+            "stratum": "current smokers",
+            "standard_error": 0.3502740726871276,
+            "design": "cohort",
+            "timing": "pre-diagnosis",
+            "continent": "Oceania",
+            "country": "Australia",
+            "population": "men and women aged 40-69 years at recruitment in the Melbourne Collaborative Cohort Study",
+            "gender": "Mixed",
+            "smoking_status": "current smoker",
+            "exposure_quantification": "Mediterranean Diet Score categories 7-9 versus 0-3",
+            "exposure_subtype": "mixed_or_unclear",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We used data from men and women aged 40-69 years at recruitment in 1990-1994, who were participants in the Melbourne Collaborative Cohort Study (n = 35,303).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, methods"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "The MDS was inversely associated with lung cancer risk overall [HR7-9 vs 0-3 = 0.64 (0.45, 0.90); Ptrend = 0.005] and for current smokers (HR7-9 vs 0-3 = 0.38 (0.19, 0.75); Ptrend = 0.005) (p interaction between MDS categories and smoking status = 0.31).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": {
+                "excerpt": "The MDS was inversely associated with lung cancer risk overall [HR7-9 vs 0-3 = 0.64 (0.45, 0.90); Ptrend = 0.005] and for current smokers (HR7-9 vs 0-3 = 0.38 (0.19, 0.75); Ptrend = 0.005) (p interaction between MDS categories and smoking status = 0.31).",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, results"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "HR7-9 vs 0-3 = 0.38 (0.19, 0.75)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "To investigate prospectively the associations of Dietary Inflammatory Index (DII) and Mediterranean Diet Score (MDS) with lung cancer.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, objective"
+              },
+              "timing": {
+                "excerpt": "men and women aged 40-69 years at recruitment in 1990-1994",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, methods"
+              },
+              "continent": {
+                "excerpt": "participants in the Melbourne Collaborative Cohort Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, methods"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "We used data from men and women aged 40-69 years at recruitment",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": {
+                "excerpt": "The MDS showed an inverse association with lung cancer risk, especially for current smokers.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, conclusion"
+              },
+              "exposure_quantification": {
+                "excerpt": "HR7-9 vs 0-3",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, results"
+              },
+              "exposure_measurement": {
+                "excerpt": "a high MDS reflects a 'healthier' diet",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27294725/",
+                "location": "abstract, results"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "79223ed60ae2e1f0abd76849629cb5618fb1c3a5991425b1785132b01b920162",
+            "inversion_applied": false,
+            "estimate_identity_digest": "79223ed60ae2e1f0abd76849629cb5618fb1c3a5991425b1785132b01b920162",
+            "estimate_bundle_digest": "98cc37084006b473afbf1257f69e2f42b92828ed39a690bfa0b8cc0b3b8a111d",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "6632ad8ff4f04d964c0025101e1d40e06e34493317e5d49498198ad9db0fbf6f",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.64,
+            "effect_type": "HR",
+            "ci_lower": 0.45,
+            "ci_upper": 0.9,
+            "p_value": 0.005,
+            "total_n": 35303,
+            "cases": 403,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "7-9",
+            "reference_group": "0-3",
+            "unit": "score",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for pack-years, years since quit smoking, smoking status, country of birth, education, BMI, physical activity, sex, SEIFA quintile, energy (includes an interaction between smoking status and country of birth)",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Oceania",
+            "country": "Australia",
+            "population": "Melbourne Collaborative Cohort Study (MCCS)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "MDS score 7-9 vs 0-3",
+            "exposure_subtype": "mixed_or_unclear",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "We used data from men and women aged 40–69 years at recruitment in 1990–1994, who were participants in the Melbourne Collaborative Cohort Study ( n = 35,303). A total of 403 incident lung cancer cases were identified over an average 18-year follow-up.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Materials and methods / Study population, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Of the 403 incident lung cancer cases identified, only 63 had reported never having smoked.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Methods, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "The results for the MDS were consistent with those for the DII, with a higher score (more healthy diet), associated with a lower risk of lung cancer [ Table 4 , HR 7–9 vs 0–3 = 0.64 (0.45, 0.90); P trend = 0.005] overall.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Results, paragraph 4"
+              },
+              "confidence_interval": {
+                "excerpt": "0.64 (0.45, 0.90)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Results, paragraph 4"
+              },
+              "p_value": {
+                "excerpt": "P trend = 0.005",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Results, paragraph 4"
+              },
+              "comparison": {
+                "excerpt": "7–9 vs 0–3",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Results, paragraph 4"
+              },
+              "design": {
+                "excerpt": "The MCCS is a prospective cohort study of 41,514 residents (17,045 men) of Melbourne, Australia aged between 27 and 75 years at baseline",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Materials and methods / Study population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "To investigate prospectively the associations of Dietary Inflammatory Index (DII) and Mediterranean Diet Score (MDS) with lung cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Purpose, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "residents (17,045 men) of Melbourne, Australia",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Materials and methods / Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Italian and Greek migrants were deliberately recruited to extend the range of lifestyle exposures.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Materials and methods / Study population, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "We used data from men and women aged 40–69 years at recruitment in 1990–1994",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Methods, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "All models were adjusted for smoking status (never, former, current), pack-years",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Materials and methods / Statistical analysis, paragraph 4"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Table 1 / Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "At baseline, participants completed a 121-item food frequency questionnaire (FFQ) that was developed from a study of weighed food records in 810 Melbournians of similar demographics to the cohort",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+                "location": "Materials and methods / Dietary assessment, paragraph 1"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "59e66c9f9052f172ef925376f9707691e8b39cb7ca475a2a280b1e524fecb6ba",
+            "estimate_bundle_digest": "3e74a5bd6fcff8fdf4e9c7412e35d676853ab44a2507b1ebc62b84b67b2988d8",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Italian and Greek migrants were deliberately recruited to extend the range of lifestyle exposures.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "1486888abdcc944a850c09d8f65edaf682c35a384133526de4c64fd6b3d24265",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "27294725|Mediterranean diet|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating the association between Mediterranean Diet Score and incident lung cancer in the Melbourne Collaborative Cohort Study.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "1486888abdcc944a850c09d8f65edaf682c35a384133526de4c64fd6b3d24265",
+        "extraction": {
+          "effect_size": 0.64,
+          "effect_type": "HR",
+          "ci_lower": 0.45,
+          "ci_upper": 0.9,
+          "p_value": 0.005,
+          "total_n": 35303,
+          "cases": 403,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "7-9",
+          "reference_group": "0-3",
+          "unit": "score",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for pack-years, years since quit smoking, smoking status, country of birth, education, BMI, physical activity, sex, SEIFA quintile, energy (includes an interaction between smoking status and country of birth)",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Oceania",
+          "country": "Australia",
+          "population": "Melbourne Collaborative Cohort Study (MCCS)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "MDS score 7-9 vs 0-3",
+          "exposure_subtype": "mixed_or_unclear",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "After these exclusions 35,303 participants remained for analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Materials and methods / Study population, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "A total of 403 incident lung cancer cases were identified over an average 18-year follow-up.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Methods, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "The MDS was inversely associated with lung cancer risk overall [HR 7–9 vs 0–3 = 0.64 (0.45, 0.90); P trend = 0.005]",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Results, paragraph 4"
+            },
+            "confidence_interval": {
+              "excerpt": "HR 7–9 vs 0–3 = 0.64 (0.45, 0.90)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Results, paragraph 4"
+            },
+            "p_value": {
+              "excerpt": "P trend = 0.005",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Results, paragraph 4"
+            },
+            "comparison": {
+              "excerpt": "7–9 vs 0–3",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Results, paragraph 4"
+            },
+            "design": {
+              "excerpt": "The MCCS is a prospective cohort study of 41,514 residents (17,045 men) of Melbourne, Australia aged between 27 and 75 years at baseline",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Materials and methods / Study population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "To investigate prospectively the associations of Dietary Inflammatory Index (DII) and Mediterranean Diet Score (MDS) with lung cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Purpose, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "residents (17,045 men) of Melbourne, Australia",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Materials and methods / Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Italian and Greek migrants were deliberately recruited to extend the range of lifestyle exposures.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Materials and methods / Study population, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "We used data from men and women aged 40–69 years at recruitment in 1990–1994",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Methods, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "All models were adjusted for smoking status (never, former, current), pack-years",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Materials and methods / Statistical analysis, paragraph 4"
+            },
+            "exposure_quantification": {
+              "excerpt": "MDS categories 0–3, 4–6, 7–9",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Table 1 / Table 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "At baseline, participants completed a 121-item food frequency questionnaire (FFQ) that was developed from a study of weighed food records in 810 Melbournians of similar demographics to the cohort",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550291/",
+              "location": "Materials and methods / Dietary assessment, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 40725,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "30dd185f3e1eba4e05a6b26adc8e3b7650568fda3d7d7c2c70c67eed61dfbded",
+      "pmc_source_receipt_digest": "c93bd260938964ff0fb8219e8492c0fffecd3bb6b845e850faeb90178a33f728",
+      "pmc_source_raw_sha256": "0b99b2a6cc0615ad3e55ee114693bb2ba465d56d1a0f485eb0bf67e875866dfa",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "e85928bbab8e410aa2a22739249f9cd285bf0ae0693dd4f138e4901b746817bb"
+    }
+  ]
+}

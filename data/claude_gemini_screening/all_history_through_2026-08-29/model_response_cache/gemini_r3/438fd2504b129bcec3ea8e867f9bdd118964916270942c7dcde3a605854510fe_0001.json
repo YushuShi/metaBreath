@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "receipt_id": "dab07280e4262ae5e2a4cd0957017fb6b2d12a956a90e056d68dd076f380738e",
+  "requested_at": "2026-09-03T17:40:28.555502-04:00",
+  "received_at": "2026-09-03T17:41:13.176027-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "438fd2504b129bcec3ea8e867f9bdd118964916270942c7dcde3a605854510fe",
+  "attempt": 1,
+  "context_ids": [
+    "27275735|Alcohol|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Alcohol": 1
+  },
+  "input_digest": "b56c60f1e66d0d9291f103bade66dec47ccff275a726a73dedb0673221efa0b6",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13919,
+    "cached_input_tokens": 0,
+    "output_tokens": 8384,
+    "reasoning_tokens": 1302
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.04187925000000001",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "b6b04a3b-cf0f-4dbd-88f5-6e0b7c49a2b3",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.04187925000000001"
+  },
+  "output_sha256": "b39458e5b1551c55be88802798c47105c7ddba43848ec68892f0f9ea84a392fc",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"27275735|Alcohol|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This population-based case-control study evaluates the association between alcohol consumption and lung cancer risk in Jiangsu Province, China.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 1.07,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.93,\n        \"ci_upper\": 1.23,\n        \"p_value\": null,\n        \"total_n\": 10890,\n        \"cases\": 2871,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥ 50 grams of ethanol per day\",\n        \"reference_group\": \"0 grams of ethanol per day\",\n        \"unit\": \"g/day\",\n        \"scale\": \"grams of pure ethanol per day\",\n        \"adjusted_model\": \"Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"China\",\n        \"population\": \"Community-based population in four counties of Jiangsu Province\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"≥ 50 g/day\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Abstract, Results\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"≥ 50 ... Lung cancer ... 1.07 (0.93–1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Table 4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"≥ 50 ... Lung cancer ... 1.07 (0.93–1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Table 4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"P for trend ... 0.466\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Table 4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Alcohol drinking amount in the 1990s (grams of pure ethanol per day) ... 0 ... 1.00 (reference) ... ≥ 50 ... 1.07 (0.93–1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Table 4\"\n          },\n          \"design\": {\n            \"excerpt\": \"The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Introduction, paragraph 3\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Introduction, paragraph 3\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The JFC Study is one of the largest case-control studies of cancers in the Chinese population\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Abstract, Conclusions\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex Male 1,984 (69.1) Female 887 (30.9)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Table 3\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Tobacco smoking status, pack-years of tobacco smoking\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Statistical analysis, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Alcohol drinking amount in the 1990s (grams of pure ethanol per day) ... ≥ 50\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Table 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"The amount of alcohol intake was calculated based on the reported average frequency and number of drinks consumed in the 1990s and known ethanol concentrations of the six most popular alcoholic beverages in China\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n            \"location\": \"Statistical analysis, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.9,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.77,\n            \"ci_upper\": 1.03,\n            \"p_value\": null,\n            \"total_n\": 10890,\n            \"cases\": 2871,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"1–49 grams of ethanol per day\",\n            \"reference_group\": \"0 grams of ethanol per day\",\n            \"unit\": \"g/day\",\n            \"scale\": \"grams of pure ethanol per day\",\n            \"adjusted_model\": \"Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case-control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Community-based population in four counties of Jiangsu Province\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"1–49 g/day\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"cases\": {\n                \"excerpt\": \"The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"1–49 ... Lung cancer ... 0.90 (0.77–1.03)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"1–49 ... Lung cancer ... 0.90 (0.77–1.03)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P for trend ... 0.466\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol drinking amount in the 1990s (grams of pure ethanol per day) ... 0 ... 1.00 (reference) ... 1–49 ... 0.90 (0.77–1.03)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"design\": {\n                \"excerpt\": \"The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Introduction, paragraph 3\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Introduction, paragraph 3\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The JFC Study is one of the largest case-control studies of cancers in the Chinese population\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Conclusions\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex Male 1,984 (69.1) Female 887 (30.9)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Tobacco smoking status, pack-years of tobacco smoking\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Statistical analysis, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol drinking amount in the 1990s (grams of pure ethanol per day) ... 1–49\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"The amount of alcohol intake was calculated based on the reported average frequency and number of drinks consumed in the 1990s and known ethanol concentrations of the six most popular alcoholic beverages in China\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Statistical analysis, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.98,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.86,\n            \"ci_upper\": 1.11,\n            \"p_value\": null,\n            \"total_n\": 10890,\n            \"cases\": 2871,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Often\",\n            \"reference_group\": \"Never\",\n            \"unit\": null,\n            \"scale\": \"frequency of alcohol consumption\",\n            \"adjusted_model\": \"Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case-control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Community-based population in four counties of Jiangsu Province\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Often\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"cases\": {\n                \"excerpt\": \"The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Often ... Lung cancer ... 0.98 (0.86–1.11)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Often ... Lung cancer ... 0.98 (0.86–1.11)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P for trend ... 0.740\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol drinking frequency ... Never ... 1.00 (reference) ... Often ... 0.98 (0.86–1.11)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"design\": {\n                \"excerpt\": \"The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Introduction, paragraph 3\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Introduction, paragraph 3\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The JFC Study is one of the largest case-control studies of cancers in the Chinese population\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Conclusions\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex Male 1,984 (69.1) Female 887 (30.9)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Tobacco smoking status, pack-years of tobacco smoking\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Statistical analysis, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol drinking frequency ... Often\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Trained interviewers conducted in-person interviews using a standardized questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Data collection, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.04,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 0.9,\n            \"ci_upper\": 1.2,\n            \"p_value\": null,\n            \"total_n\": 10890,\n            \"cases\": 2871,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Occasionally\",\n            \"reference_group\": \"Never\",\n            \"unit\": null,\n            \"scale\": \"frequency of alcohol consumption\",\n            \"adjusted_model\": \"Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"case-control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"China\",\n            \"population\": \"Community-based population in four counties of Jiangsu Province\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Occasionally\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"cases\": {\n                \"excerpt\": \"The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Results\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Occasionally ... Lung cancer ... 1.04 (0.90–1.20)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Occasionally ... Lung cancer ... 1.04 (0.90–1.20)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"P for trend ... 0.740\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Alcohol drinking frequency ... Never ... 1.00 (reference) ... Occasionally ... 1.04 (0.90–1.20)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"design\": {\n                \"excerpt\": \"The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Introduction, paragraph 3\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Methods\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Introduction, paragraph 3\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"The JFC Study is one of the largest case-control studies of cancers in the Chinese population\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Abstract, Conclusions\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex Male 1,984 (69.1) Female 887 (30.9)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Tobacco smoking status, pack-years of tobacco smoking\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Statistical analysis, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Alcohol drinking frequency ... Occasionally\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Table 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Trained interviewers conducted in-person interviews using a standardized questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/\",\n                \"location\": \"Data collection, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "27275735|Alcohol|Lung and bronchus cancer",
+      "pmid": "27275735",
+      "pmcid": "PMC6057468",
+      "published_date": "2017-07-01",
+      "title": "Jiangsu Four Cancers Study: a large case-control study of lung, liver, stomach, and esophageal cancers in Jiangsu Province, China.",
+      "authors": [
+        "Zhao JK",
+        "Wu M",
+        "Kim CH",
+        "Jin ZY",
+        "Zhou JY",
+        "Han RQ",
+        "Yang J",
+        "Zhang XF",
+        "Wang XS",
+        "Liu AM",
+        "Gu X",
+        "Su M",
+        "Hu X",
+        "Sun Z",
+        "Li G",
+        "Li L",
+        "Mu L",
+        "Zhang ZF"
+      ],
+      "journal": "European journal of cancer prevention : the official journal of the European Cancer Prevention Organisation (ECP)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27275735/",
+      "exposure": "Alcohol",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This population-based case-control study evaluates the association between alcohol consumption and lung cancer risk in Jiangsu Province, China.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "design": "case-control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "China",
+        "population": "Community-based population in four counties of Jiangsu Province",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "≥ 50 g/day",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Abstract, Results; total_n derived from reported group counts 2871 + 8019 = 10890"
+          },
+          "cases": {
+            "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Abstract, Results"
+          },
+          "effect_size": {
+            "excerpt": "1.07 (0.93–1.23)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Table 4"
+          },
+          "confidence_interval": {
+            "excerpt": "1.07 (0.93–1.23)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Table 4"
+          },
+          "p_value": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Table 4"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Table 4"
+          },
+          "design": {
+            "excerpt": "The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Introduction, paragraph 3"
+          },
+          "timing": {
+            "excerpt": "Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Abstract, Methods"
+          },
+          "continent": {
+            "excerpt": "Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Introduction, paragraph 3"
+          },
+          "ethnicity": {
+            "excerpt": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Abstract, Conclusions"
+          },
+          "gender": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Table 3"
+          },
+          "smoking_status": {
+            "excerpt": "Tobacco smoking status, pack-years of tobacco smoking",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Statistical analysis, paragraph 1"
+          },
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Table 4"
+          },
+          "exposure_measurement": {
+            "excerpt": "The amount of alcohol intake was calculated based on the reported average frequency and number of drinks consumed in the 1990s and known ethanol concentrations of the six most popular alcoholic beverages in China",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+            "location": "Statistical analysis, paragraph 1"
+          }
+        },
+        "inversion_applied": false,
+        "estimate_identity_digest": "ba563b5522d1b73350050bd2ef5a45d5fb9f534515fd09907099bb5e4a7880f2",
+        "estimate_bundle_digest": "aa5216c2bcb4aa1668a31e82067bc5fc4a25af83bdf575585c29ee83a1f64a16",
+        "smoking_status_source_stage": "NA_no_exact_sol_identity",
+        "smoking_status_source_identity_digest": null,
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+        "effect_type": "OR",
+        "effect_size": 1.07,
+        "comparison_type": "categorical",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "≥ 50 grams of ethanol per day",
+        "reference_group": "0 grams of ethanol per day",
+        "unit": "g/day",
+        "scale": "grams of pure ethanol per day",
+        "adjusted_model": "Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer",
+        "subgroup": null,
+        "stratum": null,
+        "total_n": 10890,
+        "cases": 2871,
+        "ci_lower": 0.93,
+        "ci_upper": 1.23,
+        "standard_error": 0.07132397952832076,
+        "p_value": 0.34281894421979525,
+        "p_value_relation": null,
+        "ci_provenance": null,
+        "p_value_provenance": null,
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_wald_source_estimate_identity_digest": "ba563b5522d1b73350050bd2ef5a45d5fb9f534515fd09907099bb5e4a7880f2",
+        "r3_estimate_source": "r3_new_estimate_unmatched",
+        "r3_reaffirms_r2_estimate": false,
+        "source_r2_estimate_identity_digest": "4b0762367549783e8608ad40b273824ebd8cdc94b4fcb6e6fa54682183ad11dd",
+        "additional_records": [
+          {
+            "effect_size": 0.9,
+            "effect_type": "OR",
+            "ci_lower": 0.77,
+            "ci_upper": 1.03,
+            "p_value": 0.1557136149628419,
+            "total_n": 10890,
+            "cases": 2871,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "1–49 grams of ethanol per day",
+            "reference_group": "0 grams of ethanol per day",
+            "unit": "g/day",
+            "scale": "grams of pure ethanol per day",
+            "adjusted_model": "Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.07421655925076176,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Community-based population in four counties of Jiangsu Province",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "1–49 g/day",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Results; total_n derived from reported group counts 2871 + 8019 = 10890"
+              },
+              "cases": {
+                "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Results"
+              },
+              "effect_size": {
+                "excerpt": "0.90 (0.77–1.03)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "0.90 (0.77–1.03)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "design": {
+                "excerpt": "The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Introduction, paragraph 3"
+              },
+              "timing": {
+                "excerpt": "Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Introduction, paragraph 3"
+              },
+              "ethnicity": {
+                "excerpt": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Conclusions"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "Tobacco smoking status, pack-years of tobacco smoking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "The amount of alcohol intake was calculated based on the reported average frequency and number of drinks consumed in the 1990s and known ethanol concentrations of the six most popular alcoholic beverages in China",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Statistical analysis, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "5dcfd4060f2467d84f529c7c5296f0ec8d3fe6fe15a89e8cde73cbc43b40ca33",
+            "inversion_applied": false,
+            "estimate_identity_digest": "5dcfd4060f2467d84f529c7c5296f0ec8d3fe6fe15a89e8cde73cbc43b40ca33",
+            "estimate_bundle_digest": "e1556c639d8d52aec364efb61ca9d6721402fbbff4c11412137d3093df13524d",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.98,
+            "effect_type": "OR",
+            "ci_lower": 0.86,
+            "ci_upper": 1.11,
+            "p_value": 0.7563033257452101,
+            "total_n": 10890,
+            "cases": 2871,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Often",
+            "reference_group": "Never",
+            "unit": null,
+            "scale": "frequency of alcohol consumption",
+            "adjusted_model": "Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.06509887606906985,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Community-based population in four counties of Jiangsu Province",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Often",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Results; total_n derived from reported group counts 2871 + 8019 = 10890"
+              },
+              "cases": {
+                "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Results"
+              },
+              "effect_size": {
+                "excerpt": "0.98 (0.86–1.11)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "0.98 (0.86–1.11)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "design": {
+                "excerpt": "The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Introduction, paragraph 3"
+              },
+              "timing": {
+                "excerpt": "Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Introduction, paragraph 3"
+              },
+              "ethnicity": {
+                "excerpt": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Conclusions"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "Tobacco smoking status, pack-years of tobacco smoking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Trained interviewers conducted in-person interviews using a standardized questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Data collection, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "f51d1fdf76b8e67bb4a242d36b72a1a466eb76aee5998c6d4ea15b65a83c23ba",
+            "inversion_applied": false,
+            "estimate_identity_digest": "f51d1fdf76b8e67bb4a242d36b72a1a466eb76aee5998c6d4ea15b65a83c23ba",
+            "estimate_bundle_digest": "4d9d44804e36d8be143603702606bd05a6eb579ea01f89fc4fd75fec2f36b466",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.04,
+            "effect_type": "OR",
+            "ci_lower": 0.9,
+            "ci_upper": 1.2,
+            "p_value": 0.5930526262918532,
+            "total_n": 10890,
+            "cases": 2871,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Occasionally",
+            "reference_group": "Never",
+            "unit": null,
+            "scale": "frequency of alcohol consumption",
+            "adjusted_model": "Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.07338963234043597,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "China",
+            "population": "Community-based population in four counties of Jiangsu Province",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Occasionally",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Results; total_n derived from reported group counts 2871 + 8019 = 10890"
+              },
+              "cases": {
+                "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Results"
+              },
+              "effect_size": {
+                "excerpt": "1.04 (0.90–1.20)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "confidence_interval": {
+                "excerpt": "1.04 (0.90–1.20)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "design": {
+                "excerpt": "The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Introduction, paragraph 3"
+              },
+              "timing": {
+                "excerpt": "Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Introduction, paragraph 3"
+              },
+              "ethnicity": {
+                "excerpt": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Abstract, Conclusions"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 3"
+              },
+              "smoking_status": {
+                "excerpt": "Tobacco smoking status, pack-years of tobacco smoking",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Statistical analysis, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Table 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Trained interviewers conducted in-person interviews using a standardized questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                "location": "Data collection, paragraph 1"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "a8b2b422937bb54a20226ffee8948f7e2ea66e060272cb8aee4de985226a299e",
+            "inversion_applied": false,
+            "estimate_identity_digest": "a8b2b422937bb54a20226ffee8948f7e2ea66e060272cb8aee4de985226a299e",
+            "estimate_bundle_digest": "84085523ee60052d1d609d1c6b63a530e9b1e476bc7b7c3acf61d674d5a915ea",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Asian",
+            "ethnicity_basis": "Country imputation: China -> Asian",
+            "ethnicity_supporting_text": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "4b0762367549783e8608ad40b273824ebd8cdc94b4fcb6e6fa54682183ad11dd",
+      "r3_estimate_source": "r3_new_estimate_unmatched",
+      "r3_model_result": {
+        "context_id": "27275735|Alcohol|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This population-based case-control study evaluates the association between alcohol consumption and lung cancer risk in Jiangsu Province, China.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 1.07,
+          "effect_type": "OR",
+          "ci_lower": 0.93,
+          "ci_upper": 1.23,
+          "p_value": null,
+          "total_n": 10890,
+          "cases": 2871,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "≥ 50 grams of ethanol per day",
+          "reference_group": "0 grams of ethanol per day",
+          "unit": "g/day",
+          "scale": "grams of pure ethanol per day",
+          "adjusted_model": "Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Asia",
+          "country": "China",
+          "population": "Community-based population in four counties of Jiangsu Province",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "≥ 50 g/day",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Abstract, Results"
+            },
+            "cases": {
+              "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Abstract, Results"
+            },
+            "effect_size": {
+              "excerpt": "≥ 50 ... Lung cancer ... 1.07 (0.93–1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Table 4"
+            },
+            "confidence_interval": {
+              "excerpt": "≥ 50 ... Lung cancer ... 1.07 (0.93–1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Table 4"
+            },
+            "p_value": {
+              "excerpt": "P for trend ... 0.466",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Table 4"
+            },
+            "comparison": {
+              "excerpt": "Alcohol drinking amount in the 1990s (grams of pure ethanol per day) ... 0 ... 1.00 (reference) ... ≥ 50 ... 1.07 (0.93–1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Table 4"
+            },
+            "design": {
+              "excerpt": "The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Introduction, paragraph 3"
+            },
+            "timing": {
+              "excerpt": "Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Introduction, paragraph 3"
+            },
+            "ethnicity": {
+              "excerpt": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Abstract, Conclusions"
+            },
+            "gender": {
+              "excerpt": "Sex Male 1,984 (69.1) Female 887 (30.9)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Table 3"
+            },
+            "smoking_status": {
+              "excerpt": "Tobacco smoking status, pack-years of tobacco smoking",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Statistical analysis, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Alcohol drinking amount in the 1990s (grams of pure ethanol per day) ... ≥ 50",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Table 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "The amount of alcohol intake was calculated based on the reported average frequency and number of drinks consumed in the 1990s and known ethanol concentrations of the six most popular alcoholic beverages in China",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+              "location": "Statistical analysis, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.9,
+              "effect_type": "OR",
+              "ci_lower": 0.77,
+              "ci_upper": 1.03,
+              "p_value": null,
+              "total_n": 10890,
+              "cases": 2871,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "1–49 grams of ethanol per day",
+              "reference_group": "0 grams of ethanol per day",
+              "unit": "g/day",
+              "scale": "grams of pure ethanol per day",
+              "adjusted_model": "Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case-control",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Community-based population in four counties of Jiangsu Province",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "1–49 g/day",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Results"
+                },
+                "cases": {
+                  "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Results"
+                },
+                "effect_size": {
+                  "excerpt": "1–49 ... Lung cancer ... 0.90 (0.77–1.03)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "1–49 ... Lung cancer ... 0.90 (0.77–1.03)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "P for trend ... 0.466",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol drinking amount in the 1990s (grams of pure ethanol per day) ... 0 ... 1.00 (reference) ... 1–49 ... 0.90 (0.77–1.03)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "design": {
+                  "excerpt": "The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Introduction, paragraph 3"
+                },
+                "timing": {
+                  "excerpt": "Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Methods"
+                },
+                "continent": {
+                  "excerpt": "Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Introduction, paragraph 3"
+                },
+                "ethnicity": {
+                  "excerpt": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Conclusions"
+                },
+                "gender": {
+                  "excerpt": "Sex Male 1,984 (69.1) Female 887 (30.9)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Tobacco smoking status, pack-years of tobacco smoking",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Statistical analysis, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol drinking amount in the 1990s (grams of pure ethanol per day) ... 1–49",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "The amount of alcohol intake was calculated based on the reported average frequency and number of drinks consumed in the 1990s and known ethanol concentrations of the six most popular alcoholic beverages in China",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Statistical analysis, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.98,
+              "effect_type": "OR",
+              "ci_lower": 0.86,
+              "ci_upper": 1.11,
+              "p_value": null,
+              "total_n": 10890,
+              "cases": 2871,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Often",
+              "reference_group": "Never",
+              "unit": null,
+              "scale": "frequency of alcohol consumption",
+              "adjusted_model": "Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case-control",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Community-based population in four counties of Jiangsu Province",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Often",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Results"
+                },
+                "cases": {
+                  "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Results"
+                },
+                "effect_size": {
+                  "excerpt": "Often ... Lung cancer ... 0.98 (0.86–1.11)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "Often ... Lung cancer ... 0.98 (0.86–1.11)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "P for trend ... 0.740",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol drinking frequency ... Never ... 1.00 (reference) ... Often ... 0.98 (0.86–1.11)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "design": {
+                  "excerpt": "The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Introduction, paragraph 3"
+                },
+                "timing": {
+                  "excerpt": "Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Methods"
+                },
+                "continent": {
+                  "excerpt": "Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Introduction, paragraph 3"
+                },
+                "ethnicity": {
+                  "excerpt": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Conclusions"
+                },
+                "gender": {
+                  "excerpt": "Sex Male 1,984 (69.1) Female 887 (30.9)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Tobacco smoking status, pack-years of tobacco smoking",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Statistical analysis, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol drinking frequency ... Often",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Trained interviewers conducted in-person interviews using a standardized questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Data collection, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 1.04,
+              "effect_type": "OR",
+              "ci_lower": 0.9,
+              "ci_upper": 1.2,
+              "p_value": null,
+              "total_n": 10890,
+              "cases": 2871,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Occasionally",
+              "reference_group": "Never",
+              "unit": null,
+              "scale": "frequency of alcohol consumption",
+              "adjusted_model": "Adjusted for county of residence, age, sex, education, income 10 years ago, pack-years of smoking, and family history of cancer",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": null,
+              "design": "case-control",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "China",
+              "population": "Community-based population in four counties of Jiangsu Province",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Occasionally",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Results"
+                },
+                "cases": {
+                  "excerpt": "The Study included 2,871 lung cancer cases, 2,018 liver cancer cases, 2,969 esophageal cancer cases, 2,216 stomach cancer cases, and 8,019 community controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Results"
+                },
+                "effect_size": {
+                  "excerpt": "Occasionally ... Lung cancer ... 1.04 (0.90–1.20)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "Occasionally ... Lung cancer ... 1.04 (0.90–1.20)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "P for trend ... 0.740",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Alcohol drinking frequency ... Never ... 1.00 (reference) ... Occasionally ... 1.04 (0.90–1.20)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "design": {
+                  "excerpt": "The JFC Study is a large scale, community-based case-control study of the cancers of the lung, liver, stomach, and esophagus in a Chinese population.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Introduction, paragraph 3"
+                },
+                "timing": {
+                  "excerpt": "Epidemiologic data were collected from 2003 to 2010 through in-person interviews using a structured questionnaire, and blood samples were drawn.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Methods"
+                },
+                "continent": {
+                  "excerpt": "Jiangsu Province, located in South-Eastern China, is an ideal location for conducting such a study due to its well-established cancer registry and high incidence of cancer.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Introduction, paragraph 3"
+                },
+                "ethnicity": {
+                  "excerpt": "The JFC Study is one of the largest case-control studies of cancers in the Chinese population",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Abstract, Conclusions"
+                },
+                "gender": {
+                  "excerpt": "Sex Male 1,984 (69.1) Female 887 (30.9)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Tobacco smoking status, pack-years of tobacco smoking",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Statistical analysis, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Alcohol drinking frequency ... Occasionally",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Table 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Trained interviewers conducted in-person interviews using a standardized questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057468/",
+                  "location": "Data collection, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 29950,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "b51d908140179e2ffb1d911e8d96b720c30ea614646bd61316c6046e7f426728",
+      "pmc_source_receipt_digest": "7e6c4cc0bc49252e7e86a807745a75fce04ff4fff960e2c5f09051c951bde825",
+      "pmc_source_raw_sha256": "042e56ce996e78bc126ecf21bee878105cf9708c3541604aa2b76be74c1434dc",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "e80ffba21fcfee6a52915b210b4d5952e081d598900e216bb225f64379068128"
+    }
+  ]
+}

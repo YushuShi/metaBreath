@@ -1686,6 +1686,15 @@ def one_sentence(value: Any) -> str:
         boundary_text,
         flags=re.IGNORECASE,
     )
+    # ``U.S. Preventive Services Task Force`` is one proper-name phrase.  Mask
+    # only this exact institutional prefix so a genuine sentence ending in
+    # ``U.S.`` is still detected normally.
+    boundary_text = re.sub(
+        r"\bU\.S\.(?=\s+Preventive\s+Services\s+Task\s+Force\b)",
+        "US",
+        boundary_text,
+        flags=re.IGNORECASE,
+    )
     if re.search(r"[.!?]\s+[A-Z]", boundary_text):
         raise ScreeningValidationError(f"Reason contains multiple sentences: {result!r}")
     if result[-1] not in ".!?":
@@ -2564,6 +2573,12 @@ def _full_text_nonpoolable_disposition(
             "inconsistent_full_text_sample_counts",
             "The full-text case and sample counts are internally inconsistent, so "
             "the article is eligible but not poolable without manual adjudication.",
+        )
+    if "explicit comparison_group and reference_group are required" in message:
+        return (
+            "missing_full_text_comparison_identity",
+            "The full-text response does not identify both comparison groups, so "
+            "the article remains eligible but is not poolable without guessing.",
         )
     return None
 

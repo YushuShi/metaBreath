@@ -1,0 +1,2054 @@
+{
+  "schema_version": 1,
+  "receipt_id": "4859f7d20cbc45457fea353d7e52c5b518b099fda4195716e38c00c739edff27",
+  "requested_at": "2026-09-03T17:37:43.271001-04:00",
+  "received_at": "2026-09-03T17:38:40.173128-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "4dc1e2d9c574ef4bbafa260004ae2bc7f5ab42baba2c5b19a0e300e48b56418b",
+  "attempt": 1,
+  "context_ids": [
+    "25416035|Dairy|Lung and bronchus cancer",
+    "25416035|Red meat|Lung and bronchus cancer",
+    "25416035|Vegetable and seed oil intake|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Dairy": 1,
+    "Red meat": 1,
+    "Vegetable and seed oil intake": 1
+  },
+  "input_digest": "211b52ee6a03a8a605e328beb5ad65d7681b3c5adf853afa6e0297a99073177d",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17982,
+    "cached_input_tokens": 0,
+    "output_tokens": 10888,
+    "reasoning_tokens": 1892
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.054316500000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "44434b3d-5ce3-4cf3-8720-8d33e41fbdb9",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.054316500000000004"
+  },
+  "output_sha256": "885ccabc8243551dc17e07c3b68bbc99ec8a6e27e2bdacf0e264eaa8bc962ae2",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25416035|Dairy|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This hospital-based case-control study evaluated the association between dairy product intake and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 3.09,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.73,\n        \"ci_upper\": 5.5,\n        \"p_value\": \"<0.0001\",\n        \"total_n\": 726,\n        \"cases\": 242,\n        \"comparison_type\": \"trend\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"trend across intake levels\",\n        \"reference_group\": \"lower third\",\n        \"unit\": \"tertiles of intake\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for smoking, ethnicity, marital status, education, and other significant dietary factors in conditional logistic regression.\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": 0.91,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"Iran\",\n        \"population\": \"Hospital-based cases and matched controls in Tehran, Iran\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"White cheese intake frequency trend across 3 levels\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls for age (±3 years), sex and place of residence\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"White cheese 3.09 0.91 1.73-5.50 <0.0001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"White cheese 3.09 0.91 1.73-5.50 <0.0001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"White cheese 3.09 0.91 1.73-5.50 <0.0001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Fruit, beef, egg, milk, butter, white cheese, and yogurt had trend over the exposure levels so we entered them in the model considering their trend by assigning values of 1, 2 and 3 to their different level of use.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Results, paragraph 8\"\n          },\n          \"design\": {\n            \"excerpt\": \"In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Method, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"enrolled to the study during October 2002 to October 2005.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The study conducted in 5 differently located university hospitals in Tehran, Iran.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Most of the cases and their controls were Persian. The other main ethnic groups were Azeri, Kord, and Lur.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Subjects were asked about frequency of consumption of individual foods with a question containing 6 possible answers (more than 1 time a day, approximately one time a day, 2–4 times a week, less than 1 time a week, less than 1 time a month, never).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Trained physicians interviewed all cases and controls with structured questionnaire containing demographic characteristics, habitual history... dietary habits\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 3\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.69,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 1.03,\n            \"ci_upper\": 2.78,\n            \"p_value\": 0.04,\n            \"total_n\": 726,\n            \"cases\": 242,\n            \"comparison_type\": \"trend\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"trend across intake levels\",\n            \"reference_group\": \"lower third\",\n            \"unit\": \"tertiles of intake\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Adjusted for smoking, ethnicity, marital status, education, and other dietary factors\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": 0.43,\n            \"design\": \"case-control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"Iran\",\n            \"population\": \"Hospital-based cases and matched controls in Tehran, Iran\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Butter intake frequency trend across 3 levels\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Butter 1.69 0.43 1.03-2.78 0.04\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Butter 1.69 0.43 1.03-2.78 0.04\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Butter 1.69 0.43 1.03-2.78 0.04\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 5\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Butter (OR trend = 1.69)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Results, paragraph 9\"\n              },\n              \"design\": {\n                \"excerpt\": \"In this study 242 lung cancer patients and their 484 matched controls\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Method, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"during October 2002 to October 2005.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Tehran, Iran\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Most of the cases and their controls were Persian.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Subjects were asked about frequency of consumption of individual foods\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Trained physicians interviewed all cases and controls with structured questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 3\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"25416035|Red meat|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This hospital-based case-control study evaluated the association between beef and red meat intake and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 2.13,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 1.25,\n        \"ci_upper\": 3.61,\n        \"p_value\": 0.005,\n        \"total_n\": 726,\n        \"cases\": 242,\n        \"comparison_type\": \"trend\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"trend across intake levels\",\n        \"reference_group\": \"lower third\",\n        \"unit\": \"tertiles of intake\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Adjusted for smoking, ethnicity, marital status, education, and other dietary factors\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": 0.57,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"Iran\",\n        \"population\": \"Hospital-based cases and matched controls in Tehran, Iran\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Beef intake frequency trend across 3 levels\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Beef 2.13 0.57 1.25-3.61 0.005\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Beef 2.13 0.57 1.25-3.61 0.005\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Beef 2.13 0.57 1.25-3.61 0.005\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"beef (OR trend = 2.13)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Results, paragraph 9\"\n          },\n          \"design\": {\n            \"excerpt\": \"In this study 242 lung cancer patients and their 484 matched controls\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Method, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"during October 2002 to October 2005.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Tehran, Iran\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Most of the cases and their controls were Persian.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Subjects were asked about frequency of consumption of individual foods with a question containing 6 possible answers\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Trained physicians interviewed all cases and controls with structured questionnaire\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 3\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"25416035|Vegetable and seed oil intake|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"This hospital-based case-control study evaluated the association between vegetable oils (sunflower oil and vegetable ghee) and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.28,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.11,\n        \"ci_upper\": 0.7,\n        \"p_value\": 0.006,\n        \"total_n\": 726,\n        \"cases\": 242,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"consumers (Yes)\",\n        \"reference_group\": \"non-consumers (No)\",\n        \"unit\": \"consumption status\",\n        \"scale\": \"binary\",\n        \"adjusted_model\": \"Adjusted for smoking, ethnicity, marital status, education, and other dietary factors\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": 0.13,\n        \"design\": \"case-control\",\n        \"timing\": \"retrospective\",\n        \"continent\": \"Asia\",\n        \"country\": \"Iran\",\n        \"population\": \"Hospital-based cases and matched controls in Tehran, Iran\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Sunflower oil consumption (Yes vs No)\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Sun flower oil 0.28 0.13 0.11-0.70 0.006\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Sun flower oil 0.28 0.13 0.11-0.70 0.006\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Sun flower oil 0.28 0.13 0.11-0.70 0.006\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 5\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Sunflower oil No Referent Yes\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 4\"\n          },\n          \"design\": {\n            \"excerpt\": \"In this study 242 lung cancer patients and their 484 matched controls\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Method, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"during October 2002 to October 2005.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Tehran, Iran\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Most of the cases and their controls were Persian.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Results, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"oil (mixed vegetable oils, sunflower oil, cornflower oil, vegetable ghee and animal ghee).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 4\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Trained physicians interviewed all cases and controls with structured questionnaire\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n            \"location\": \"Methods, paragraph 3\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 7.71,\n            \"effect_type\": \"OR\",\n            \"ci_lower\": 3.17,\n            \"ci_upper\": 18.74,\n            \"p_value\": \"<0.0001\",\n            \"total_n\": 726,\n            \"cases\": 242,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"consumers (Yes)\",\n            \"reference_group\": \"non-consumers (No)\",\n            \"unit\": \"consumption status\",\n            \"scale\": \"binary\",\n            \"adjusted_model\": \"Adjusted for smoking, ethnicity, marital status, education, and other dietary factors\",\n            \"subgroup\": null,\n            \"stratum\": null,\n            \"standard_error\": 3.5,\n            \"design\": \"case-control\",\n            \"timing\": \"retrospective\",\n            \"continent\": \"Asia\",\n            \"country\": \"Iran\",\n            \"population\": \"Hospital-based cases and matched controls in Tehran, Iran\",\n            \"gender\": \"Mixed\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Vegetable ghee consumption (Yes vs No)\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"242 histologically and cytologically confirmed lung cancer cases\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 5\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"Vegetable ghee No Referent Yes\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 4\"\n              },\n              \"design\": {\n                \"excerpt\": \"In this study 242 lung cancer patients and their 484 matched controls\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Method, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"during October 2002 to October 2005.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Tehran, Iran\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"Most of the cases and their controls were Persian.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Table 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Results, paragraph 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"oil (mixed vegetable oils, sunflower oil, cornflower oil, vegetable ghee and animal ghee).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 4\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Trained physicians interviewed all cases and controls with structured questionnaire\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/\",\n                \"location\": \"Methods, paragraph 3\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"case_control\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "25416035|Dairy|Lung and bronchus cancer",
+      "pmid": "25416035",
+      "pmcid": "PMC4247167",
+      "published_date": "2014-11-21",
+      "title": "Nutrition and lung cancer: a case control study in Iran.",
+      "authors": [
+        "Hosseini M",
+        "Naghan PA",
+        "Jafari AM",
+        "Yousefifard M",
+        "Taslimi S",
+        "Khodadad K",
+        "Mohammadi F",
+        "Sadr M",
+        "Rezaei M",
+        "Mortaz E",
+        "Masjedi MR"
+      ],
+      "journal": "BMC cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+      "exposure": "Dairy",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This hospital-based case-control study evaluated the association between dairy product intake and incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 726,
+        "cases": 242,
+        "comparison_type": "trend across dairy product consumption levels",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher dairy product consumption",
+        "reference_group": "lower third of consumption",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "conditional logistic regression, multivariate analysis",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": "October 2002 to 2005",
+        "continent": "Asia",
+        "country": "Iran",
+        "population": "lung cancer patients and matched controls",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "middle and upper third of consumption compared with lower third",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract; total_n derived from reported group counts 242 + 484 = 726"
+          },
+          "cases": {
+            "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "we found positive trend between consumption of beef (P = 0.002), bread (P < 0.0001), and dairy products (P < 0.0001) with lung cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "Nutrition and lung cancer: a case control study in Iran.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "were enrolled between October 2002 to 2005",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "a case control study in Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "matched controls on age, sex, and place of residence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "The middle and upper third consumer groups were compared to the lower third according to the distribution in controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Trained physicians interviewed all participants with standardized questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "8b379493047c54c4e983c48ef6503f800f9b6f83e6f9ae0fb8e92f34f2371587",
+        "estimate_bundle_digest": "fa168b5990eaa5428d76935c477d7b3bb10397f2a252535d30dd148b0dde2942",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "9b7d90946b19515c96d6610337efd6abbb8c2418a9e827fcd40d04959b4181e4",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 3.09,
+            "effect_type": "OR",
+            "ci_lower": 1.73,
+            "ci_upper": 5.5,
+            "p_value": 0.00013157645939311258,
+            "total_n": 726,
+            "cases": 242,
+            "comparison_type": "trend",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "trend across intake levels",
+            "reference_group": "lower third",
+            "unit": "tertiles of intake",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other significant dietary factors in conditional logistic regression.",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.29506324933826894,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "Iran",
+            "population": "Hospital-based cases and matched controls in Tehran, Iran",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "White cheese intake frequency trend across 3 levels",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1; total_n derived from reported group counts 242 + 484 = 726"
+              },
+              "cases": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "Fruit, beef, egg, milk, butter, white cheese, and yogurt had trend over the exposure levels so we entered them in the model considering their trend by assigning values of 1, 2 and 3 to their different level of use.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 8"
+              },
+              "design": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Method, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "enrolled to the study during October 2002 to October 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The study conducted in 5 differently located university hospitals in Tehran, Iran.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Most of the cases and their controls were Persian. The other main ethnic groups were Azeri, Kord, and Lur.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Subjects were asked about frequency of consumption of individual foods with a question containing 6 possible answers (more than 1 time a day, approximately one time a day, 2–4 times a week, less than 1 time a week, less than 1 time a month, never).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 3"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "9fc49a84fcb599fcff64b6c64644237fdd43f1e1e123d1a9d5eb25f032be93cf",
+            "inversion_applied": false,
+            "estimate_identity_digest": "9fc49a84fcb599fcff64b6c64644237fdd43f1e1e123d1a9d5eb25f032be93cf",
+            "estimate_bundle_digest": "e8308e77cd996bda32e07b02f0ee9f179117291b661af4cfb61e9fd7d8a28582",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Middle Eastern/North African",
+            "ethnicity_basis": "Population imputation: stated Middle Eastern/North African population -> Middle Eastern/North African",
+            "ethnicity_supporting_text": "Most of the cases and their controls were Persian. The other main ethnic groups were Azeri, Kord, and Lur.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.69,
+            "effect_type": "OR",
+            "ci_lower": 1.03,
+            "ci_upper": 2.78,
+            "p_value": 0.04,
+            "total_n": 726,
+            "cases": 242,
+            "comparison_type": "trend",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "trend across intake levels",
+            "reference_group": "lower third",
+            "unit": "tertiles of intake",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other dietary factors",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.43,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "Iran",
+            "population": "Hospital-based cases and matched controls in Tehran, Iran",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Butter intake frequency trend across 3 levels",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1; total_n derived from reported group counts 242 + 484 = 726"
+              },
+              "cases": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "p_value": {
+                "excerpt": "Butter 1.69 0.43 1.03-2.78 0.04",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "comparison": {
+                "excerpt": "Butter (OR trend = 1.69)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 9"
+              },
+              "design": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Method, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "during October 2002 to October 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Tehran, Iran",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Most of the cases and their controls were Persian.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Subjects were asked about frequency of consumption of individual foods",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "2e6e49969f82fc2430affc014c700721010265a7b55848c5abee0553b08896e8",
+            "estimate_bundle_digest": "d38c1a708dee03b334a18ed7c674d52cb942a0d9dc37774dae89996150319c77",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Middle Eastern/North African",
+            "ethnicity_basis": "Population imputation: stated Middle Eastern/North African population -> Middle Eastern/North African",
+            "ethnicity_supporting_text": "Most of the cases and their controls were Persian.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "8b379493047c54c4e983c48ef6503f800f9b6f83e6f9ae0fb8e92f34f2371587",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25416035|Dairy|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This hospital-based case-control study evaluated the association between dairy product intake and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 3.09,
+          "effect_type": "OR",
+          "ci_lower": 1.73,
+          "ci_upper": 5.5,
+          "p_value": "<0.0001",
+          "total_n": 726,
+          "cases": 242,
+          "comparison_type": "trend",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "trend across intake levels",
+          "reference_group": "lower third",
+          "unit": "tertiles of intake",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other significant dietary factors in conditional logistic regression.",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": 0.91,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Asia",
+          "country": "Iran",
+          "population": "Hospital-based cases and matched controls in Tehran, Iran",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "White cheese intake frequency trend across 3 levels",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls for age (±3 years), sex and place of residence",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "242 histologically and cytologically confirmed lung cancer cases",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "White cheese 3.09 0.91 1.73-5.50 <0.0001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "confidence_interval": {
+              "excerpt": "White cheese 3.09 0.91 1.73-5.50 <0.0001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "p_value": {
+              "excerpt": "White cheese 3.09 0.91 1.73-5.50 <0.0001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "comparison": {
+              "excerpt": "Fruit, beef, egg, milk, butter, white cheese, and yogurt had trend over the exposure levels so we entered them in the model considering their trend by assigning values of 1, 2 and 3 to their different level of use.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Results, paragraph 8"
+            },
+            "design": {
+              "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Method, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "enrolled to the study during October 2002 to October 2005.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The study conducted in 5 differently located university hospitals in Tehran, Iran.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Most of the cases and their controls were Persian. The other main ethnic groups were Azeri, Kord, and Lur.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Results, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Results, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Subjects were asked about frequency of consumption of individual foods with a question containing 6 possible answers (more than 1 time a day, approximately one time a day, 2–4 times a week, less than 1 time a week, less than 1 time a month, never).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire containing demographic characteristics, habitual history... dietary habits",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 3"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.69,
+              "effect_type": "OR",
+              "ci_lower": 1.03,
+              "ci_upper": 2.78,
+              "p_value": 0.04,
+              "total_n": 726,
+              "cases": 242,
+              "comparison_type": "trend",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "trend across intake levels",
+              "reference_group": "lower third",
+              "unit": "tertiles of intake",
+              "scale": "ordinal",
+              "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other dietary factors",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": 0.43,
+              "design": "case-control",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "Iran",
+              "population": "Hospital-based cases and matched controls in Tehran, Iran",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Butter intake frequency trend across 3 levels",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "242 histologically and cytologically confirmed lung cancer cases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "Butter 1.69 0.43 1.03-2.78 0.04",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "Butter 1.69 0.43 1.03-2.78 0.04",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 5"
+                },
+                "p_value": {
+                  "excerpt": "Butter 1.69 0.43 1.03-2.78 0.04",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 5"
+                },
+                "comparison": {
+                  "excerpt": "Butter (OR trend = 1.69)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Results, paragraph 9"
+                },
+                "design": {
+                  "excerpt": "In this study 242 lung cancer patients and their 484 matched controls",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Method, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "during October 2002 to October 2005.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Tehran, Iran",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Most of the cases and their controls were Persian.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Results, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Results, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Subjects were asked about frequency of consumption of individual foods",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 3"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 40397,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "abaf06812297e6c8372ea84310df483e7dd1a6129a7afb788d380791af8da2ca",
+      "pmc_source_receipt_digest": "72e806bdcb28a59b050261032c804833190a8ac436c33361cc9bcee59b222de4",
+      "pmc_source_raw_sha256": "18fb508d7e16ca8619fbeb840f3f0e77138571526bdf650df91c1ef136e09db8",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "5f0058bb790e89e5dae429cffb91a8581cb04d7d7a6121c42dac26640d0dc1c1"
+    },
+    {
+      "context_id": "25416035|Red meat|Lung and bronchus cancer",
+      "pmid": "25416035",
+      "pmcid": "PMC4247167",
+      "published_date": "2014-11-21",
+      "title": "Nutrition and lung cancer: a case control study in Iran.",
+      "authors": [
+        "Hosseini M",
+        "Naghan PA",
+        "Jafari AM",
+        "Yousefifard M",
+        "Taslimi S",
+        "Khodadad K",
+        "Mohammadi F",
+        "Sadr M",
+        "Rezaei M",
+        "Mortaz E",
+        "Masjedi MR"
+      ],
+      "journal": "BMC cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+      "exposure": "Red meat",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This hospital-based case-control study evaluated the association between beef and red meat intake and incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 726,
+        "cases": 242,
+        "comparison_type": "Tertiles of consumption (middle and upper third vs lower third)",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Middle and upper third of beef consumption",
+        "reference_group": "Lower third of beef consumption",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate conditional logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": "Participants enrolled between October 2002 to 2005",
+        "continent": "Asia",
+        "country": "Iran",
+        "population": "Lung cancer patients and matched controls",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Consumption tertiles based on distribution in controls",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract; total_n derived from reported group counts 242 + 484 = 726"
+          },
+          "cases": {
+            "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The middle and upper third consumer groups were compared to the lower third according to the distribution in controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "Nutrition and lung cancer: a case control study in Iran.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "were enrolled between October 2002 to 2005",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "a case control study in Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "matched controls on age, sex, and place of residence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "The middle and upper third consumer groups were compared to the lower third according to the distribution in controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Trained physicians interviewed all participants with standardized questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "0e378a6fb2d60cdf4884691f6f2ce54ade37a58465d3cfc06510d0d58c53db54",
+        "estimate_bundle_digest": "1687c28cc196139e7d457746dd1d00508b2fe70c87bb4519a8ac0a0af91e110d",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "d9acd25d61548e585179af32ee65eab8eaf6415b44d9195864a4e4e1971c1a7b",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 2.13,
+            "effect_type": "OR",
+            "ci_lower": 1.25,
+            "ci_upper": 3.61,
+            "p_value": 0.005,
+            "total_n": 726,
+            "cases": 242,
+            "comparison_type": "trend",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "trend across intake levels",
+            "reference_group": "lower third",
+            "unit": "tertiles of intake",
+            "scale": "ordinal",
+            "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other dietary factors",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.57,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "Iran",
+            "population": "Hospital-based cases and matched controls in Tehran, Iran",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Beef intake frequency trend across 3 levels",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1; total_n derived from reported group counts 242 + 484 = 726"
+              },
+              "cases": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "p_value": {
+                "excerpt": "Beef 2.13 0.57 1.25-3.61 0.005",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "comparison": {
+                "excerpt": "beef (OR trend = 2.13)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 9"
+              },
+              "design": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Method, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "during October 2002 to October 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Tehran, Iran",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Most of the cases and their controls were Persian.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Subjects were asked about frequency of consumption of individual foods with a question containing 6 possible answers",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "3e77d38e51165502ef073ad0f5fa03630372e6165cca456b138194e0a2016af7",
+            "estimate_bundle_digest": "97f766052bedfd330d849d40cbf5a75f51cfc735ec9edcba47450d8be508b798",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Middle Eastern/North African",
+            "ethnicity_basis": "Population imputation: stated Middle Eastern/North African population -> Middle Eastern/North African",
+            "ethnicity_supporting_text": "Most of the cases and their controls were Persian.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "0e378a6fb2d60cdf4884691f6f2ce54ade37a58465d3cfc06510d0d58c53db54",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25416035|Red meat|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This hospital-based case-control study evaluated the association between beef and red meat intake and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 2.13,
+          "effect_type": "OR",
+          "ci_lower": 1.25,
+          "ci_upper": 3.61,
+          "p_value": 0.005,
+          "total_n": 726,
+          "cases": 242,
+          "comparison_type": "trend",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "trend across intake levels",
+          "reference_group": "lower third",
+          "unit": "tertiles of intake",
+          "scale": "ordinal",
+          "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other dietary factors",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": 0.57,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Asia",
+          "country": "Iran",
+          "population": "Hospital-based cases and matched controls in Tehran, Iran",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Beef intake frequency trend across 3 levels",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "242 histologically and cytologically confirmed lung cancer cases",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Beef 2.13 0.57 1.25-3.61 0.005",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "confidence_interval": {
+              "excerpt": "Beef 2.13 0.57 1.25-3.61 0.005",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "p_value": {
+              "excerpt": "Beef 2.13 0.57 1.25-3.61 0.005",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "comparison": {
+              "excerpt": "beef (OR trend = 2.13)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Results, paragraph 9"
+            },
+            "design": {
+              "excerpt": "In this study 242 lung cancer patients and their 484 matched controls",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Method, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "during October 2002 to October 2005.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Tehran, Iran",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Most of the cases and their controls were Persian.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Results, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Results, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Subjects were asked about frequency of consumption of individual foods with a question containing 6 possible answers",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 3"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 40397,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "abaf06812297e6c8372ea84310df483e7dd1a6129a7afb788d380791af8da2ca",
+      "pmc_source_receipt_digest": "72e806bdcb28a59b050261032c804833190a8ac436c33361cc9bcee59b222de4",
+      "pmc_source_raw_sha256": "18fb508d7e16ca8619fbeb840f3f0e77138571526bdf650df91c1ef136e09db8",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "98d659a3edd4613be86e72a2c7d0b94e952aadd85c88eec019276c6b95961332"
+    },
+    {
+      "context_id": "25416035|Vegetable and seed oil intake|Lung and bronchus cancer",
+      "pmid": "25416035",
+      "pmcid": "PMC4247167",
+      "published_date": "2014-11-21",
+      "title": "Nutrition and lung cancer: a case control study in Iran.",
+      "authors": [
+        "Hosseini M",
+        "Naghan PA",
+        "Jafari AM",
+        "Yousefifard M",
+        "Taslimi S",
+        "Khodadad K",
+        "Mohammadi F",
+        "Sadr M",
+        "Rezaei M",
+        "Mortaz E",
+        "Masjedi MR"
+      ],
+      "journal": "BMC cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This hospital-based case-control study evaluated the association between vegetable oils (sunflower oil and vegetable ghee) and incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "p_value"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 726,
+        "cases": 242,
+        "comparison_type": "Tertiles of sunflower oil consumption (middle and upper third vs lower third)",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "Middle and upper third of sunflower oil consumption",
+        "reference_group": "Lower third of sunflower oil consumption",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariate conditional logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": "Participants enrolled between October 2002 to 2005",
+        "continent": "Asia",
+        "country": "Iran",
+        "population": "Lung cancer patients and matched controls",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Sunflower oil consumption tertiles based on distribution in controls",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract; total_n derived from reported group counts 242 + 484 = 726"
+          },
+          "cases": {
+            "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The middle and upper third consumer groups were compared to the lower third according to the distribution in controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "Nutrition and lung cancer: a case control study in Iran.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "were enrolled between October 2002 to 2005",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "a case control study in Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "matched controls on age, sex, and place of residence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "sunflower oil (P = 0.006) remained as protective factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Trained physicians interviewed all participants with standardized questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "213d07d55a5fc8b3529b894a280f5f24b70c19cba0717869376d3ce4595576ad",
+        "estimate_bundle_digest": "ca3fcb3e3900c6d6337673091b9ab2fd0bfeff84dce525d24888c9530b08826d",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "18b83f5c681e0f1406dd3db7fbedefb264564d44943e2b4bdb881d87f9f6a62b",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": null,
+            "effect_type": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 726,
+            "cases": 242,
+            "comparison_type": "Tertiles of vegetable ghee consumption (middle and upper third vs lower third)",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Middle and upper third of vegetable ghee consumption",
+            "reference_group": "Lower third of vegetable ghee consumption",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Multivariate conditional logistic regression",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "case-control",
+            "timing": "Participants enrolled between October 2002 to 2005",
+            "continent": "Asia",
+            "country": "Iran",
+            "population": "Lung cancer patients and matched controls",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Vegetable ghee consumption tertiles based on distribution in controls",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "abstract; total_n derived from reported group counts 242 + 484 = 726"
+              },
+              "cases": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "abstract"
+              },
+              "effect_size": null,
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "The middle and upper third consumer groups were compared to the lower third according to the distribution in controls",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "abstract"
+              },
+              "design": {
+                "excerpt": "Nutrition and lung cancer: a case control study in Iran.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "title"
+              },
+              "timing": {
+                "excerpt": "were enrolled between October 2002 to 2005",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "abstract"
+              },
+              "continent": {
+                "excerpt": "a case control study in Iran",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "matched controls on age, sex, and place of residence",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "abstract"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "vegetable ghee (P < 0.0001) and, animal ghee (P = 0.015) remained as risk factors of lung cancer",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "abstract"
+              },
+              "exposure_measurement": {
+                "excerpt": "Trained physicians interviewed all participants with standardized questionnaires.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25416035/",
+                "location": "abstract"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "516c9757cf646014f5c7b555d8fcdaef3f8783fe893c856d7fbd4cd64cfc4f95",
+            "estimate_bundle_digest": "6aeb94eaffd6a9ea03654c0f64a6864a18651b2279449384683f1ceace1c2e53",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "76c3650de773c495c1f4b3d7b617f13763969901b4c2f186b357b1a3137b121e",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.28,
+            "effect_type": "OR",
+            "ci_lower": 0.11,
+            "ci_upper": 0.7,
+            "p_value": 0.006,
+            "total_n": 726,
+            "cases": 242,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "consumers (Yes)",
+            "reference_group": "non-consumers (No)",
+            "unit": "consumption status",
+            "scale": "binary",
+            "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other dietary factors",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.13,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "Iran",
+            "population": "Hospital-based cases and matched controls in Tehran, Iran",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Sunflower oil consumption (Yes vs No)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1; total_n derived from reported group counts 242 + 484 = 726"
+              },
+              "cases": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "p_value": {
+                "excerpt": "Sun flower oil 0.28 0.13 0.11-0.70 0.006",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 4"
+              },
+              "design": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Method, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "during October 2002 to October 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Tehran, Iran",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Most of the cases and their controls were Persian.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "oil (mixed vegetable oils, sunflower oil, cornflower oil, vegetable ghee and animal ghee).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 3"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "4259061892e35f568348136b7b891efd08875b273536302a1b6b78bdd3b1ad49",
+            "estimate_bundle_digest": "2b44f5887230dfd0f6d82f2288c3c67a2936a10ba4af5e727a4442a700222324",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Middle Eastern/North African",
+            "ethnicity_basis": "Population imputation: stated Middle Eastern/North African population -> Middle Eastern/North African",
+            "ethnicity_supporting_text": "Most of the cases and their controls were Persian.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 7.71,
+            "effect_type": "OR",
+            "ci_lower": 3.17,
+            "ci_upper": 18.74,
+            "p_value": 6.611653103460668e-06,
+            "total_n": 726,
+            "cases": 242,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "consumers (Yes)",
+            "reference_group": "non-consumers (No)",
+            "unit": "consumption status",
+            "scale": "binary",
+            "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other dietary factors",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.4533064645415106,
+            "design": "case-control",
+            "timing": "retrospective",
+            "continent": "Asia",
+            "country": "Iran",
+            "population": "Hospital-based cases and matched controls in Tehran, Iran",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Vegetable ghee consumption (Yes vs No)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1; total_n derived from reported group counts 242 + 484 = 726"
+              },
+              "cases": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls on age, sex, and place of residence were enrolled between October 2002 to 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "Table 5 Dietary risk factors for lung cancer; result of multivariate conditional logistic regression Diet OR a SE 95% CI P_value Raw vegetables Lower third Referent - - - Middle third 0.42 0.10 0.26-0.69 0.001 Upper third NS - - - Fruit 0.44 0.07 0.31-0.63 <0.0001 Rice Lower third Referent - - - Middle third 1.84 0.42 1.17-2.89 0.008 Upper third NS - - - Bread 1.54 0.32 1.02-2.32 0.04 Sheep and beef liver Lower third Referent - - - Middle third 3.03 1.16 1.44-6.40 0.004 Upper third NS - - - Butter 1.69 0.43 1.03-2.78 0.04 White cheese 3.09 0.91 1.73-5.50 <0.0001 Beef 2.13 0.57 1.25-3.61 0.005 Sun flower oil 0.28 0.13 0.11-0.70 0.006 Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001 Animal ghee 2.27 0.77 1.17-4.40 0.015 a Adjusted for smoking, ethnicity, marital status and education.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 5"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 4"
+              },
+              "design": {
+                "excerpt": "In this study 242 lung cancer patients and their 484 matched controls",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Method, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "during October 2002 to October 2005.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "Tehran, Iran",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Most of the cases and their controls were Persian.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Results, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "oil (mixed vegetable oils, sunflower oil, cornflower oil, vegetable ghee and animal ghee).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 4"
+              },
+              "exposure_measurement": {
+                "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                "location": "Methods, paragraph 3"
+              }
+            },
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "c2c4d2e266597f3a3c258629076ff69628f2566533be424ea80b107d2ddb48be",
+            "inversion_applied": false,
+            "estimate_identity_digest": "c2c4d2e266597f3a3c258629076ff69628f2566533be424ea80b107d2ddb48be",
+            "estimate_bundle_digest": "4890b133d1461995f1a5c1d95b6631ad3eff323736eefd9333f2761f8ec712a2",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Middle Eastern/North African",
+            "ethnicity_basis": "Population imputation: stated Middle Eastern/North African population -> Middle Eastern/North African",
+            "ethnicity_supporting_text": "Most of the cases and their controls were Persian.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, p_value"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "213d07d55a5fc8b3529b894a280f5f24b70c19cba0717869376d3ce4595576ad",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25416035|Vegetable and seed oil intake|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "This hospital-based case-control study evaluated the association between vegetable oils (sunflower oil and vegetable ghee) and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.28,
+          "effect_type": "OR",
+          "ci_lower": 0.11,
+          "ci_upper": 0.7,
+          "p_value": 0.006,
+          "total_n": 726,
+          "cases": 242,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "consumers (Yes)",
+          "reference_group": "non-consumers (No)",
+          "unit": "consumption status",
+          "scale": "binary",
+          "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other dietary factors",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": 0.13,
+          "design": "case-control",
+          "timing": "retrospective",
+          "continent": "Asia",
+          "country": "Iran",
+          "population": "Hospital-based cases and matched controls in Tehran, Iran",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Sunflower oil consumption (Yes vs No)",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "242 histologically and cytologically confirmed lung cancer cases",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Sun flower oil 0.28 0.13 0.11-0.70 0.006",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "confidence_interval": {
+              "excerpt": "Sun flower oil 0.28 0.13 0.11-0.70 0.006",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "p_value": {
+              "excerpt": "Sun flower oil 0.28 0.13 0.11-0.70 0.006",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 5"
+            },
+            "comparison": {
+              "excerpt": "Sunflower oil No Referent Yes",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 4"
+            },
+            "design": {
+              "excerpt": "In this study 242 lung cancer patients and their 484 matched controls",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Method, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "during October 2002 to October 2005.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Tehran, Iran",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Most of the cases and their controls were Persian.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Results, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Results, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "oil (mixed vegetable oils, sunflower oil, cornflower oil, vegetable ghee and animal ghee).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 4"
+            },
+            "exposure_measurement": {
+              "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+              "location": "Methods, paragraph 3"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 7.71,
+              "effect_type": "OR",
+              "ci_lower": 3.17,
+              "ci_upper": 18.74,
+              "p_value": "<0.0001",
+              "total_n": 726,
+              "cases": 242,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "consumers (Yes)",
+              "reference_group": "non-consumers (No)",
+              "unit": "consumption status",
+              "scale": "binary",
+              "adjusted_model": "Adjusted for smoking, ethnicity, marital status, education, and other dietary factors",
+              "subgroup": null,
+              "stratum": null,
+              "standard_error": 3.5,
+              "design": "case-control",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "Iran",
+              "population": "Hospital-based cases and matched controls in Tehran, Iran",
+              "gender": "Mixed",
+              "smoking_status": "NA",
+              "exposure_quantification": "Vegetable ghee consumption (Yes vs No)",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "242 histologically and cytologically confirmed lung cancer cases and their 484 matched controls",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "242 histologically and cytologically confirmed lung cancer cases",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 5"
+                },
+                "p_value": {
+                  "excerpt": "Vegetable ghee 7.71 3.50 3.17-18.74 <0.0001",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 5"
+                },
+                "comparison": {
+                  "excerpt": "Vegetable ghee No Referent Yes",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 4"
+                },
+                "design": {
+                  "excerpt": "In this study 242 lung cancer patients and their 484 matched controls",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Method, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "during October 2002 to October 2005.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Tehran, Iran",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "Most of the cases and their controls were Persian.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Results, paragraph 1"
+                },
+                "gender": {
+                  "excerpt": "Sex Male 356 (73.6) 178 (73.6) Female 128 (26.4) 64 (26.4)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Table 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Overall, 66.5% of cases (85.4% of men and 14.1% of women) and 40.3% of controls (52.2% of men and 7.1% of women) were smokers.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Results, paragraph 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "oil (mixed vegetable oils, sunflower oil, cornflower oil, vegetable ghee and animal ghee).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 4"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Trained physicians interviewed all cases and controls with structured questionnaire",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4247167/",
+                  "location": "Methods, paragraph 3"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "case_control",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 40397,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "abaf06812297e6c8372ea84310df483e7dd1a6129a7afb788d380791af8da2ca",
+      "pmc_source_receipt_digest": "72e806bdcb28a59b050261032c804833190a8ac436c33361cc9bcee59b222de4",
+      "pmc_source_raw_sha256": "18fb508d7e16ca8619fbeb840f3f0e77138571526bdf650df91c1ef136e09db8",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "718d5420401685e9de0621656dc83d708002bfdaf1c32635c7dd9888873ea3dc"
+    }
+  ]
+}

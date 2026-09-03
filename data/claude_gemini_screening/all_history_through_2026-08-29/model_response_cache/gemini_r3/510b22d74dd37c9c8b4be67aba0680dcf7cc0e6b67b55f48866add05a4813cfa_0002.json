@@ -1,0 +1,949 @@
+{
+  "schema_version": 1,
+  "receipt_id": "9d5c626ab450ea9d0a52c71ad3d77b6d2b6f86eef900930036822ea1def03a79",
+  "requested_at": "2026-09-03T17:44:10.875591-04:00",
+  "received_at": "2026-09-03T17:44:44.652226-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "510b22d74dd37c9c8b4be67aba0680dcf7cc0e6b67b55f48866add05a4813cfa",
+  "attempt": 2,
+  "context_ids": [
+    "36424907|Sugar-sweetened beverage intake|Lung and bronchus cancer"
+  ],
+  "exposure_weights": {
+    "Sugar-sweetened beverage intake": 1
+  },
+  "input_digest": "56aae98d109efbef21f70b1da12b474bd5be6c4ffc4a9a98e4dc077b9c0293bd",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 13130,
+    "cached_input_tokens": 0,
+    "output_tokens": 6493,
+    "reasoning_tokens": 2121
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.034196250000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "1bcc78e0-8e30-45aa-84cf-0adbe701c4b6",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.99.0",
+    "x-litellm-response-cost": "0.034196250000000004"
+  },
+  "output_sha256": "bebb995ef62ee4e6357997b46fa42d49e1981ed4378ef353b8a9d55992585d72",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"36424907|Sugar-sweetened beverage intake|Lung and bronchus cancer\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study analyzing the association between soft drink consumption and incident lung cancer risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.79,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.64,\n        \"ci_upper\": 0.97,\n        \"p_value\": 0.024,\n        \"total_n\": 97133,\n        \"cases\": 1517,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Both regular and diet soft drinks\",\n        \"reference_group\": \"None (no regular or diet soft drinks)\",\n        \"unit\": \"category\",\n        \"scale\": \"ordinal\",\n        \"adjusted_model\": \"Multivariable Cox model adjusted for age, sex, race, study center, arm, total energy intake, alcohol consumption, smoking status, BMI categories, physical activity, education, red meat intake, amounts of fruits and vegetables, coffee, and family history of LC\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial participants\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Both regular and diet soft drinks vs None\",\n        \"exposure_subtype\": \"whole_food\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"The final remaining data set for subsequent analyses with LC outcomes consisted of 97 133 observations.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Materials and methods, Study design and participants, paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"LC cases (n [%]) ... Yes: None 173 (2.0), Regular only 657 (1.8), Diet only 487 (1.4), Both 200 (1.3)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Table 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"For the total population, soft drink consumption had a protective effect with statistically significant adjusted HRs for the \\\"Both\\\" type with the \\\"None\\\" type as reference (hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Results, Association between soft drink consumption types and lung cancer risk, paragraph 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"(hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Results, Association between soft drink consumption types and lung cancer risk, paragraph 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"(hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Results, Association between soft drink consumption types and lung cancer risk, paragraph 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"The consumption of soft drink was divided into the following four types: 1, \\\"None\\\": No regular drinks or diet/sugar-free soft drinks; 2, \\\"Regular only\\\": Only regular soft drinks; 3, \\\"Diet only\\\": only diet/sugar-free soft drinks; 4, \\\"Both\\\": Both regular and diet/sugar-free soft drinks.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Materials and methods, Data collection, paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"In the present study, we performed a comprehensive analysis of prospectively collected data from the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Introduction, paragraph 3\"\n          },\n          \"timing\": {\n            \"excerpt\": \"The PLCO trial is a randomized, controlled, two-armed trial conducted by the National Cancer Institute ... All participants were followed up until they died or until December 31, 2009\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Materials and methods, Study design and participants, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"From 1993 to 2001, the PLCO trial enrolled 154 897 eligible participants aged 55 to 74 years from 10 study centers in the United States.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Materials and methods, Study design and participants, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 7841 (90.7) 33097 (89.4) 33755 (94.9) 14383 (90.4)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Male 5382 (62.3) 15916 (43.0) 21623 (60.8) 7093 (44.6) Female 3261 (37.7) 21103 (57.0) 13934 (39.2) 8821 (55.4)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status (n [%]) Never ... Ever ... Current\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"The consumption of soft drink was divided into the following four types: 1, \\\"None\\\": No regular drinks or diet/sugar-free soft drinks; 2, \\\"Regular only\\\": Only regular soft drinks; 3, \\\"Diet only\\\": only diet/sugar-free soft drinks; 4, \\\"Both\\\": Both regular and diet/sugar-free soft drinks.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Materials and methods, Data collection, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"DHQ provided the daily gram of consumption of regular and diet/sugar-free soft drinks which was calculated using the detailed analysis file output by DietCalc based on the coded responses to soft drink consumption frequency and serving size questions.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n            \"location\": \"Materials and methods, Data collection, paragraph 2\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.62,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.45,\n            \"ci_upper\": 0.87,\n            \"p_value\": 0.005,\n            \"total_n\": 47119,\n            \"cases\": null,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Both regular and diet soft drinks\",\n            \"reference_group\": \"None (no regular or diet soft drinks)\",\n            \"unit\": \"category\",\n            \"scale\": \"ordinal\",\n            \"adjusted_model\": \"Multivariable Cox model adjusted for age, race, study center, arm, total energy intake, alcohol consumption, smoking status, BMI categories, physical activity, education, red meat intake, amounts of fruits and vegetables, coffee, family history of LC, and estrogen use\",\n            \"subgroup\": \"Females\",\n            \"stratum\": null,\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"PLCO Cancer Screening Trial female participants\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"Both regular and diet soft drinks vs None\",\n            \"exposure_subtype\": \"whole_food\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Female 3261 (37.7) 21103 (57.0) 13934 (39.2) 8821 (55.4)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Table 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"All LC cases were confirmed by pathology.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Materials and methods, Confirmation of lung cancer and all-cancer, paragraph 2\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"For the female subgroup, \\\"Diet only\\\" and \\\"Both\\\" types had statistically significant adjusted HRs with the \\\"None\\\" type as reference ... \\\"Both\\\", HR=0.62, 95% CI: 0.45–0.87, P =0.005\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Results, Association between soft drink consumption types and lung cancer risk, paragraph 3\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"\\\"Both\\\", HR=0.62, 95% CI: 0.45–0.87, P =0.005\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Results, Association between soft drink consumption types and lung cancer risk, paragraph 3\"\n              },\n              \"p_value\": {\n                \"excerpt\": \"\\\"Both\\\", HR=0.62, 95% CI: 0.45–0.87, P =0.005\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Results, Association between soft drink consumption types and lung cancer risk, paragraph 3\"\n              },\n              \"comparison\": {\n                \"excerpt\": \"For the female subgroup, \\\"Diet only\\\" and \\\"Both\\\" types had statistically significant adjusted HRs with the \\\"None\\\" type as reference\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Results, Association between soft drink consumption types and lung cancer risk, paragraph 3\"\n              },\n              \"design\": {\n                \"excerpt\": \"In the present study, we performed a comprehensive analysis of prospectively collected data from the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Introduction, paragraph 3\"\n              },\n              \"timing\": {\n                \"excerpt\": \"The PLCO trial is a randomized, controlled, two-armed trial conducted by the National Cancer Institute ... All participants were followed up until they died or until December 31, 2009\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Materials and methods, Study design and participants, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"From 1993 to 2001, the PLCO trial enrolled 154 897 eligible participants aged 55 to 74 years from 10 study centers in the United States.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Materials and methods, Study design and participants, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White 7841 (90.7) 33097 (89.4) 33755 (94.9) 14383 (90.4)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"For the female subgroup, \\\"Diet only\\\" and \\\"Both\\\" types had statistically significant adjusted HRs with the \\\"None\\\" type as reference\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Results, Association between soft drink consumption types and lung cancer risk, paragraph 3\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Smoking status (n [%]) Never ... Ever ... Current\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"The consumption of soft drink was divided into the following four types: 1, \\\"None\\\": No regular drinks or diet/sugar-free soft drinks; 2, \\\"Regular only\\\": Only regular soft drinks; 3, \\\"Diet only\\\": only diet/sugar-free soft drinks; 4, \\\"Both\\\": Both regular and diet/sugar-free soft drinks.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Materials and methods, Data collection, paragraph 2\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"DHQ provided the daily gram of consumption of regular and diet/sugar-free soft drinks which was calculated using the detailed analysis file output by DietCalc based on the coded responses to soft drink consumption frequency and serving size questions.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/\",\n                \"location\": \"Materials and methods, Data collection, paragraph 2\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "36424907|Sugar-sweetened beverage intake|Lung and bronchus cancer",
+      "pmid": "36424907",
+      "pmcid": "PMC9724159",
+      "published_date": "2022-11-20",
+      "title": "Association between soft drink consumption types and risk of lung cancer and all-cancer: A prospective study of PLCO data.",
+      "authors": [
+        "You D",
+        "Xu H",
+        "Chen X",
+        "Zhou J",
+        "Wu Y",
+        "Tang Y",
+        "Wang Z",
+        "Zhao Y",
+        "Shao F"
+      ],
+      "journal": "Journal of biomedical research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+      "exposure": "Sugar-sweetened beverage intake",
+      "cancer": "Lung and bronchus cancer",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study analyzing the association between soft drink consumption and incident lung cancer risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper",
+        "p_value",
+        "total_n",
+        "cases"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "regular soft drink consumers vs no soft drink consumers",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "consumption of regular soft drinks",
+        "reference_group": "no soft drinks at all",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Multivariable Cox proportional hazards adjusted for relevant confounders",
+        "subgroup": "total PLCO population",
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "population": "Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial participants",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "type of soft drink consumption (regular vs diet/sugar-free vs none)",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": {
+            "excerpt": "consumption of both regular and diet soft drinks was associated with a significantly reduced risk of LC compared with no soft drinks at all",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "consumption of both regular and diet soft drinks was associated with a significantly reduced risk of LC compared with no soft drinks at all",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "based on the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "A prospective study of PLCO data",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+            "location": "title"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "In the PLCO population, female subgroup, and the ever/current smoker subgroup",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+            "location": "abstract, results"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "the relationship between the types of soft drinks (regular and diet/sugar-free) and lung cancer (LC)/all-cancer (AC) risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+            "location": "abstract, background"
+          },
+          "exposure_measurement": {
+            "excerpt": "we comprehensively assessed the influence of the type of soft drink consumption on LC/AC risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+            "location": "abstract, background"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "f61a1e39e985d26d817a1209c8b9aa1d55d284ec4138da91f5a61a52438e9377",
+        "estimate_bundle_digest": "78336b585670561435efa683ee2c8ee9a8d6c188f2c72e64bd50d292958e602d",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "7a1cf4e8649fef83f6ea07d727e4f20728523d9e0ec95826dfdffebf01b8f2f6",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": null,
+            "effect_type": "HR",
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": null,
+            "cases": null,
+            "comparison_type": "regular soft drink consumers vs no soft drink consumers",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "consumption of regular soft drinks",
+            "reference_group": "no soft drinks at all",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Multivariable Cox proportional hazards adjusted for relevant confounders",
+            "subgroup": "female subgroup",
+            "stratum": "women",
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": null,
+            "country": null,
+            "population": "Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial participants",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "type of soft drink consumption (regular vs diet/sugar-free vs none)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": null,
+              "cases": null,
+              "effect_size": {
+                "excerpt": "In the PLCO population, female subgroup, and the ever/current smoker subgroup, consumption of both regular and diet soft drinks was associated with a significantly reduced risk of LC",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "consumption of both regular and diet soft drinks was associated with a significantly reduced risk of LC compared with no soft drinks at all",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "based on the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "A prospective study of PLCO data",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "title"
+              },
+              "continent": null,
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "female subgroup",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, results"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "the types of soft drinks (regular and diet/sugar-free)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, background"
+              },
+              "exposure_measurement": {
+                "excerpt": "the influence of the type of soft drink consumption on LC/AC risk",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, background"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "ebbce09b9301cfb5879dc3990a82e8d6aab1460274df0d5a206714534b5c1566",
+            "estimate_bundle_digest": "139a7ef7dfe59cf5b74a58c34faf45e1f5fb21be6a2c1c0c3e47dbe63004f163",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "452e1d6f4142fa8e64ddbf42f0af5ab9ad149e852778dcfe8ce3c829218f9d21",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": null,
+            "effect_type": "HR",
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": null,
+            "cases": null,
+            "comparison_type": "regular soft drink consumers vs no soft drink consumers",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "consumption of regular soft drinks",
+            "reference_group": "no soft drinks at all",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": "Multivariable Cox proportional hazards adjusted for relevant confounders",
+            "subgroup": "ever/current smoker subgroup",
+            "stratum": "ever/current smokers",
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": null,
+            "country": null,
+            "population": "Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial participants",
+            "gender": "Mixed",
+            "smoking_status": "current smoker",
+            "exposure_quantification": "type of soft drink consumption (regular vs diet/sugar-free vs none)",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": null,
+              "cases": null,
+              "effect_size": {
+                "excerpt": "In the PLCO population, female subgroup, and the ever/current smoker subgroup, consumption of both regular and diet soft drinks was associated with a significantly reduced risk of LC",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "consumption of both regular and diet soft drinks was associated with a significantly reduced risk of LC compared with no soft drinks at all",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "based on the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, methods"
+              },
+              "timing": {
+                "excerpt": "A prospective study of PLCO data",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "title"
+              },
+              "continent": null,
+              "ethnicity": null,
+              "gender": null,
+              "smoking_status": {
+                "excerpt": "the ever/current smoker subgroup",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, results"
+              },
+              "exposure_quantification": {
+                "excerpt": "the types of soft drinks (regular and diet/sugar-free)",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, background"
+              },
+              "exposure_measurement": {
+                "excerpt": "the influence of the type of soft drink consumption on LC/AC risk",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36424907/",
+                "location": "abstract, background"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "6f8f3261062a17fa4342b461e312e2369ae3ab803ff542f74255d264d2897a85",
+            "estimate_bundle_digest": "8db122b4a3fb8ebe7277f9a53f239413c636939a20796508d6ff3380a9a46a44",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "e0039a03e26271ea33aba297e8557fe2b9795634938be30863ef9275a8493797",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.79,
+            "effect_type": "HR",
+            "ci_lower": 0.64,
+            "ci_upper": 0.97,
+            "p_value": 0.024,
+            "total_n": 97133,
+            "cases": 1517,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Both regular and diet soft drinks",
+            "reference_group": "None (no regular or diet soft drinks)",
+            "unit": "category",
+            "scale": "ordinal",
+            "adjusted_model": "Multivariable Cox model adjusted for age, sex, race, study center, arm, total energy intake, alcohol consumption, smoking status, BMI categories, physical activity, education, red meat intake, amounts of fruits and vegetables, coffee, and family history of LC",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial participants",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Both regular and diet soft drinks vs None",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The final remaining data set for subsequent analyses with LC outcomes consisted of 97 133 observations. The same quality control process was also conducted for AC outcomes, and the final data set consisted of 92 997 observations.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Study design and participants, paragraph 2"
+              },
+              "cases": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Table 1"
+              },
+              "effect_size": {
+                "excerpt": "For the total population, soft drink consumption had a protective effect with statistically significant adjusted HRs for the \"Both\" type with the \"None\" type as reference (hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024). Both regular and diet/sugar-free soft drink consumption were associated with a significant reduction in LC risk.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 2"
+              },
+              "confidence_interval": {
+                "excerpt": "For the total population, soft drink consumption had a protective effect with statistically significant adjusted HRs for the \"Both\" type with the \"None\" type as reference (hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 2"
+              },
+              "p_value": {
+                "excerpt": "(hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 2"
+              },
+              "comparison": {
+                "excerpt": "The consumption of soft drink was divided into the following four types: 1, \"None\": No regular drinks or diet/sugar-free soft drinks; 2, \"Regular only\": Only regular soft drinks; 3, \"Diet only\": only diet/sugar-free soft drinks; 4, \"Both\": Both regular and diet/sugar-free soft drinks.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Data collection, paragraph 2"
+              },
+              "design": {
+                "excerpt": "In the present study, we performed a comprehensive analysis of prospectively collected data from the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Introduction, paragraph 3"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Study design and participants, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "From 1993 to 2001, the PLCO trial enrolled 154 897 eligible participants aged 55 to 74 years from 10 study centers in the United States.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Study design and participants, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "White 7841 (90.7) 33097 (89.4) 33755 (94.9) 14383 (90.4)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "Male 5382 (62.3) 15916 (43.0) 21623 (60.8) 7093 (44.6) Female 3261 (37.7) 21103 (57.0) 13934 (39.2) 8821 (55.4)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "The consumption of soft drink was divided into the following four types: 1, \"None\": No regular drinks or diet/sugar-free soft drinks; 2, \"Regular only\": Only regular soft drinks; 3, \"Diet only\": only diet/sugar-free soft drinks; 4, \"Both\": Both regular and diet/sugar-free soft drinks.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Data collection, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Data collection, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "79dba49e09fe91801ea5e40bd257cb63d2c88ec4575e17d86ce5bb9c31e3d292",
+            "estimate_bundle_digest": "545b39a8eafefde81b0beddddaf4373553056f764b6f1906e7c2aa473a9a7274",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White 7841 (90.7) 33097 (89.4) 33755 (94.9) 14383 (90.4)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.62,
+            "effect_type": "HR",
+            "ci_lower": 0.45,
+            "ci_upper": 0.87,
+            "p_value": 0.005,
+            "total_n": 47119,
+            "cases": null,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Both regular and diet soft drinks",
+            "reference_group": "None (no regular or diet soft drinks)",
+            "unit": "category",
+            "scale": "ordinal",
+            "adjusted_model": "Multivariable Cox model adjusted for age, race, study center, arm, total energy intake, alcohol consumption, smoking status, BMI categories, physical activity, education, red meat intake, amounts of fruits and vegetables, coffee, family history of LC, and estrogen use",
+            "subgroup": "Females",
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "PLCO Cancer Screening Trial female participants",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "Both regular and diet soft drinks vs None",
+            "exposure_subtype": "whole_food",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Table 1"
+              },
+              "cases": {
+                "excerpt": "All LC cases were confirmed by pathology.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Confirmation of lung cancer and all-cancer, paragraph 2"
+              },
+              "effect_size": {
+                "excerpt": "For the female subgroup, \"Diet only\" and \"Both\" types had statistically significant adjusted HRs with the \"None\" type as reference (\"Diet only\", HR=0.78, 95% CI: 0.61–0.99, P =0.043; \"Both\", HR=0.62, 95% CI: 0.45–0.87, P =0.005).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+              },
+              "confidence_interval": {
+                "excerpt": "For the female subgroup, \"Diet only\" and \"Both\" types had statistically significant adjusted HRs with the \"None\" type as reference (\"Diet only\", HR=0.78, 95% CI: 0.61–0.99, P =0.043; \"Both\", HR=0.62, 95% CI: 0.45–0.87, P =0.005).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+              },
+              "p_value": {
+                "excerpt": "\"Both\", HR=0.62, 95% CI: 0.45–0.87, P =0.005",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+              },
+              "comparison": {
+                "excerpt": "For the female subgroup, \"Diet only\" and \"Both\" types had statistically significant adjusted HRs with the \"None\" type as reference",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+              },
+              "design": {
+                "excerpt": "In the present study, we performed a comprehensive analysis of prospectively collected data from the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Introduction, paragraph 3"
+              },
+              "timing": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Study design and participants, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "From 1993 to 2001, the PLCO trial enrolled 154 897 eligible participants aged 55 to 74 years from 10 study centers in the United States.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Study design and participants, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "White 7841 (90.7) 33097 (89.4) 33755 (94.9) 14383 (90.4)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "For the female subgroup, \"Diet only\" and \"Both\" types had statistically significant adjusted HRs with the \"None\" type as reference",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "The consumption of soft drink was divided into the following four types: 1, \"None\": No regular drinks or diet/sugar-free soft drinks; 2, \"Regular only\": Only regular soft drinks; 3, \"Diet only\": only diet/sugar-free soft drinks; 4, \"Both\": Both regular and diet/sugar-free soft drinks.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Data collection, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                "location": "Materials and methods, Data collection, paragraph 2"
+              }
+            },
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "84c768dfc72008ce08c0784f866061ef376b09ecd0e29ae577d8383bf431262a",
+            "estimate_bundle_digest": "c42c1ad3ecb0cc726279758fe272f44decf71ff09eee8f9af67cf377d38e4887",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White 7841 (90.7) 33097 (89.4) 33755 (94.9) 14383 (90.4)",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, effect_size, p_value, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "f61a1e39e985d26d817a1209c8b9aa1d55d284ec4138da91f5a61a52438e9377",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "36424907|Sugar-sweetened beverage intake|Lung and bronchus cancer",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study analyzing the association between soft drink consumption and incident lung cancer risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.79,
+          "effect_type": "HR",
+          "ci_lower": 0.64,
+          "ci_upper": 0.97,
+          "p_value": 0.024,
+          "total_n": 97133,
+          "cases": 1517,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Both regular and diet soft drinks",
+          "reference_group": "None (no regular or diet soft drinks)",
+          "unit": "category",
+          "scale": "ordinal",
+          "adjusted_model": "Multivariable Cox model adjusted for age, sex, race, study center, arm, total energy intake, alcohol consumption, smoking status, BMI categories, physical activity, education, red meat intake, amounts of fruits and vegetables, coffee, and family history of LC",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial participants",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Both regular and diet soft drinks vs None",
+          "exposure_subtype": "whole_food",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "The final remaining data set for subsequent analyses with LC outcomes consisted of 97 133 observations.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Materials and methods, Study design and participants, paragraph 2"
+            },
+            "cases": {
+              "excerpt": "LC cases (n [%]) ... Yes: None 173 (2.0), Regular only 657 (1.8), Diet only 487 (1.4), Both 200 (1.3)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Table 1"
+            },
+            "effect_size": {
+              "excerpt": "For the total population, soft drink consumption had a protective effect with statistically significant adjusted HRs for the \"Both\" type with the \"None\" type as reference (hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 2"
+            },
+            "confidence_interval": {
+              "excerpt": "(hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 2"
+            },
+            "p_value": {
+              "excerpt": "(hazard ratio [HR]=0.79, 95% confidence interval [CI]: 0.64–0.97, P =0.024)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 2"
+            },
+            "comparison": {
+              "excerpt": "The consumption of soft drink was divided into the following four types: 1, \"None\": No regular drinks or diet/sugar-free soft drinks; 2, \"Regular only\": Only regular soft drinks; 3, \"Diet only\": only diet/sugar-free soft drinks; 4, \"Both\": Both regular and diet/sugar-free soft drinks.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Materials and methods, Data collection, paragraph 2"
+            },
+            "design": {
+              "excerpt": "In the present study, we performed a comprehensive analysis of prospectively collected data from the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Introduction, paragraph 3"
+            },
+            "timing": {
+              "excerpt": "The PLCO trial is a randomized, controlled, two-armed trial conducted by the National Cancer Institute ... All participants were followed up until they died or until December 31, 2009",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Materials and methods, Study design and participants, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "From 1993 to 2001, the PLCO trial enrolled 154 897 eligible participants aged 55 to 74 years from 10 study centers in the United States.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Materials and methods, Study design and participants, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "White 7841 (90.7) 33097 (89.4) 33755 (94.9) 14383 (90.4)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "Male 5382 (62.3) 15916 (43.0) 21623 (60.8) 7093 (44.6) Female 3261 (37.7) 21103 (57.0) 13934 (39.2) 8821 (55.4)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status (n [%]) Never ... Ever ... Current",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "The consumption of soft drink was divided into the following four types: 1, \"None\": No regular drinks or diet/sugar-free soft drinks; 2, \"Regular only\": Only regular soft drinks; 3, \"Diet only\": only diet/sugar-free soft drinks; 4, \"Both\": Both regular and diet/sugar-free soft drinks.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Materials and methods, Data collection, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "DHQ provided the daily gram of consumption of regular and diet/sugar-free soft drinks which was calculated using the detailed analysis file output by DietCalc based on the coded responses to soft drink consumption frequency and serving size questions.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+              "location": "Materials and methods, Data collection, paragraph 2"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.62,
+              "effect_type": "HR",
+              "ci_lower": 0.45,
+              "ci_upper": 0.87,
+              "p_value": 0.005,
+              "total_n": 47119,
+              "cases": null,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Both regular and diet soft drinks",
+              "reference_group": "None (no regular or diet soft drinks)",
+              "unit": "category",
+              "scale": "ordinal",
+              "adjusted_model": "Multivariable Cox model adjusted for age, race, study center, arm, total energy intake, alcohol consumption, smoking status, BMI categories, physical activity, education, red meat intake, amounts of fruits and vegetables, coffee, family history of LC, and estrogen use",
+              "subgroup": "Females",
+              "stratum": null,
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "PLCO Cancer Screening Trial female participants",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "Both regular and diet soft drinks vs None",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Female 3261 (37.7) 21103 (57.0) 13934 (39.2) 8821 (55.4)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Table 1"
+                },
+                "cases": {
+                  "excerpt": "All LC cases were confirmed by pathology.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Materials and methods, Confirmation of lung cancer and all-cancer, paragraph 2"
+                },
+                "effect_size": {
+                  "excerpt": "For the female subgroup, \"Diet only\" and \"Both\" types had statistically significant adjusted HRs with the \"None\" type as reference ... \"Both\", HR=0.62, 95% CI: 0.45–0.87, P =0.005",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "\"Both\", HR=0.62, 95% CI: 0.45–0.87, P =0.005",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+                },
+                "p_value": {
+                  "excerpt": "\"Both\", HR=0.62, 95% CI: 0.45–0.87, P =0.005",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+                },
+                "comparison": {
+                  "excerpt": "For the female subgroup, \"Diet only\" and \"Both\" types had statistically significant adjusted HRs with the \"None\" type as reference",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+                },
+                "design": {
+                  "excerpt": "In the present study, we performed a comprehensive analysis of prospectively collected data from the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Introduction, paragraph 3"
+                },
+                "timing": {
+                  "excerpt": "The PLCO trial is a randomized, controlled, two-armed trial conducted by the National Cancer Institute ... All participants were followed up until they died or until December 31, 2009",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Materials and methods, Study design and participants, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "From 1993 to 2001, the PLCO trial enrolled 154 897 eligible participants aged 55 to 74 years from 10 study centers in the United States.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Materials and methods, Study design and participants, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "White 7841 (90.7) 33097 (89.4) 33755 (94.9) 14383 (90.4)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "For the female subgroup, \"Diet only\" and \"Both\" types had statistically significant adjusted HRs with the \"None\" type as reference",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Results, Association between soft drink consumption types and lung cancer risk, paragraph 3"
+                },
+                "smoking_status": {
+                  "excerpt": "Smoking status (n [%]) Never ... Ever ... Current",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "The consumption of soft drink was divided into the following four types: 1, \"None\": No regular drinks or diet/sugar-free soft drinks; 2, \"Regular only\": Only regular soft drinks; 3, \"Diet only\": only diet/sugar-free soft drinks; 4, \"Both\": Both regular and diet/sugar-free soft drinks.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Materials and methods, Data collection, paragraph 2"
+                },
+                "exposure_measurement": {
+                  "excerpt": "DHQ provided the daily gram of consumption of regular and diet/sugar-free soft drinks which was calculated using the detailed analysis file output by DietCalc based on the coded responses to soft drink consumption frequency and serving size questions.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724159/",
+                  "location": "Materials and methods, Data collection, paragraph 2"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 35529,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "b87c6b367dcc0b13607f50eb84806194cc2564de8170e9a166fdfe8c730f3a8f",
+      "pmc_source_receipt_digest": "b6c5430aecb1d1fbe41bd6afe686affe619271f75fb46af08e08195629957cc3",
+      "pmc_source_raw_sha256": "cdaceb78b21a54ffd655b00b585490d91ec8aba26c8a6cc765408a441d86f7d5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "6b9b3c7b469ea40cd3e2c387a70696e78d227bbe400d1e947f0d3a45ed795234"
+    }
+  ]
+}
