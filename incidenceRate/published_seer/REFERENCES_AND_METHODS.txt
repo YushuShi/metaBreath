@@ -19,6 +19,18 @@ Both Sexes values are direct SEER estimates and are not 50:50 sex averages.
 The estimates describe a hypothetical population subject to observed period rates,
 not a forecast of an actual cohort's future cancer incidence.
 
+The current application includes eight exactly published race/ethnicity
+definitions for the existing Both Sexes population: All Races / Ethnicities,
+Hispanic (any race), Non-Hispanic American Indian / Alaska Native,
+Non-Hispanic Asian / Pacific Islander, Non-Hispanic Black, Non-Hispanic White,
+Black (includes Hispanic), and White (includes Hispanic). The final two groups
+overlap the Hispanic/non-Hispanic definitions and are never merged with them.
+All 1184 numeric lookup values are direct source values for Lung and Bronchus
+or Larynx; unsupported respiratory subtype tables remain blank for every race.
+
+Rebuild these local assets offline: python scripts/build_ethnicity_baselines.py
+Verify reproducibility: python scripts/build_ethnicity_baselines.py --check
+
 Raw original JSON snapshots and URL/SHA-256 metadata are in sources/.
 Each SOURCE_VALUE_RECORDS.csv row records the JSON key, confidence limits,
 source bytes hash and source URL. TABLE_MANIFEST.csv records exact disease,
@@ -34,43 +46,43 @@ explain each numerical change. Remaining-lifetime risk is not a finite interval.
 Disease mappings and app aliases:
 
 Lung and bronchus cancer: Lung and Bronchus
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 Official disease reference: https://seer.cancer.gov/statistics-network/explorer/application.html?site=47&data_type=6&graph_type=7&compareBy=sex
 
 Non-small cell lung cancer: UNSUPPORTED
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 No exact site/histology endpoint in published SEER risk data; no parent-site allocation.
 
 Lung adenocarcinoma: UNSUPPORTED
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 No exact site/histology endpoint in published SEER risk data; no parent-site allocation.
 
 Lung squamous cell carcinoma: UNSUPPORTED
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 No exact site/histology endpoint in published SEER risk data; no parent-site allocation.
 
 Large cell carcinoma of the lung: UNSUPPORTED
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 No exact site/histology endpoint in published SEER risk data; no parent-site allocation.
 
 Small cell lung cancer: UNSUPPORTED
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 No exact site/histology endpoint in published SEER risk data; no parent-site allocation.
 
 Laryngeal cancer: Larynx
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 Official disease reference: https://seer.cancer.gov/statistics-network/explorer/application.html?site=46&data_type=6&graph_type=7&compareBy=sex
 
 Nasal cavity and paranasal sinus cancer: UNSUPPORTED
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 No exact site/histology endpoint in published SEER risk data; no parent-site allocation.
 
 Tracheal cancer: UNSUPPORTED
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 No exact site/histology endpoint in published SEER risk data; no parent-site allocation.
 
 Pleural mesothelioma: UNSUPPORTED
-Definition: General population, all smoking histories combined; sexes pooled as supplied by SEER.
+Definition: General population, all smoking histories combined; race/ethnicity exactly as selected and sexes pooled as supplied by SEER.
 No exact endpoint in published SEER risk data. Mesothelioma (all sites) is not pleural mesothelioma.
 
 Smoking-specific risk is unavailable; supported risks describe the general population.

@@ -30,11 +30,36 @@ baseline risk.
 | Pleural mesothelioma | malignant pleural mesothelioma; pleural malignant mesothelioma; mesothelioma of the pleura; pleural mesothelioma cancer; malignant pleural tumor; malignant pleural tumour | 0.04% |
 
 - Adjusted and unadjusted OR, RR, HR, and IRR labels are normalized to their
-  base measure. RR estimates remain RR; OR, HR, and IRR estimates are converted
-  to RR with the lifetime incidence of the matched disease row above.
+  base measure. The saved offline analyses retain their existing lifetime-risk
+  defaults above. The interactive UI uses the finite-interval reference risk
+  selected in **Settings → Baseline incidence** for ratio conversion, estimated
+  cases and prospective sample-size planning.
 - The interface uses a pearl/light-gray theme.
 - The public app is cache-only. New evidence reaches the web platform only
   through the audited monthly workflow.
+
+### Ethnicity-specific reference risk
+
+The UI offers all eight published SEER race/ethnicity definitions, matching
+MetaGut: all races/ethnicities, Hispanic (any race), non-Hispanic American
+Indian/Alaska Native, non-Hispanic Asian/Pacific Islander, non-Hispanic Black,
+non-Hispanic White, Black including Hispanic, and White including Hispanic.
+The last two categories overlap the mutually exclusive non-Hispanic/Hispanic
+categories; the selected definition is preserved exactly.
+
+Published finite-interval risks are available for lung and bronchus cancer and
+laryngeal cancer, using the directly reported Both Sexes population. Changing
+ethnicity updates the reference risk and the calculations based on it without
+changing each article's extracted population or effects. The default remains
+all races/ethnicities, age 60, with 10 years of follow-up.
+
+The source is the [NCI SEER Explorer November 2025 submission](https://seer.cancer.gov/statistics-network/explorer/revisions.html),
+released April 22, 2026, with risk estimates for 2021–2023. Exact values and source
+keys are saved in `static/seer-baseline.json` and `incidenceRate/published_seer/`.
+Age and follow-up use five-year steps, ending by age 90. No parent-site estimate
+is substituted for an unsupported subtype, and no smoking-specific or
+unpublished ethnicity risk is inferred. A manual reference risk remains
+available in Settings.
 
 ## Evidence screening
 

@@ -82,7 +82,9 @@
         if ($('settings-disease-name')) $('settings-disease-name').textContent=info.disease?.label || $('disease')?.selectedOptions?.[0]?.textContent || $('disease')?.value || 'Select a disease on the main page';
         if ($('settings-disease-definition')) $('settings-disease-definition').textContent=info.disease?.definition || '';
         if ($('settings-risk-value')) $('settings-risk-value').textContent=info.available ? `${info.risk_percent}%` : 'Unavailable';
-        if ($('settings-risk-context')) $('settings-risk-context').textContent=`Age ${state.age}, observed for ${state.years} years, through age ${state.age+state.years}. ${info.available ? (state.baseline_source==='manual' ? 'Manual reference risk.' : 'Directly published SEER value.') : info.reason}`;
+        const sexLabel=(catalog?.sexes || []).find(item=>item.id===state.sex)?.label || state.sex;
+        const raceLabel=(catalog?.races || []).find(item=>item.id===state.race)?.label || state.race;
+        if ($('settings-risk-context')) $('settings-risk-context').textContent=`${sexLabel}; ${raceLabel}. Age ${state.age}, observed for ${state.years} years, through age ${state.age+state.years}. ${info.available ? (state.baseline_source==='manual' ? 'Manual reference risk.' : 'Directly published SEER value.') : info.reason}`;
         const note=info.available ? 'The selected reference risk is used for effect-measure conversion and prospective planning. Case-control planning uses OR and exposure prevalence.' : `${info.reason} HR ≈ RR ≈ OR is used as an identity approximation. Prospective sample size requires a baseline; case-control planning can use the approximate OR and control exposure percentage.`;
         if ($('settings-baseline-note')) $('settings-baseline-note').textContent=note;
         if ($('analysis-baseline-notice')) {$('analysis-baseline-notice').textContent=note;$('analysis-baseline-notice').classList.toggle('baseline-unavailable',!info.available);}
