@@ -443,7 +443,6 @@ def merge_r3_estimate_bundle(
             "comparison_direction",
             "comparison_group",
             "reference_group",
-            "adjusted_model",
             "total_n",
         )
         if r3.get(field) in (None, "")

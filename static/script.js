@@ -1,3 +1,4 @@
+let latestAnalysisRequest = 0;
 
 let currentStudies = [];
 let allStudies = []; // Store full dataset
@@ -11,6 +12,37 @@ function uiText(source, variables = {}) {
     return String(source).replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key) => (
         Object.prototype.hasOwnProperty.call(variables, key) ? String(variables[key]) : match
     ));
+}
+function directionIsImputed(study) {
+    return ['direction_imputed', 'effect_direction_imputed', 'Effect Direction Imputed']
+        .some(field => study[field] === true || String(study[field] || '').toLowerCase() === 'true');
+}
+
+function directionImputationReason(study) {
+    if (!directionIsImputed(study)) return '';
+    const reason = String(study.direction_imputation_reason || study.effect_direction_imputation_reason || '').trim();
+    if (reason && !['na', 'n/a', '-', 'none'].includes(reason.toLowerCase())) return reason;
+    const comparison = study.comparison || study.comparison_type || 'high vs low / yes vs no';
+    return uiText('Assumed {comparison}; direction was not explicit in the article.', { comparison });
+}
+
+function appendDirectionImputationNotice(container, study, showReason = false) {
+    if (!container || !directionIsImputed(study)) return;
+    const reason = directionImputationReason(study);
+    const badge = document.createElement('span');
+    badge.className = 'direction-imputed-badge';
+    badge.textContent = uiText('Direction imputed');
+    badge.title = reason;
+    badge.tabIndex = 0;
+    badge.setAttribute('aria-label', `${uiText('Direction imputed')}: ${reason}`);
+    container.appendChild(badge);
+    if (showReason) {
+        const explanation = document.createElement('span');
+        explanation.className = 'direction-imputation-reason notranslate';
+        explanation.setAttribute('translate', 'no');
+        explanation.textContent = reason;
+        container.appendChild(explanation);
+    }
 }
 let reviewStoreWarningShown = false;
 
@@ -90,6 +122,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         pooledPi: document.getElementById('pooled-pi'),
         pooledPowerPerGroup: document.getElementById('pooled-power-per-group')
     };
+    window.addEventListener('analysissettingsready', () => updateBaselineIncidence());
+    window.addEventListener('analysissettingschange', () => {
+        updateBaselineIncidence();
+        if (currentStudies.length) {
+            const selected = new Set(Array.from(document.querySelectorAll('.study-checkbox:checked')).map(el => el.dataset.index));
+            renderStudiesTable();
+            document.querySelectorAll('.study-checkbox').forEach(el => {if (!el.disabled) el.checked = selected.has(el.dataset.index);});
+            if (elements.updateBtn) {elements.updateBtn.disabled = false;elements.updateBtn.click();}
+        } else if (elements.loading && !elements.loading.classList.contains('hidden')) runAnalysis();
+    });
+
 
     function meetsDefaultJbiThreshold(study) {
         const rating = String(study['Quality Score'] || '').trim().toLowerCase();
@@ -772,7 +815,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Select All Logic (Fixed Nesting)
     if (elements.selectAllCheckbox) {
         elements.selectAllCheckbox.addEventListener('change', (e) => {
-            const checkboxes = document.querySelectorAll('.study-checkbox');
+            const checkboxes = document.querySelectorAll('.study-checkbox:not(:disabled)');
             checkboxes.forEach(cb => cb.checked = e.target.checked);
         });
     }
@@ -781,7 +824,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.addEventListener('change', (e) => {
         if (e.target && e.target.classList.contains('study-checkbox')) {
             if (elements.selectAllCheckbox) {
-                const checkboxes = document.querySelectorAll('.study-checkbox');
+                const checkboxes = document.querySelectorAll('.study-checkbox:not(:disabled)');
                 const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
                 elements.selectAllCheckbox.checked = checkedCount === checkboxes.length;
                 elements.selectAllCheckbox.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
@@ -839,6 +882,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
         const columns = [
+            'Include subexposures', 'Source exposure',
             'Row', 'Record ID', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'P Value', 'P Value Relation', 'Primary Estimate',
             'Sample Size', 'Cases', 'Estimated Cases',
@@ -849,9 +893,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         const rows = currentStudies.map((study, index) => {
             const checkbox = document.querySelector(`.study-checkbox[data-index="${index}"]`);
             return [
+                window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes',
+                study['Direct Exposure'] || study.subexposure_source || '',
                 index + 1,
                 study['Record ID'] || '',
-                uiText(checkbox && checkbox.checked ? 'Yes' : 'No'),
+                uiText(checkbox && checkbox.checked && !checkbox.disabled ? 'Yes' : 'No'),
                 study.Study,
                 studyIdentifier(study, 'PMID'),
                 studyIdentifier(study, 'PMCID'),
@@ -894,7 +940,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const downloadUrl = URL.createObjectURL(blob);
         const anchor = document.createElement('a');
         anchor.href = downloadUrl;
-        anchor.download = `metabreath_extracted_studies${scope ? `_${scope}` : ''}.csv`;
+        anchor.download = `metabreath_extracted_studies_subexposures-${window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes'}${scope ? `_${scope}` : ''}.csv`;
         anchor.style.display = 'none';
         document.body.appendChild(anchor);
         anchor.click();
@@ -905,10 +951,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Select All / Export / Deselect All Buttons
     if (elements.selectAllBtn) {
         elements.selectAllBtn.addEventListener('click', () => {
-            const checkboxes = document.querySelectorAll('.study-checkbox');
+            const checkboxes = document.querySelectorAll('.study-checkbox:not(:disabled)');
             checkboxes.forEach(cb => cb.checked = true);
             if (elements.selectAllCheckbox) {
-                elements.selectAllCheckbox.checked = true;
+                elements.selectAllCheckbox.checked = checkboxes.length > 0;
                 elements.selectAllCheckbox.indeterminate = false;
             }
         });
@@ -918,7 +964,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     if (elements.deselectAllBtn) {
         elements.deselectAllBtn.addEventListener('click', () => {
-            const checkboxes = document.querySelectorAll('.study-checkbox');
+            const checkboxes = document.querySelectorAll('.study-checkbox:not(:disabled)');
             checkboxes.forEach(cb => cb.checked = false);
             if (elements.selectAllCheckbox) {
                 elements.selectAllCheckbox.checked = false;
@@ -945,7 +991,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     function applyFilters() {
         const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
         const stage = elements.filterStage ? elements.filterStage.value : 'All';
-        const quality = elements.filterQuality ? elements.filterQuality.value : 'Moderate+';
+        const quality = elements.filterQuality ? elements.filterQuality.value : 'Fair+';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
         const exposureType = elements.filterExposureType ? elements.filterExposureType.value : 'Anything';
 
@@ -990,21 +1036,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function selectedBaselineRisk() {
-        const option = selectedDiseaseOption();
-        const riskPercent = option ? Number(option.dataset.lifetimeRiskPercent) : NaN;
-        return Number.isFinite(riskPercent) && riskPercent > 0 ? riskPercent / 100 : 0;
+        return window.AnalysisSettings.p0();
     }
 
     function updateBaselineIncidence() {
-        if (!elements.disease || !elements.pooledIncidence) return;
-        const option = selectedDiseaseOption();
-        const riskPercent = option ? Number(option.dataset.lifetimeRiskPercent) : NaN;
-        elements.pooledIncidence.value = Number.isFinite(riskPercent) && riskPercent > 0
-            ? String(riskPercent)
-            : '';
-        if (elements.estimatedRiskPercent) {
-            elements.estimatedRiskPercent.textContent = elements.pooledIncidence.value || '—';
-        }
+        window.AnalysisSettings.syncBaseline();
         updatePooledPowerAnalysis();
     }
 
@@ -1022,7 +1058,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function selectedStudiesFromTable() {
         return Array.from(document.querySelectorAll('.study-checkbox'))
-            .filter((checkbox) => checkbox.checked)
+            .filter((checkbox) => checkbox.checked && !checkbox.disabled)
             .map((checkbox) => currentStudies[Number(checkbox.dataset.index)])
             .filter(Boolean);
     }
@@ -1036,12 +1072,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+                analysis_settings: window.AnalysisSettings.get(),
                 studies: selectedStudies,
                 disease: context.disease,
                 exposure: context.exposure,
                 outcome: elements.outcome ? elements.outcome.value : 'Incidence',
                 exclude_meta: true,
-                quality_filter: elements.filterQuality ? elements.filterQuality.value : 'Moderate+'
+                quality_filter: 'Moderate+'
             })
         });
         const data = await response.json();
@@ -1053,6 +1090,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Run Analysis Function
     async function runAnalysis() {
+        await window.AnalysisSettings.ready;
+        const requestSequence = ++latestAnalysisRequest;
+        const requestModeVersion = window.subexposureModeVersion ? window.subexposureModeVersion() : 0;
+        const staleRequest = () => requestSequence !== latestAnalysisRequest || (window.subexposureModeVersion && requestModeVersion !== window.subexposureModeVersion());
         const disease = selectedDiseaseValue();
         const exposure = selectedExposureValue();
         const outcome = elements.outcome.value;
@@ -1072,6 +1113,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                analysis_settings: window.AnalysisSettings.get(),
                     disease,
                     exposure,
                     outcome,
@@ -1086,6 +1128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Ignore json parse error if not JSON
             }
 
+            if (staleRequest()) return;
             if (!response.ok) {
                 const errMsg = (data && data.error) ? data.error : `Server returned ${response.status}: ${response.statusText}`;
                 throw new Error(errMsg);
@@ -1109,14 +1152,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // already match the checked studies in the filtered table.
                 const selectedStudies = selectedStudiesFromTable();
                 if (selectedStudies.length === 0) {
-                    throw new Error(uiText('No studies meet the default analysis criteria.'));
+                    displayedAnalysis = { ...data, headline: null, plot_url: null, funnel_plot_url: null, baujat_plot_url: null,
+                        summary_html: '<p>Eligible studies are listed below. No studies meet the default pooling criteria.</p>' };
+                } else {
+                    displayedAnalysis = data.subexposure_projection ? data : await requestReanalysis(selectedStudies, analysisContext);
                 }
-                displayedAnalysis = await requestReanalysis(selectedStudies, analysisContext);
 
                 updateResultsUI(displayedAnalysis, analysisContext);
                 elements.results.classList.remove('hidden');
             }
         } catch (e) {
+            if (staleRequest() || e.name === 'AbortError') return;
             elements.errorMsg.textContent = uiText(
                 'Error: {message}. Please check your connection and server status.',
                 { message: e.message }
@@ -1124,6 +1170,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             elements.errorMsg.classList.remove('hidden');
             console.error("Analyze error:", e);
         } finally {
+            if (staleRequest()) return;
             elements.loading.classList.add('hidden');
         }
     }
@@ -1131,6 +1178,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Update (Re-analyze) Logic
     if (elements.updateBtn) {
         elements.updateBtn.addEventListener('click', async () => {
+            const requestSequence = ++latestAnalysisRequest;
+            const requestModeVersion = window.subexposureModeVersion ? window.subexposureModeVersion() : 0;
+            const staleRequest = () => requestSequence !== latestAnalysisRequest || (window.subexposureModeVersion && requestModeVersion !== window.subexposureModeVersion());
             const selectedStudies = selectedStudiesFromTable();
 
             if (selectedStudies.length === 0) {
@@ -1147,8 +1197,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             try {
                 const data = await requestReanalysis(selectedStudies, analysisContext);
+                if (staleRequest()) return;
                 updateResultsUI(data, analysisContext);
             } catch (e) {
+                if (staleRequest() || e.name === 'AbortError') return;
                 console.error("Update error:", e);
                 alert(`${uiText('Failed to update analysis.')} ${e.message}`);
             } finally {
@@ -1174,7 +1226,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const rawCases = String(study['Cases'] !== undefined && study['Cases'] !== null ? study['Cases'] : '').replace(/,/g, '');
             const casesVal = parseInt(rawCases);
 
-            let estCasesVal = parseInt(study['Estimated Cases']);
+            delete study['Estimated Cases'];
+            let estCasesVal = NaN; // Recompute against the current finite-interval baseline.
             if (isNaN(estCasesVal)) {
                 const totalN = parseInt(String(study.Participants || study['Sample Size'] || '').replace(/,/g, ''));
                 if (!isNaN(totalN)) {
@@ -1182,19 +1235,25 @@ document.addEventListener('DOMContentLoaded', async () => {
                     study['Estimated Cases'] = estCasesVal;
                 }
             }
+            if (!Number.isFinite(estCasesVal)) delete study['Estimated Cases'];
             const finalCasesVal = !isNaN(casesVal) ? casesVal : (!isNaN(estCasesVal) ? estCasesVal : NaN);
             const eligibleEffectMeasurement = hasEligibleEffectMeasurement(study);
-            const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 50;
+            const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 0;
             const qualityScore = String(study['Quality Score'] || 'Fair');
             const qualityIsEligible = meetsDefaultJbiThreshold(study);
+            const sampleSizeValue = Number(String(study['Sample Size'] ?? '').replace(/,/g, ''));
+            const hasRequiredSampleSize = Number.isInteger(sampleSizeValue) && sampleSizeValue > 0;
             const primaryEstimate = isPrimaryPoolingEstimate(study);
             const jbiEntries = itemizedJbiEntries(study);
-            const isChecked = (primaryEstimate && qualityIsEligible && eligibleEffectMeasurement && !isNaN(finalCasesVal) && finalCasesVal >= minCases) ? 'checked' : '';
+            const isChecked = (study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && hasRequiredSampleSize && eligibleEffectMeasurement && (minCases === 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases))) ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                if (!primaryEstimate) unselectedReason = uiText('Excluded by default: another estimate from this study is the primary pooling record');
+                const projectionReason = String(study.subexposure_pooling_reason || '').trim();
+                if (study.subexposure_pooling_selected === false && projectionReason && !['-', 'na', 'n/a', 'none'].includes(projectionReason.toLowerCase())) unselectedReason = projectionReason;
+                else if (!primaryEstimate) unselectedReason = uiText('Additional estimate from this article; one estimate is pooled by default to avoid counting the same participants twice.');
+                else if (!hasRequiredSampleSize) unselectedReason = 'Total sample size is required';
                 else if (!qualityIsEligible) unselectedReason = uiText('Excluded by default: JBI rating is below Moderate');
                 else if (!eligibleEffectMeasurement) unselectedReason = uiText('Excluded from meta-analysis: effect measurement must be RR, IRR, OR, or HR');
                 else if (isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
@@ -1218,7 +1277,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked}></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${study.display_only === true || study.subexposure_pooling_selected === false || qualityScore.toLowerCase() === 'fair' ? 'disabled' : ''}></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
@@ -1241,22 +1300,22 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td>
                     <div style="display: flex; flex-direction: column; gap: 2px;">
                         <div style="display: flex; align-items: center; gap: 2px;">
-                            <span class="notranslate" translate="no" style="font-size: 0.7em; min-width: 20px;">${study['Effect Type'] || 'OR'}</span>
-                            <input type="number" step="0.001" value="${parseFloat(study['Effect Size'] || 1).toFixed(3)}"
+                            <span class="notranslate" translate="no" style="font-size: 0.7em; min-width: 20px;">${study['Effect Type'] || 'NA'}</span>
+                            <input type="number" step="0.001" placeholder="NA" value="${(Number.isFinite(parseFloat(study['Effect Size'])) ? parseFloat(study['Effect Size']).toFixed(3) : '')}"
                                    style="width: 60px; font-size: 0.8em;"
                                    onchange="currentStudies[${index}]['Effect Size'] = parseFloat(this.value)">
                         </div>
                         ${(() => {
                             const es = parseFloat(study['Effect Size']);
-                            const type = (study['Effect Type'] || 'OR').toUpperCase();
+                            const type = window.AnalysisSettings.measure(study['Effect Type']);
                             if (!isNaN(es)) {
                                 const p0 = selectedBaselineRisk();
-                                const pctText = Number((p0 * 100).toFixed(2)).toString() + '%';
+                                const pctText = Number.isFinite(p0) ? (p0 * 100).toFixed(4) + '%' : 'unavailable; identity approximation';
                                 if (type === 'OR' || type === 'ODDS RATIO') {
-                                    const rr = es / (1 - p0 + (p0 * es));
+                                    const rr = window.AnalysisSettings.convert(es, 'OR', 'RR', p0);
                                     return `<div style="font-size: 0.65em; color: #777; padding-left: 2px;" title="${uiText('Estimated Relative Risk (assuming {risk} baseline risk)', { risk: pctText })}">${uiText('Est. RR:')} <span class="notranslate" translate="no">${rr.toFixed(3)}</span></div>`;
                                 } else if (type === 'HR' || type === 'HAZARD RATIO' || type === 'IRR' || type === 'INCIDENCE RATE RATIO') {
-                                    const rr = (1 / p0) * (1 - Math.exp(es * Math.log(1 - p0)));
+                                    const rr = window.AnalysisSettings.convert(es, type, 'RR', p0);
                                     return `<div style="font-size: 0.65em; color: #777; padding-left: 2px;" title="${uiText('Estimated Relative Risk (assuming {risk} baseline risk)', { risk: pctText })}">${uiText('Est. RR:')} <span class="notranslate" translate="no">${rr.toFixed(3)}</span></div>`;
                                 }
                             }
@@ -1266,8 +1325,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </td>
                 <td>
                     <div style="display: flex; gap: 2px;">
-                        <input type="number" step="0.001" value="${parseFloat(study['Lower CI'] || 0.5).toFixed(3)}" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Lower CI'] = parseFloat(this.value)">
-                        <input type="number" step="0.001" value="${parseFloat(study['Upper CI'] || 1.5).toFixed(3)}" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Upper CI'] = parseFloat(this.value)">
+                        <input type="number" step="0.001" placeholder="NA" value="${(Number.isFinite(parseFloat(study['Lower CI'])) ? parseFloat(study['Lower CI']).toFixed(3) : '')}" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Lower CI'] = parseFloat(this.value)">
+                        <input type="number" step="0.001" placeholder="NA" value="${(Number.isFinite(parseFloat(study['Upper CI'])) ? parseFloat(study['Upper CI']).toFixed(3) : '')}" style="width: 50px; font-size: 0.8em;" onchange="currentStudies[${index}]['Upper CI'] = parseFloat(this.value)">
                     </div>
                 </td>
                 <td>
@@ -1289,14 +1348,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                                         currentStudies[idx]['Cases'] = isNaN(v) ? inp.value : v;
                                         const est = parseInt(currentStudies[idx]['Estimated Cases']);
                                         const finalVal = !isNaN(v) ? v : (!isNaN(est) ? est : NaN);
-                                        const minC = document.getElementById('filter-min-cases') ? (parseInt(document.getElementById('filter-min-cases').value)||0) : 50;
+                                        const minC = document.getElementById('filter-min-cases') ? (parseInt(document.getElementById('filter-min-cases').value)||0) : 0;
                                         const cb = document.querySelector('.study-checkbox[data-index=\''+idx+'\']');
                                         const row = cb ? cb.closest('tr') : null;
                                         if(cb){
                                             const quality = String(currentStudies[idx]['Quality Score'] || '').trim().toLowerCase();
                                             const qualityEligible = quality === 'good' || quality === 'moderate';
                                             const shouldCheck = isPrimaryPoolingEstimate(currentStudies[idx]) && qualityEligible && hasEligibleEffectMeasurement(currentStudies[idx]) && !isNaN(finalVal) && finalVal >= minC;
-                                            cb.checked = shouldCheck;
+                                            cb.checked = shouldCheck && !cb.disabled;
                                             if(row){ row.style.opacity = shouldCheck ? '' : '0.6'; row.style.backgroundColor = shouldCheck ? '' : 'rgba(200,200,200,0.15)'; }
                                         }
                                     })(this, ${index})">
@@ -1322,17 +1381,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </td>
                 <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Reference || '-'}</td>
                 <td style="font-size: 0.75em;" title="${unselectedReason}">
+                    <span data-direction-imputation></span>
+                    <span data-ci-assumption></span>
+                    <span data-pooling-selection-notice></span>
                     <b>Context:</b> ${study.comparison_type || '-'}<br>
                     <b>Design:</b> ${study.Design || '-'}<br>
                     <b>Location:</b> ${study.Continent || '-'}<br>
-                    <b>Ethnicity:</b> ${study.Ethnicity || study.ethnicity || 'Mixed'}<br>
-                    <b>Gender:</b> ${study.Gender || 'NA'}<br>
                     <b>Smoking status:</b> ${study['Smoking Status'] || 'NA'}<br>
                     <b>Exposure quantification:</b> ${study['Exposure Quantification'] || 'NA'}<br>
-                    <b>P value:</b> ${(study['P Value'] === undefined || study['P Value'] === null || study['P Value'] === '-') ? 'NA' : `${study['P Value Relation'] || ''}${study['P Value']}`}<br>
-                    <b>Primary pooling estimate:</b> ${uiText(isPrimaryPoolingEstimate(study) ? 'Yes' : 'No')}<br>
                     <b>Exposure measurement:</b><br>
-                    <select onchange="currentStudies[${index}]['exposure_measurement_type'] = this.value; (function(selectEl) {
+                    <select ${study.exposure_measurement_overridden === true ? 'disabled title="User-approved exposure classification"' : ''} onchange="currentStudies[${index}]['exposure_measurement_type'] = this.value; (function(selectEl) {
                         const val = selectEl.value;
                         if (val === 'dietary_intake') selectEl.style.color = '#2e7d32';
                         else if (val === 'human_biospecimen') selectEl.style.color = 'var(--primary)';
@@ -1346,13 +1404,20 @@ document.addEventListener('DOMContentLoaded', async () => {
                         })()
                     }">
                         <option value="unclear" ${(!study.exposure_measurement_type || study.exposure_measurement_type === 'unclear') ? 'selected' : ''}>Unclear</option>
-                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>Dietary</option>
+                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>Dietary intake only</option>
                         <option value="human_biospecimen" ${study.exposure_measurement_type === 'human_biospecimen' ? 'selected' : ''}>Biospecimen</option>
                     </select>
                 </td>
                 <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Journal || '-'}</td>
                 <td class="notranslate" translate="no" style="font-size: 0.75em;" title="${unselectedReason}">${study.Year || '-'}</td>
             `;
+
+            appendDirectionImputationNotice(tr.querySelector('[data-direction-imputation]'), study);
+            if (!isChecked && unselectedReason) {
+                const notice = tr.querySelector('[data-pooling-selection-notice]');
+                notice.className = 'pooling-selection-notice';
+                notice.textContent = unselectedReason;
+            }
 
             const qualityBadge = tr.querySelector('.quality-badge');
             if (qualityBadge) {
@@ -1370,6 +1435,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             // Build Details row
+            if (study.subexposure_inherited) {
+                const sourceCell = tr.querySelector('td:nth-child(4)');
+                if (sourceCell) {
+                    const sourceNote = document.createElement('div');
+                    sourceNote.style.cssText = 'font-size:.7rem;opacity:.75;margin-top:.2rem';
+                    sourceNote.textContent = 'From ' + (study['Direct Exposure'] || study.subexposure_source);
+                    sourceCell.appendChild(sourceNote);
+                }
+            }
             const detailsTr = document.createElement('tr');
             detailsTr.className = 'details-row hidden';
             detailsTr.id = `details-row-${index}`;
@@ -1378,6 +1452,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             else detailsTr.style.backgroundColor = '#fafafa';
 
             // Get supporting text dictionary safely
+            const policyMarkers = [
+                study.exposure_measurement_overridden === true ? 'Dietary intake only: user-approved exposure classification (original: ' + (study.exposure_measurement_type_original || 'not recorded') + ')' : '',
+                directionIsImputed(study) ? 'Direction imputed: ' + directionImputationReason(study) : '',
+                study.effect_size_imputed === true ? 'Point estimate computed from CI assuming log symmetry' : '',
+                study.effect_is_adjusted === true ? 'Adjusted ratio estimate' : ''
+            ].filter(Boolean).join(' · ');
             const est = study.extraction_supporting_text || {
                 "sample_size": "",
                 "effect_size": "",
@@ -1393,7 +1473,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="snippets-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; border-left: 4px solid var(--primary); padding-left: 1.25rem; margin-left: 0.5rem;">
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
                             <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Exposure Measurement Explanation</span>
-                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${study.exposure_measurement_supporting_text ? `<span class="notranslate" translate="no">"${study.exposure_measurement_supporting_text}"</span>` : '<i>Not available</i>'}</span>
+                            <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${policyMarkers ? '<strong class="poolability-assumptions">' + policyMarkers.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</strong><br>' : ''}${study.exposure_measurement_supporting_text ? `<span class="notranslate" translate="no">"${study.exposure_measurement_supporting_text}"</span>` : '<i>Not available</i>'}</span>
                         </div>
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
                             <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Sample Size Quote</span>
@@ -1405,6 +1485,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         </div>
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
                             <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Effect Direction Quote</span>
+                            <span data-direction-imputation></span>
                             <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${est.effect_direction ? `<span class="notranslate" translate="no">"${est.effect_direction}"</span>` : '<i>Not available</i>'}</span>
                         </div>
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
@@ -1426,6 +1507,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     </div>
                 </td>
             `;
+
+            appendDirectionImputationNotice(detailsTr.querySelector('[data-direction-imputation]'), study, true);
 
             elements.studiesTbody.appendChild(tr);
             elements.studiesTbody.appendChild(detailsTr);
@@ -1607,15 +1690,35 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         elements.lastUpdated.textContent = isNaN(date.getTime()) ? ts : date.toLocaleString();
     }
+    function clearPreviousAnalysis(data) {
+        lastHeadlineData = null;
+        lastHeadlineStudyCount = null;
+        for (const name of ['headlineResult', 'heterogeneityStats', 'influenceSection', 'pooledPowerAnalysis']) {
+            if (elements[name]) elements[name].classList.add('hidden');
+        }
+        for (const name of ['pooledEs', 'pooledCi', 'valI2', 'valTau2', 'valEggers']) {
+            if (elements[name]) elements[name].textContent = 'NA';
+        }
+        if (elements.looTbody) elements.looTbody.innerHTML = '';
+        for (const [name, field] of [['forestPlot','plot_url'], ['funnelPlot','funnel_plot_url'], ['baujatPlot','baujat_plot_url']]) {
+            if (elements[name] && !data[field]) elements[name].removeAttribute('src');
+            if (elements[name]) elements[name].classList.toggle('hidden', !data[field]);
+        }
+        const notice = document.getElementById('pooling-status-notice');
+        if (notice) notice.classList.toggle('hidden', Boolean(data.headline));
+    }
+
     function updateResultsUI(data, analysisContext = null) {
+        data = window.AnalysisSettings.receive(data);
+        clearPreviousAnalysis(data);
         if (analysisContext) {
             lastAnalysisContext = {
                 disease: analysisContext.disease,
                 exposure: analysisContext.exposure
             };
         }
-        if (elements.forestPlot && data.plot_url) elements.forestPlot.src = `/${data.plot_url}?t=${Date.now()}`;
-        if (elements.funnelPlot && data.funnel_plot_url) elements.funnelPlot.src = `/${data.funnel_plot_url}?t=${Date.now()}`;
+        if (elements.forestPlot && data.plot_url) elements.forestPlot.src = window.AnalysisSettings.plotUrl(data.plot_url);
+        if (elements.funnelPlot && data.funnel_plot_url) elements.funnelPlot.src = window.AnalysisSettings.plotUrl(data.funnel_plot_url);
 
         if (data.headline && elements.headlineResult) {
             elements.headlineResult.classList.remove('hidden');
@@ -1639,7 +1742,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 || (Array.isArray(data.studies) ? data.studies.length : null);
             if (elements.displayMeasure) {
                 // Reset to RR whenever new data is loaded
-                elements.displayMeasure.value = 'RR';
+                elements.displayMeasure.value = window.AnalysisSettings.get().effect_measure;
             }
             applyResultMeasureTransformation();
 
@@ -1683,7 +1786,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (data.baujat_plot_url || (data.headline.loo_results && data.headline.loo_results.length > 0)) {
                     elements.influenceSection.classList.remove('hidden');
                     if (elements.baujatPlot && data.baujat_plot_url) {
-                        elements.baujatPlot.src = `/${data.baujat_plot_url}?t=${Date.now()}`;
+                        elements.baujatPlot.src = window.AnalysisSettings.plotUrl(data.baujat_plot_url);
                     }
                     if (elements.looTbody) {
                         elements.looTbody.innerHTML = '';
@@ -1691,7 +1794,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             const tr = document.createElement('tr');
                             tr.innerHTML = `
                                 <td class="notranslate" translate="no">${res.omitted}</td>
-                                <td style="color: ${res.is_significant ? '#b91c1c' : '#666'}">
+                                <td data-loo-significant="${Boolean(res.is_significant)}" style="color: ${res.is_significant ? '#b91c1c' : '#666'}">
                                     ${(res.pooled_es !== undefined && res.pooled_es !== null) ? res.pooled_es.toFixed(2) : '-'} (${(res.ci_low !== undefined && res.ci_low !== null) ? res.ci_low.toFixed(2) : '-'}, ${(res.ci_upp !== undefined && res.ci_upp !== null) ? res.ci_upp.toFixed(2) : '-'})
                                 </td>
                             `;
@@ -1721,142 +1824,29 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function applyResultMeasureTransformation() {
         if (!lastHeadlineData || !elements.pooledEs || !elements.pooledCi) return;
-
-        const measure = elements.displayMeasure ? elements.displayMeasure.value : 'RR';
-        const savedBaselineRisk = Number(lastHeadlineData.baseline_risk);
-        const p0 = Number.isFinite(savedBaselineRisk) && savedBaselineRisk > 0
-            ? savedBaselineRisk
-            : selectedBaselineRisk();
-        let es = parseFloat(lastHeadlineData.pooled_es);
-        let low = parseFloat(lastHeadlineData.ci_low);
-        let upp = parseFloat(lastHeadlineData.ci_upp);
-        let pi_low = lastHeadlineData.pi_low !== undefined && lastHeadlineData.pi_low !== null ? parseFloat(lastHeadlineData.pi_low) : null;
-        let pi_upp = lastHeadlineData.pi_upp !== undefined && lastHeadlineData.pi_upp !== null ? parseFloat(lastHeadlineData.pi_upp) : null;
-
-        let label = uiText('Pooled Relative Risk (RR)');
-
-        if (measure === 'OR') {
-            label = uiText('Pooled Odds Ratio (OR)');
-            es = (es * (1 - p0)) / (1 - es * p0);
-            low = (low * (1 - p0)) / (1 - low * p0);
-            upp = (upp * (1 - p0)) / (1 - upp * p0);
-            if (pi_low !== null) pi_low = (pi_low * (1 - p0)) / (1 - pi_low * p0);
-            if (pi_upp !== null) pi_upp = (pi_upp * (1 - p0)) / (1 - pi_upp * p0);
-        } else if (measure === 'HR') {
-            label = uiText('Pooled Hazard Ratio (HR)');
-            es = Math.log(1 - p0 * es) / Math.log(1 - p0);
-            low = Math.log(1 - p0 * low) / Math.log(1 - p0);
-            upp = Math.log(1 - p0 * upp) / Math.log(1 - p0);
-            if (pi_low !== null) pi_low = Math.log(1 - p0 * pi_low) / Math.log(1 - p0);
-            if (pi_upp !== null) pi_upp = Math.log(1 - p0 * pi_upp) / Math.log(1 - p0);
-        }
-
-        // Update UI
-        if (elements.pooledLabel) elements.pooledLabel.textContent = label;
-        elements.pooledEs.textContent = isNaN(es) ? 'N/A' : es.toFixed(2);
-        elements.pooledCi.textContent = `${isNaN(low) ? 'N/A' : low.toFixed(2)}, ${isNaN(upp) ? 'N/A' : upp.toFixed(2)}`;
+        const measure = window.AnalysisSettings.get().effect_measure;
+        const convert = value => window.AnalysisSettings.convert(value, 'RR', measure);
+        const es = convert(lastHeadlineData.pooled_es), low = convert(lastHeadlineData.ci_low), upp = convert(lastHeadlineData.ci_upp);
+        const pi_low = convert(lastHeadlineData.pi_low), pi_upp = convert(lastHeadlineData.pi_upp);
+        const fmt = value => Number.isFinite(value) ? value.toFixed(2) : 'N/A';
+        const label = {RR:'Pooled Relative Risk (RR)',HR:'Pooled Hazard Ratio (HR)',OR:'Pooled Odds Ratio (OR)'}[measure];
+        if (elements.pooledLabel) elements.pooledLabel.textContent = uiText(label);
+        elements.pooledEs.textContent = fmt(es);
+        elements.pooledCi.textContent = `${fmt(low)}, ${fmt(upp)}`;
         if (elements.piContainer && elements.pooledPi) {
-            if (pi_low !== null && pi_upp !== null && !isNaN(pi_low) && !isNaN(pi_upp)) {
-                elements.pooledPi.textContent = `${pi_low.toFixed(2)}, ${pi_upp.toFixed(2)}`;
-                elements.piContainer.style.display = 'inline';
-            } else {
-                elements.piContainer.style.display = 'none';
-            }
+            elements.pooledPi.textContent = `${fmt(pi_low)}, ${fmt(pi_upp)}`;
+            elements.piContainer.style.display = Number.isFinite(pi_low) && Number.isFinite(pi_upp) ? 'inline' : 'none';
         }
-
-        renderHeadlineInterpretation(measure, es, low, upp);
-        renderResultsInterpretation(measure, es, low, upp);
-        renderFunnelInterpretation();
-
-        // Keep pooled power analysis in sync
+        if (typeof renderHeadlineInterpretation === 'function') renderHeadlineInterpretation(measure,es,low,upp);
+        else if (elements.interpretation) elements.interpretation.textContent = `${measure}: ${fmt(es)} (95% CI ${fmt(low)}–${fmt(upp)}).`;
+        if (typeof renderResultsInterpretation === 'function') renderResultsInterpretation(measure,es,low,upp);
+        else if (elements.resultsInterpretation) elements.resultsInterpretation.textContent = `Pooled ${measure} ${fmt(es)} (95% CI ${fmt(low)}–${fmt(upp)}), using the reference risk and conversion assumptions in Settings.`;
+        if (typeof renderFunnelInterpretation === 'function') renderFunnelInterpretation();
         updatePooledPowerAnalysis();
     }
 
     function updatePooledPowerAnalysis() {
-        if (!lastHeadlineData || !elements.pooledPowerAnalysis) return;
-
-        const p1 = parseFloat(elements.pooledIncidence.value) / 100.0;
-
-        // Determine primaryRR based on user selection
-        const effectSelection = elements.powerEffect ? elements.powerEffect.value : 'pooled';
-        let primaryRR;
-        let effectSelectionText = "";
-        if (effectSelection === 'lower') {
-            primaryRR = parseFloat(lastHeadlineData.ci_low);
-            effectSelectionText = uiText(' (Lower 95% CI)');
-        } else if (effectSelection === 'upper') {
-            primaryRR = parseFloat(lastHeadlineData.ci_upp);
-            effectSelectionText = uiText(' (Upper 95% CI)');
-        } else if (effectSelection === 'pi_lower') {
-            primaryRR = parseFloat(lastHeadlineData.pi_low);
-            effectSelectionText = uiText(' (Lower 95% PI)');
-        } else if (effectSelection === 'pi_upper') {
-            primaryRR = parseFloat(lastHeadlineData.pi_upp);
-            effectSelectionText = uiText(' (Upper 95% PI)');
-        } else {
-            primaryRR = parseFloat(lastHeadlineData.pooled_es);
-        }
-
-        if ((effectSelection === 'pi_lower' && lastHeadlineData.pi_low == null) ||
-            (effectSelection === 'pi_upper' && lastHeadlineData.pi_upp == null)) {
-            elements.pooledPowerAnalysis.classList.remove('hidden');
-            if (elements.pooledPowerEsText) elements.pooledPowerEsText.textContent = "N/A" + effectSelectionText;
-            if (elements.pooledPowerNTotal) elements.pooledPowerNTotal.textContent = uiText('N/A (≥3 studies required)');
-            if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = "";
-            if (elements.pooledPowerCases) elements.pooledPowerCases.textContent = "-";
-            return;
-        }
-
-        if (isNaN(primaryRR) || isNaN(p1) || p1 <= 0 || p1 >= 1) {
-            elements.pooledPowerAnalysis.classList.add('hidden');
-            return;
-        }
-
-        elements.pooledPowerAnalysis.classList.remove('hidden');
-        if (elements.pooledPowerEsText) elements.pooledPowerEsText.textContent = primaryRR.toFixed(2) + effectSelectionText;
-
-        // Alpha, Power, Sides
-        const alpha = elements.powerAlpha ? parseFloat(elements.powerAlpha.value) : 0.05;
-        const power = elements.powerValue ? parseFloat(elements.powerValue.value) : 0.80;
-        const sides = elements.powerSides ? parseInt(elements.powerSides.value) : 2;
-
-        if (elements.alphaTextDisplay) elements.alphaTextDisplay.textContent = alpha;
-        if (elements.powerTextDisplay) elements.powerTextDisplay.textContent = uiText('{power}% power', { power: (power * 100).toFixed(0) });
-        if (elements.sidesTextDisplay) elements.sidesTextDisplay.textContent = uiText(sides === 1 ? 'one-sided' : 'two-sided');
-
-        const p2 = p1 * primaryRR;
-        const zAlpha = getZ(1 - alpha / sides);
-        const zBeta = getZ(power);
-        const pBar = (p1 + p2) / 2.0;
-        const qBar = 1.0 - pBar;
-        const diff = p1 - p2;
-
-        if (Math.abs(diff) < 1e-8) {
-            elements.pooledPowerNTotal.textContent = "N/A (RR=1.0)";
-            if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = "";
-            elements.pooledPowerCases.textContent = "-";
-            return;
-        }
-
-        const arms = elements.powerArms ? parseInt(elements.powerArms.value) : 2;
-        let total_n, expected_cases, per_group_text = "";
-
-        if (arms === 2) {
-            const n_per_group = Math.pow(zAlpha * Math.sqrt(2 * pBar * qBar) + zBeta * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2) / Math.pow(diff, 2);
-            total_n = Math.ceil(n_per_group) * 2;
-            expected_cases = Math.ceil(total_n * pBar);
-            per_group_text = uiText('({count} per group)', { count: Math.ceil(n_per_group).toLocaleString() });
-        } else {
-            // Single arm formula
-            const n_single = Math.pow(zAlpha * Math.sqrt(p1 * (1 - p1)) + zBeta * Math.sqrt(p2 * (1 - p2)), 2) / Math.pow(diff, 2);
-            total_n = Math.ceil(n_single);
-            expected_cases = Math.ceil(total_n * p2);
-            per_group_text = uiText('(single arm)');
-        }
-
-        if (elements.pooledPowerNTotal) elements.pooledPowerNTotal.textContent = total_n.toLocaleString();
-        if (elements.pooledPowerPerGroup) elements.pooledPowerPerGroup.textContent = per_group_text;
-        if (elements.pooledPowerCases) elements.pooledPowerCases.textContent = expected_cases.toLocaleString();
+        window.AnalysisSettings.power(elements, lastHeadlineData);
     }
 
     // --- Tab Switching Logic (Removed as only one tab remains) ---

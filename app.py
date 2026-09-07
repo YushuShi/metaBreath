@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, jsonify, send_from_directory
+from scripts import dietary_only_policy as dietary_policy
+from flask import has_request_context, Flask, render_template, request, jsonify, send_from_directory
 from contextlib import contextmanager
 import meta_analysis
 from scripts.ui_exposure_catalog import (
@@ -66,15 +67,64 @@ except Exception as e:
     # Fallback if abspath fails (rare)
     app = Flask(__name__)
 
-CACHE_DIR = os.path.join(BASE_DIR, 'Cached_results')
+from scripts import provisional_ui_runtime
+PROVISIONAL_UI_DIR = os.path.join(BASE_DIR, 'combined', 'provisional_ui')
+CACHE_DIR = PROVISIONAL_UI_DIR
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 CURRENT_EXPOSURES_FILE = os.path.join(STATIC_DIR, 'exposures.json')
 SYNONYMS_FILE = os.path.join(DATA_DIR, 'synonyms_cache.json')
 ADDITIONAL_EXPOSURES_FILE = os.path.join(DATA_DIR, 'additionalExposure.json')
 ADDITIONAL_EXPOSURES_V2_FILE = os.path.join(DATA_DIR, 'additionalExposureV2.json')
 EXPOSURE_HIERARCHY_FILE = os.path.join(DATA_DIR, 'exposure_hierarchy.json')
-PLOT_DIR = os.path.join(BASE_DIR, 'Plot')
+PLOT_DIR = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', 'yes', 'Plot')
 SUMMARY_MANIFEST_FILE = os.path.join(PLOT_DIR, 'summary_manifest.json')
+
+
+def subexposure_mode():
+    from scripts.subexposure_policy import include_mode
+    if not has_request_context(): return 'yes'
+    payload=request.get_json(silent=True) or {}
+    return 'yes' if include_mode(payload.get('include_subexposures', request.args.get('include_subexposures'))) else 'no'
+
+
+def active_cache_dir():
+    mode_root = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', subexposure_mode(), 'Cached_results')
+    return mode_root if os.path.abspath(CACHE_DIR) == os.path.abspath(PROVISIONAL_UI_DIR) else CACHE_DIR
+
+
+def active_plot_dir():
+    original = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', 'yes', 'Plot')
+    return os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', subexposure_mode(), 'Plot') if os.path.abspath(PLOT_DIR) == os.path.abspath(original) else PLOT_DIR
+
+
+@app.before_request
+def require_current_saved_view():
+    if (os.path.abspath(CACHE_DIR) == os.path.abspath(PROVISIONAL_UI_DIR)
+            and not request.path.startswith(('/static/', '/provisional-assets/'))
+            and not provisional_ui_runtime.ready(BASE_DIR)):
+        return jsonify({'error': 'Saved evidence is being updated. Please try again shortly.'}), 503
+
+
+@app.route('/provisional-assets/<mode>/<path:filename>')
+def provisional_assets(mode, filename):
+    if mode not in {'yes', 'no'}:
+        return jsonify({'error': 'Plot not found.'}), 404
+    return send_from_directory(os.path.join(PROVISIONAL_UI_DIR, 'static', mode), filename)
+
+
+def active_summary_manifest():
+    return os.path.join(active_plot_dir(),'summary_manifest.json')
+
+
+@app.before_request
+def validate_subexposure_mode():
+    try: subexposure_mode()
+    except ValueError as exc: return jsonify({'error':str(exc)}),400
+
+
+@app.context_processor
+def subexposure_template_context():
+    return {'include_subexposures':subexposure_mode()}
 BUNDLED_VERIFICATIONS_FILE = os.path.join(DATA_DIR, 'verifications.json')
 # Production deployments should point this at durable storage (for example a
 # mounted Render disk). The bundled JSON remains the local-development default
@@ -93,7 +143,7 @@ NOTIFICATION_RETRY_SECONDS = max(
 )
 _VERIFICATIONS_THREAD_LOCK = threading.RLock()
 
-os.makedirs(CACHE_DIR, exist_ok=True)
+os.makedirs(active_cache_dir(), exist_ok=True)
 
 DEFAULT_DISEASE = disease_incidence_catalog()[0]['canonical_name']
 
@@ -133,6 +183,21 @@ def get_scope_config():
             'lifetime_risk_percent': round(record['lifetime_risk'] * 100, 10),
             'subcategories': [],
         }
+    parents = {
+        'non_small_cell_lung_cancer': 'lung_and_bronchus_cancer',
+        'small_cell_lung_cancer': 'lung_and_bronchus_cancer',
+        'lung_adenocarcinoma': 'non_small_cell_lung_cancer',
+        'lung_squamous_cell_carcinoma': 'non_small_cell_lung_cancer',
+        'large_cell_carcinoma_of_the_lung': 'non_small_cell_lung_cancer',
+    }
+    for key, scope in scopes.items():
+        scope['parent_key'] = parents.get(key)
+        depth = 0
+        ancestor = scope['parent_key']
+        while ancestor:
+            depth += 1
+            ancestor = parents.get(ancestor)
+        scope['hierarchy_depth'] = depth
     return scopes
 
 
@@ -153,7 +218,7 @@ def get_major_scope_key(disease, scopes=None):
 
 def load_summary_manifest():
     """Load generated cross-exposure plot metadata without trusting paths from requests."""
-    manifest = load_json(SUMMARY_MANIFEST_FILE, {})
+    manifest = load_json(active_summary_manifest(), {})
     return manifest if isinstance(manifest.get('scopes'), dict) else {'scopes': {}}
 
 
@@ -324,7 +389,7 @@ def _review_origin_allowed():
 def find_saved_study(pmid, exposure=None):
     """Find local author metadata when the browser did not send a study record."""
     safe_exposure = safe_path_component(meta_analysis.get_canonical_name(exposure)) if exposure else None
-    search_root = os.path.join(CACHE_DIR, safe_exposure) if safe_exposure else CACHE_DIR
+    search_root = os.path.join(active_cache_dir(), safe_exposure) if safe_exposure else active_cache_dir()
     if not os.path.isdir(search_root):
         return {}
     for root, _, files in os.walk(search_root):
@@ -424,7 +489,7 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
         f"{disease}_{outcome}_{exclude_meta}_{downstream_tag}"
     )
 
-    exposure_dir = os.path.join(CACHE_DIR, safe_exposure)
+    exposure_dir = os.path.join(active_cache_dir(), safe_exposure)
     return os.path.join(exposure_dir, f"{safe_analysis}.json")
 
 def load_json(filepath, default_val):
@@ -655,8 +720,8 @@ def summary():
         selected_scope_label, manifest
     )
     plot_version = None
-    if os.path.isfile(SUMMARY_MANIFEST_FILE):
-        plot_version = int(os.path.getmtime(SUMMARY_MANIFEST_FILE))
+    if os.path.isfile(active_summary_manifest()):
+        plot_version = int(os.path.getmtime(active_summary_manifest()))
     return render_template(
         'summary.html',
         selected_scope_key=scope_key,
@@ -688,12 +753,12 @@ def summary_plot(scope_key, plot_name):
     )
     filename = (
         localized_filename
-        if localized_is_declared and os.path.isfile(os.path.join(PLOT_DIR, localized_filename))
+        if localized_is_declared and os.path.isfile(os.path.join(active_plot_dir(), localized_filename))
         else english_filename
     )
-    if not os.path.isfile(os.path.join(PLOT_DIR, filename)):
+    if not os.path.isfile(os.path.join(active_plot_dir(), filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
-    response = send_from_directory(PLOT_DIR, filename, mimetype='application/pdf')
+    response = send_from_directory(active_plot_dir(), filename, mimetype='application/pdf')
     response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     return response
@@ -707,14 +772,14 @@ def summary_workbook(scope_key, dataset):
     scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
     filename = os.path.basename(str(workbook.get('filename') or ''))
-    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(PLOT_DIR, filename)):
+    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(active_plot_dir(), filename)):
         return jsonify({"error": "Summary workbook is not available yet."}), 404
     return send_from_directory(
-        PLOT_DIR,
+        active_plot_dir(),
         filename,
         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         as_attachment=True,
-        download_name=filename,
+        download_name="subexposures-" + subexposure_mode() + "_" + filename,
     )
 
 @app.route('/analyze', methods=['POST'])
@@ -742,7 +807,7 @@ def analyze():
     log_event(
         f"[MetaBreath] Analyze request: disease={disease}, exposure={exposure}, "
         f"outcome={outcome}, exclude_meta={exclude_meta}, "
-        f"force_refresh={force_refresh}, canonical_track=chatgpt"
+        f"force_refresh={force_refresh}, canonical_track=combined"
     )
 
     best_cache_path = None
@@ -770,11 +835,11 @@ def analyze():
         }), 400
 
     if best_cache_path:
-        log_event(f"[MetaBreath] Returning ChatGPT-canonical cached results from {best_cache_path}")
+        log_event(f"[MetaBreath] Returning combined cached results from {best_cache_path}")
         result = load_json(best_cache_path, {})
-        if result.get("canonical_track") != "chatgpt":
+        if result.get("canonical_track") != "combined":
             log_event(f"[MetaBreath] Rejected non-canonical cache: {best_cache_path}")
-            return jsonify({"error": "The saved result is not a ChatGPT-canonical screening result."}), 409
+            return jsonify({"error": "The saved result is not a combined screening result."}), 409
         screening_stats = result.get("screening_stats")
         if not screening_stats and "studies" in result:
             screening_stats = {
@@ -884,6 +949,11 @@ def analyze():
         f"[MetaBreath] Analyze complete in {time.time() - started_at:.1f}s: "
         f"studies={len(result.get('studies', []))}, error={result.get('error')}"
     )
+    result = dietary_policy.apply_record(result, exposure)
+    if isinstance(result, dict) and isinstance(result.get("studies"), list):
+        result["studies"] = [dietary_policy.apply_row(row, exposure) for row in result["studies"]]
+    result = provisional_ui_runtime.ensure_plots(result, BASE_DIR, subexposure_mode(), data, meta_analysis)
+    result = provisional_ui_runtime.identify_rows(result, BASE_DIR, subexposure_mode())
     return jsonify(sanitize_data(result))
 
 @app.route('/verify', methods=['POST'])
@@ -1146,6 +1216,12 @@ def reanalyze():
         return jsonify({"error": "MetaBreath supports respiratory system cancer incidence only."}), 400
     disease = scopes[major_key]['disease']
     exposure = data.get('exposure', 'Custom Exposure')
+    saved = load_json(get_cache_path(disease, exposure, 'Incidence', True, False), {})
+    try:
+        studies = provisional_ui_runtime.bind_submitted_rows(studies, saved, BASE_DIR, subexposure_mode())
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 409
+
     quality_filter = data.get('quality_filter', 'Moderate+')
 
     if quality_filter == 'Moderate+':
@@ -1163,6 +1239,7 @@ def reanalyze():
         return jsonify({"error": "No studies meet the selected analysis criteria."}), 400
 
     # Convert list of dicts to DataFrame
+    studies = [dietary_policy.apply_row(row, exposure) for row in studies]
     df = pd.DataFrame(studies)
 
     # Ensure numeric columns are floats
@@ -1171,17 +1248,27 @@ def reanalyze():
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors='coerce')
 
+    import hashlib
+    projection_id = hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()[:16]
+    plot_namespace = 'subexposures/' + subexposure_mode() + '/interactive/' + projection_id
     result = meta_analysis.perform_meta_analysis(
         df, disease, exposure, outcome="Incidence",
         exclude_meta=data.get('exclude_meta', False),
+        plot_root=os.path.join(BASE_DIR, 'static', plot_namespace),
     )
+    if isinstance(result, dict):
+        for field in ['plot_url','funnel_plot_url','baujat_plot_url']:
+            if result.get(field):result[field]=str(result[field]).replace('static/', 'static/' + plot_namespace + '/', 1)
+    result = dietary_policy.apply_record(result, exposure)
+    if isinstance(result, dict) and isinstance(result.get("studies"), list):
+        result["studies"] = [dietary_policy.apply_row(row, exposure) for row in result["studies"]]
     return jsonify(sanitize_data(result))
 
 def get_last_updated_time():
     """Find the latest modification time of any file in CACHE_DIR as a Unix timestamp."""
     latest_time = 0.0
-    if os.path.exists(CACHE_DIR):
-        for root, dirs, files in os.walk(CACHE_DIR):
+    if os.path.exists(active_cache_dir()):
+        for root, dirs, files in os.walk(active_cache_dir()):
             for file in files:
                 if file.endswith('.json'):
                     fp = os.path.join(root, file)
@@ -1195,7 +1282,7 @@ def get_last_updated_time():
 
 
 def saved_results_inventory():
-    """Return saved, usable ChatGPT results grouped by respiratory scope.
+    """Return saved, usable combined results grouped by respiratory scope.
 
     The UI must advertise the same cache that ``/analyze`` will open.  Inspect
     the core variant first (using the all-terms variant when core is absent),
@@ -1207,11 +1294,11 @@ def saved_results_inventory():
     exposure_slugs = set()
     latest_time = 0.0
 
-    if not os.path.isdir(CACHE_DIR):
+    if not os.path.isdir(active_cache_dir()):
         return [], {scope_key: [] for scope_key in scopes}, None
 
     try:
-        exposure_entries = sorted(os.scandir(CACHE_DIR), key=lambda entry: entry.name)
+        exposure_entries = sorted(os.scandir(active_cache_dir()), key=lambda entry: entry.name)
     except OSError:
         return [], {scope_key: [] for scope_key in scopes}, None
 
@@ -1236,7 +1323,7 @@ def saved_results_inventory():
                 continue
 
             payload = load_json(cache_path, {})
-            if not isinstance(payload, dict) or payload.get("canonical_track") != "chatgpt":
+            if not isinstance(payload, dict) or payload.get("canonical_track") != "combined":
                 continue
             if get_major_scope_key(payload.get("cancer"), scopes) != scope_key:
                 continue
@@ -1306,7 +1393,14 @@ def get_synonyms():
 def serve_static(filename):
     return send_from_directory(STATIC_DIR, filename)
 
+# Recompute saved evidence under request-local baseline/display settings.
+from analysis_settings_backend import install_app as install_analysis_settings
+install_analysis_settings(app, meta_analysis, __file__)
+
 if __name__ == '__main__':
+    # Keep local apps on separate ports; preserve PORT for hosted deployments.
     port = int(os.environ.get('PORT', 5000))
+    host = '0.0.0.0' if 'PORT' in os.environ else '127.0.0.1'
+    print(f'Starting MetaBreath. Open http://127.0.0.1:{port}', flush=True)
     # Disable the reloader so that mid-analysis .pyc file generation in stdlib (like xml.sax) doesn't restart the server
-    app.run(host='0.0.0.0', port=port, debug=False, use_reloader=False)
+    app.run(host=host, port=port, debug=False, use_reloader=False)

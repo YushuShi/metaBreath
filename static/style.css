@@ -1,17 +1,17 @@
 :root {
-    --bg-color: #f3f2ee;
-    --card-bg: #fffefa;
-    --surface-muted: #ebeae5;
-    --surface-subtle: #f8f7f3;
-    --text-main: #45494b;
-    --text-bright: #202426;
+    --bg-color: #f5f8fb;
+    --card-bg: #ffffff;
+    --surface-muted: #e9f0f5;
+    --surface-subtle: #f8fbfd;
+    --text-main: #344653;
+    --text-bright: #1e303e;
     --text-primary: var(--text-bright);
-    --text-muted: #686d70;
-    --primary: #777f82;
-    --primary-rgb: 119, 127, 130;
-    --primary-hover: #5f676a;
-    --accent: #92999c;
-    --border: #d8d7d2;
+    --text-muted: #566b7a;
+    --primary: #526b7b;
+    --primary-rgb: 82, 107, 123;
+    --primary-hover: #3b5567;
+    --accent: #a3bed0;
+    --border: #d9e3eb;
     --on-primary: #ffffff;
     --font-family: 'Inter', sans-serif;
 }
@@ -843,3 +843,62 @@ button.tab-btn.active {
         height: 520px;
     }
 }
+
+/* Silver surfaces keep the respiratory app bright while retaining readable text. */
+body { background-image: linear-gradient(135deg, #ffffff 0%, #f4f8fb 48%, #edf3f8 100%); }
+header { background: linear-gradient(115deg, #ffffff 18%, #edf4f9 62%, #dfe9f0 100%); }
+.card { box-shadow: 0 4px 20px rgba(86, 119, 143, 0.07); }
+#analyze-btn, #update-btn, #select-all-btn, #deselect-all-btn,
+.header-action--primary {
+    background: linear-gradient(180deg, #ffffff 0%, #e1eaf1 55%, #cbdce8 100%) !important;
+    border: 1px solid #aec2d0;
+    color: #263f50;
+    box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(62, 93, 116, 0.1);
+}
+#analyze-btn:hover, #update-btn:hover, #select-all-btn:hover, #deselect-all-btn:hover,
+.header-action--primary:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #eaf3f9 55%, #bcd7e9 100%) !important;
+    border-color: #8eafc5;
+}
+.ci-assumption-notice, .pooling-selection-notice {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #79551f;
+    font-size: 0.74rem;
+    line-height: 1.4;
+}
+
+.direction-imputed-badge {
+    display: inline-block;
+    margin: 0.2rem 0 0.35rem;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid #c88c22;
+    border-radius: 4px;
+    background: #fff4d6;
+    color: #755000;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.direction-imputed-badge:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.direction-imputation-reason {
+    display: block;
+    color: #755000;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+[data-direction-imputation] {
+    display: block;
+}
+
+/* Current plot controls: downloads refer to the exact displayed PNG. */
+.baujat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem}
+.download-baujat-png{display:inline-flex;align-items:center;padding:.45rem .65rem;border-radius:6px;background:var(--primary,#2855b9);color:#fff!important;font-size:.75rem;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+.download-baujat-png[aria-disabled="true"]{pointer-events:none;opacity:.5}
+.loo-significance-note[hidden]{display:none!important}

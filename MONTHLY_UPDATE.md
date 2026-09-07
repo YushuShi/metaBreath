@@ -1,5 +1,13 @@
 # MetaBreath monthly evidence update
 
+**Human corrections (2026-09-05):** Current saved results include the user's
+adjudications. For effective status, use each run's `human_adjudication_status.json`
+and `human_effective_results.json`; historical machine failures remain unchanged.
+See [the correction audit](data/manual_review_2026-09-05/README.md). After rebuilding
+the corresponding original run's caches, reapply with
+`python scripts/apply_manual_review_20260905.py` before using these saved results.
+Then regenerate served summaries with `python scripts/build_summary_plots.py`.
+
 The scheduled job screens PubMed records published during the previous calendar
 month for nutritional exposures and incident respiratory-system cancers. It is
 a Python-only pipeline scoped to the 10 canonical diseases, their aliases, and

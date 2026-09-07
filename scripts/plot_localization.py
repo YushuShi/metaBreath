@@ -73,6 +73,7 @@ CATEGORY_LABELS = _parse_table(
 key\ten\tzh-CN\tes\tfr\tzh-TW\tnl\tko
 Carotenoids\tCarotenoids\t类胡萝卜素\tCarotenoides\tCaroténoïdes\t類胡蘿蔔素\tCarotenoïden\t카로티노이드
 Vitamins A, C, D, E, K\tVitamins A, C, D, E, K\t维生素 A、C、D、E、K\tVitaminas A, C, D, E y K\tVitamines A, C, D, E et K\t維生素 A、C、D、E、K\tVitaminen A, C, D, E en K\t비타민 A, C, D, E, K
+Diet\tDiet\t饮食模式\tPatrones alimentarios\tRégimes alimentaires\t飲食模式\tVoedingspatronen\t식사 패턴
 B Vitamins\tB Vitamins\tB 族维生素\tVitaminas B\tVitamines B\tB 群維生素\tB-vitaminen\t비타민 B군
 Antioxidants\tAntioxidants\t抗氧化剂\tAntioxidantes\tAntioxydants\t抗氧化劑\tAntioxidanten\t항산화제
 Minerals & Trace Elements\tMinerals & Trace Elements\t矿物质与微量元素\tMinerales y oligoelementos\tMinéraux et oligo-éléments\t礦物質與微量元素\tMineralen en sporenelementen\t무기질 및 미량 원소
@@ -246,6 +247,7 @@ def category_label(category: str, locale: str = "en") -> str:
 def display_exposure(slug: str) -> str:
     label = slug.replace("_", " ").title()
     replacements = {
+        "Plp": "PLP", "Mufa": "MUFA", "Pufa": "PUFA", "Dash Diet": "DASH Diet",
         "Bcaas": "BCAAs",
         "Coenzyme Q10": "Coenzyme Q10",
         "L Tryptophan": "L-Tryptophan",

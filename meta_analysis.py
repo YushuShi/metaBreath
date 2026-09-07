@@ -6,6 +6,8 @@ pipeline.  This module intentionally contains no network or model clients.
 
 from __future__ import annotations
 
+from scripts import dietary_only_policy as dietary_policy
+
 import json
 import math
 import os
@@ -118,6 +120,18 @@ def filter_curated_meta_analysis_exclusions(frame, disease, exposure, outcome="I
         )
     excluded |= frame.apply(is_mendelian_randomization_study, axis=1)
     return frame.loc[~excluded].copy()
+
+
+def human_pooling_rows(frame):
+    """Enforce human poolability and deduplicate projections of one estimate."""
+    result = frame.copy()
+    if 'manual_poolable' in result.columns:
+        result = result.loc[~result['manual_poolable'].eq(False)].copy()
+    if 'shared_outcome_estimate_id' in result.columns:
+        identities = result['shared_outcome_estimate_id'].fillna('').astype(str)
+        repeated = identities.ne('') & identities.duplicated()
+        result = result.loc[~repeated].copy()
+    return result
 
 
 def p_value_from_effect_ci(effect, lower, upper, effect_type=None):
@@ -422,8 +436,25 @@ def perform_meta_analysis(
     """
     Performs random-effects meta-analysis on the provided DataFrame.
     """
+    # The protocol requires total N, while exact cases are optional.
+    if 'Sample Size' in df_clean.columns:
+        sample_n = pd.to_numeric(df_clean['Sample Size'].astype(str).str.replace(',', '', regex=False), errors='coerce')
+        df_clean = df_clean.loc[sample_n.gt(0) & sample_n.mod(1).eq(0)].copy()
+    else:
+        df_clean = df_clean.iloc[0:0].copy()
     if df_all is None:
         df_all = df_clean
+    if 'subexposure_pooling_selected' in df_clean.columns:
+        df_clean = df_clean.loc[~df_clean['subexposure_pooling_selected'].eq(False)].copy()
+    # Display-only eligible Fair records remain in tables, never in pooled input.
+    if 'display_only' in df_clean.columns:
+        df_clean = df_clean.loc[~df_clean['display_only'].eq(True)].copy()
+
+
+    # Explicit human adjudication can retain a diagnostic estimate or a result
+    # awaiting an eligible quality assessment for display without pooling it.
+    # Enforce this again on interactive reanalysis as well as cache generation.
+    df_clean = human_pooling_rows(df_clean)
 
     # Curator-approved context exclusions are removed here; otherwise keep every
     # saved article in the returned list. All eligible ratio measures are
@@ -450,6 +481,12 @@ def perform_meta_analysis(
             & df_clean['Lower CI'].le(df_clean['Effect Size'])
             & df_clean['Effect Size'].le(df_clean['Upper CI'])
         ].copy()
+
+    if df_clean.empty and 'display_only' in df_all.columns and df_all['display_only'].eq(True).any():
+        return {'success': True, 'studies': df_all.to_dict(orient='records'),
+                'summary_html': '<p>Eligible studies are listed below. No studies meet the default pooling criteria.</p>',
+                'headline': None, 'screening_stats': screening_stats,
+                'plot_url': None, 'funnel_plot_url': None, 'baujat_plot_url': None}
 
     if df_clean.empty:
         return {"error": "No studies with eligible RR, IRR, OR, or HR measurements were available for meta-analysis."}
@@ -489,6 +526,7 @@ def perform_meta_analysis(
 
     df_clean['log_SE'] = df_clean.apply(calc_log_se, axis=1)
     df_clean['var'] = df_clean['log_SE'] ** 2
+    capture_pooling_rows(df_clean)
 
     # Set index to Study for better summary labels
     analysis_df = df_clean.set_index('Study')
@@ -551,12 +589,13 @@ def perform_meta_analysis(
                     return None
 
             headline = {
+                 "canonical_rr": {"pooled_es": float(pooled_es), "ci_low": float(pooled_lower), "ci_upp": float(pooled_upper), "pi_low": float(pi_lower) if "pi_lower" in locals() and pi_lower is not None else None, "pi_upp": float(pi_upper) if "pi_upper" in locals() and pi_upper is not None else None},
                  "pooled_es": sanitize(pooled_es),
                  "ci_low": sanitize(pooled_lower),
                  "ci_upp": sanitize(pooled_upper),
                  "interpretation": interpretation,
                  "baseline_risk": p0,
-                 "baseline_risk_percent": round(p0 * 100, 10),
+                 "baseline_risk_percent": (round(p0 * 100, 10) if p0 is not None else None),
             }
 
         else:
@@ -722,7 +761,8 @@ def perform_meta_analysis(
                         return None
 
                 headline = {
-                    "pooled_es": sanitize(pooled_es),
+                    "canonical_rr": {"pooled_es": float(pooled_es), "ci_low": float(pooled_lower), "ci_upp": float(pooled_upper), "pi_low": float(pi_lower) if "pi_lower" in locals() and pi_lower is not None else None, "pi_upp": float(pi_upper) if "pi_upper" in locals() and pi_upper is not None else None},
+                 "pooled_es": sanitize(pooled_es),
                     "ci_low": sanitize(pooled_lower),
                     "ci_upp": sanitize(pooled_upper),
                     "pi_low": sanitize(pi_lower),
@@ -734,7 +774,7 @@ def perform_meta_analysis(
                     "funnel_interpretation": funnel_interpretation,
                     "loo_results": loo_results,
                     "baseline_risk": p0,
-                    "baseline_risk_percent": round(p0 * 100, 10),
+                    "baseline_risk_percent": (round(p0 * 100, 10) if p0 is not None else None),
                 }
 
                 # Generate a rule-based narrative interpretation (non-fatal).
@@ -880,17 +920,22 @@ def perform_meta_analysis(
             'Exposure Quantification', 'Reference', 'Authors', 'Journal',
             'Year', 'Link', 'Effect Type', 'SE', 'Sample Size', 'Cases',
             'Estimated Cases', 'Design', 'Timing', 'Continent', 'Stage',
-            'Quality %', 'Quality Score', 'comparison_type', 'effect_inverted',
+            'include_subexposures', 'subexposure_source', 'subexposure_inherited', 'subexposure_projection_id', 'subexposure_pooling_selected', 'subexposure_pooling_reason', 'display_only', 'display_only_reason', 'policy_poolable', 'Quality %', 'Quality Score', 'comparison_type', 'direction_imputed', 'direction_imputation_reason', 'effect_size_imputed', 'effect_size_imputation_method', 'ci_level_assumed', 'effect_is_adjusted', 'reported_effect_type', 'poolability_policy_version', 'effect_inverted',
             'exposure_subtype', 'pooling_stratum', 'JBI',
-            'exposure_measurement_type',
+            *dietary_policy.AUDIT_FIELDS, 'exposure_measurement_type',
             'exposure_measurement_supporting_text', 'extraction_evidence',
             'evidence_excerpt_source', 'extraction_supporting_text',
+            'manual_review', 'manual_poolable', 'manual_poolability_reason',
+            'decision_origin', 'reported_outcome', 'sample_size_scope',
+            'shared_outcome_estimate_id', 'broader_outcome_projection',
         ]
 
         # The screening pipeline stores extraction keys in lower-case while the
         # public study table keeps its long-standing title-cased column names.
         if 'Ethnicity' not in df_all.columns and 'ethnicity' in df_all.columns:
             df_all['Ethnicity'] = df_all['ethnicity']
+
+        cols_to_keep = [col for col in dict.fromkeys(cols_to_keep) if col not in dietary_policy.AUDIT_FIELDS or col in df_all.columns]
 
         # Ensure columns exist in df_all
         for col in cols_to_keep:
@@ -942,3 +987,8 @@ def perform_meta_analysis(
         import traceback
         traceback.print_exc()
         return {"error": f"Meta-analysis failed: {str(e)}"}
+
+
+# Live requests use explicit finite-interval settings; offline workflows retain their API.
+from analysis_settings_backend import configure_meta_analysis, capture_pooling_rows, settings_active
+configure_meta_analysis(globals())

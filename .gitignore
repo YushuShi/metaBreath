@@ -64,3 +64,22 @@ data/claude_gemini_screening/**/full_text_cache/*.html
 data/claude_gemini_screening/**/full_text_cache/*.pdf
 # Reconstructible R1 overlay; retain the compact sealed lineage artifacts instead.
 data/claude_gemini_screening/**/r1_selected_decisions.json
+
+# Local duplicate snapshots and staging copies; publish final evidence and audits.
+outputs/**/before/
+outputs/**/staged_combined/
+outputs/**/staged_plots/
+data/manual_review_*/before/
+data/manual_review_*/sources/*.html
+data/manual_review_*/sources/*.xml
+data/manual_review_*/sources/*.txt
+data/manual_review_*/sources/*.pdf
+static/subexposures/*/interactive/
+
+# Keep local credentials out of published research artifacts.
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json

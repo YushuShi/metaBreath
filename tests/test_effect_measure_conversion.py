@@ -56,7 +56,7 @@ class EffectMeasureConversionTests(unittest.TestCase):
         ):
             self.assertEqual(normalize_effect_type(label), "RR")
         self.assertEqual(normalize_effect_type("percent increase in odds"), "OR")
-        self.assertEqual(normalize_effect_type("linear regression coefficient (β)"), "OR")
+        self.assertIsNone(normalize_effect_type("linear regression coefficient (β)"))
         self.assertEqual(normalize_effect_type("relative risk ratio (RRR)"), "RR")
         self.assertEqual(normalize_effect_type("RRR"), "RR")
 

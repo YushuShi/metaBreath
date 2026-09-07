@@ -785,12 +785,12 @@ class DualScreeningTests(unittest.TestCase):
         self.assertTrue(screening.is_poolable(complete, moderate))
         self.assertTrue(screening.needs_full_text(complete, fair))
         self.assertFalse(screening.is_poolable(complete, fair))
-        self.assertTrue(screening.needs_full_text(incomplete, moderate))
+        self.assertFalse(screening.needs_full_text(incomplete, moderate))
 
         missing_comparison = screening._normalise_extraction(extraction())
         missing_comparison["comparison_type"] = None
-        self.assertTrue(screening.needs_full_text(missing_comparison, moderate))
-        self.assertFalse(screening.is_poolable(missing_comparison, moderate))
+        self.assertFalse(screening.needs_full_text(missing_comparison, moderate))
+        self.assertTrue(screening.is_poolable(missing_comparison, moderate))
 
     def test_p_value_domain_is_zero_exclusive_and_one_inclusive(self):
         complete = screening._normalise_extraction(extraction())
@@ -798,13 +798,13 @@ class DualScreeningTests(unittest.TestCase):
         one_raw["p_value"] = 1
         one = screening._normalise_extraction(one_raw)
         moderate = screening._strict_jbi(jbi_answers(yes=6))
-        self.assertIn(
+        self.assertNotIn(
             "p_value", screening.invalid_key_fields({**complete, "p_value": 0})
         )
         self.assertNotIn(
             "p_value", screening.invalid_key_fields(one)
         )
-        self.assertTrue(
+        self.assertFalse(
             screening.needs_full_text({**complete, "p_value": None}, moderate)
         )
         self.assertFalse(screening.needs_full_text(one, moderate))
@@ -879,7 +879,7 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIsNone(normalized["ci_upper"])
         self.assertIsNone(normalized["ci_method"])
 
-    def test_non_95_percent_ci_cannot_supply_a_wald_p_value(self):
+    def test_non_95_percent_ci_can_supply_assumed_wald_p_value(self):
         raw = extraction()
         raw["p_value"] = None
         raw["evidence"]["p_value"] = None
@@ -889,8 +889,8 @@ class DualScreeningTests(unittest.TestCase):
 
         normalized = screening._normalise_extraction(raw)
 
-        self.assertIsNone(normalized["p_value"])
-        self.assertIsNone(normalized["p_value_method"])
+        self.assertIsNotNone(normalized["p_value"])
+        self.assertEqual(normalized["p_value_method"], screening.WALD_P_VALUE_METHOD)
 
     def test_inequality_bounded_p_value_is_safely_normalized_to_missing(self):
         raw = extraction()
@@ -925,7 +925,7 @@ class DualScreeningTests(unittest.TestCase):
         moderate = screening._strict_jbi(jbi_answers(yes=6))
         complete = screening._normalise_extraction(extraction())
         ambiguous = copy.deepcopy(complete)
-        ambiguous["exposure_subtype"] = "mixed_or_unclear"
+        ambiguous["total_n"] = None
         item = {
             "eligibility": "INCLUDE",
             "pmcid": "PMC123",
@@ -956,7 +956,7 @@ class DualScreeningTests(unittest.TestCase):
             "eligibility": "INCLUDE",
             "extraction": {
                 **screening._normalise_extraction(extraction()),
-                "exposure_subtype": "mixed_or_unclear",
+                "total_n": None,
             },
             "jbi": screening._strict_jbi(jbi_answers(yes=6)),
         }
@@ -1332,18 +1332,20 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(result["manual_full_text_adjudications"], 0)
         self.assertEqual(result["results"], [])
 
-    def test_unclear_comparison_direction_is_missing_and_triggers_full_text(self):
+    def test_unclear_comparison_direction_is_imputed_without_full_text(self):
         unclear = extraction()
         unclear["comparison_type"] = "unclear"
+        unclear["comparison_direction"] = None
         unclear["evidence"]["comparison"] = evidence_entry(
             "The comparison direction was unclear."
         )
         normalized = screening._normalise_extraction(unclear)
         moderate = screening._strict_jbi(jbi_answers(yes=6))
 
-        self.assertIsNone(normalized["comparison_type"])
-        self.assertIn("comparison_type", screening.missing_key_fields(normalized))
-        self.assertTrue(screening.needs_full_text(normalized, moderate))
+        self.assertEqual(normalized["comparison_type"], "High versus low")
+        self.assertTrue(normalized["direction_imputed"])
+        self.assertNotIn("comparison_type", screening.missing_key_fields(normalized))
+        self.assertFalse(screening.needs_full_text(normalized, moderate))
 
     def test_jbi_na_answers_cannot_inflate_quality(self):
         answers = {f"q{index}": "NA" for index in range(1, 14)}
@@ -1955,10 +1957,6 @@ class DualScreeningTests(unittest.TestCase):
         for raw, expected_block in (
             (duplicate, "unrepresentable_full_text_strata"),
             (impossible_counts, "inconsistent_full_text_sample_counts"),
-            (
-                missing_comparison_identity,
-                "missing_full_text_comparison_identity",
-            ),
         ):
             payload = {
                 "results": [

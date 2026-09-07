@@ -38,8 +38,10 @@ def normalize_effect_type(effect_type):
     """
     raw_label = str(effect_type or "").upper()
     normalized = re.sub(r"[^A-Z]+", " ", raw_label).strip()
+    if normalized in {"AOR", "ARR", "AHR", "AIRR"}:
+        return normalized[1:]
     if re.search(r"\b(?:LINEAR REGRESSION (?:COEFFICIENT )?|BETA)\b", normalized):
-        return "OR"
+        return None
     if "%" in raw_label or re.search(r"\b(?:PERCENT|PCT)\b", normalized):
         if re.search(r"\bODDS?\b", normalized):
             return "OR"

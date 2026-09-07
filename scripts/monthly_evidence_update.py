@@ -7,6 +7,7 @@ packet before any relevance screening or saved-result mutation takes place.
 
 from __future__ import annotations
 
+
 import argparse
 import calendar
 import concurrent.futures
@@ -34,6 +35,7 @@ from dotenv import load_dotenv
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
+from scripts import dietary_only_policy as dietary_policy
 import meta_analysis  # noqa: E402
 from effect_measure import canonical_disease_name, disease_incidence_catalog  # noqa: E402
 from scripts import cost_accounting, dual_screening, reclassification_review  # noqa: E402
@@ -3755,7 +3757,7 @@ def extraction_record_id(item: dict[str, Any], extraction: dict[str, Any]) -> st
         ).casefold(),
         "gender": extraction.get("gender") or "NA",
         "smoking_status": extraction.get("smoking_status") or "NA",
-        "exposure_measurement_type": extraction.get("exposure_measurement_type") or "unclear",
+        "exposure_measurement_type": extraction.get("exposure_measurement_type_original", extraction.get("exposure_measurement_type")) or "unclear",
         "exposure_subtype": extraction.get("exposure_subtype") or "mixed_or_unclear",
         "exposure_quantification": extraction.get("exposure_quantification") or "NA",
         "comparison_type": extraction.get("comparison_type") or "NA",
@@ -3775,6 +3777,9 @@ def poolable_study_items(item: dict[str, Any]) -> list[dict[str, Any]]:
     study population as independent studies.  Reviewers can still select any of
     the other records explicitly in the UI.
     """
+    from scripts.display_eligibility import eligible_fair
+    if eligible_fair(item):
+        return [dict(item, is_primary_estimate=False)]
     if (item.get("jbi") or {}).get("grade") not in {"Moderate", "Good"}:
         return []
     expanded = []
@@ -3792,6 +3797,11 @@ def poolable_study_items(item: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def study_row(item: dict[str, Any]) -> dict[str, Any]:
+    from scripts.display_eligibility import eligible_fair, display_row
+    if eligible_fair(item):
+        return dietary_policy.apply_row(display_row(item), item.get("exposure"))
+    dual_screening.add_wald_derivations(item.get("extraction"))
+    dual_screening.apply_poolability_policy(item.get("extraction"))
     extraction = item.get("extraction") or {}
     try:
         canonical_extraction = dual_screening.normalize_and_apply_inversion(
@@ -3871,7 +3881,7 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
     study_label = f"{first_author} et al. ({year_match.group(0) if year_match else 'Unknown'}) [PMID: {item.get('pmid')}]"
     if stratum_labels:
         study_label += " — " + ", ".join(map(str, stratum_labels))
-    return {
+    row = {
         "Record ID": item.get("record_id") or extraction_record_id(item, extraction),
         "Study": study_label,
         "PMID": str(item.get("pmid")),
@@ -3886,6 +3896,14 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         "included_in_parent_meta_analysis": not bool(
             item.get("hierarchy_inherited")
         ),
+        "direction_imputed": extraction.get("direction_imputed", False),
+        "direction_imputation_reason": extraction.get("direction_imputation_reason"),
+        "effect_size_imputed": extraction.get("effect_size_imputed", False),
+        "effect_size_imputation_method": extraction.get("effect_size_imputation_method"),
+        "ci_level_assumed": extraction.get("ci_level_assumed", False),
+        "effect_is_adjusted": extraction.get("effect_is_adjusted", False),
+        "reported_effect_type": extraction.get("reported_effect_type"),
+        "poolability_policy_version": extraction.get("poolability_policy_version"),
         "Effect Size": effect,
         "Lower CI": lower,
         "Upper CI": upper,
@@ -3955,6 +3973,11 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
             "exposure_quantification": excerpt("exposure_quantification"),
         },
     }
+
+    for field in dietary_policy.AUDIT_FIELDS:
+        if field in extraction:
+            row[field] = extraction[field]
+    return dietary_policy.apply_row(row, item.get("exposure"))
 
 
 def _apply_to_saved_results_nontransactional(output_dir: Path) -> dict[str, Any]:
@@ -4027,9 +4050,10 @@ def _apply_to_saved_results_nontransactional(output_dir: Path) -> dict[str, Any]
         for item in final_packet.get("results", [])
         if item.get("final_status") == "ELIGIBLE_SUBTYPE_REVIEW"
     ]
+    from scripts.display_eligibility import eligible_fair
     included_contexts = [
         item for item in final_packet.get("results", [])
-        if item.get("full_text_status") == "INCLUDE_META"
+        if (item.get("full_text_status") == "INCLUDE_META" or eligible_fair(item))
         and item.get("track") == "chatgpt"
         and not meta_analysis.is_curated_meta_analysis_exclusion(
             item.get("pmid"), item.get("cancer"), item.get("exposure"), "Incidence"

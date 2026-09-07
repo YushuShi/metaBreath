@@ -59,67 +59,7 @@ COLUMNS = [
     "total Cases",
 ]
 
-CATEGORY_MEMBERS = {
-    "Carotenoids": {"beta_carotene", "lycopene", "lutein"},
-    "Vitamins A, C, D, E, K": {
-        "vitamin_a", "vitamin_c", "vitamin_d", "vitamin_e", "vitamin_k",
-        "vitamin_k1", "vitamin_k2", "vitamin_k3",
-    },
-    "B Vitamins": {
-        "folic_acid", "pantothenic_acid", "vitamin_b1", "vitamin_b2",
-        "vitamin_b3", "vitamin_b6", "vitamin_b12",
-    },
-    "Antioxidants": {"antioxidants", "coenzyme_q10", "n_acetylcysteine"},
-    "Minerals & Trace Elements": {
-        "calcium", "cesium", "chromium", "copper", "fluoride", "iodine",
-        "iron", "magnesium", "manganese", "mineral_supplements", "molybdenum",
-        "phosphorus", "potassium", "selenium", "zinc",
-    },
-    "Polyphenols & Flavonoids": {
-        "green_tea", "quercetin", "resveratrol", "tea",
-    },
-    "Fruits & Vegetables": {
-        "avocado", "garlic", "grape", "grapefruit", "legumes", "mushrooms", "olive",
-        "papaya", "pepper_capsicum", "sesame", "tomato",
-    },
-    "Fermented Foods & Probiotics": {
-        "fermented_foods", "kefir", "kimchi", "lactobacillus", "miso", "natto",
-        "pickled_vegetables", "probiotics", "sauerkraut", "skyr", "yogurt",
-    },
-    "Fatty Acids & Lipids": {
-        "chia_seeds", "cod_liver_oil", "conjugated_linoleic_acid", "fish_oil",
-        "hemp_seeds", "oleic_acid", "omega_3_fatty_acids", "omega_6_fatty_acids",
-        "omega_9_fatty_acids",
-    },
-    "Phytoestrogens": {"flax", "flaxseed", "red_clover", "soy"},
-    "Herbal & Botanical": {
-        "black_cohosh", "blue_green_algae", "cannabidiol", "fo_ti", "ginkgo", "ginseng",
-        "sage", "saw_palmetto",
-    },
-    "Metabolites & Amino Acids": {
-        "bcaas", "betaine", "carnitine", "choline", "citrulline", "creatine",
-        "glucosamine", "glutamine", "isoleucine", "l_tryptophan", "leucine",
-        "nitric_oxide", "protein_intake", "pyruvate",
-    },
-    "Hormones & Endogenous": {"dehydroepiandrosterone", "melatonin"},
-}
-
-CATEGORY_COLORS = {
-    "Carotenoids": "#E55300",
-    "Vitamins A, C, D, E, K": "#C79000",
-    "B Vitamins": "#0057B8",
-    "Antioxidants": "#1565C0",
-    "Minerals & Trace Elements": "#007C7C",
-    "Polyphenols & Flavonoids": "#6A0DAD",
-    "Fruits & Vegetables": "#2E7D32",
-    "Fermented Foods & Probiotics": "#00838F",
-    "Fatty Acids & Lipids": "#B5001F",
-    "Phytoestrogens": "#7B4A00",
-    "Herbal & Botanical": "#00695C",
-    "Metabolites & Amino Acids": "#880E4F",
-    "Hormones & Endogenous": "#4527A0",
-    "Other": "#37474F",
-}
+from scripts.exposure_taxonomy import CATEGORY_MEMBERS, CATEGORY_COLORS, exposure_category as _shared_category
 
 
 def safe_component(value: Any) -> str:
@@ -140,10 +80,7 @@ def _use_plain_log_ticks(axis: Any) -> None:
 
 
 def exposure_category(slug: str) -> str:
-    return next(
-        (category for category, members in CATEGORY_MEMBERS.items() if slug in members),
-        "Other",
-    )
+    return _shared_category(slug, REPO_ROOT)
 
 
 def _numeric(frame: pd.DataFrame, column: str) -> pd.Series:
@@ -179,6 +116,8 @@ def eligible_effect_type(value: Any) -> bool:
 def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> dict[str, Any] | None:
     payload = json.loads(path.read_text(encoding="utf-8"))
     frame = pd.DataFrame(payload.get("studies", []))
+    if 'subexposure_pooling_selected' in frame.columns:
+        frame = frame.loc[~frame['subexposure_pooling_selected'].eq(False)].copy()
     if frame.empty:
         return None
     if dietary:
@@ -186,6 +125,10 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
             "exposure_measurement_type", pd.Series("", index=frame.index)
         ).fillna("").astype(str).str.strip().str.lower()
         frame = frame.loc[measurement.eq("dietary_intake")].copy()
+    if frame.empty:
+        return None
+
+    frame = meta_analysis.human_pooling_rows(frame)
     if frame.empty:
         return None
 
@@ -211,7 +154,8 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
         & (frame["Effect Size"] > 0)
         & (frame["Lower CI"] > 0)
         & (frame["Upper CI"] > frame["Lower CI"])
-        & (cases >= 50)
+        & frame["Sample Size"].gt(0)
+        & frame["Sample Size"].mod(1).eq(0)
         & effects
         & quality.isin({"good", "moderate"})
     ].copy()
@@ -264,6 +208,11 @@ def workbook(path: Path, rows: list[dict[str, Any]]) -> None:
     export = pd.DataFrame(rows, columns=COLUMNS)
     export.to_excel(path, index=False)
     book = load_workbook(path)
+    if SUBEXPOSURE_MODE is not None:
+        info = book.create_sheet('Analysis mode')
+        info.append(['Include subexposures', SUBEXPOSURE_MODE.title()])
+        info.append(['Scope', 'Transitive child evidence with overlap protection' if SUBEXPOSURE_MODE == 'yes' else 'Direct exposure evidence only'])
+
     sheet = book.active
     sheet.freeze_panes = "A2"
     sheet.auto_filter.ref = sheet.dimensions
@@ -310,13 +259,14 @@ def _forest_caption(
     disease: str,
     locale: str,
     interval_truncated: bool = False,
+    has_significant: bool = False,
 ) -> str:
     disease_text = disease_label(disease, locale)
     association_key = "inverse_caption" if direction == "protective" else "positive_caption"
     parts = [
         plot_text(association_key, locale, disease=disease_text),
         plot_text("pooled_marker_caption", locale),
-        plot_text("significant_caption", locale),
+        *([plot_text("significant_caption", locale)] if has_significant else []),
         plot_text("nonsignificant_caption", locale),
         plot_text("prediction_interval_caption", locale),
     ]
@@ -591,7 +541,9 @@ def forest_plot(
         fig.text(
             0.02,
             0.012,
-            _forest_caption(direction, disease, locale, interval_truncated),
+            _forest_caption(direction, disease, locale, interval_truncated,
+                            has_significant=any((row["upper CI RR"] < 1 or row["lower CI RR"] > 1)
+                                                and x_min <= row["Pooled RR"] <= x_max for row in rows)),
             ha="left",
             va="bottom",
             fontsize=6.8,
@@ -600,6 +552,8 @@ def forest_plot(
             wrap=True,
         )
         path.parent.mkdir(parents=True, exist_ok=True)
+        if SUBEXPOSURE_MODE is not None:
+            fig.text(0.99, 0.005, 'Include subexposures: ' + SUBEXPOSURE_MODE.title(), ha='right', va='bottom', fontsize=7, color='#607D8B')
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
     return len(rows)
@@ -845,6 +799,8 @@ def heterogeneity_plot(
             )
         _place_close_labels(fig, ax, labels)
         path.parent.mkdir(parents=True, exist_ok=True)
+        if SUBEXPOSURE_MODE is not None:
+            fig.text(0.99, 0.005, 'Include subexposures: ' + SUBEXPOSURE_MODE.title(), ha='right', va='bottom', fontsize=7, color='#607D8B')
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
     return len(eligible)
@@ -854,11 +810,17 @@ def _localized_plot_path(plot_root: Path, filename: str, locale: str) -> Path:
     return plot_root / filename if locale == "en" else plot_root / "locales" / locale / filename
 
 
+SUBEXPOSURE_MODE = None
+
+
 def build(
     cache_root: Path,
     plot_root: Path,
     languages: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
+    global SUBEXPOSURE_MODE
+    mode_path = cache_root / '_subexposure_manifest.json'
+    SUBEXPOSURE_MODE = json.loads(mode_path.read_text()).get('include_subexposures') if mode_path.exists() else None
     plot_root.mkdir(parents=True, exist_ok=True)
     cache_inventory = inventory(cache_root)
     languages = tuple(languages or supported_languages(REPO_ROOT))
@@ -879,7 +841,7 @@ def build(
     manifest: dict[str, Any] = {
         "schema_version": 2,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "eligibility_note": "Good or Moderate JBI, eligible ratio effect, at least 50 reported or estimated cases; automated summaries use one primary estimate per study context, and forest summaries require at least two studies per exposure.",
+        "eligibility_note": "Good or Moderate JBI, eligible ratio effect, total sample size required; exact cases optional; automated summaries use one primary estimate per study context, and forest summaries require at least two studies per exposure.",
         "languages": list(languages),
         "scopes": {},
     }

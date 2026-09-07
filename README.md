@@ -138,9 +138,17 @@ python app.py
 
 Open `http://127.0.0.1:5000`.
 
-The app reads saved analyses from `Cached_results/`. An empty directory is an
-expected initial state; the monthly pipeline bootstraps respiratory-system
-cancer cache files after it accepts eligible evidence.
+Each meta-analysis repository uses a distinct default local port so multiple apps
+can run together. Use the address printed at startup. Setting `PORT` overrides
+this default; choose an unused port.
+
+The app reads the saved combined UI view in `combined/provisional_ui/`, including
+both subexposure modes and their summary figures. `Cached_results/` and
+`ClaudeGemini_results/` retain the individual pipelines, while `combined/` retains
+the adjudicated evidence. Pending human reviews are listed in
+`combined/human_review/`. The provisional view uses ChatGPT when both pipelines
+have complete quantitative values, the eligible complete pipeline when only one
+does, and the higher saved JBI assessment while human review is pending.
 
 ## Configuration
 

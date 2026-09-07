@@ -10,6 +10,10 @@ leaking through the rest of the application.
 
 from __future__ import annotations
 
+from scripts import dietary_only_policy as dietary_policy
+
+from scripts import relaxed_poolability as relaxed_policy
+
 import copy
 import json
 import math
@@ -64,16 +68,7 @@ DEEPSEEK_VALIDATION_REASON = (
     "DeepSeek V4 validation is pending because Cornell has not enabled "
     "deepseek-v4-flash and deepseek-v4-pro on the gateway."
 )
-KEY_EVIDENCE_FIELDS = (
-    "effect_size",
-    "effect_type",
-    "ci_lower",
-    "ci_upper",
-    "p_value",
-    "total_n",
-    "cases",
-    "comparison_type",
-)
+KEY_EVIDENCE_FIELDS = ("effect_size", "effect_type", "ci_lower", "ci_upper", "total_n")
 EXTRACTION_FIELDS = (
     "effect_size",
     "effect_type",
@@ -430,10 +425,7 @@ def wald_ratio_ci_from_effect_p(
         or math.isclose(effect, 1.0, rel_tol=0.0, abs_tol=1e-15)
     ):
         return None
-    upper_probability = 1.0 - p_numeric / 2.0
-    if upper_probability >= 1.0:
-        upper_probability = math.nextafter(1.0, 0.0)
-    z_score = NormalDist().inv_cdf(upper_probability)
+    z_score = -NormalDist().inv_cdf(max(p_numeric / 2.0, 5e-324))
     if not math.isfinite(z_score) or z_score <= 0:
         return None
     log_effect = math.log(effect)
@@ -470,55 +462,14 @@ def wald_p_value_from_ratio_ci(
     return math.erfc(z_score / math.sqrt(2.0))
 
 
-def add_wald_derivations(extraction: dict[str, Any] | None) -> tuple[bool, bool]:
-    """Fill a wholly missing CI and/or p value, retaining method provenance."""
+def add_wald_derivations(extraction):
     if not isinstance(extraction, dict):
         return False, False
-    ci_added = False
-    if (
-        extraction.get("ci_lower") is None
-        and extraction.get("ci_upper") is None
-        and _p_value_supports_exact_two_sided(extraction)
-    ):
-        interval = wald_ratio_ci_from_effect_p(
-            extraction.get("effect_size"),
-            extraction.get("p_value"),
-            extraction.get("effect_type"),
-        )
-        if interval is not None:
-            extraction["ci_lower"], extraction["ci_upper"] = interval
-            extraction["standard_error"] = abs(
-                math.log(float(extraction["effect_size"]))
-            ) / NormalDist().inv_cdf(
-                1.0 - float(extraction["p_value"]) / 2.0
-            )
-            extraction["ci_method"] = WALD_CONFIDENCE_INTERVAL_METHOD
-            extraction["ci_source_p_value"] = extraction.get("p_value")
-            extraction["ci_source_p_value_role"] = "exact_two_sided_target_effect"
-            ci_added = True
-    p_added = False
-    if (
-        extraction.get("p_value") is None
-        and _ci_supports_two_sided_wald(extraction)
-    ):
-        p_value = wald_p_value_from_ratio_ci(
-            extraction.get("effect_size"),
-            extraction.get("ci_lower"),
-            extraction.get("ci_upper"),
-            extraction.get("effect_type"),
-        )
-        if p_value is not None:
-            extraction["p_value"] = p_value
-            extraction["standard_error"] = (
-                math.log(float(extraction["ci_upper"]))
-                - math.log(float(extraction["ci_lower"]))
-            ) / (2.0 * WALD_95_Z)
-            extraction["p_value_method"] = WALD_P_VALUE_METHOD
-            extraction["p_source_ci_role"] = (
-                "approximately_log_symmetric_95_percent_target_effect"
-            )
-            p_added = True
-    return ci_added, p_added
+    before_ci = extraction.get("ci_lower") is None and extraction.get("ci_upper") is None
+    before_p = extraction.get("p_value") is None
+    relaxed_policy.complete(extraction)
+    return before_ci and extraction.get("ci_lower") is not None, before_p and extraction.get("p_value") is not None
+
 
 
 def validate_wald_derivation_binding(extraction: dict[str, Any]) -> bool:
@@ -555,9 +506,7 @@ def validate_wald_derivation_binding(extraction: dict[str, Any]) -> bool:
             )
         ):
             return False
-        expected_se = abs(math.log(float(extraction["effect_size"]))) / NormalDist().inv_cdf(
-            1.0 - float(extraction["ci_source_p_value"]) / 2.0
-        )
+        expected_se = abs(math.log(float(extraction["effect_size"]))) / (-NormalDist().inv_cdf(max(float(extraction["ci_source_p_value"]) / 2.0, 5e-324)))
         if extraction.get("standard_error") is None or not math.isclose(
             float(extraction["standard_error"]),
             expected_se,
@@ -2779,6 +2728,11 @@ def _normalise_extraction(
 ) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ScreeningValidationError("Included records require an extraction object")
+    # Signed log-ratio bounds must be converted before positive-ratio parsing.
+    # Keep the complete original evidence and raw p syntax available to the policy.
+    if isinstance(raw, dict) and any(str(raw.get(k) or "").lower() in {"log", "ln", "log_ratio", "log scale", "log-ratio"} for k in ("ci_scale", "confidence_interval_scale", "effect_scale")):
+        raw = dict(raw)
+        relaxed_policy.complete(raw, direction=False)
     extraction: dict[str, Any] = {}
     numeric = {
         "effect_size",
@@ -2862,6 +2816,9 @@ def _normalise_extraction(
     )
     raw_effect_type = extraction.get("effect_type")
     if raw_effect_type is not None:
+        extraction["reported_effect_type"] = raw_effect_type
+        extraction["effect_is_adjusted"] = relaxed_policy.is_adjusted(extraction)
+    if raw_effect_type is not None:
         extraction["effect_type"] = normalize_effect_type(raw_effect_type)
         if extraction["effect_type"] is None:
             raise ScreeningValidationError(
@@ -2888,7 +2845,7 @@ def _normalise_extraction(
     ):
         raise ScreeningValidationError("cases cannot exceed total_n")
     measurement = extraction.get("exposure_measurement_type")
-    if measurement not in {"dietary_intake", "human_biospecimen", "unclear"}:
+    if measurement not in {None, "NA", "dietary_intake", "human_biospecimen", "unclear"}:
         raise ScreeningValidationError(f"Invalid exposure_measurement_type: {measurement!r}")
     if extraction.get("exposure_subtype") not in {
         "whole_food",
@@ -2908,6 +2865,10 @@ def _normalise_extraction(
         source_url=source_url,
     )
     extraction["evidence"] = evidence
+    for key in ("ci_scale", "ci_original_log_bounds", "ci_scale_conversion", "effect_original_log_value", "effect_scale_conversion", "effect_size_imputed", "effect_size_imputation_method", "ci_level_assumed", "ci_original_confidence_level", "ci_original_reported_bounds", "ci_level_conversion"):
+        if key in raw:
+            extraction[key] = raw[key]
+
     relation = extraction.get("p_value_relation")
     if relation not in {None, "<", "<=", ">", ">="}:
         raise ScreeningValidationError("p_value_relation is invalid")
@@ -3013,7 +2974,15 @@ def _normalise_extraction(
                 raise ScreeningValidationError(
                     f"Invalid additional extraction record {index}: {exc}"
                 ) from exc
-    extraction["additional_records"] = additional_records
+    # Keep only the adjusted member when models return both raw and adjusted
+    # estimates for the exact same recorded contrast and stratum.
+    original_records = [extraction] + additional_records
+    preferred = relaxed_policy.prefer_adjusted(original_records)
+    superseded = [r for r in original_records if r.get("superseded_by_adjusted")]
+    extraction = preferred[0]
+    extraction["additional_records"] = preferred[1:]
+    if superseded:
+        extraction["superseded_unadjusted_estimates"] = superseded
     keys = [
         _record_stratum_key(
             record,
@@ -3029,7 +2998,40 @@ def _normalise_extraction(
     return extraction
 
 
+def apply_poolability_policy(extraction):
+    if not isinstance(extraction, dict):
+        return extraction
+    additional = extraction.pop("additional_records", None)
+    relaxed_policy.complete(extraction)
+    # Legacy accepted packets predate digest-bound Wald metadata. Rebind only
+    # when independently replayed values match this exact saved estimate.
+    if extraction.get("inversion_applied") is not True:
+        if extraction.get("p_value_method") == WALD_P_VALUE_METHOD:
+            calculated = wald_p_value_from_ratio_ci(extraction.get("effect_size"), extraction.get("ci_lower"), extraction.get("ci_upper"), extraction.get("effect_type"))
+            if calculated is not None and extraction.get("p_value") is not None and math.isclose(float(extraction["p_value"]), calculated, rel_tol=1e-10, abs_tol=1e-12):
+                extraction["p_source_ci_role"] = "approximately_log_symmetric_95_percent_target_effect"
+                extraction["standard_error"] = (math.log(extraction["ci_upper"])-math.log(extraction["ci_lower"]))/ (2*WALD_95_Z)
+        if extraction.get("ci_method") == WALD_CONFIDENCE_INTERVAL_METHOD:
+            source_p = extraction.get("ci_source_p_value")
+            calculated = wald_ratio_ci_from_effect_p(extraction.get("effect_size"), source_p, extraction.get("effect_type"))
+            if calculated is not None and all(extraction.get(k) is not None and math.isclose(float(extraction[k]), v, rel_tol=1e-10, abs_tol=1e-12) for k,v in zip(("ci_lower","ci_upper"),calculated)):
+                extraction["ci_source_p_value_role"] = "exact_two_sided_target_effect"
+                extraction["standard_error"] = abs(math.log(extraction["effect_size"])) / (-NormalDist().inv_cdf(max(float(source_p)/2,5e-324)))
+    try:
+        canonical = normalize_and_apply_inversion(extraction)
+    except ValueError as exc:
+        extraction["poolability_policy_validation_error"] = str(exc)
+    else:
+        extraction.clear()
+        extraction.update(canonical)
+        extraction.pop("poolability_policy_validation_error", None)
+    if additional is not None:
+        extraction["additional_records"] = [apply_poolability_policy(r) for r in additional]
+    return extraction
+
+
 def missing_key_fields(extraction: dict[str, Any] | None) -> list[str]:
+    apply_poolability_policy(extraction)
     records = extraction_records(extraction)
     if not records:
         return list(KEY_EVIDENCE_FIELDS)
@@ -3116,12 +3118,16 @@ def invalid_key_fields(extraction: dict[str, Any] | None) -> list[str]:
             and not isinstance(cases, bool)
             and cases > total_n
         ):
-            invalid.update({"total_n", "cases"})
-    return sorted(invalid)
+            invalid.add("cases")
+    return sorted(invalid & (set(KEY_EVIDENCE_FIELDS) | {"comparison_type"}))
 
 
 def required_quantitative_issues(extraction: dict[str, Any] | None) -> list[str]:
-    return sorted(set(missing_key_fields(extraction)) | set(invalid_key_fields(extraction)))
+    apply_poolability_policy(extraction)
+    records = extraction_records(extraction)
+    if not records:
+        return list(KEY_EVIDENCE_FIELDS)
+    return min((sorted(set(missing_key_fields(r)) | set(invalid_key_fields(r))) for r in records), key=len)
 
 
 def exposure_classification_ambiguous(extraction: dict[str, Any] | None) -> bool:
@@ -3137,7 +3143,6 @@ def needs_full_text(extraction: dict[str, Any] | None, jbi: dict[str, Any] | Non
     return bool(
         (jbi or {}).get("grade") == "Fair"
         or required_quantitative_issues(extraction)
-        or exposure_classification_ambiguous(extraction)
     )
 
 
@@ -3147,8 +3152,6 @@ def is_poolable(extraction: dict[str, Any] | None, jbi: dict[str, Any] | None) -
         (jbi or {}).get("grade") in {"Moderate", "Good"}
         and records
         and not required_quantitative_issues(extraction)
-        and not exposure_classification_ambiguous(extraction)
-        and all(validate_wald_derivation_binding(record) for record in records)
     )
 
 
@@ -5387,7 +5390,7 @@ def _whole_food_subtype_review_reasons(item: dict[str, Any]) -> list[str]:
     )
 
     reasons = []
-    if extraction.get("exposure_measurement_type") == "human_biospecimen":
+    if extraction.get("exposure_measurement_type_original", extraction.get("exposure_measurement_type")) == "human_biospecimen":
         reasons.append("whole_food_conflicts_with_human_biospecimen_measurement")
     elif re.search(biomarker_pattern, comparison_text) or (
         re.search(biomarker_pattern, measurement_text) and not whole_food_cue
@@ -5946,6 +5949,7 @@ def finalize_track(
                 (second.get(cid) or {}).get("extraction"),
             )
         final = apply_whole_food_subtype_disposition(final)
+        final = dietary_policy.apply_record(final)
         final["track"] = track
         results.append(final)
     results.sort(key=lambda item: item["context_id"])
@@ -6479,3 +6483,12 @@ def write_canonical_exclusions(output_dir: Path, final_packet: dict[str, Any]) -
     }
     save_json(output_dir / "exclusions.json", packet)
     return packet
+
+
+SECOND_INSTRUCTIONS += relaxed_policy.POLICY_INSTRUCTIONS
+FULL_TEXT_INSTRUCTIONS += relaxed_policy.POLICY_INSTRUCTIONS
+
+
+# Deterministic saved-result classification also applies to future model workflows.
+SECOND_INSTRUCTIONS += "\n" + dietary_policy.PROMPT
+FULL_TEXT_INSTRUCTIONS += "\n" + dietary_policy.PROMPT

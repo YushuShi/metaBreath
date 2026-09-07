@@ -245,7 +245,7 @@ class MultiLanguagePageTests(unittest.TestCase):
         response = self.client.get('/')
         script = (ROOT / 'static' / 'script.js').read_text()
 
-        self.assertIn(b'<option value="Moderate+" selected>Moderate and above</option>', response.data)
+        self.assertIn(b'<option value="Fair+" selected>Fair and above</option>', response.data)
         self.assertIn("const quality = elements.filterQuality ? elements.filterQuality.value : 'Moderate+';", script)
         self.assertIn('const qualityIsEligible = meetsDefaultJbiThreshold(study);', script)
         self.assertIn('qualityIsEligible && eligibleEffectMeasurement', script)
