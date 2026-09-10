@@ -59,7 +59,7 @@
                         {% for scope_key, scope in scope_config.items() %}
                         <option value="{{ scope.disease }}" data-disease="{{ scope.disease }}"
                             data-scope-key="{{ scope_key }}" data-parent-key="{{ scope.parent_key or '' }}" data-hierarchy-depth="{{ scope.hierarchy_depth }}"
-                            data-lifetime-risk-percent="{{ '%.4g'|format(scope.lifetime_risk_percent) }}"{% if loop.first %} selected{% endif %}>{{ ('\u00a0\u00a0' * scope.hierarchy_depth) }}{{ scope.label }}</option>
+                            data-lifetime-risk-percent="{{ '%.4g'|format(scope.lifetime_risk_percent) if scope.lifetime_risk_percent is not none else '' }}"{% if loop.first %} selected{% endif %}>{{ ('\u00a0\u00a0' * scope.hierarchy_depth) }}{{ scope.label }}</option>
                         {% endfor %}
                     </select>
                 </div>

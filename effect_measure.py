@@ -17,6 +17,12 @@ from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
 
+from nonmalignant_disease_config import (
+    canonical_name as nonmalignant_canonical_name,
+    disease_catalog as nonmalignant_catalog,
+    is_new_disease,
+)
+
 
 RESPIRATORY_CANCER_INCIDENCE_PATH = Path(__file__).resolve().with_name(
     "respiratory_cancers_lifetime_incidence_aliases.csv"
@@ -223,23 +229,42 @@ def canonical_disease_name(disease) -> str:
     exact, punctuation-insensitive lookup used for disease-specific incidence
     conversion so screening scope and effect conversion cannot drift apart.
     """
+    if is_new_disease(disease):
+        return nonmalignant_canonical_name(disease)
     canonical_name, _lifetime_risk = _disease_record_for_name(disease)
     return canonical_name
 
 
-def baseline_risk_for_disease(disease) -> float:
+def disease_catalog():
+    """All display scopes, retaining the original cancer catalog unchanged."""
+    return (*disease_incidence_catalog(), *nonmalignant_catalog())
+
+
+def baseline_risk_for_disease(disease) -> float | None:
     """Return disease-specific lifetime incidence from the respiratory CSV.
 
     Canonical cancer names and semicolon-delimited aliases are matched without
     regard to case or punctuation.  Unknown and colliding labels are rejected
     instead of silently receiving another cancer's baseline risk.
     """
+    if is_new_disease(disease):
+        return None
     _canonical_name, lifetime_risk = _disease_record_for_name(disease)
     return lifetime_risk
 
 
 def convert_ratio_to_rr(value, effect_type, baseline_risk: float) -> float:
     """Convert an RR/OR/HR/IRR estimate to cumulative relative risk."""
+    # A native RR requires no baseline-dependent conversion. This permits new
+    # scopes with no supplied risk while preserving all old numeric defaults.
+    if baseline_risk is None and normalize_effect_type(effect_type) == "RR":
+        try:
+            estimate = float(value)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Effect estimate must be numeric.") from exc
+        if not math.isfinite(estimate) or estimate <= 0:
+            raise ValueError("Effect estimate must be finite and greater than zero.")
+        return estimate
     try:
         estimate = float(value)
         p0 = float(baseline_risk)

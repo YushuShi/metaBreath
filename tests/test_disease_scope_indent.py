@@ -1,7 +1,7 @@
 import unittest
 from html.parser import HTMLParser
 import app
-from effect_measure import disease_incidence_catalog
+from effect_measure import disease_catalog
 
 class Options(HTMLParser):
     def __init__(self):
@@ -17,7 +17,7 @@ class DiseaseScopeIndentTests(unittest.TestCase):
     def test_indents_both_selectors_without_changing_scope_identity(self):
         scopes=app.get_scope_config()
         self.assertEqual([row['disease'] for row in scopes.values()],
-            [row['canonical_name'] for row in disease_incidence_catalog()])
+            [row['canonical_name'] for row in disease_catalog()])
         self.assertEqual(scopes['non_small_cell_lung_cancer']['hierarchy_depth'],1)
         self.assertEqual(scopes['lung_adenocarcinoma']['hierarchy_depth'],2)
         self.assertEqual(scopes['small_cell_lung_cancer']['hierarchy_depth'],1)

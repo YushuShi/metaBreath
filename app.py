@@ -7,7 +7,8 @@ from scripts.ui_exposure_catalog import (
     build_ui_exposure_catalog,
     build_ui_synonym_catalog,
 )
-from effect_measure import disease_incidence_catalog
+from effect_measure import disease_incidence_catalog, disease_catalog
+from nonmalignant_disease_config import CAMPAIGN_DIRECTORY, is_new_disease
 import os
 import pandas as pd
 import numpy as np
@@ -71,6 +72,7 @@ except Exception as e:
 from scripts import provisional_ui_runtime
 PROVISIONAL_UI_DIR = os.path.join(BASE_DIR, 'combined', 'provisional_ui')
 CACHE_DIR = PROVISIONAL_UI_DIR
+NONMALIGNANT_UI_DIR = os.path.join(BASE_DIR, 'combined', CAMPAIGN_DIRECTORY)
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 CURRENT_EXPOSURES_FILE = os.path.join(STATIC_DIR, 'exposures.json')
 SYNONYMS_FILE = os.path.join(DATA_DIR, 'synonyms_cache.json')
@@ -157,6 +159,15 @@ def smoking_selection(summary=True):
 def smoking_summary_bundle(disease):
     """Keep All on existing assets; derive other views from saved matching rows."""
     selection = smoking_selection()
+    if is_new_disease(disease):
+        mode_root = os.path.join(NONMALIGNANT_UI_DIR, 'subexposure_views', subexposure_mode())
+        plot_root = os.path.join(mode_root, 'Plot')
+        if selection == 'all':
+            return plot_root, load_json(os.path.join(plot_root, 'summary_manifest.json'), {})
+        from scripts.smoking_status_summary import ensure_view
+        return ensure_view(os.path.join(mode_root, 'Cached_results'),
+                           os.path.join(NONMALIGNANT_UI_DIR, 'Plot', 'smoking_status'),
+                           disease, selection, subexposure_mode())
     if selection == 'all':
         return active_plot_dir(), load_summary_manifest()
     from scripts.smoking_status_summary import ensure_view
@@ -226,9 +237,9 @@ def _scope_match_key(value):
 
 
 def get_scope_config():
-    """Return every respiratory cancer and its CSV-defined lifetime risk."""
+    """Return existing cancers followed by the additive nonmalignant scopes."""
     scopes = {}
-    for record in disease_incidence_catalog():
+    for record in disease_catalog():
         disease = record['canonical_name']
         key = safe_path_component(disease)
         scopes[key] = {
@@ -237,7 +248,8 @@ def get_scope_config():
             'label': disease,
             'disease': disease,
             'aliases': list(record['aliases']),
-            'lifetime_risk_percent': round(record['lifetime_risk'] * 100, 10),
+            'lifetime_risk_percent': (round(record['lifetime_risk'] * 100, 10)
+                                      if record['lifetime_risk'] is not None else None),
             'subcategories': [],
         }
     parents = {
@@ -546,7 +558,17 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
         f"{disease}_{outcome}_{exclude_meta}_{downstream_tag}"
     )
 
-    exposure_dir = os.path.join(active_cache_dir(), safe_exposure)
+    cache_root = active_cache_dir()
+    if is_new_disease(disease):
+        # The additive campaign never shares or regenerates the old manifests.
+        cache_root = os.path.join(NONMALIGNANT_UI_DIR, 'subexposure_views',
+                                  subexposure_mode(), 'Cached_results')
+        scoped = os.path.join(cache_root, safe_exposure, f"{safe_analysis}.json")
+        fallback = os.path.join(NONMALIGNANT_UI_DIR, 'Cached_results',
+                                 safe_exposure, f"{safe_analysis}.json")
+        if not os.path.isfile(scoped) and os.path.isfile(fallback):
+            return fallback
+    exposure_dir = os.path.join(cache_root, safe_exposure)
     return os.path.join(exposure_dir, f"{safe_analysis}.json")
 
 def load_json(filepath, default_val):
@@ -992,7 +1014,8 @@ def analyze():
                 or not study.get('Quality Score')
             ):
                 if pmid not in saved_quality_by_pmid:
-                    saved_quality_by_pmid[pmid] = find_saved_study(pmid, exposure)
+                    saved_quality_by_pmid[pmid] = ({} if is_new_disease(disease)
+                                                  else find_saved_study(pmid, exposure))
                 saved_study = saved_quality_by_pmid[pmid]
                 for field in ('JBI', 'Quality Score', 'Quality %'):
                     if (not study.get(field)) and saved_study.get(field) not in (None, ''):
@@ -1394,19 +1417,25 @@ def saved_results_inventory():
     exposure_slugs = set()
     latest_time = 0.0
 
-    if not os.path.isdir(active_cache_dir()):
-        return [], {scope_key: [] for scope_key in scopes}, None
+    exposure_entries = []
+    for cache_root, new_scope in (
+        (active_cache_dir(), False),
+        (os.path.join(NONMALIGNANT_UI_DIR, 'subexposure_views', subexposure_mode(), 'Cached_results'), True),
+        (os.path.join(NONMALIGNANT_UI_DIR, 'Cached_results'), True),
+    ):
+        try:
+            exposure_entries.extend((entry, new_scope) for entry in
+                                    sorted(os.scandir(cache_root), key=lambda entry: entry.name))
+        except OSError:
+            continue
 
-    try:
-        exposure_entries = sorted(os.scandir(active_cache_dir()), key=lambda entry: entry.name)
-    except OSError:
-        return [], {scope_key: [] for scope_key in scopes}, None
-
-    for exposure_entry in exposure_entries:
+    for exposure_entry, new_scope in exposure_entries:
         if not exposure_entry.is_dir():
             continue
         exposure_slug = exposure_entry.name
         for scope_key in scopes:
+            if is_new_disease(scopes[scope_key]['disease']) != new_scope:
+                continue
             filenames = (
                 f"{scope_key}_incidence_true_core.json",
                 f"{scope_key}_incidence_true_all.json",
@@ -1425,7 +1454,7 @@ def saved_results_inventory():
             payload = load_json(cache_path, {})
             if not isinstance(payload, dict) or payload.get("canonical_track") != "combined":
                 continue
-            if get_major_scope_key(payload.get("cancer"), scopes) != scope_key:
+            if get_major_scope_key(payload.get("cancer") or payload.get("disease"), scopes) != scope_key:
                 continue
             if str(payload.get("outcome") or "").strip().casefold() != "incidence":
                 continue

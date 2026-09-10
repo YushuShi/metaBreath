@@ -1306,14 +1306,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             const sampleSizeValue = Number(String(study['Sample Size'] ?? '').replace(/,/g, ''));
             const hasRequiredSampleSize = Number.isInteger(sampleSizeValue) && sampleSizeValue > 0;
             const primaryEstimate = isPrimaryPoolingEstimate(study);
+            const finalNonpoolable = study.scientific_pooling_eligible === false;
             const jbiEntries = itemizedJbiEntries(study);
-            const isChecked = (study.smoking_pooling_selected !== false && study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && hasRequiredSampleSize && eligibleEffectMeasurement && (minCases === 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases))) ? 'checked' : '';
+            const isChecked = (!finalNonpoolable && study.smoking_pooling_selected !== false && study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && hasRequiredSampleSize && eligibleEffectMeasurement && (minCases === 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases))) ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
                 const projectionReason = String(study.smoking_pooling_reason || study.subexposure_pooling_reason || '').trim();
-                if ((study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false) && projectionReason && !['-', 'na', 'n/a', 'none'].includes(projectionReason.toLowerCase())) unselectedReason = projectionReason;
+                if (finalNonpoolable) unselectedReason = 'Eligible but not poolable: displayed as evidence; excluded from pooled estimates.';
+                else if ((study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false) && projectionReason && !['-', 'na', 'n/a', 'none'].includes(projectionReason.toLowerCase())) unselectedReason = projectionReason;
                 else if (!primaryEstimate) unselectedReason = uiText('Additional estimate from this article; one estimate is pooled by default to avoid counting the same participants twice.');
                 else if (!hasRequiredSampleSize) unselectedReason = 'Total sample size is required';
                 else if (!qualityIsEligible) unselectedReason = uiText('Excluded by default: JBI rating is below Moderate');
@@ -1339,7 +1341,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${study.display_only === true || study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false || (qualityScore.toLowerCase() === 'fair' && !study.fair_quality_opted_in) ? 'disabled' : ''}></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${study.display_only === true || study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false || finalNonpoolable || (qualityScore.toLowerCase() === 'fair' && !study.fair_quality_opted_in) ? 'disabled' : ''}></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">

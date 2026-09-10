@@ -35,7 +35,8 @@ class MetaBreathRespiratoryScopeTests(unittest.TestCase):
 
     def test_scope_config_and_homepage_cover_respiratory_system_cancers(self):
         scopes = get_scope_config()
-        self.assertEqual(list(scopes), list(EXPECTED_SCOPES))
+        self.assertEqual(list(scopes)[:len(EXPECTED_SCOPES)], list(EXPECTED_SCOPES))
+        self.assertEqual(len(scopes), len(EXPECTED_SCOPES) + 2)
         for key, (disease, lifetime_risk_percent) in EXPECTED_SCOPES.items():
             self.assertEqual(scopes[key]['disease'], disease)
             self.assertAlmostEqual(

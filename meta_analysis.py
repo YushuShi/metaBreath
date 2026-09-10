@@ -7,6 +7,7 @@ pipeline.  This module intentionally contains no network or model clients.
 from __future__ import annotations
 
 from scripts import dietary_only_policy as dietary_policy
+from nonmalignant_disease_config import is_new_disease
 
 import json
 import math
@@ -219,7 +220,7 @@ def add_estimated_cases_to_row(row, disease_keyword):
         except ValueError:
             prev = 0.0
 
-        if prev > 0:
+        if prev is not None and prev > 0:
             estimated_cases = int(round(clean_n * prev))
 
     row["Cases"] = clean_cases if clean_cases is not None else None
@@ -422,6 +423,37 @@ def generate_baujat_plot(
     return f"static/{safe_exposure}/{filename}"
 
 
+def nonmalignant_evidence_rows(frame, *, for_pooling=False):
+    """Enforce final display/pooling decisions independently of UI selections.
+
+    Used only for the additive scopes, so legacy Fair-quality opt-in behavior
+    and saved disease calculations retain their existing policy.
+    """
+    result = frame.copy(deep=True)
+    excluded = pd.Series(False, index=result.index)
+    blocked = pd.Series(False, index=result.index)
+    for field in ('final_status', 'full_text_status', 'final_classification'):
+        if field in result:
+            status = result[field].fillna('').astype(str).str.strip().str.casefold()
+            status = status.str.replace(r'[_ -]+', ' ', regex=True)
+            excluded |= status.eq('exclude')
+            blocked |= status.isin({'eligible but not poolable', 'eligible not poolable', 'exclude'})
+    for field in ('display', 'display_eligible'):
+        if field in result:
+            excluded |= result[field].eq(False)
+    for field in ('pool', 'scientific_pooling_eligible', 'policy_poolable', 'manual_poolable'):
+        if field in result:
+            blocked |= result[field].eq(False)
+    if 'display_only' in result:
+        blocked |= result['display_only'].eq(True)
+    if for_pooling:
+        return result.loc[~(excluded | blocked)].copy()
+    result.loc[blocked, 'display_only'] = True
+    result.loc[blocked, 'policy_poolable'] = False
+    result.loc[blocked, 'scientific_pooling_eligible'] = False
+    return result.loc[~excluded].copy()
+
+
 def perform_meta_analysis(
     df_clean,
     disease,
@@ -436,6 +468,23 @@ def perform_meta_analysis(
     """
     Performs random-effects meta-analysis on the provided DataFrame.
     """
+    new_scope = is_new_disease(disease)
+    if new_scope:
+        df_all = nonmalignant_evidence_rows(df_clean if df_all is None else df_all)
+        df_clean = nonmalignant_evidence_rows(df_clean, for_pooling=True)
+        # No published baseline was supplied for the new scopes. Native RRs
+        # remain usable offline; other ratios await a supported conversion.
+        # Interactive Settings retain their established unavailable-risk policy.
+        if not settings_active() and baseline_risk_for_disease(disease) is None:
+            if 'Effect Type' in df_clean:
+                df_clean = df_clean.loc[df_clean['Effect Type'].map(normalize_effect_type).eq('RR')].copy()
+            if 'Effect Type' in df_all:
+                needs_baseline = df_all['Effect Type'].map(normalize_effect_type).isin({'OR', 'HR', 'IRR'})
+                df_all.loc[needs_baseline, 'display_only'] = True
+                df_all.loc[needs_baseline, 'policy_poolable'] = False
+                df_all.loc[needs_baseline, 'display_only_reason'] = (
+                    'A disease-specific baseline risk is unavailable for ratio conversion.'
+                )
     # The protocol requires total N, while exact cases are optional.
     if 'Sample Size' in df_clean.columns:
         sample_n = pd.to_numeric(df_clean['Sample Size'].astype(str).str.replace(',', '', regex=False), errors='coerce')
@@ -929,6 +978,12 @@ def perform_meta_analysis(
             'decision_origin', 'reported_outcome', 'sample_size_scope',
             'shared_outcome_estimate_id', 'broader_outcome_projection',
         ]
+        if new_scope:
+            cols_to_keep.extend(field for field in (
+                'final_status', 'final_classification', 'final_decision_source',
+                'scientific_pooling_eligible', 'display', 'pool',
+                'chatgpt_final_status', 'comparison_final_status',
+            ) if field in df_all)
 
         # The screening pipeline stores extraction keys in lower-case while the
         # public study table keeps its long-standing title-cased column names.
