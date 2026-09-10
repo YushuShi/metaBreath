@@ -898,7 +898,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -1039,7 +1039,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -1191,13 +1191,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tomato",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "867333340e438e94343b47004d9cb7f7ab5fd7e8f9b2402805d58747b64c18fe",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:052c641d4d047bbb9dda",
@@ -2226,7 +2242,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1197,
-      "Cases": 332,
+      "Cases": 332.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -2309,12 +2325,7 @@
           "location": "abstract, methods sentence"
         },
         "smoking_status": null,
-        "exposure_quantification": {
-          "excerpt": "All vegetables, dark green vegetables, cruciferous vegetables, and tomatoes showed stronger inverse associations with risk than beta-carotene.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/2545891/",
-          "location": "Abstract, sentence 8"
-        },
+        "exposure_quantification": null,
         "exposure_measurement": {
           "excerpt": "A quantitative dietary history assessed the usual intake of foods rich in vitamins A and C and carotenoids.",
           "source": "abstract",
@@ -2331,7 +2342,6 @@
         "continent": "the multiethnic population of Hawaii",
         "ethnicity": "the multiethnic population of Hawaii",
         "gender": "230 men and 102 women with lung cancer and 597 men and 268 women controls",
-        "exposure_quantification": "All vegetables, dark green vegetables, cruciferous vegetables, and tomatoes showed stronger inverse associations with risk than beta-carotene.",
         "exposure_measurement": "A quantitative dietary history assessed the usual intake of foods rich in vitamins A and C and carotenoids."
       },
       "exposure_measurement_supporting_text": "A quantitative dietary history assessed the usual intake of foods rich in vitamins A and C and carotenoids.",
@@ -2342,32 +2352,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "exposure_quantification",
-          "value": "tomato intake"
-        },
-        {
-          "field": "evidence.exposure_quantification",
-          "value": {
-            "excerpt": "All vegetables, dark green vegetables, cruciferous vegetables, and tomatoes showed stronger inverse associations with risk than beta-carotene.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/2545891/",
-            "location": "Abstract, sentence 8"
-          }
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2393,7 +2379,7 @@
         "population": "multiethnic population of Hawaii",
         "gender": "Mixed",
         "smoking_status": "NA",
-        "exposure_quantification": "tomato intake",
+        "exposure_quantification": null,
         "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -2451,12 +2437,7 @@
             "location": "abstract, methods sentence"
           },
           "smoking_status": null,
-          "exposure_quantification": {
-            "excerpt": "All vegetables, dark green vegetables, cruciferous vegetables, and tomatoes showed stronger inverse associations with risk than beta-carotene.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/2545891/",
-            "location": "Abstract, sentence 8"
-          },
+          "exposure_quantification": null,
           "exposure_measurement": {
             "excerpt": "A quantitative dietary history assessed the usual intake of foods rich in vitamins A and C and carotenoids.",
             "source": "abstract",
@@ -2467,8 +2448,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "da160374868b63e9fc4c0e31b606b0df455782ae8e71a5a1fb0e22484788b4f7",
+        "estimate_bundle_digest": "f920477f0b66b3a8d7205be136ae030c3763338f3f2da321e76de4eb22d7921a",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "7052c89d55ab7185860e43ef33fb8b39d333e76a97307defd3b80d17741ad5e7",
         "ethnicity": "Mixed",
@@ -2487,39 +2473,7 @@
           "exposure": "Tomato",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "da160374868b63e9fc4c0e31b606b0df455782ae8e71a5a1fb0e22484788b4f7",
-          "estimate_bundle_digest": "f920477f0b66b3a8d7205be136ae030c3763338f3f2da321e76de4eb22d7921a",
-          "numeric_fields": {
-            "total_n": 1197,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": null,
-            "adjusted_model": "adjusted for smoking and other covariates"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2543,16 +2497,76 @@
       "adjusted_model": "adjusted for smoking and other covariates",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tomato",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "129cdefd73c2371bbca0f1763baf3c8e7bf39677c51f2026999977c966ff9dfa",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6a2a25391b6947ceb8a33148efa45c1024303cf89eab0eb53e0ff886e3d66298"
     },
     {
-      "Record ID": "combined:4e7b2bdd3ed12361f9f0",
-      "Effect ID": "combined:4e7b2bdd3ed12361f9f0",
+      "Record ID": "combined:c13a020c6eaec3c1ec7b",
+      "Effect ID": "combined:c13a020c6eaec3c1ec7b",
       "context_id": "34431436|Tomato|Lung and bronchus cancer",
       "PMID": "34431436",
       "PMCID": "",
@@ -2578,10 +2592,10 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1219,
-      "Cases": 438,
+      "Cases": 438.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality %": 80.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Unclear",
@@ -2591,16 +2605,16 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Unclear",
+        "q9": "Yes",
         "q10": "Yes",
         "q11": "NA",
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "case-control",
-      "Timing": "retrospective",
+      "Design": "pooled multicenter case-control study",
+      "Timing": null,
       "Continent": "Europe",
-      "Population": "never smokers",
+      "Population": "never smokers in Northwestern Spain",
       "Gender": "NA",
       "Ethnicity": "NA",
       "Smoking Status": "never smoker",
@@ -2613,13 +2627,13 @@
           "excerpt": "A total of 438 cases and 781 controls were included.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-          "location": "abstract, results; total_n derived from reported group counts 438 + 781 = 1219"
+          "location": "Results; total_n derived from reported group counts 438 + 781 = 1219"
         },
         "cases": {
           "excerpt": "A total of 438 cases and 781 controls were included.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-          "location": "abstract, results"
+          "location": "Results"
         },
         "effect_size": null,
         "confidence_interval": null,
@@ -2634,14 +2648,14 @@
           "excerpt": "We pooled five multicenter case-control studies performed in Northwestern Spain.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-          "location": "abstract, methods"
+          "location": "Methods"
         },
         "timing": null,
         "continent": {
-          "excerpt": "five multicenter case-control studies performed in Northwestern Spain",
+          "excerpt": "performed in Northwestern Spain",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-          "location": "abstract, methods"
+          "location": "Methods"
         },
         "ethnicity": null,
         "gender": null,
@@ -2649,19 +2663,19 @@
           "excerpt": "Cases and controls were all never smokers.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-          "location": "abstract, methods"
+          "location": "Methods"
         },
         "exposure_quantification": {
-          "excerpt": "we found an increased risk for lung cancer with a daily consumption of tomatoes, carrots and potatoes",
+          "excerpt": "daily consumption of tomatoes",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-          "location": "abstract, results"
+          "location": "Results"
         },
         "exposure_measurement": {
-          "excerpt": "the effect of different types of fruits and vegetables consumption on lung cancer risk",
+          "excerpt": "fruits and vegetables consumption",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-          "location": "abstract, methods"
+          "location": "Objective"
         }
       },
       "extraction_supporting_text": {
@@ -2669,65 +2683,21 @@
         "cases": "A total of 438 cases and 781 controls were included.",
         "comparison": "compared to less than once a week consumption. On the other hand, we found an increased risk for lung cancer with a daily consumption of tomatoes, carrots and potatoes.",
         "design": "We pooled five multicenter case-control studies performed in Northwestern Spain.",
-        "continent": "five multicenter case-control studies performed in Northwestern Spain",
+        "continent": "performed in Northwestern Spain",
         "smoking_status": "Cases and controls were all never smokers.",
-        "exposure_quantification": "we found an increased risk for lung cancer with a daily consumption of tomatoes, carrots and potatoes",
-        "exposure_measurement": "the effect of different types of fruits and vegetables consumption on lung cancer risk"
+        "exposure_quantification": "daily consumption of tomatoes",
+        "exposure_measurement": "fruits and vegetables consumption"
       },
-      "exposure_measurement_supporting_text": "the effect of different types of fruits and vegetables consumption on lung cancer risk",
+      "exposure_measurement_supporting_text": "fruits and vegetables consumption",
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "OR"
-        },
-        {
-          "field": "comparison_type",
-          "value": "daily tomato consumption versus less than once a week consumption"
-        },
-        {
-          "field": "evidence.comparison",
-          "value": {
-            "excerpt": "compared to less than once a week consumption. On the other hand, we found an increased risk for lung cancer with a daily consumption of tomatoes, carrots and potatoes.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-            "location": "Results"
-          }
-        },
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "comparison_group",
-          "value": "higher"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "lower"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -2737,23 +2707,14 @@
         "total_n": 1219,
         "cases": 438,
         "comparison_type": "daily tomato consumption versus less than once a week consumption",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher",
-        "reference_group": "lower",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariate logistic regression",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case-control",
-        "timing": "retrospective",
+        "design": "pooled multicenter case-control study",
+        "timing": null,
         "continent": "Europe",
         "country": "Spain",
-        "population": "never smokers",
+        "population": "never smokers in Northwestern Spain",
         "gender": "NA",
         "smoking_status": "never smoker",
-        "exposure_quantification": "daily consumption of tomatoes",
+        "exposure_quantification": "daily tomato consumption",
         "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -2763,13 +2724,13 @@
             "excerpt": "A total of 438 cases and 781 controls were included.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-            "location": "abstract, results; total_n derived from reported group counts 438 + 781 = 1219"
+            "location": "Results; total_n derived from reported group counts 438 + 781 = 1219"
           },
           "cases": {
             "excerpt": "A total of 438 cases and 781 controls were included.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-            "location": "abstract, results"
+            "location": "Results"
           },
           "effect_size": null,
           "confidence_interval": null,
@@ -2784,14 +2745,14 @@
             "excerpt": "We pooled five multicenter case-control studies performed in Northwestern Spain.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-            "location": "abstract, methods"
+            "location": "Methods"
           },
           "timing": null,
           "continent": {
-            "excerpt": "five multicenter case-control studies performed in Northwestern Spain",
+            "excerpt": "performed in Northwestern Spain",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-            "location": "abstract, methods"
+            "location": "Methods"
           },
           "ethnicity": null,
           "gender": null,
@@ -2799,32 +2760,47 @@
             "excerpt": "Cases and controls were all never smokers.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-            "location": "abstract, methods"
+            "location": "Methods"
           },
           "exposure_quantification": {
-            "excerpt": "we found an increased risk for lung cancer with a daily consumption of tomatoes, carrots and potatoes",
+            "excerpt": "daily consumption of tomatoes",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-            "location": "abstract, results"
+            "location": "Results"
           },
           "exposure_measurement": {
-            "excerpt": "the effect of different types of fruits and vegetables consumption on lung cancer risk",
+            "excerpt": "fruits and vegetables consumption",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/34431436/",
-            "location": "abstract, methods"
+            "location": "Objective"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "072d85d69ac740abb8db278f48dc9434adbc8242ef3780c239b9daeaed8fdd9f",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "direction_imputed": false,
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "0c298822e9d51c8c279969ad0e260094c1b4038ef8a035c95e5bbb8f5818ee66",
+        "estimate_bundle_digest": "c5653f1da4604aa20919664bcd7550b2cbf96fd2cbc0629025c9e9f4f9f8317f",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -2837,40 +2813,7 @@
           "exposure": "Tomato",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "538c34a9c5e618fd844f3fdf083ca708f6e16f6f37d66ebc84a055d2535ecc0c",
-          "estimate_bundle_digest": "7e7fc6d3046ee0580a3e58a85bb912e8de7ceddd8f94b8098d5d4ccecd1603aa",
-          "numeric_fields": {
-            "total_n": 1219,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "NA",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": null,
-            "adjusted_model": "multivariate logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -2886,20 +2829,85 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
+      "direction_imputed": false,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "higher",
       "reference_group": "lower",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multivariate logistic regression",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "reference_category",
+                "smoking_status",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "smoking_status",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tomato",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "eb591b96dbea4dbe1934fa7560a6909804f235740af4b7bfae939ca4538f465d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "cfb7fa56d32a3aa8e6d579cca95688f5a83abe87f0c4d8ed54ee2ac3d6d740cf"
     },
     {
       "Record ID": "combined:006f4629a7db2b079829",
@@ -2929,7 +2937,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 2952,
-      "Cases": 138,
+      "Cases": 138.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -3040,17 +3048,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3170,17 +3168,6 @@
           "exposure": "Tomato",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -3205,12 +3192,76 @@
       "adjusted_model": "age-, smoking-, and energy-adjusted",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tomato",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "d6409c123311fac65571c3328e2c76a579bdd8d63c240f479aed8c6e9c171a5d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9effe54635e0fa9f502cb3fa8b6fb703bf77f8f5b9bd9cf1f0c5b3896b4ee3b4"
     },
     {
       "Record ID": "combined:4cecccc75f00ccf6431e",
@@ -5688,5 +5739,7 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

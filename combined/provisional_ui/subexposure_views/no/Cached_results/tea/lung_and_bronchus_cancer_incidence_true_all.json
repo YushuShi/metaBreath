@@ -288,7 +288,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -424,7 +424,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -571,13 +571,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "c840ae22dc2f471f4bdc343e9d9f62fcd21756c420190f39b1703159911bf840",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:510dcb8a8ad170681b54",
@@ -1454,8 +1470,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:4e6ac03465fe2c050b32",
-      "Effect ID": "combined:4e6ac03465fe2c050b32",
+      "Record ID": "combined:0bfc8cf7050343abaefd",
+      "Effect ID": "combined:0bfc8cf7050343abaefd",
       "context_id": "1333225|Tea|Lung and bronchus cancer",
       "PMID": "1333225",
       "PMCID": "",
@@ -1481,14 +1497,14 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 270,
-      "Cases": 135,
+      "Cases": 135.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 70.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
+        "q3": "Unclear",
         "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
@@ -1500,7 +1516,7 @@
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "case-control",
+      "Design": "Case-control study",
       "Timing": null,
       "Continent": "Asia",
       "Population": null,
@@ -1516,13 +1532,13 @@
           "excerpt": "",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-          "location": "abstract"
+          "location": "Abstract, sentences 2 and 4"
         },
         "cases": {
           "excerpt": "The cases consisted of 135 patients with preinvasive lung cancer which had been confirmed with histopathology, fiber bronchoscope, CT and X-ray film in three provincial hospitals in the recent one year.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-          "location": "abstract"
+          "location": "Abstract, sentence 2"
         },
         "effect_size": null,
         "confidence_interval": null,
@@ -1537,34 +1553,29 @@
           "excerpt": "A case-control study was designed to investigate association of dietary factors with the risk of lung cancer in Sichuan, China.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-          "location": "abstract"
+          "location": "Abstract, sentence 1"
         },
         "timing": null,
         "continent": {
           "excerpt": "in Sichuan, China",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-          "location": "abstract"
+          "location": "Abstract, sentence 1"
         },
         "ethnicity": null,
-        "gender": {
-          "excerpt": "Controls were matched to cases for sex and age",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-          "location": "abstract"
-        },
+        "gender": null,
         "smoking_status": null,
         "exposure_quantification": {
           "excerpt": "Association of tea, alcohol, garlic or mushroom, respectively, with the risk was also not observed.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-          "location": "abstract"
+          "location": "Abstract, sentence 9"
         },
         "exposure_measurement": {
           "excerpt": "Nutrient intakes, the eating habit and other relevant factors were investigated.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-          "location": "abstract"
+          "location": "Abstract, sentence 5"
         }
       },
       "extraction_supporting_text": {
@@ -1573,7 +1584,6 @@
         "comparison": "Association of tea, alcohol, garlic or mushroom, respectively, with the risk was also not observed.",
         "design": "A case-control study was designed to investigate association of dietary factors with the risk of lung cancer in Sichuan, China.",
         "continent": "in Sichuan, China",
-        "gender": "Controls were matched to cases for sex and age",
         "exposure_quantification": "Association of tea, alcohol, garlic or mushroom, respectively, with the risk was also not observed.",
         "exposure_measurement": "Nutrient intakes, the eating habit and other relevant factors were investigated."
       },
@@ -1582,35 +1592,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_type",
-          "value": "Tea consumption versus no or lower tea consumption"
-        },
-        {
-          "field": "evidence.comparison",
-          "value": {
-            "excerpt": "Association of tea, alcohol, garlic or mushroom, respectively, with the risk was also not observed.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-            "location": "Abstract, sentence 9"
-          }
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1620,23 +1606,14 @@
         "total_n": 270,
         "cases": 135,
         "comparison_type": "Tea consumption versus no or lower tea consumption",
-        "comparison_direction": null,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "conditional logistic regression model",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case-control",
+        "design": "Case-control study",
         "timing": null,
         "continent": "Asia",
         "country": "China",
         "population": null,
         "gender": "Mixed",
         "smoking_status": "NA",
-        "exposure_quantification": "tea consumption",
+        "exposure_quantification": "Tea consumption",
         "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -1646,13 +1623,13 @@
             "excerpt": "",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-            "location": "abstract"
+            "location": "Abstract, sentences 2 and 4"
           },
           "cases": {
             "excerpt": "The cases consisted of 135 patients with preinvasive lung cancer which had been confirmed with histopathology, fiber bronchoscope, CT and X-ray film in three provincial hospitals in the recent one year.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-            "location": "abstract"
+            "location": "Abstract, sentence 2"
           },
           "effect_size": null,
           "confidence_interval": null,
@@ -1667,47 +1644,54 @@
             "excerpt": "A case-control study was designed to investigate association of dietary factors with the risk of lung cancer in Sichuan, China.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-            "location": "abstract"
+            "location": "Abstract, sentence 1"
           },
           "timing": null,
           "continent": {
             "excerpt": "in Sichuan, China",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-            "location": "abstract"
+            "location": "Abstract, sentence 1"
           },
           "ethnicity": null,
-          "gender": {
-            "excerpt": "Controls were matched to cases for sex and age",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-            "location": "abstract"
-          },
+          "gender": null,
           "smoking_status": null,
           "exposure_quantification": {
             "excerpt": "Association of tea, alcohol, garlic or mushroom, respectively, with the risk was also not observed.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-            "location": "abstract"
+            "location": "Abstract, sentence 9"
           },
           "exposure_measurement": {
             "excerpt": "Nutrient intakes, the eating habit and other relevant factors were investigated.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1333225/",
-            "location": "abstract"
+            "location": "Abstract, sentence 5"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "b3dd8fd01951cc91f659293d23ecae6469f441997efc29130550ba07f2e8f73b",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c04c1bdb3058b5af4e56c3d4decaab76d219b90cc50f17efe653e81387287bc9",
+        "estimate_bundle_digest": "b46f22feba37004a1fc83a85360dc924157be286ceb8640fcdae0fee01888e9a",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -1720,39 +1704,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "b3cbfe5fc429b816d14529c6e905f2b5d5d8f1fa7faa9df90b945fe866aba390",
-          "estimate_bundle_digest": "5111d1a012269b794c9ad0f0ee6d844d26c57212b1c835f055d5096feeb70867",
-          "numeric_fields": {
-            "total_n": 270,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": null,
-            "adjusted_model": "conditional logistic regression model"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1773,15 +1725,73 @@
       "reference_group": null,
       "unit": null,
       "scale": null,
-      "adjusted_model": "conditional logistic regression model",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e6d5b5bacfebb6a103980accf1fcb8115856b3323819ebc6231766cdba940aa1",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "62b75be71f4f5aaacf91544314698e9b4f5d77635c627a8525c8e84160be095b"
     },
     {
       "Record ID": "combined:2d3efccce30b356353e3",
@@ -2623,7 +2633,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -2749,7 +2759,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -2886,13 +2896,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "c028451f5c4954e8de6326993c304e8a5c727b343ed02b2cb01c01d3f0072021",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:b869c610ba8baae55486",
@@ -3273,7 +3299,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.018781071904593924,
       "Sample Size": 2689,
-      "Cases": 569,
+      "Cases": 569.0,
       "SE": 0.1768265095755335,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -3389,31 +3415,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "direction_original_comparison",
-          "value": "black-tea intake among nonsmokers only"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.018781071904593924,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.018781071904593924,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.66,
         "effect_type": "OR",
@@ -3515,6 +3518,11 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "9859772c968296e4bbbea6eda1eb320a627f2ebaacfc17cc2be6c51b8c746cb4",
+        "inversion_applied": false,
+        "estimate_identity_digest": "9859772c968296e4bbbea6eda1eb320a627f2ebaacfc17cc2be6c51b8c746cb4",
+        "estimate_bundle_digest": "2d4c70ed816930fdb19d9175cfebb0fc9305d35a4ea6fa867501f0ccb3e88222",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "22de01900f0b3376a98cfe0e41f90581c3a1b761bf33ba175fe38c9791acf856",
         "ethnicity": "NA",
@@ -3538,42 +3546,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_original_comparison": "black-tea intake among nonsmokers only",
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.018781071904593924,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.018781071904593924,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": "9859772c968296e4bbbea6eda1eb320a627f2ebaacfc17cc2be6c51b8c746cb4",
-          "inversion_applied": false,
-          "estimate_identity_digest": "9859772c968296e4bbbea6eda1eb320a627f2ebaacfc17cc2be6c51b8c746cb4",
-          "estimate_bundle_digest": "2d4c70ed816930fdb19d9175cfebb0fc9305d35a4ea6fa867501f0ccb3e88222",
-          "numeric_fields": {
-            "total_n": 2689,
-            "effect_type": "OR",
-            "effect_size": 0.66,
-            "ci_lower": 0.47,
-            "ci_upper": 0.94,
-            "p_value": 0.018781071904593924,
-            "gender": "Female",
-            "stratum": "nonsmokers",
-            "subgroup": "nonsmokers",
-            "comparison_type": "higher vs lower black tea intake",
-            "adjusted_model": "unconditional logistic regression stratified by smoking"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3599,12 +3572,90 @@
       "adjusted_model": "unconditional logistic regression stratified by smoking",
       "subgroup": "nonsmokers",
       "stratum": "nonsmokers",
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 23,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "smoking_status",
+                "standard_error",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 25,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "smoking_status",
+                "standard_error",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "bee17ae9f405f2bfd249e6f6660bef0ef1a080f6b7157b5fbb0cc4a38257cf3c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "17ce5d10629c63483d1d7bc310d0db973d7e5097affec457790afd6f6b855e08"
     },
     {
       "Record ID": "combined:6f253809f8529607a09e",
@@ -3975,7 +4026,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 4062,
-      "Cases": 1096,
+      "Cases": 1096.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -4091,31 +4142,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "direction_original_comparison",
-          "value": "black tea intake"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.69,
         "effect_type": "OR",
@@ -4215,8 +4243,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a11ce199491d5a33da31f5b01edce7dfc3d81eb25c12262ce6b34c26fe8de61d",
+        "estimate_bundle_digest": "bd42254a8f5a73c8c8b72156af8d7fff0a1ac9790d25b08ed7fcbe39b9b6d138",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "8ce32981bce8e23080848f679d86a32ddcf4217370a6e786d1dcc1e27a9eb7f5",
         "ethnicity": "NA",
@@ -4238,42 +4271,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_original_comparison": "black tea intake",
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "a11ce199491d5a33da31f5b01edce7dfc3d81eb25c12262ce6b34c26fe8de61d",
-          "estimate_bundle_digest": "bd42254a8f5a73c8c8b72156af8d7fff0a1ac9790d25b08ed7fcbe39b9b6d138",
-          "numeric_fields": {
-            "total_n": 4062,
-            "effect_type": "OR",
-            "effect_size": 0.69,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Female",
-            "stratum": "never smokers, women",
-            "subgroup": "nonsmoking women",
-            "comparison_type": "higher versus lower black tea intake",
-            "adjusted_model": "unconditional logistic regression stratified by appropriate factors"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4299,12 +4297,83 @@
       "adjusted_model": "unconditional logistic regression stratified by appropriate factors",
       "subgroup": "nonsmoking women",
       "stratum": "never smokers, women",
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "smoking_status",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 22,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "smoking_status",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "0755dd5b772110a95cd1315e1d930f87855d6e08ea7df0f8c236944989e2efe8",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6ccbaffedc57ba40e8b72cbde02a5cf73626020214081eb5d896a00cdf8b06ab"
     },
     {
       "Record ID": "combined:000abc47e057c9cf9e22",
@@ -4634,8 +4703,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:748c9098cc3172d08a35",
-      "Effect ID": "combined:748c9098cc3172d08a35",
+      "Record ID": "combined:f673bb5845c86d6c8907",
+      "Effect ID": "combined:f673bb5845c86d6c8907",
       "context_id": "19158208|Tea|Lung and bronchus cancer",
       "PMID": "19158208",
       "PMCID": "PMC2667658",
@@ -4664,7 +4733,7 @@
       "Cases": null,
       "SE": null,
       "Quality Score": "Good",
-      "Quality %": 100.0,
+      "Quality %": 81.8,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
@@ -4674,21 +4743,21 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Yes",
-        "q9": "Yes",
-        "q10": "Yes",
+        "q9": "Unclear",
+        "q10": "Unclear",
         "q11": "Yes",
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "prospective cohort",
-      "Timing": "prospective, 11.5 y of follow-up",
-      "Continent": "North America",
-      "Population": "women aged >= 45 y in the Women's Health Study",
+      "Design": "prospective cohort study",
+      "Timing": "11.5 years of follow-up",
+      "Continent": null,
+      "Population": "Women aged 45 years or older in the Women's Health Study",
       "Gender": "Female",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
       "Stage": null,
-      "comparison_type": "increasing intake categories of flavonoid-rich foods (tea)",
+      "comparison_type": "High versus low",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": "whole_food",
       "extraction_evidence": {
@@ -4696,64 +4765,58 @@
           "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged > or = 45 y.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         },
         "cases": null,
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
         "comparison": {
-          "excerpt": "There was also no significant association between intake of flavonoid-rich foods and the incidence of total and site-specific cancers.",
+          "excerpt": "across increasing intakes of total and individual selected flavonoids and flavonoid-rich foods",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         },
         "design": {
-          "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+          "excerpt": "We prospectively investigated the association",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         },
         "timing": {
           "excerpt": "during 11.5 y of follow-up",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         },
-        "continent": {
-          "excerpt": "in the Women's Health Study",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, methods"
-        },
+        "continent": null,
         "ethnicity": null,
         "gender": {
-          "excerpt": "38,408 women aged > or = 45 y",
+          "excerpt": "among 38,408 women aged > or = 45 y",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         },
         "smoking_status": null,
         "exposure_quantification": {
           "excerpt": "flavonoid-rich foods (tea, apple, broccoli, onion, and tofu)",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         },
         "exposure_measurement": {
           "excerpt": "was assessed from food-frequency questionnaires",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged > or = 45 y.",
-        "comparison": "There was also no significant association between intake of flavonoid-rich foods and the incidence of total and site-specific cancers.",
-        "design": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+        "comparison": "across increasing intakes of total and individual selected flavonoids and flavonoid-rich foods",
+        "design": "We prospectively investigated the association",
         "timing": "during 11.5 y of follow-up",
-        "continent": "in the Women's Health Study",
-        "gender": "38,408 women aged > or = 45 y",
+        "gender": "among 38,408 women aged > or = 45 y",
         "exposure_quantification": "flavonoid-rich foods (tea, apple, broccoli, onion, and tofu)",
         "exposure_measurement": "was assessed from food-frequency questionnaires"
       },
@@ -4762,50 +4825,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "RR"
-        },
-        {
-          "field": "direction_original_comparison",
-          "value": "increasing dietary intake"
-        },
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_group",
-          "value": "higher"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "lower"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -4814,24 +4838,15 @@
         "p_value": null,
         "total_n": 38408,
         "cases": null,
-        "comparison_type": "increasing intake categories of flavonoid-rich foods (tea)",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher",
-        "reference_group": "lower",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariate Cox regression",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "prospective cohort",
-        "timing": "prospective, 11.5 y of follow-up",
-        "continent": "North America",
+        "comparison_type": "High versus low",
+        "design": "prospective cohort study",
+        "timing": "11.5 years of follow-up",
+        "continent": null,
         "country": null,
-        "population": "women aged >= 45 y in the Women's Health Study",
+        "population": "Women aged 45 years or older in the Women's Health Study",
         "gender": "Female",
         "smoking_status": "NA",
-        "exposure_quantification": "intake of flavonoid-rich food tea from food-frequency questionnaires",
+        "exposure_quantification": "tea intake assessed from a food-frequency questionnaire",
         "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -4841,69 +4856,81 @@
             "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged > or = 45 y.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           },
           "cases": null,
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
           "comparison": {
-            "excerpt": "There was also no significant association between intake of flavonoid-rich foods and the incidence of total and site-specific cancers.",
+            "excerpt": "across increasing intakes of total and individual selected flavonoids and flavonoid-rich foods",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           },
           "design": {
-            "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+            "excerpt": "We prospectively investigated the association",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           },
           "timing": {
             "excerpt": "during 11.5 y of follow-up",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           },
-          "continent": {
-            "excerpt": "in the Women's Health Study",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, methods"
-          },
+          "continent": null,
           "ethnicity": null,
           "gender": {
-            "excerpt": "38,408 women aged > or = 45 y",
+            "excerpt": "among 38,408 women aged > or = 45 y",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           },
           "smoking_status": null,
           "exposure_quantification": {
             "excerpt": "flavonoid-rich foods (tea, apple, broccoli, onion, and tofu)",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           },
           "exposure_measurement": {
             "excerpt": "was assessed from food-frequency questionnaires",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "49895cda845e2ff966635ff81268fdf1f028ad9236adfbec9bef125d34f2be31",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
-        "r3_estimate_source": "r2_no_r3_estimate",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_original_comparison": "increasing dietary intake",
+        "direction_original_value": null,
+        "comparison_direction": "higher_vs_lower",
+        "direction_imputed": true,
+        "direction_imputation_reason": "Protocol default high versus low",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "941afcba087a48da924280bce22d28aa893caece9034c04040d7bb46c3e8bc27",
+        "estimate_bundle_digest": "3ace786de133e8459754642bb30ab3ee81e22b194632c20c052302e13e42ae12",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -4916,42 +4943,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_original_comparison": "increasing dietary intake",
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "8186790b5d1958e525e0670522e71236e134401fc0ab4f5b54dfb24d1cbb4c4d",
-          "estimate_bundle_digest": "aec7dc154142558f32c0286e12d80906affc5010406f5869d50fc2c6f7c93bd7",
-          "numeric_fields": {
-            "total_n": 38408,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Female",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "increasing intake categories of flavonoid-rich foods (tea)",
-            "adjusted_model": "multivariate Cox regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4967,20 +4959,478 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
+      "direction_imputed": true,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "higher",
       "reference_group": "lower",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multivariate Cox regression",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": 1997,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 29,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 29,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "76ea4666ac6b374a276786eddf092f277cc3b9f8bf583fcd030b9af23f03396d",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "61a9b56785b24aeca1f9b35781ad908645d9cf85b045c6bc9fe989bfb2be4dce"
+    },
+    {
+      "Record ID": "combined:5fb205e3f41e8cd85116",
+      "Effect ID": "combined:5fb205e3f41e8cd85116",
+      "context_id": "19158208|Tea|Lung and bronchus cancer",
+      "PMID": "19158208",
+      "PMCID": "PMC2667658",
+      "Study": "Wang L et al. (2009) [PMID: 19158208] — estimate 2 · Female",
+      "Reference": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
+      "Title": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
+      "Authors": "Wang L, Lee IM, Zhang SM, Blumberg JB, Buring JE, Sesso HD",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2009",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+      "Direct Exposure": "Tea",
+      "direct_exposure": "Tea",
+      "Displayed Exposure": "Tea",
+      "Effect Type": "RR",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": null,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": "RR",
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 38408,
+      "Cases": 3234.0,
+      "SE": null,
+      "Quality Score": "Good",
+      "Quality %": 81.8,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "Prospective cohort",
+      "Timing": "11.5 years of follow-up",
+      "Continent": null,
+      "Population": "Women aged ≥45 years in the Women's Health Study",
+      "Gender": "Female",
+      "Ethnicity": "NA",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "High versus low",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": "whole_food",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "cases": {
+          "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "effect_size": null,
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": null,
+        "design": {
+          "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Objective"
+        },
+        "timing": {
+          "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "continent": null,
+        "ethnicity": null,
+        "gender": {
+          "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "smoking_status": null,
+        "exposure_quantification": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "exposure_measurement": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+        "cases": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+        "design": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+        "timing": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+        "gender": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+        "exposure_quantification": "",
+        "exposure_measurement": ""
+      },
+      "exposure_measurement_supporting_text": "",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 1,
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": null,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 38408,
+        "cases": 3234,
+        "comparison_type": "High versus low",
+        "design": "Prospective cohort",
+        "timing": "11.5 years of follow-up",
+        "continent": null,
+        "country": null,
+        "population": "Women aged ≥45 years in the Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "Intake assessed by food-frequency questionnaire; increasing intake categories/quintiles",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "cases": {
+            "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Objective"
+          },
+          "timing": {
+            "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          }
+        },
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_original_comparison": null,
+        "direction_original_value": null,
+        "comparison_direction": "higher_vs_lower",
+        "direction_imputed": true,
+        "direction_imputation_reason": "Protocol default high versus low",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "af22f5b8636242110151fca9763c90b0a0f613ad60ef671015d785ff83259414",
+        "estimate_bundle_digest": "3b28da3a89f4f716de330c4236d9cca3d4576bf2d184e668ccea0ef622a02cd3",
+        "exposure_measurement_original_fields": {
+          "exposure_measurement_type": "dietary_intake"
+        },
+        "exposure_measurement_type_original": "dietary_intake",
+        "exposure_measurement_overridden": true,
+        "exposure_measurement_policy": {
+          "id": "dietary-only-exposures-2026-09-05",
+          "version": 1,
+          "source": "user_confirmed_project_classification",
+          "exposure": "Tea",
+          "label": "Dietary intake only",
+          "reason": "User-approved classification for this exposure; original source classification is retained."
+        }
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Tea",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "direction_imputed": true,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "higher",
+      "reference_group": "lower",
+      "unit": null,
+      "scale": null,
+      "adjusted_model": null,
+      "subgroup": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 29,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 29,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Tea",
+      "subexposure_inherited": false,
+      "include_subexposures": "no",
+      "subexposure_projection_id": "8db62d7f3cde1a9a91af6097b53faf5cf85840683acb0175ba35062ae5fb6644"
     },
     {
       "Record ID": "combined:ebfbd7c592d1ef6a5378",
@@ -5106,7 +5556,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -5242,7 +5692,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -5389,13 +5839,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "f48d23c1921919096b33ae40f83c8b175a41f0125498cfe81237dc98022fb3fc",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:f8727732849f6b866d44",
@@ -5929,8 +6395,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:269cc63ad0f1f0f9dbf6",
-      "Effect ID": "combined:269cc63ad0f1f0f9dbf6",
+      "Record ID": "combined:076bb098e48a3df38f15",
+      "Effect ID": "combined:076bb098e48a3df38f15",
       "context_id": "22489989|Tea|Lung and bronchus cancer",
       "PMID": "22489989",
       "PMCID": "",
@@ -5956,16 +6422,16 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 495,
-      "Cases": 226,
+      "Cases": 226.0,
       "SE": null,
       "Quality Score": "Fair",
-      "Quality %": 30.0,
+      "Quality %": 40.0,
       "JBI": {
         "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Unclear",
         "q4": "Unclear",
-        "q5": "Unclear",
+        "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Unclear",
@@ -5975,15 +6441,15 @@
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "case-control",
-      "Timing": "2006 to 2010",
+      "Design": "Case-control study",
+      "Timing": "Study conducted from 2006 to 2010",
       "Continent": "Asia",
-      "Population": "Chinese women in Fujian Province",
+      "Population": "Women in Fujian Province",
       "Gender": "Female",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
       "Stage": null,
-      "comparison_type": "consumption of tea versus lower/no consumption",
+      "comparison_type": "High versus low",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": "whole_food",
       "extraction_evidence": {
@@ -5991,71 +6457,65 @@
           "excerpt": "A case-control study of 226 female lung cancer cases and 269 controls was conducted from 2006 to 2010 in Fujian Province.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "abstract, methods; total_n derived from reported group counts 226 + 269 = 495"
+          "location": "Abstract, sentence 3; total_n derived from reported group counts 226 + 269 = 495"
         },
         "cases": {
           "excerpt": "A case-control study of 226 female lung cancer cases and 269 controls was conducted from 2006 to 2010 in Fujian Province.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "abstract, methods"
+          "location": "Abstract, sentence 3"
         },
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
-        "comparison": {
-          "excerpt": "The consumption of fruit, eggs, and tea was inversely associated with the risk of lung cancer.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "abstract, results"
-        },
+        "comparison": null,
         "design": {
           "excerpt": "A case-control study of 226 female lung cancer cases and 269 controls",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "abstract, methods"
+          "location": "Abstract, sentence 3"
         },
         "timing": {
-          "excerpt": "conducted from 2006 to 2010 in Fujian Province",
+          "excerpt": "was conducted from 2006 to 2010 in Fujian Province.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "abstract, methods"
+          "location": "Abstract, sentence 3"
         },
         "continent": {
-          "excerpt": "lung cancer risk among Chinese women: a case-control study in southeast China",
+          "excerpt": "among Chinese women: a case-control study in southeast China.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "title"
+          "location": "Title"
         },
         "ethnicity": null,
         "gender": {
-          "excerpt": "226 female lung cancer cases",
+          "excerpt": "226 female lung cancer cases and 269 controls",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "abstract, methods"
+          "location": "Abstract, sentence 3"
         },
         "smoking_status": null,
         "exposure_quantification": {
-          "excerpt": "The consumption of fruit, eggs, and tea",
+          "excerpt": "The consumption of fruit, eggs, and tea was inversely associated with the risk of lung cancer.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "abstract, results"
+          "location": "Abstract, sentence 7"
         },
         "exposure_measurement": {
           "excerpt": "A structured questionnaire was used to gather information on demographic characteristics as well as dietary and environmental factors.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-          "location": "abstract, methods"
+          "location": "Abstract, sentence 4"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "A case-control study of 226 female lung cancer cases and 269 controls was conducted from 2006 to 2010 in Fujian Province.",
         "cases": "A case-control study of 226 female lung cancer cases and 269 controls was conducted from 2006 to 2010 in Fujian Province.",
-        "comparison": "The consumption of fruit, eggs, and tea was inversely associated with the risk of lung cancer.",
         "design": "A case-control study of 226 female lung cancer cases and 269 controls",
-        "timing": "conducted from 2006 to 2010 in Fujian Province",
-        "continent": "lung cancer risk among Chinese women: a case-control study in southeast China",
-        "gender": "226 female lung cancer cases",
-        "exposure_quantification": "The consumption of fruit, eggs, and tea",
+        "timing": "was conducted from 2006 to 2010 in Fujian Province.",
+        "continent": "among Chinese women: a case-control study in southeast China.",
+        "gender": "226 female lung cancer cases and 269 controls",
+        "exposure_quantification": "The consumption of fruit, eggs, and tea was inversely associated with the risk of lung cancer.",
         "exposure_measurement": "A structured questionnaire was used to gather information on demographic characteristics as well as dietary and environmental factors."
       },
       "exposure_measurement_supporting_text": "A structured questionnaire was used to gather information on demographic characteristics as well as dietary and environmental factors.",
@@ -6063,38 +6523,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "OR"
-        },
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -6103,24 +6536,15 @@
         "p_value": null,
         "total_n": 495,
         "cases": 226,
-        "comparison_type": "consumption of tea versus lower/no consumption",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "tea consumption",
-        "reference_group": "lower or no tea consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariate unconditional logistic regression",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case-control",
-        "timing": "2006 to 2010",
+        "comparison_type": "High versus low",
+        "design": "Case-control study",
+        "timing": "Study conducted from 2006 to 2010",
         "continent": "Asia",
         "country": "China",
-        "population": "Chinese women in Fujian Province",
+        "population": "Women in Fujian Province",
         "gender": "Female",
         "smoking_status": "NA",
-        "exposure_quantification": "consumption of tea",
+        "exposure_quantification": "Tea consumption",
         "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -6130,73 +6554,86 @@
             "excerpt": "A case-control study of 226 female lung cancer cases and 269 controls was conducted from 2006 to 2010 in Fujian Province.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "abstract, methods; total_n derived from reported group counts 226 + 269 = 495"
+            "location": "Abstract, sentence 3; total_n derived from reported group counts 226 + 269 = 495"
           },
           "cases": {
             "excerpt": "A case-control study of 226 female lung cancer cases and 269 controls was conducted from 2006 to 2010 in Fujian Province.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "abstract, methods"
+            "location": "Abstract, sentence 3"
           },
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
-          "comparison": {
-            "excerpt": "The consumption of fruit, eggs, and tea was inversely associated with the risk of lung cancer.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "abstract, results"
-          },
+          "comparison": null,
           "design": {
             "excerpt": "A case-control study of 226 female lung cancer cases and 269 controls",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "abstract, methods"
+            "location": "Abstract, sentence 3"
           },
           "timing": {
-            "excerpt": "conducted from 2006 to 2010 in Fujian Province",
+            "excerpt": "was conducted from 2006 to 2010 in Fujian Province.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "abstract, methods"
+            "location": "Abstract, sentence 3"
           },
           "continent": {
-            "excerpt": "lung cancer risk among Chinese women: a case-control study in southeast China",
+            "excerpt": "among Chinese women: a case-control study in southeast China.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "title"
+            "location": "Title"
           },
           "ethnicity": null,
           "gender": {
-            "excerpt": "226 female lung cancer cases",
+            "excerpt": "226 female lung cancer cases and 269 controls",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "abstract, methods"
+            "location": "Abstract, sentence 3"
           },
           "smoking_status": null,
           "exposure_quantification": {
-            "excerpt": "The consumption of fruit, eggs, and tea",
+            "excerpt": "The consumption of fruit, eggs, and tea was inversely associated with the risk of lung cancer.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "abstract, results"
+            "location": "Abstract, sentence 7"
           },
           "exposure_measurement": {
             "excerpt": "A structured questionnaire was used to gather information on demographic characteristics as well as dietary and environmental factors.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/22489989/",
-            "location": "abstract, methods"
+            "location": "Abstract, sentence 4"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "da5c506213cf8c56e784042b7c34ac19badc94870f479e0465f0482b5e19a347",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "direction_original_comparison": null,
+        "direction_original_value": null,
+        "comparison_direction": "higher_vs_lower",
+        "direction_imputed": true,
+        "direction_imputation_reason": "Protocol default high versus low",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "2562bff5af26ef5ceec4906a00d8d424ae88596655255f6595405353739a4fdf",
+        "estimate_bundle_digest": "86bdf086be61c3ed0a53fe516117f57d184398eef3b38557416bf7325f0922fd",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -6209,41 +6646,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "3ee2504a4bbac07a4c6e01287d1a01ec5fd99d1d6740f15ec3bf51bcadf13591",
-          "estimate_bundle_digest": "10c208c04b4c79c0129f8c7c5208fd120b00ada8c2024106657ee4cac7a70c9f",
-          "numeric_fields": {
-            "total_n": 495,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Female",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "consumption of tea versus lower/no consumption",
-            "adjusted_model": "multivariate unconditional logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -6259,20 +6662,89 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
+      "direction_imputed": true,
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "tea consumption",
-      "reference_group": "lower or no tea consumption",
+      "comparison_group": "higher",
+      "reference_group": "lower",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multivariate unconditional logistic regression",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "91d07521442eea945cbdb6100295a26af3c02cd3988fdcc1897f439fbedc3f80",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "3812e1857faf5857b77692613555acf4ea66cfd8dd76816739fc3a6e987590a5"
     },
     {
       "Record ID": "combined:7ebf3add711356e3ce55",
@@ -6422,7 +6894,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -6552,7 +7024,7 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -6701,13 +7173,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "6d87fa15420066aaa3af7d31afeef6a38d2decb93bb5ef096b0e8d9ec2605a8a",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:abe14e534920bbfe261c",
@@ -7172,7 +7660,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -7307,7 +7795,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -7452,13 +7940,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "557bb56854fe53b718b97ff0d27994a83471100991d8f04ee6e3866b51e6ca17",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:4851b08b4b1741781f92",
@@ -7853,7 +8357,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.0028827817683705114,
       "Sample Size": 1200,
-      "Cases": 400,
+      "Cases": 400.0,
       "SE": 0.19724594286739577,
       "Quality Score": "Fair",
       "Quality %": 30.0,
@@ -7975,23 +8479,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.0028827817683705114,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.0028827817683705114,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.8,
         "effect_type": "OR",
@@ -8098,6 +8587,11 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "837763fcd4837f887c5da3a8ef8f3266d8ecee7107dafc126ffdc2c391d0d71f",
+        "inversion_applied": false,
+        "estimate_identity_digest": "837763fcd4837f887c5da3a8ef8f3266d8ecee7107dafc126ffdc2c391d0d71f",
+        "estimate_bundle_digest": "d49b99d44d4e2410ea63b8a28321197f06a409f5870c3810a4b9c76307d74103",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "57e136389b3de3ead35689ac00f0291ae4f147cd9bf1047bd024e4031c9b2a43",
         "ethnicity": "Asian",
@@ -8120,40 +8614,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.0028827817683705114,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.0028827817683705114,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": "837763fcd4837f887c5da3a8ef8f3266d8ecee7107dafc126ffdc2c391d0d71f",
-          "inversion_applied": false,
-          "estimate_identity_digest": "837763fcd4837f887c5da3a8ef8f3266d8ecee7107dafc126ffdc2c391d0d71f",
-          "estimate_bundle_digest": "d49b99d44d4e2410ea63b8a28321197f06a409f5870c3810a4b9c76307d74103",
-          "numeric_fields": {
-            "total_n": 1200,
-            "effect_type": "OR",
-            "effect_size": 1.8,
-            "ci_lower": 1.2,
-            "ci_upper": 2.6,
-            "p_value": 0.0028827817683705114,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "tea consumption versus non-consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -8178,12 +8639,93 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 25,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 26,
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "ethnicity",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e6b36976205da453b8c9786ba3e90780039f6ccf42075e8ff2cd81ae7cdb59c8",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "4f319973843aa85f41580dbc2d2006a21795a38ec871315a932699cbb8768795"
     },
     {
       "Record ID": "combined:06b0ffe1b9cab3a7eb52",
@@ -8315,7 +8857,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -8456,7 +8998,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -8608,13 +9150,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "9f3ac50b4182f55780ccaf368d2ffb1ea082c9dfdb3a646f1c6586824db70bbb",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:80f06072df75bc93c3dc",
@@ -8644,7 +9202,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1138,
-      "Cases": 569,
+      "Cases": 569.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -8749,17 +9307,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -8874,17 +9422,6 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -8909,12 +9446,70 @@
       "adjusted_model": "multiple logistic regression controlling for smoking history, intake of vitamin A from vegetables and education level",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 12,
+            "extraction_fields": [
+              [
+                "cases",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "456b932ce10ebb82ef991fcdd4baf7fec5f5da9342f89cedb78cd0ef2c385afb",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "eac8cbb07ff74856d236e96d4b464bba51b9c51786cc39193537c50d5c8c3dc1"
     },
     {
       "Record ID": "combined:c0d5dcecf7f5df01fc37",
@@ -10217,7 +10812,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -10318,7 +10913,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -10430,13 +11025,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "1eff14932eadb3f5089c9732ee1f9970c169a089bfd229c31d3bff2a2d819a55",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:c51501e09ed4465b7c49",
@@ -12300,8 +12911,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:08058d5602796f085c59",
-      "Effect ID": "combined:08058d5602796f085c59",
+      "Record ID": "combined:6a3b63b446d0a49ac3c3",
+      "Effect ID": "combined:6a3b63b446d0a49ac3c3",
       "context_id": "42236382|Tea|Lung and bronchus cancer",
       "PMID": "42236382",
       "PMCID": "",
@@ -12329,15 +12940,15 @@
       "Sample Size": 63187,
       "Cases": null,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 54.5,
+      "Quality Score": "Fair",
+      "Quality %": 36.4,
       "JBI": {
-        "q1": "Yes",
+        "q1": "Unclear",
         "q2": "Unclear",
         "q3": "Unclear",
         "q4": "Yes",
         "q5": "Yes",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Unclear",
         "q8": "Yes",
         "q9": "Unclear",
@@ -12346,10 +12957,10 @@
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "Prospective cohort",
-      "Timing": "Recruitment 1993-1998 with 10-year risk prediction horizon",
-      "Continent": "Asia",
-      "Population": "Singapore Chinese Health Study participants",
+      "Design": "cohort",
+      "Timing": "10-year lung cancer risk",
+      "Continent": null,
+      "Population": "Singapore Chinese population",
       "Gender": "Mixed",
       "Ethnicity": "Asian",
       "Smoking Status": "NA",
@@ -12362,7 +12973,7 @@
           "excerpt": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         },
         "cases": null,
         "effect_size": null,
@@ -12370,34 +12981,34 @@
         "p_value": null,
         "comparison": null,
         "design": {
-          "excerpt": "we developed a robust Cox regression model to predict 10-year lung cancer risk",
+          "excerpt": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         },
         "timing": {
-          "excerpt": "recruitment period: 1993-1998",
+          "excerpt": "We developed 10-year risk prediction models for sex and smoking subgroups to support more precise identification of high-risk individuals in clinical settings.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-          "location": "abstract, methods"
+          "location": "Abstract, objective"
         },
         "continent": {
-          "excerpt": "Singapore Chinese Health Study",
+          "excerpt": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         },
         "ethnicity": {
-          "excerpt": "Lung Cancer Risk Prediction Models in the Singapore Chinese Population",
+          "excerpt": "Development and Validation of Lung Cancer Risk Prediction Models in the Singapore Chinese Population.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-          "location": "title"
+          "location": "Title"
         },
         "gender": {
-          "excerpt": "Sex-specific risk models showed good discrimination (male C-index = 0.785; female C-index = 0.769)",
+          "excerpt": "Sex-specific risk models showed good discrimination (male C-index = 0.785; female C-index = 0.769), with the female risk model influenced by reproductive and medical history factors.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-          "location": "abstract, results"
+          "location": "Abstract, results"
         },
         "smoking_status": null,
         "exposure_quantification": {
@@ -12407,56 +13018,32 @@
           "location": "Abstract, results"
         },
         "exposure_measurement": {
-          "excerpt": "dietary factors (tea and fruit consumption)",
+          "excerpt": "Essential predictors were identified from sociodemographic, smoking-related, environmental exposure, reproductive, and dietary factors using Elastic Net regularization with 10-fold cross-validation.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
-        "design": "we developed a robust Cox regression model to predict 10-year lung cancer risk",
-        "timing": "recruitment period: 1993-1998",
-        "continent": "Singapore Chinese Health Study",
-        "ethnicity": "Lung Cancer Risk Prediction Models in the Singapore Chinese Population",
-        "gender": "Sex-specific risk models showed good discrimination (male C-index = 0.785; female C-index = 0.769)",
+        "design": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
+        "timing": "We developed 10-year risk prediction models for sex and smoking subgroups to support more precise identification of high-risk individuals in clinical settings.",
+        "continent": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
+        "ethnicity": "Development and Validation of Lung Cancer Risk Prediction Models in the Singapore Chinese Population.",
+        "gender": "Sex-specific risk models showed good discrimination (male C-index = 0.785; female C-index = 0.769), with the female risk model influenced by reproductive and medical history factors.",
         "exposure_quantification": "dietary factors (tea and fruit consumption)",
-        "exposure_measurement": "dietary factors (tea and fruit consumption)"
+        "exposure_measurement": "Essential predictors were identified from sociodemographic, smoking-related, environmental exposure, reproductive, and dietary factors using Elastic Net regularization with 10-fold cross-validation."
       },
-      "exposure_measurement_supporting_text": "dietary factors (tea and fruit consumption)",
+      "exposure_measurement_supporting_text": "Essential predictors were identified from sociodemographic, smoking-related, environmental exposure, reproductive, and dietary factors using Elastic Net regularization with 10-fold cross-validation.",
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "exposure_quantification",
-          "value": "tea consumption"
-        },
-        {
-          "field": "evidence.exposure_quantification",
-          "value": {
-            "excerpt": "dietary factors (tea and fruit consumption)",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-            "location": "Abstract, results"
-          }
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -12466,20 +13053,11 @@
         "total_n": 63187,
         "cases": null,
         "comparison_type": null,
-        "comparison_direction": null,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "Prospective cohort",
-        "timing": "Recruitment 1993-1998 with 10-year risk prediction horizon",
-        "continent": "Asia",
+        "design": "cohort",
+        "timing": "10-year lung cancer risk",
+        "continent": null,
         "country": "Singapore",
-        "population": "Singapore Chinese Health Study participants",
+        "population": "Singapore Chinese population",
         "gender": "Mixed",
         "smoking_status": "NA",
         "exposure_quantification": "tea consumption",
@@ -12492,7 +13070,7 @@
             "excerpt": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           },
           "cases": null,
           "effect_size": null,
@@ -12500,34 +13078,34 @@
           "p_value": null,
           "comparison": null,
           "design": {
-            "excerpt": "we developed a robust Cox regression model to predict 10-year lung cancer risk",
+            "excerpt": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           },
           "timing": {
-            "excerpt": "recruitment period: 1993-1998",
+            "excerpt": "We developed 10-year risk prediction models for sex and smoking subgroups to support more precise identification of high-risk individuals in clinical settings.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-            "location": "abstract, methods"
+            "location": "Abstract, objective"
           },
           "continent": {
-            "excerpt": "Singapore Chinese Health Study",
+            "excerpt": "Using the Singapore Chinese Health Study (n = 63,187; recruitment period: 1993-1998), we developed a robust Cox regression model to predict 10-year lung cancer risk.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           },
           "ethnicity": {
-            "excerpt": "Lung Cancer Risk Prediction Models in the Singapore Chinese Population",
+            "excerpt": "Development and Validation of Lung Cancer Risk Prediction Models in the Singapore Chinese Population.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-            "location": "title"
+            "location": "Title"
           },
           "gender": {
-            "excerpt": "Sex-specific risk models showed good discrimination (male C-index = 0.785; female C-index = 0.769)",
+            "excerpt": "Sex-specific risk models showed good discrimination (male C-index = 0.785; female C-index = 0.769), with the female risk model influenced by reproductive and medical history factors.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-            "location": "abstract, results"
+            "location": "Abstract, results"
           },
           "smoking_status": null,
           "exposure_quantification": {
@@ -12537,23 +13115,35 @@
             "location": "Abstract, results"
           },
           "exposure_measurement": {
-            "excerpt": "dietary factors (tea and fruit consumption)",
+            "excerpt": "Essential predictors were identified from sociodemographic, smoking-related, environmental exposure, reproductive, and dietary factors using Elastic Net regularization with 10-fold cross-validation.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42236382/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           }
         },
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Country imputation: China -> Asian",
+        "ethnicity_supporting_text": "Development and Validation of Lung Cancer Risk Prediction Models in the Singapore Chinese Population.",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "679c589407530df5610ee2c34556445804ae6bbc91e1fad590bfcef30bac294e",
-        "ethnicity": "Asian",
-        "ethnicity_basis": "Country imputation: China -> Asian",
-        "ethnicity_supporting_text": "Lung Cancer Risk Prediction Models in the Singapore Chinese Population",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "1d6f7cec1acfe0cdd12e33664ea0a8a0456368d36b11aa141d5a917ed71e9947",
+        "estimate_bundle_digest": "da7d90290d161b0683f6990b857d0b18963a720d91bdb4388c01ba3ed57d2dd4",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -12566,39 +13156,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "1d6f7cec1acfe0cdd12e33664ea0a8a0456368d36b11aa141d5a917ed71e9947",
-          "estimate_bundle_digest": "da7d90290d161b0683f6990b857d0b18963a720d91bdb4388c01ba3ed57d2dd4",
-          "numeric_fields": {
-            "total_n": 63187,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": null,
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -12622,12 +13180,70 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": 3286,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "285eb3dd63c4afdf50eb33ee280bee6fcca4ab363dac51fd7b91f741a3b66444",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "8cc9ece8dfee10a37140ba5353316b7f6f7dc4909f96a5e32e4aaad4232faaad"
     },
     {
       "Record ID": "combined:5cf287931d68bc4b1fef",
@@ -12997,8 +13613,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:2ca29e67cf504eb07107",
-      "Effect ID": "combined:2ca29e67cf504eb07107",
+      "Record ID": "combined:fc23456dd2ae8a3aebf9",
+      "Effect ID": "combined:fc23456dd2ae8a3aebf9",
       "context_id": "8666501|Tea|Lung and bronchus cancer",
       "PMID": "8666501",
       "PMCID": "",
@@ -13024,15 +13640,15 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 812,
-      "Cases": 308,
+      "Cases": 308.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality %": 70.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
         "q3": "Unclear",
-        "q4": "Yes",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
@@ -13043,10 +13659,10 @@
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "case-control",
+      "Design": "case-control study",
       "Timing": null,
       "Continent": "Europe",
-      "Population": "male lung cancer patients from pulmonary units and age-matched population controls",
+      "Population": "Men in western Sweden",
       "Gender": "Male",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
@@ -13059,81 +13675,71 @@
           "excerpt": "Patients with suspected lung cancer were collected from pulmonary units at central hospitals in the area investigated, and population controls were matched for age. The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-          "location": "abstract, methods; total_n derived from reported group counts 308 + 504 = 812"
+          "location": "Abstract, fourth sentence; total_n derived from reported group counts 308 + 504 = 812"
         },
         "cases": {
           "excerpt": "The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-          "location": "abstract, methods"
+          "location": "Abstract, fourth sentence"
         },
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
         "comparison": null,
         "design": {
-          "excerpt": "the relationship between tea drinking as well as other dietary factors and lung cancer was investigated in a case-control study in the west of Sweden",
+          "excerpt": "In view of these data, the relationship between tea drinking as well as other dietary factors and lung cancer was investigated in a case-control study in the west of Sweden.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-          "location": "abstract, objective"
+          "location": "Abstract, second sentence"
         },
         "timing": null,
         "continent": {
-          "excerpt": "a case-control study in the west of Sweden",
+          "excerpt": "in a case-control study in the west of Sweden",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-          "location": "abstract, objective"
+          "location": "Abstract, second sentence"
         },
         "ethnicity": null,
         "gender": {
-          "excerpt": "308 male cases with a confirmed diagnosis of lung cancer",
+          "excerpt": "The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-          "location": "abstract, methods"
+          "location": "Abstract, fourth sentence"
         },
         "smoking_status": null,
         "exposure_quantification": {
-          "excerpt": "the relationship between tea drinking as well as other dietary factors and lung cancer was investigated",
+          "excerpt": "tea drinking",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-          "location": "abstract, objective"
+          "location": "Abstract, second sentence"
         },
         "exposure_measurement": {
-          "excerpt": "This paper reports the results from dietary factors studied with a food frequency technique.",
+          "excerpt": "The participants were interviewed by specially trained nurses, using a questionnaire to assess smoking, dietary habits, occupational exposures and conditions in the residential area (local air pollution).",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-          "location": "abstract, methods"
+          "location": "Abstract, fifth sentence"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "Patients with suspected lung cancer were collected from pulmonary units at central hospitals in the area investigated, and population controls were matched for age. The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
         "cases": "The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
-        "design": "the relationship between tea drinking as well as other dietary factors and lung cancer was investigated in a case-control study in the west of Sweden",
-        "continent": "a case-control study in the west of Sweden",
-        "gender": "308 male cases with a confirmed diagnosis of lung cancer",
-        "exposure_quantification": "the relationship between tea drinking as well as other dietary factors and lung cancer was investigated",
-        "exposure_measurement": "This paper reports the results from dietary factors studied with a food frequency technique."
+        "design": "In view of these data, the relationship between tea drinking as well as other dietary factors and lung cancer was investigated in a case-control study in the west of Sweden.",
+        "continent": "in a case-control study in the west of Sweden",
+        "gender": "The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
+        "exposure_quantification": "tea drinking",
+        "exposure_measurement": "The participants were interviewed by specially trained nurses, using a questionnaire to assess smoking, dietary habits, occupational exposures and conditions in the residential area (local air pollution)."
       },
-      "exposure_measurement_supporting_text": "This paper reports the results from dietary factors studied with a food frequency technique.",
+      "exposure_measurement_supporting_text": "The participants were interviewed by specially trained nurses, using a questionnaire to assess smoking, dietary habits, occupational exposures and conditions in the residential area (local air pollution).",
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -13143,23 +13749,14 @@
         "total_n": 812,
         "cases": 308,
         "comparison_type": null,
-        "comparison_direction": null,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case-control",
+        "design": "case-control study",
         "timing": null,
         "continent": "Europe",
         "country": "Sweden",
-        "population": "male lung cancer patients from pulmonary units and age-matched population controls",
+        "population": "Men in western Sweden",
         "gender": "Male",
         "smoking_status": "NA",
-        "exposure_quantification": "tea drinking assessed by food frequency technique",
+        "exposure_quantification": "tea drinking",
         "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -13169,52 +13766,65 @@
             "excerpt": "Patients with suspected lung cancer were collected from pulmonary units at central hospitals in the area investigated, and population controls were matched for age. The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-            "location": "abstract, methods; total_n derived from reported group counts 308 + 504 = 812"
+            "location": "Abstract, fourth sentence; total_n derived from reported group counts 308 + 504 = 812"
           },
           "cases": {
             "excerpt": "The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-            "location": "abstract, methods"
+            "location": "Abstract, fourth sentence"
           },
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
           "comparison": null,
           "design": {
-            "excerpt": "the relationship between tea drinking as well as other dietary factors and lung cancer was investigated in a case-control study in the west of Sweden",
+            "excerpt": "In view of these data, the relationship between tea drinking as well as other dietary factors and lung cancer was investigated in a case-control study in the west of Sweden.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-            "location": "abstract, objective"
+            "location": "Abstract, second sentence"
           },
           "timing": null,
           "continent": {
-            "excerpt": "a case-control study in the west of Sweden",
+            "excerpt": "in a case-control study in the west of Sweden",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-            "location": "abstract, objective"
+            "location": "Abstract, second sentence"
           },
           "ethnicity": null,
           "gender": {
-            "excerpt": "308 male cases with a confirmed diagnosis of lung cancer",
+            "excerpt": "The material reported here comprises 308 male cases with a confirmed diagnosis of lung cancer and 504 controls.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-            "location": "abstract, methods"
+            "location": "Abstract, fourth sentence"
           },
           "smoking_status": null,
           "exposure_quantification": {
-            "excerpt": "the relationship between tea drinking as well as other dietary factors and lung cancer was investigated",
+            "excerpt": "tea drinking",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-            "location": "abstract, objective"
+            "location": "Abstract, second sentence"
           },
           "exposure_measurement": {
-            "excerpt": "This paper reports the results from dietary factors studied with a food frequency technique.",
+            "excerpt": "The participants were interviewed by specially trained nurses, using a questionnaire to assess smoking, dietary habits, occupational exposures and conditions in the residential area (local air pollution).",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/8666501/",
-            "location": "abstract, methods"
+            "location": "Abstract, fifth sentence"
           }
         },
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
@@ -13225,12 +13835,6 @@
         "inversion_applied": false,
         "estimate_identity_digest": "8bd813173cc151a64f33e2dd699224ae748fde1335ff72eed347a1bfed6d34c3",
         "estimate_bundle_digest": "365930906cb65e3f131ac3dc46cac70f5d2e8bec353a4bfabaa601824c709cf0",
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "4e9cb4a67a3045b8611522889fb9937cff42cc7c1423b9e7637722746258822d",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -13243,17 +13847,6 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -13278,12 +13871,70 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "91d068c6ed638ab703b4a2c03bd481a9e7b6af8da1b1af473dd1d38222aa61e9",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9fb0b3754e9f89380663919807412640f22c4ab146662a57bff3c5de3ad8abf0"
     },
     {
       "Record ID": "combined:ee87105e64579399b944",
@@ -13313,7 +13964,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 994,
-      "Cases": 497,
+      "Cases": 497.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -13429,23 +14080,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "poolability_policy_validation_error",
-          "value": "effect_type is not a supported ratio effect"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.6,
         "effect_type": "OR",
@@ -13545,8 +14181,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "a1c7a25d4c492ed4b3b91d9cf6545a0c28bafa011b090c7e852d74568d9cb42d",
+        "estimate_bundle_digest": "80ab2a869dd85719fcc92fd3bb8320e10b1771e03841d9e4feae4c6ab2ef3c86",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "d81d60d3f6868dda8841b9874981fc1d9530f4172103fca5f0b0e9b3b05b39ac",
         "ethnicity": "NA",
@@ -13568,40 +14209,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "poolability_policy_validation_error": "effect_type is not a supported ratio effect",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "a1c7a25d4c492ed4b3b91d9cf6545a0c28bafa011b090c7e852d74568d9cb42d",
-          "estimate_bundle_digest": "80ab2a869dd85719fcc92fd3bb8320e10b1771e03841d9e4feae4c6ab2ef3c86",
-          "numeric_fields": {
-            "total_n": 994,
-            "effect_type": "OR",
-            "effect_size": 1.6,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Male",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "heavy drinkers versus light drinkers of mate",
-            "adjusted_model": "adjusted for major covariates, including pack-years of cigarette smoking"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -13627,12 +14235,80 @@
       "adjusted_model": "adjusted for major covariates, including pack-years of cigarette smoking",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 21,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "2822911867fd1921747df1d76c1d2dd0160485a8dc7e628ced9c67ceadec0940",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "6c35395f5f0487a66bec24121ff95a1bb85c21f82d22fd5c9465dcffe9490e54"
     },
     {
       "Record ID": "combined:78fd869c0f145cbb86e9",
@@ -15723,420 +16399,6 @@
       "subexposure_pooling_reason": "Another exposure estimate from this study is selected to avoid counting the same population twice."
     },
     {
-      "Record ID": "combined:2ba4c82ac07a72018a18",
-      "Effect ID": "combined:2ba4c82ac07a72018a18",
-      "context_id": "19158208|Tea|Lung and bronchus cancer",
-      "PMID": "19158208",
-      "PMCID": "PMC2667658",
-      "Study": "Wang L et al. (2009) [PMID: 19158208] — estimate 2 · Female",
-      "Reference": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
-      "Title": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
-      "Authors": "Wang L, Lee IM, Zhang SM, Blumberg JB, Buring JE, Sesso HD",
-      "Journal": "The American journal of clinical nutrition",
-      "Year": "2009",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-      "Direct Exposure": "Tea",
-      "direct_exposure": "Tea",
-      "Displayed Exposure": "Tea",
-      "Effect Type": "RR",
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "RR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 38408,
-      "Cases": 241,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 100.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Yes",
-        "q10": "Yes",
-        "q11": "Yes",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "prospective_cohort",
-      "Timing": "prospective",
-      "Continent": "North America",
-      "Population": "Female US health professionals aged >=45 years in the Women's Health Study",
-      "Gender": "Female",
-      "Ethnicity": "Mixed",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": "categorical",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": "whole_food",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "SUBJECTS AND METHODS / Study cohort, paragraph 1"
-        },
-        "cases": {
-          "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Table 3"
-        },
-        "effect_size": {
-          "excerpt": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "RESULTS, paragraph 5"
-        },
-        "confidence_interval": {
-          "excerpt": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "RESULTS, paragraph 5"
-        },
-        "p_value": {
-          "excerpt": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "RESULTS, paragraph 5"
-        },
-        "comparison": {
-          "excerpt": "Five foods (apple, broccoli, onion, tofu, and tea) were selected for analyses as major sources of flavonoids based on the flavonoid content database.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "SUBJECTS AND METHODS / Assessment of flavonoid intake and other baseline variables, paragraph 2"
-        },
-        "design": {
-          "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract / Objective"
-        },
-        "timing": {
-          "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract / Design"
-        },
-        "continent": {
-          "excerpt": "From September 1992 to May 1995, a total of 39,876 female US health professionals aged ≥45 y, who were free of cardiovascular disease and cancer (except nonmelanoma skin cancer), were randomly assigned into the WHS",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "SUBJECTS AND METHODS / Study cohort, paragraph 1"
-        },
-        "ethnicity": {
-          "excerpt": "Race (% white) 96.7 96.4 95.1 94.4 92.8",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Table 1"
-        },
-        "gender": {
-          "excerpt": "From September 1992 to May 1995, a total of 39,876 female US health professionals aged ≥45 y, who were free of cardiovascular disease and cancer (except nonmelanoma skin cancer), were randomly assigned into the WHS",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "SUBJECTS AND METHODS / Study cohort, paragraph 1"
-        },
-        "smoking_status": {
-          "excerpt": "Multivariate models additionally adjusted for known risk factors for cancer at baseline, including body mass index (BMI), smoking, alcohol use, physical activity, postmenopausal status",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "SUBJECTS AND METHODS / Statistical analysis, paragraph 1"
-        },
-        "exposure_quantification": {
-          "excerpt": "The intake of flavonoid-rich foods was categorized according to intake frequency reported on the SFFQ.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "SUBJECTS AND METHODS / Statistical analysis, paragraph 1"
-        },
-        "exposure_measurement": {
-          "excerpt": "39,310 of these women completed a 131-item validated semiquantitative food-frequency questionnaire (SFFQ)",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "SUBJECTS AND METHODS / Study cohort, paragraph 1"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-        "cases": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-        "effect_size": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-        "confidence_interval": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-        "p_value": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-        "comparison": "Five foods (apple, broccoli, onion, tofu, and tea) were selected for analyses as major sources of flavonoids based on the flavonoid content database.",
-        "design": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
-        "timing": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-        "continent": "From September 1992 to May 1995, a total of 39,876 female US health professionals aged ≥45 y, who were free of cardiovascular disease and cancer (except nonmelanoma skin cancer), were randomly assigned into the WHS",
-        "ethnicity": "Race (% white) 96.7 96.4 95.1 94.4 92.8",
-        "gender": "From September 1992 to May 1995, a total of 39,876 female US health professionals aged ≥45 y, who were free of cardiovascular disease and cancer (except nonmelanoma skin cancer), were randomly assigned into the WHS",
-        "smoking_status": "Multivariate models additionally adjusted for known risk factors for cancer at baseline, including body mass index (BMI), smoking, alcohol use, physical activity, postmenopausal status",
-        "exposure_quantification": "The intake of flavonoid-rich foods was categorized according to intake frequency reported on the SFFQ.",
-        "exposure_measurement": "39,310 of these women completed a 131-item validated semiquantitative food-frequency questionnaire (SFFQ)"
-      },
-      "exposure_measurement_supporting_text": "39,310 of these women completed a 131-item validated semiquantitative food-frequency questionnaire (SFFQ)",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 1,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "RR"
-        },
-        {
-          "field": "evidence.cases.excerpt",
-          "value": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y."
-        },
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_group",
-          "value": "higher"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "lower"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": "RR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 38408,
-        "cases": 241,
-        "comparison_type": "categorical",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher",
-        "reference_group": "lower",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "Adjusted for age, race, total energy intake, randomized treatment assignment, smoking, alcohol use, physical activity, postmenopausal status, hormone replacement therapy use, multivitamin use, BMI, family history of cancer, and intake of fruit and vegetables, fiber, folate, and saturated fat",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "prospective_cohort",
-        "timing": "prospective",
-        "continent": "North America",
-        "country": "United States",
-        "population": "Female US health professionals aged >=45 years in the Women's Health Study",
-        "gender": "Female",
-        "smoking_status": "NA",
-        "exposure_quantification": "frequency",
-        "exposure_subtype": "whole_food",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "SUBJECTS AND METHODS / Study cohort, paragraph 1"
-          },
-          "cases": {
-            "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Table 3"
-          },
-          "effect_size": {
-            "excerpt": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "RESULTS, paragraph 5"
-          },
-          "confidence_interval": {
-            "excerpt": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "RESULTS, paragraph 5"
-          },
-          "p_value": {
-            "excerpt": "The risk of common and rare site-specific cancers also did not materially change with the intake of flavonoid-rich foods (data not shown).",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "RESULTS, paragraph 5"
-          },
-          "comparison": {
-            "excerpt": "Five foods (apple, broccoli, onion, tofu, and tea) were selected for analyses as major sources of flavonoids based on the flavonoid content database.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "SUBJECTS AND METHODS / Assessment of flavonoid intake and other baseline variables, paragraph 2"
-          },
-          "design": {
-            "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract / Objective"
-          },
-          "timing": {
-            "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract / Design"
-          },
-          "continent": {
-            "excerpt": "From September 1992 to May 1995, a total of 39,876 female US health professionals aged ≥45 y, who were free of cardiovascular disease and cancer (except nonmelanoma skin cancer), were randomly assigned into the WHS",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "SUBJECTS AND METHODS / Study cohort, paragraph 1"
-          },
-          "ethnicity": {
-            "excerpt": "Race (% white) 96.7 96.4 95.1 94.4 92.8",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Table 1"
-          },
-          "gender": {
-            "excerpt": "From September 1992 to May 1995, a total of 39,876 female US health professionals aged ≥45 y, who were free of cardiovascular disease and cancer (except nonmelanoma skin cancer), were randomly assigned into the WHS",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "SUBJECTS AND METHODS / Study cohort, paragraph 1"
-          },
-          "smoking_status": {
-            "excerpt": "Multivariate models additionally adjusted for known risk factors for cancer at baseline, including body mass index (BMI), smoking, alcohol use, physical activity, postmenopausal status",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "SUBJECTS AND METHODS / Statistical analysis, paragraph 1"
-          },
-          "exposure_quantification": {
-            "excerpt": "The intake of flavonoid-rich foods was categorized according to intake frequency reported on the SFFQ.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "SUBJECTS AND METHODS / Statistical analysis, paragraph 1"
-          },
-          "exposure_measurement": {
-            "excerpt": "39,310 of these women completed a 131-item validated semiquantitative food-frequency questionnaire (SFFQ)",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "SUBJECTS AND METHODS / Study cohort, paragraph 1"
-          }
-        },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "NA_no_exact_sol_identity",
-        "smoking_status_source_identity_digest": null,
-        "ethnicity": "Mixed",
-        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
-        "ethnicity_supporting_text": "Race (% white) 96.7 96.4 95.1 94.4 92.8",
-        "r3_estimate_source": "r3_new_estimate_unmatched",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Tea",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "1e14deabe245d23fd162f72d3530dfbb9bbdd5e2af2195068139658f66026cae",
-          "estimate_bundle_digest": "64351fc7686e863c4d3935644358a812f917cd012028a2a64988da1d5b885f1b",
-          "numeric_fields": {
-            "total_n": 38408,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Female",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "categorical",
-            "adjusted_model": "Adjusted for age, race, total energy intake, randomized treatment assignment, smoking, alcohol use, physical activity, postmenopausal status, hormone replacement therapy use, multivitamin use, BMI, family history of cancer, and intake of fruit and vegetables, fiber, folate, and saturated fat"
-          }
-        },
-        "combined_derived_estimate": true
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Tea",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher",
-      "reference_group": "lower",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": "Adjusted for age, race, total energy intake, randomized treatment assignment, smoking, alcohol use, physical activity, postmenopausal status, hormone replacement therapy use, multivitamin use, BMI, family history of cancer, and intake of fruit and vegetables, fiber, folate, and saturated fat",
-      "subgroup": null,
-      "stratum": null,
-      "Estimated Cases": null,
-      "subexposure_source": "Tea",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "8e2920e7bf52c11e4879a34323c27f771055aef6c0c2567f62557671bb73eb36",
-      "subexposure_pooling_selected": false
-    },
-    {
       "Record ID": "combined:8df6a2e2208b4a4f567d",
       "Effect ID": "combined:8df6a2e2208b4a4f567d",
       "context_id": "22347413|Tea|Lung and bronchus cancer",
@@ -17600,7 +17862,7 @@
       "combined_source_estimate_index": 1,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -17721,7 +17983,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -17853,13 +18115,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "9e533fc35904d69e485229aa377d212a8bf470fcbc9a3238507fb01b7df6f6c7",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:4373c298213f95fc6519",
@@ -33254,5 +33532,7 @@
     "mode": "no",
     "table_rows": 87,
     "pooling_rows": 19
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

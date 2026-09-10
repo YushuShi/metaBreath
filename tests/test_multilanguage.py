@@ -244,13 +244,15 @@ class MultiLanguagePageTests(unittest.TestCase):
     def test_default_quality_filter_is_moderate_or_better(self):
         response = self.client.get('/')
         script = (ROOT / 'static' / 'script.js').read_text()
-
-        self.assertIn(b'<option value="Fair+" selected>Fair and above</option>', response.data)
-        self.assertIn("const quality = elements.filterQuality ? elements.filterQuality.value : 'Moderate+';", script)
-        self.assertIn('const qualityIsEligible = meetsDefaultJbiThreshold(study);', script)
-        self.assertIn('qualityIsEligible && eligibleEffectMeasurement', script)
-        self.assertIn('displayedAnalysis = await requestReanalysis(selectedStudies, analysisContext);', script)
-        self.assertIn("quality_filter: elements.filterQuality ? elements.filterQuality.value : 'Moderate+'", script)
+        self.assertIn(b'<option value="Moderate+" selected>Moderate and above</option>', response.data)
+        self.assertNotIn(b'<option value="Fair+"', response.data)
+        self.assertIn("return elements.filterQuality ? elements.filterQuality.value : 'Moderate+';", script)
+        self.assertIn("return selectedQualityFilter() === 'All';", script)
+        self.assertIn('const qualityIsEligible = matchesQualitySelection(study);', script)
+        self.assertIn('fair_quality_opt_in_available !== true', script)
+        self.assertIn('fair_quality_selection_overrides', script)
+        self.assertIn('quality_filter: selectedQualityFilter()', script)
+        self.assertIn('allow_fair_quality: fairQualityRequested()', script)
 
     def test_dynamic_statistical_interpretations_are_localized_and_rerendered(self):
         script = (ROOT / 'static' / 'script.js').read_text()

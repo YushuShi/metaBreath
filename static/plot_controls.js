@@ -19,12 +19,13 @@
             else download.removeAttribute('href');
             const disease = document.getElementById('disease');
             const exposure = document.getElementById('exposure');
-            download.download = `${slug(disease?.selectedOptions?.[0]?.textContent || disease?.value) || 'analysis'}-${slug(exposure?.value) || 'exposure'}-baujat.png`;
+            const smokingSuffix = image?.dataset?.smokingStatus ? `-smoking-${slug(image.dataset.smokingStatus)}` : '';
+            download.download = `${slug(disease?.selectedOptions?.[0]?.textContent || disease?.value) || 'analysis'}-${slug(exposure?.value) || 'exposure'}${smokingSuffix}-baujat.png`;
         }
         updateNote();
         updateDownload();
         if (table) new MutationObserver(updateNote).observe(table, {childList:true, subtree:true, attributes:true, attributeFilter:['data-loo-significant']});
-        if (image) new MutationObserver(updateDownload).observe(image, {attributes:true, attributeFilter:['src', 'class']});
+        if (image) new MutationObserver(updateDownload).observe(image, {attributes:true, attributeFilter:['src', 'class', 'data-smoking-status']});
         download?.addEventListener('click', async event => {
             event.preventDefault();
             if (download.getAttribute('aria-disabled') === 'true') return;

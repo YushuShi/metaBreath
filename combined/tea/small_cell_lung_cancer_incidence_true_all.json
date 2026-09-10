@@ -31,7 +31,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.007548253031809582,
       "Sample Size": 994,
-      "Cases": 497,
+      "Cases": 497.0,
       "SE": 0.3985239116396707,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -153,27 +153,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.007548253031809582,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.007548253031809582,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 2.9,
         "effect_type": "OR",
@@ -280,6 +261,11 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "9c744116609d42771d29b5b305f5f3d5b5bd0e3cbe19b79dda6f9d654e6e6f0d",
+        "inversion_applied": false,
+        "estimate_identity_digest": "9c744116609d42771d29b5b305f5f3d5b5bd0e3cbe19b79dda6f9d654e6e6f0d",
+        "estimate_bundle_digest": "93b97ca2786218e2b3cd6e5e8968bedc99c5cb9ffdea14c075fba50d84e23a77",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "4355144d584b996f080c0a1bd38f651371bafd715419b0faef52dd43e9fa5bf3",
         "ethnicity": "NA",
@@ -303,41 +289,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.007548253031809582,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.007548253031809582,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": "9c744116609d42771d29b5b305f5f3d5b5bd0e3cbe19b79dda6f9d654e6e6f0d",
-          "inversion_applied": false,
-          "estimate_identity_digest": "9c744116609d42771d29b5b305f5f3d5b5bd0e3cbe19b79dda6f9d654e6e6f0d",
-          "estimate_bundle_digest": "93b97ca2786218e2b3cd6e5e8968bedc99c5cb9ffdea14c075fba50d84e23a77",
-          "numeric_fields": {
-            "total_n": 994,
-            "effect_type": "OR",
-            "effect_size": 2.9,
-            "ci_lower": 1.3,
-            "ci_upper": 6.2,
-            "p_value": 0.007548253031809582,
-            "gender": "Male",
-            "stratum": null,
-            "subgroup": "small cell lung cancer",
-            "comparison_type": "higher versus lower amount of mate consumed",
-            "adjusted_model": "adjusted for major covariates, including pack-years of cigarette smoking"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -363,12 +315,140 @@
       "adjusted_model": "adjusted for major covariates, including pack-years of cigarette smoking",
       "subgroup": "small cell lung cancer",
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 44,
+            "extraction_fields": [
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "timing",
+                "total_n"
+              ],
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 50,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "28d7b36b0066a880630ced1b9088fec618fbfbc90179ba0a12f67dbca9e3d6fd",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "04294c2f8aa18ea684b41f84c3dbc3e57d940b987792330536abb616b452cbd8"
     },
     {
       "Record ID": "combined:954250236a1403b17c67",
@@ -398,7 +478,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.013388135805664626,
       "Sample Size": 994,
-      "Cases": 497,
+      "Cases": 497.0,
       "SE": 0.5179101526065732,
       "Quality Score": "Fair",
       "Quality %": 50.0,
@@ -520,27 +600,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 0.013388135805664626,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.013388135805664626,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 3.6,
         "effect_type": "OR",
@@ -647,6 +708,11 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "8086ed8a874c0eff8110d32a11ab5beba597d0f0ce4a883d775f73195d844311",
+        "inversion_applied": false,
+        "estimate_identity_digest": "8086ed8a874c0eff8110d32a11ab5beba597d0f0ce4a883d775f73195d844311",
+        "estimate_bundle_digest": "6c1e7b62f92dae3d3f686f6f561e01a0c22a30e4df7e087544c8f2e072dbc52e",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "6ab8c9b2545470f9824a08df483d9fb496f9fcaf8299090acad9236f391e5b0e",
         "ethnicity": "NA",
@@ -670,41 +736,7 @@
           "exposure": "Tea",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 0.013388135805664626,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.013388135805664626,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": "8086ed8a874c0eff8110d32a11ab5beba597d0f0ce4a883d775f73195d844311",
-          "inversion_applied": false,
-          "estimate_identity_digest": "8086ed8a874c0eff8110d32a11ab5beba597d0f0ce4a883d775f73195d844311",
-          "estimate_bundle_digest": "6c1e7b62f92dae3d3f686f6f561e01a0c22a30e4df7e087544c8f2e072dbc52e",
-          "numeric_fields": {
-            "total_n": 994,
-            "effect_type": "OR",
-            "effect_size": 3.6,
-            "ci_lower": 1.3,
-            "ci_upper": 9.9,
-            "p_value": 0.013388135805664626,
-            "gender": "Male",
-            "stratum": null,
-            "subgroup": "small cell lung cancer",
-            "comparison_type": "longer versus shorter duration of mate drinking",
-            "adjusted_model": "adjusted for major covariates, including pack-years of cigarette smoking"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -730,12 +762,140 @@
       "adjusted_model": "adjusted for major covariates, including pack-years of cigarette smoking",
       "subgroup": "small cell lung cancer",
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 44,
+            "extraction_fields": [
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "timing",
+                "total_n"
+              ],
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 50,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Tea",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "321b89189ea363ef8ba720c707f34221e311bd5cdba776529192707bb65378fc",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e9a412cc9e1355bbd6453f7fb3702d790e1a91e53b4bdf4f14260f0a6a7283db"
     }
   ],
   "exposure": "Tea",
@@ -751,5 +911,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

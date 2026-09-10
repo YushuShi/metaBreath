@@ -144,7 +144,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -272,7 +272,7 @@
       "adjusted_model": "univariate logistic regression",
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -422,17 +422,33 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Vitamin A",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "802f4e1f5f0fbfd89789746a685b1c9a4a8e077eafa81f1f09785b748f96e886",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
-      "Record ID": "combined:52a54077d15f552c1e26",
-      "Effect ID": "combined:52a54077d15f552c1e26",
+      "Record ID": "combined:177376bd059262ee8b65",
+      "Effect ID": "combined:177376bd059262ee8b65",
       "context_id": "1574443|Vitamin A|Laryngeal cancer",
       "PMID": "1574443",
       "PMCID": "",
@@ -458,18 +474,18 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 500,
-      "Cases": 250,
+      "Cases": 250.0,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 100.0,
+      "Quality Score": "Moderate",
+      "Quality %": 70.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Yes",
-        "q7": "Yes",
+        "q7": "Unclear",
         "q8": "Yes",
         "q9": "Yes",
         "q10": "Yes",
@@ -477,8 +493,8 @@
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "case-control",
-      "Timing": "1975-1985",
+      "Design": "case-control study",
+      "Timing": "1975 through 1985",
       "Continent": "North America",
       "Population": "white men in western New York",
       "Gender": "Male",
@@ -493,99 +509,83 @@
           "excerpt": "A case-control study among white men in western New York was conducted from 1975 through 1985 to examine diet and other risk factors for laryngeal cancer. Incident pathologically confirmed cases (250) and age- and neighborhood-matched controls (250) were interviewed to determine usual diet and lifetime use of tobacco and alcohol.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, methods sentence; total_n derived from reported group counts 250 + 250 = 500"
+          "location": "Abstract, second sentence; total_n derived from reported group counts 250 + 250 = 500"
         },
         "cases": {
           "excerpt": "Incident pathologically confirmed cases (250) and age- and neighborhood-matched controls (250) were interviewed to determine usual diet and lifetime use of tobacco and alcohol.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, methods sentence"
+          "location": "Abstract, second sentence"
         },
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
-        "comparison": {
-          "excerpt": "Total calories, protein, and retinol were associated with increased risk",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, results"
-        },
+        "comparison": null,
         "design": {
           "excerpt": "A case-control study among white men in western New York",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, first sentence"
         },
         "timing": {
-          "excerpt": "was conducted from 1975 through 1985",
+          "excerpt": "from 1975 through 1985",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, first sentence"
         },
         "continent": {
-          "excerpt": "among white men in western New York",
+          "excerpt": "western New York",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, first sentence"
         },
         "ethnicity": {
-          "excerpt": "among white men",
+          "excerpt": "white men",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, first sentence"
         },
         "gender": {
-          "excerpt": "among white men in western New York",
+          "excerpt": "white men",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, first sentence"
         },
         "smoking_status": null,
         "exposure_quantification": {
-          "excerpt": "interviewed to determine usual diet",
+          "excerpt": "retinol",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, methods sentence"
+          "location": "Abstract, ninth sentence"
         },
         "exposure_measurement": {
-          "excerpt": "interviewed to determine usual diet and lifetime use of tobacco and alcohol",
+          "excerpt": "usual diet",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-          "location": "abstract, methods sentence"
+          "location": "Abstract, second sentence"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "A case-control study among white men in western New York was conducted from 1975 through 1985 to examine diet and other risk factors for laryngeal cancer. Incident pathologically confirmed cases (250) and age- and neighborhood-matched controls (250) were interviewed to determine usual diet and lifetime use of tobacco and alcohol.",
         "cases": "Incident pathologically confirmed cases (250) and age- and neighborhood-matched controls (250) were interviewed to determine usual diet and lifetime use of tobacco and alcohol.",
-        "comparison": "Total calories, protein, and retinol were associated with increased risk",
         "design": "A case-control study among white men in western New York",
-        "timing": "was conducted from 1975 through 1985",
-        "continent": "among white men in western New York",
-        "ethnicity": "among white men",
-        "gender": "among white men in western New York",
-        "exposure_quantification": "interviewed to determine usual diet",
-        "exposure_measurement": "interviewed to determine usual diet and lifetime use of tobacco and alcohol"
+        "timing": "from 1975 through 1985",
+        "continent": "western New York",
+        "ethnicity": "white men",
+        "gender": "white men",
+        "exposure_quantification": "retinol",
+        "exposure_measurement": "usual diet"
       },
-      "exposure_measurement_supporting_text": "interviewed to determine usual diet and lifetime use of tobacco and alcohol",
+      "exposure_measurement_supporting_text": "usual diet",
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -595,23 +595,14 @@
         "total_n": 500,
         "cases": 250,
         "comparison_type": null,
-        "comparison_direction": null,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case-control",
-        "timing": "1975-1985",
+        "design": "case-control study",
+        "timing": "1975 through 1985",
         "continent": "North America",
         "country": "United States",
         "population": "white men in western New York",
         "gender": "Male",
         "smoking_status": "NA",
-        "exposure_quantification": "usual dietary retinol intake assessed by interview",
+        "exposure_quantification": "retinol",
         "exposure_subtype": "dietary_component",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -621,67 +612,75 @@
             "excerpt": "A case-control study among white men in western New York was conducted from 1975 through 1985 to examine diet and other risk factors for laryngeal cancer. Incident pathologically confirmed cases (250) and age- and neighborhood-matched controls (250) were interviewed to determine usual diet and lifetime use of tobacco and alcohol.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, methods sentence; total_n derived from reported group counts 250 + 250 = 500"
+            "location": "Abstract, second sentence; total_n derived from reported group counts 250 + 250 = 500"
           },
           "cases": {
             "excerpt": "Incident pathologically confirmed cases (250) and age- and neighborhood-matched controls (250) were interviewed to determine usual diet and lifetime use of tobacco and alcohol.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, methods sentence"
+            "location": "Abstract, second sentence"
           },
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
-          "comparison": {
-            "excerpt": "Total calories, protein, and retinol were associated with increased risk",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, results"
-          },
+          "comparison": null,
           "design": {
             "excerpt": "A case-control study among white men in western New York",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, first sentence"
           },
           "timing": {
-            "excerpt": "was conducted from 1975 through 1985",
+            "excerpt": "from 1975 through 1985",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, first sentence"
           },
           "continent": {
-            "excerpt": "among white men in western New York",
+            "excerpt": "western New York",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, first sentence"
           },
           "ethnicity": {
-            "excerpt": "among white men",
+            "excerpt": "white men",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, first sentence"
           },
           "gender": {
-            "excerpt": "among white men in western New York",
+            "excerpt": "white men",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, first sentence"
           },
           "smoking_status": null,
           "exposure_quantification": {
-            "excerpt": "interviewed to determine usual diet",
+            "excerpt": "retinol",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, methods sentence"
+            "location": "Abstract, ninth sentence"
           },
           "exposure_measurement": {
-            "excerpt": "interviewed to determine usual diet and lifetime use of tobacco and alcohol",
+            "excerpt": "usual diet",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/1574443/",
-            "location": "abstract, methods sentence"
+            "location": "Abstract, second sentence"
           }
         },
+        "ethnicity": "White",
+        "ethnicity_basis": "Population imputation: stated White/European population -> White",
+        "ethnicity_supporting_text": "white men",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
@@ -691,24 +690,7 @@
         "p_value_wald_source_estimate_identity_digest": null,
         "inversion_applied": false,
         "estimate_identity_digest": "92bd55fb6a97d0706c0b2ad9c356fb6be057bea9b700434823a42514e85c1661",
-        "estimate_bundle_digest": "923ba243c6805204e0840e27d3d08aed52b82e126785d4b424a0abef0d82e62a",
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "28a14eaf3d5deeeefac8c5cfba0a50af393d1cc93f8f27fd3eda1368ff2fb976",
-        "ethnicity": "White",
-        "ethnicity_basis": "Population imputation: stated White/European population -> White",
-        "ethnicity_supporting_text": "among white men",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "estimate_bundle_digest": "923ba243c6805204e0840e27d3d08aed52b82e126785d4b424a0abef0d82e62a"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": null,
@@ -719,16 +701,78 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin A",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "2225e656bb6b829b7fc0dbd76d60eb6582a7a4abbbf1ff8ddde7f0780b05475f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "7c9014627d6f90592dbcf4581f4ed1c34cf764a3d7f601b2f76518a9beabae3e"
     },
     {
-      "Record ID": "combined:699081d19e68740b867e",
-      "Effect ID": "combined:699081d19e68740b867e",
+      "Record ID": "combined:d92f54e23b6c2437de03",
+      "Effect ID": "combined:d92f54e23b6c2437de03",
       "context_id": "27304450|Vitamin A|Laryngeal cancer",
       "PMID": "27304450",
       "PMCID": "",
@@ -754,34 +798,34 @@
       "combined_direction_harmonization": null,
       "P Value": 0.044,
       "Sample Size": 140,
-      "Cases": 70,
+      "Cases": 70.0,
       "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 90.0,
+      "Quality Score": "Fair",
+      "Quality %": 50.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Unclear",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
-        "q6": "Yes",
+        "q6": "Unclear",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Yes",
         "q10": "Yes",
         "q11": "NA",
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "case_control",
-      "Timing": "pre-diagnosis",
+      "Design": "case-control study",
+      "Timing": "diet during the 3 years prior to symptom onset",
       "Continent": null,
-      "Population": "70 patients with laryngeal cancer and 70 controls with a non-neoplastic condition unrelated to diet, smoking, or alcohol",
+      "Population": "patients with laryngeal cancer and controls with a non-neoplastic condition",
       "Gender": "Mixed",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
       "Stage": null,
-      "comparison_type": "retinol intake in cases versus controls",
+      "comparison_type": "greater retinol intake in laryngeal cancer cases than controls",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": "dietary_component",
       "extraction_evidence": {
@@ -789,65 +833,65 @@
           "excerpt": "Our study population was made up of 140 participants-70 patients with laryngeal cancer (LC) and 70 controls with a non-neoplastic condition that was unrelated to diet, smoking, or alcohol.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-          "location": "abstract, methods"
+          "location": "Methods sentence 2"
         },
         "cases": {
           "excerpt": "Our study population was made up of 140 participants-70 patients with laryngeal cancer (LC) and 70 controls with a non-neoplastic condition that was unrelated to diet, smoking, or alcohol.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-          "location": "abstract, methods"
+          "location": "Methods sentence 2"
         },
         "effect_size": null,
         "confidence_interval": null,
         "p_value": {
+          "excerpt": "retinol (p = 0.044)",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
+          "location": "Results sentence concerning micronutrients"
+        },
+        "comparison": {
           "excerpt": "greater consumption by the LC patients of retinol (p = 0.044)",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-          "location": "abstract, results"
-        },
-        "comparison": {
-          "excerpt": "Other differences at the micronutrient level included greater consumption by the LC patients of retinol (p = 0.044)",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-          "location": "abstract, results"
+          "location": "Results sentence concerning micronutrients"
         },
         "design": {
-          "excerpt": "We conducted a case-control study to investigate the effect of diet on laryngeal carcinogenesis.",
+          "excerpt": "We conducted a case-control study",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-          "location": "abstract, first sentence"
+          "location": "Methods sentence 1"
         },
         "timing": {
-          "excerpt": "the mean consumption of 113 different items during the 3 years prior to symptom onset",
+          "excerpt": "during the 3 years prior to symptom onset",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-          "location": "abstract, methods"
+          "location": "Methods sentence 3"
         },
         "continent": null,
         "ethnicity": null,
         "gender": null,
         "smoking_status": null,
         "exposure_quantification": {
-          "excerpt": "A food-frequency questionnaire determined the mean consumption of 113 different items during the 3 years prior to symptom onset.",
+          "excerpt": "retinol",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-          "location": "abstract, methods"
+          "location": "Results sentence concerning micronutrients"
         },
         "exposure_measurement": {
           "excerpt": "A food-frequency questionnaire determined the mean consumption of 113 different items",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-          "location": "abstract, methods"
+          "location": "Methods sentence 3"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "Our study population was made up of 140 participants-70 patients with laryngeal cancer (LC) and 70 controls with a non-neoplastic condition that was unrelated to diet, smoking, or alcohol.",
         "cases": "Our study population was made up of 140 participants-70 patients with laryngeal cancer (LC) and 70 controls with a non-neoplastic condition that was unrelated to diet, smoking, or alcohol.",
-        "p_value": "greater consumption by the LC patients of retinol (p = 0.044)",
-        "comparison": "Other differences at the micronutrient level included greater consumption by the LC patients of retinol (p = 0.044)",
-        "design": "We conducted a case-control study to investigate the effect of diet on laryngeal carcinogenesis.",
-        "timing": "the mean consumption of 113 different items during the 3 years prior to symptom onset",
-        "exposure_quantification": "A food-frequency questionnaire determined the mean consumption of 113 different items during the 3 years prior to symptom onset.",
+        "p_value": "retinol (p = 0.044)",
+        "comparison": "greater consumption by the LC patients of retinol (p = 0.044)",
+        "design": "We conducted a case-control study",
+        "timing": "during the 3 years prior to symptom onset",
+        "exposure_quantification": "retinol",
         "exposure_measurement": "A food-frequency questionnaire determined the mean consumption of 113 different items"
       },
       "exposure_measurement_supporting_text": "A food-frequency questionnaire determined the mean consumption of 113 different items",
@@ -855,21 +899,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.044,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -878,24 +912,15 @@
         "p_value": 0.044,
         "total_n": 140,
         "cases": 70,
-        "comparison_type": "retinol intake in cases versus controls",
-        "comparison_direction": null,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": "micronutrient intake from food-frequency questionnaire",
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case_control",
-        "timing": "pre-diagnosis",
+        "comparison_type": "greater retinol intake in laryngeal cancer cases than controls",
+        "design": "case-control study",
+        "timing": "diet during the 3 years prior to symptom onset",
         "continent": null,
         "country": null,
-        "population": "70 patients with laryngeal cancer and 70 controls with a non-neoplastic condition unrelated to diet, smoking, or alcohol",
+        "population": "patients with laryngeal cancer and controls with a non-neoplastic condition",
         "gender": "Mixed",
         "smoking_status": "NA",
-        "exposure_quantification": "mean retinol intake during the 3 years prior to symptom onset",
+        "exposure_quantification": "retinol intake",
         "exposure_subtype": "dietary_component",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -905,57 +930,70 @@
             "excerpt": "Our study population was made up of 140 participants-70 patients with laryngeal cancer (LC) and 70 controls with a non-neoplastic condition that was unrelated to diet, smoking, or alcohol.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-            "location": "abstract, methods"
+            "location": "Methods sentence 2"
           },
           "cases": {
             "excerpt": "Our study population was made up of 140 participants-70 patients with laryngeal cancer (LC) and 70 controls with a non-neoplastic condition that was unrelated to diet, smoking, or alcohol.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-            "location": "abstract, methods"
+            "location": "Methods sentence 2"
           },
           "effect_size": null,
           "confidence_interval": null,
           "p_value": {
+            "excerpt": "retinol (p = 0.044)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
+            "location": "Results sentence concerning micronutrients"
+          },
+          "comparison": {
             "excerpt": "greater consumption by the LC patients of retinol (p = 0.044)",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-            "location": "abstract, results"
-          },
-          "comparison": {
-            "excerpt": "Other differences at the micronutrient level included greater consumption by the LC patients of retinol (p = 0.044)",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-            "location": "abstract, results"
+            "location": "Results sentence concerning micronutrients"
           },
           "design": {
-            "excerpt": "We conducted a case-control study to investigate the effect of diet on laryngeal carcinogenesis.",
+            "excerpt": "We conducted a case-control study",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-            "location": "abstract, first sentence"
+            "location": "Methods sentence 1"
           },
           "timing": {
-            "excerpt": "the mean consumption of 113 different items during the 3 years prior to symptom onset",
+            "excerpt": "during the 3 years prior to symptom onset",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-            "location": "abstract, methods"
+            "location": "Methods sentence 3"
           },
           "continent": null,
           "ethnicity": null,
           "gender": null,
           "smoking_status": null,
           "exposure_quantification": {
-            "excerpt": "A food-frequency questionnaire determined the mean consumption of 113 different items during the 3 years prior to symptom onset.",
+            "excerpt": "retinol",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-            "location": "abstract, methods"
+            "location": "Results sentence concerning micronutrients"
           },
           "exposure_measurement": {
             "excerpt": "A food-frequency questionnaire determined the mean consumption of 113 different items",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/27304450/",
-            "location": "abstract, methods"
+            "location": "Methods sentence 3"
           }
         },
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
@@ -964,41 +1002,84 @@
         "p_source_ci_role": null,
         "p_value_wald_source_estimate_identity_digest": null,
         "inversion_applied": false,
-        "estimate_identity_digest": "6cfe02b10408a4c675d50f3e461975ccb23975f108a9722836ddbc7e72d894b9",
-        "estimate_bundle_digest": "bb528a3fe4efcaa4283ebe558b5a46283408cb20c650843fa4f368f815e0d154",
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "fc6356c1b96f4f70215c155f8ef864f63bf142c2f8db6eb43631cb9e0bb84f8d",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.044,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "estimate_identity_digest": "240504562c51f89f78a3f9e82412f5e9f1fc3fd6f192b10e3d2e7aad046b05e8",
+        "estimate_bundle_digest": "dc908690c9895aa33bf553705e38d7880f7cfa12743d5825154cb1b9a5ca90aa"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": null,
       "comparison_group": null,
       "reference_group": null,
       "unit": null,
-      "scale": "micronutrient intake from food-frequency questionnaire",
+      "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin A",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "78682ded2c9c58824eb8a295f71eb50a67cd640704f3dad9caa506103b96e8a4",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "2b87ee69d8ae00087f975ed7ca1edaf825276fbec23cb3eb283756bb2a765682"
     },
     {
       "Record ID": "combined:af2ffa9eb86e8ebf849c",
@@ -1028,7 +1109,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 329,
-      "Cases": 151,
+      "Cases": 151.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 70.0,
@@ -1145,17 +1226,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1267,18 +1338,7 @@
         "ethnicity": "White",
         "ethnicity_basis": "Population imputation: stated White/European population -> White",
         "ethnicity_supporting_text": "white males aged 30-79 years",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": null,
@@ -1289,16 +1349,78 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin A",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "7fb192d388db7e53979800951e481a48962f97f5fed7196a958ed72eba2db245",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c5e98bee854acb13e9b9dd71bd35b940cb309a88e6239467dd61db25ccf3a9f5"
     },
     {
-      "Record ID": "combined:5bf78c25fc0c4217fd3d",
-      "Effect ID": "combined:5bf78c25fc0c4217fd3d",
+      "Record ID": "combined:475888f14cafedf3e137",
+      "Effect ID": "combined:475888f14cafedf3e137",
       "context_id": "7234856|Vitamin A|Laryngeal cancer",
       "PMID": "7234856",
       "PMCID": "",
@@ -1324,10 +1446,10 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 755,
-      "Cases": 374,
+      "Cases": 374.0,
       "SE": null,
       "Quality Score": "Moderate",
-      "Quality %": 70.0,
+      "Quality %": 60.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Unclear",
@@ -1336,22 +1458,22 @@
         "q5": "Yes",
         "q6": "Yes",
         "q7": "Yes",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Unclear",
         "q10": "Yes",
         "q11": "NA",
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "case_control",
+      "Design": "case-control",
       "Timing": null,
       "Continent": "North America",
-      "Population": "male patients with cancer of the larynx and hospital controls",
+      "Population": "Male patients at Roswell Park Memorial Institute with laryngeal cancer and controls without digestive or respiratory disease or neoplasms",
       "Gender": "Male",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
       "Stage": null,
-      "comparison_type": "low versus high dietary vitamin A intake",
+      "comparison_type": "Low versus large dietary vitamin A intake",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": "dietary_component",
       "extraction_evidence": {
@@ -1359,19 +1481,19 @@
           "excerpt": "Interviews were carried out with 374 male patients at Roswell Park Memorial Institute with cancer of the larynx and 381 controls with diseases other than of the digestive or respiratory system and other than neoplasms.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-          "location": "abstract; total_n derived from reported group counts 374 + 381 = 755"
+          "location": "Abstract, first sentence; total_n derived from reported group counts 374 + 381 = 755"
         },
         "cases": {
           "excerpt": "Interviews were carried out with 374 male patients at Roswell Park Memorial Institute with cancer of the larynx and 381 controls with diseases other than of the digestive or respiratory system and other than neoplasms.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-          "location": "abstract"
+          "location": "Abstract, first sentence"
         },
         "effect_size": {
           "excerpt": "",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-          "location": "abstract"
+          "location": "Abstract, third sentence"
         },
         "confidence_interval": null,
         "p_value": null,
@@ -1379,13 +1501,13 @@
           "excerpt": "low amounts of vitamin A in their diet had approximately twice the risk of those ingesting large amounts",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-          "location": "abstract"
+          "location": "Abstract, third sentence"
         },
         "design": {
           "excerpt": "374 male patients at Roswell Park Memorial Institute with cancer of the larynx and 381 controls",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-          "location": "abstract"
+          "location": "Abstract, first sentence"
         },
         "timing": null,
         "continent": {
@@ -1396,23 +1518,23 @@
         },
         "ethnicity": null,
         "gender": {
-          "excerpt": "males ingesting low amounts of vitamin A",
+          "excerpt": "374 male patients",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-          "location": "abstract"
+          "location": "Abstract, first sentence"
         },
         "smoking_status": null,
         "exposure_quantification": {
           "excerpt": "low amounts of vitamin A in their diet had approximately twice the risk of those ingesting large amounts",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-          "location": "abstract"
+          "location": "Abstract, third sentence"
         },
         "exposure_measurement": {
           "excerpt": "vitamin A in their diet",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-          "location": "abstract"
+          "location": "Abstract, third sentence"
         }
       },
       "extraction_supporting_text": {
@@ -1422,7 +1544,7 @@
         "comparison": "low amounts of vitamin A in their diet had approximately twice the risk of those ingesting large amounts",
         "design": "374 male patients at Roswell Park Memorial Institute with cancer of the larynx and 381 controls",
         "continent": "Roswell Park Memorial Institute",
-        "gender": "males ingesting low amounts of vitamin A",
+        "gender": "374 male patients",
         "exposure_quantification": "low amounts of vitamin A in their diet had approximately twice the risk of those ingesting large amounts",
         "exposure_measurement": "vitamin A in their diet"
       },
@@ -1431,47 +1553,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "continent",
-          "value": "North America"
-        },
-        {
-          "field": "evidence.design.excerpt",
-          "value": "374 male patients at Roswell Park Memorial Institute with cancer of the larynx and 381 controls"
-        },
-        {
-          "field": "evidence.continent",
-          "value": {
-            "excerpt": "Roswell Park Memorial Institute",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "Abstract, first sentence"
-          }
-        },
-        {
-          "field": "evidence.exposure_quantification.excerpt",
-          "value": "low amounts of vitamin A in their diet had approximately twice the risk of those ingesting large amounts"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.5,
         "effect_type": "RR",
@@ -1480,24 +1566,15 @@
         "p_value": null,
         "total_n": 755,
         "cases": 374,
-        "comparison_type": "low versus high dietary vitamin A intake",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "large amounts of dietary vitamin A",
-        "reference_group": "low dietary vitamin A intake",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case_control",
+        "comparison_type": "Low versus large dietary vitamin A intake",
+        "design": "case-control",
         "timing": null,
         "continent": "North America",
         "country": null,
-        "population": "male patients with cancer of the larynx and hospital controls",
+        "population": "Male patients at Roswell Park Memorial Institute with laryngeal cancer and controls without digestive or respiratory disease or neoplasms",
         "gender": "Male",
         "smoking_status": "NA",
-        "exposure_quantification": "low amounts of vitamin A in their diet versus large amounts",
+        "exposure_quantification": "Low amounts versus large amounts",
         "exposure_subtype": "dietary_component",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -1507,19 +1584,19 @@
             "excerpt": "Interviews were carried out with 374 male patients at Roswell Park Memorial Institute with cancer of the larynx and 381 controls with diseases other than of the digestive or respiratory system and other than neoplasms.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "abstract; total_n derived from reported group counts 374 + 381 = 755"
+            "location": "Abstract, first sentence; total_n derived from reported group counts 374 + 381 = 755"
           },
           "cases": {
             "excerpt": "Interviews were carried out with 374 male patients at Roswell Park Memorial Institute with cancer of the larynx and 381 controls with diseases other than of the digestive or respiratory system and other than neoplasms.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "abstract"
+            "location": "Abstract, first sentence"
           },
           "effect_size": {
             "excerpt": "",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "abstract"
+            "location": "Abstract, third sentence"
           },
           "confidence_interval": null,
           "p_value": null,
@@ -1527,13 +1604,13 @@
             "excerpt": "low amounts of vitamin A in their diet had approximately twice the risk of those ingesting large amounts",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "abstract"
+            "location": "Abstract, third sentence"
           },
           "design": {
             "excerpt": "374 male patients at Roswell Park Memorial Institute with cancer of the larynx and 381 controls",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "abstract"
+            "location": "Abstract, first sentence"
           },
           "timing": null,
           "continent": {
@@ -1544,151 +1621,197 @@
           },
           "ethnicity": null,
           "gender": {
-            "excerpt": "males ingesting low amounts of vitamin A",
+            "excerpt": "374 male patients",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "abstract"
+            "location": "Abstract, first sentence"
           },
           "smoking_status": null,
           "exposure_quantification": {
             "excerpt": "low amounts of vitamin A in their diet had approximately twice the risk of those ingesting large amounts",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "abstract"
+            "location": "Abstract, third sentence"
           },
           "exposure_measurement": {
             "excerpt": "vitamin A in their diet",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7234856/",
-            "location": "abstract"
+            "location": "Abstract, third sentence"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "74207f1331b4a25b30e74791cef2a685e4e1c58fa406e560718faa55891f2bcb",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "reported_effect_type": "RR",
+        "direction_imputed": false,
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher",
         "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "needs_inversion_original": true,
-          "inversion_applied": true,
-          "inversion_provenance": {
-            "method": "reciprocal_ratio_and_swap_contrast",
-            "applied_once": true,
-            "original": {
-              "effect_type": "RR",
-              "effect_size": 2.0,
-              "comparison_type": "low versus high dietary vitamin A intake",
-              "comparison_direction": "lower_vs_higher",
-              "comparison_group": "low dietary vitamin A intake",
-              "reference_group": "large amounts of dietary vitamin A",
-              "unit": null,
-              "scale": null,
-              "adjusted_model": null,
-              "subgroup": null,
-              "stratum": null,
-              "total_n": 755,
-              "cases": 374,
-              "ci_lower": null,
-              "ci_upper": null,
-              "standard_error": null,
-              "p_value": null,
-              "p_value_relation": null,
-              "ci_provenance": null,
-              "p_value_provenance": null,
-              "ci_method": null,
-              "ci_source_p_value": null,
-              "ci_source_p_value_role": null,
-              "ci_wald_source_estimate_identity_digest": null,
-              "p_value_method": null,
-              "p_source_ci_role": null,
-              "p_value_wald_source_estimate_identity_digest": null
-            },
-            "transformed": {
-              "effect_type": "RR",
-              "effect_size": 0.5,
-              "comparison_type": "low versus high dietary vitamin A intake",
-              "comparison_direction": "higher_vs_lower",
-              "comparison_group": "large amounts of dietary vitamin A",
-              "reference_group": "low dietary vitamin A intake",
-              "unit": null,
-              "scale": null,
-              "adjusted_model": null,
-              "subgroup": null,
-              "stratum": null,
-              "total_n": 755,
-              "cases": 374,
-              "ci_lower": null,
-              "ci_upper": null,
-              "standard_error": null,
-              "p_value": null,
-              "p_value_relation": null,
-              "ci_provenance": null,
-              "p_value_provenance": null,
-              "ci_method": null,
-              "ci_source_p_value": null,
-              "ci_source_p_value_role": null,
-              "ci_wald_source_estimate_identity_digest": null,
-              "p_value_method": null,
-              "p_source_ci_role": null,
-              "p_value_wald_source_estimate_identity_digest": null
-            },
-            "p_value_invariant": true
-          },
-          "estimate_identity_digest": "587016ed9aa4930c116910010a30927241186ec36c93095189aef2ef6abd83e5",
-          "estimate_bundle_digest": "affe8c276f4a71d3fd3496533fe0fb3ce81658cbf968dba2060bd3d4dc365d04",
-          "numeric_fields": {
-            "total_n": 755,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "needs_inversion_original": true,
+        "inversion_applied": true,
+        "inversion_provenance": {
+          "method": "reciprocal_ratio_and_swap_contrast",
+          "applied_once": true,
+          "original": {
             "effect_type": "RR",
-            "effect_size": 0.5,
+            "effect_size": 2.0,
+            "comparison_type": "Low versus large dietary vitamin A intake",
+            "comparison_direction": "lower_vs_higher",
+            "comparison_group": "lower",
+            "reference_group": "higher",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": null,
+            "subgroup": null,
+            "stratum": null,
+            "total_n": 755,
+            "cases": 374,
             "ci_lower": null,
             "ci_upper": null,
+            "standard_error": null,
             "p_value": null,
-            "gender": "Male",
-            "stratum": null,
+            "p_value_relation": null,
+            "ci_provenance": null,
+            "p_value_provenance": null,
+            "ci_method": null,
+            "ci_source_p_value": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null
+          },
+          "transformed": {
+            "effect_type": "RR",
+            "effect_size": 0.5,
+            "comparison_type": "Low versus large dietary vitamin A intake",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "higher",
+            "reference_group": "lower",
+            "unit": null,
+            "scale": null,
+            "adjusted_model": null,
             "subgroup": null,
-            "comparison_type": "low versus high dietary vitamin A intake",
-            "adjusted_model": null
-          }
+            "stratum": null,
+            "total_n": 755,
+            "cases": 374,
+            "ci_lower": null,
+            "ci_upper": null,
+            "standard_error": null,
+            "p_value": null,
+            "p_value_relation": null,
+            "ci_provenance": null,
+            "p_value_provenance": null,
+            "ci_method": null,
+            "ci_source_p_value": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null
+          },
+          "p_value_invariant": true
         },
-        "combined_source_inversion_applied": true,
-        "combined_derived_estimate": true
+        "estimate_identity_digest": "ad047bc6132ac8de47a77c61169cdd6b1a7641d4750f1e194b006b266128fad4",
+        "estimate_bundle_digest": "8a659d8c05bf7c59f4e93c549498767e15b0190797b7000b942d2a2522c9a6e0"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "direction_imputed": false,
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "large amounts of dietary vitamin A",
-      "reference_group": "low dietary vitamin A intake",
+      "comparison_group": "higher",
+      "reference_group": "lower",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin A",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "059337499e3a5491a9394de0163f8863432accfda0147441328c043d0e82f89f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "04d4a186077d18519da0949ee654048e2cda03a81397c03650ae93fb2b6b3f26"
     }
   ],
   "canonical_track": "combined",
@@ -1696,11 +1819,13 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "yes",
     "table_rows": 5,
     "pooling_rows": 0
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

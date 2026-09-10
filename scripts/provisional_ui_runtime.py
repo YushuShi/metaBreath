@@ -126,11 +126,14 @@ def identify_rows(result, repo_root, mode):
     return result
 
 
-def bind_submitted_rows(submitted, saved_result, repo_root, mode):
+def bind_submitted_rows(submitted, saved_result, repo_root, mode, smoking_status='all'):
     """Use saved identity, quality and scientific gates for interactive edits."""
     if saved_result.get('canonical_track') != 'combined':
         raise ValueError('Reload the saved evidence before recalculating.')
     saved = identify_rows(saved_result, repo_root, mode)
+    if smoking_status != 'all':
+        from scripts.smoking_status_policy import project_rows
+        saved['studies'] = project_rows(saved.get('studies', []), smoking_status, saved_result.get('exposure'))
     allowed = {row['Cache Row ID']: row for row in saved.get('studies') or []}
     edits = {'Effect Type', 'Effect Size', 'Lower CI', 'Upper CI', 'Original Effect Type',
              'Original Effect Size', 'Original Lower CI', 'Original Upper CI', 'Cases',

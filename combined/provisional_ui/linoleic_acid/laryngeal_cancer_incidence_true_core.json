@@ -31,7 +31,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.008,
       "Sample Size": 140,
-      "Cases": 70,
+      "Cases": 70.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -136,17 +136,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 0.008,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "wald_unavailable"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -248,18 +238,7 @@
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 0.008,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "wald_unavailable"
-        }
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": null,
@@ -270,12 +249,70 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Linoleic acid",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "503c775d5197772ff12cb3a6c968f751388392c56b612b043d777a2dd0e9f9ab",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "5b5512157a0e175845f5e404fb71610e8424c8f18e43716d48f5908f90090421"
     }
   ],
   "exposure": "Linoleic acid",
@@ -291,5 +328,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

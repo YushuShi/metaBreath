@@ -275,7 +275,7 @@ def sample_size_for_rr(rr, p0, design='prospective', exposure_rate=0.5, controls
     return answer
 
 
-def _study_conversion(study, p0, target, normalizer=None, converter=None):
+def _study_conversion(study, p0, target, normalizer=None, converter=None, *, allow_case_estimation=True):
     result = copy.deepcopy(study)
     kind = study.get('Effect Type') or study.get('Original Effect Type')
     if normalizer is not None:
@@ -297,7 +297,9 @@ def _study_conversion(study, p0, target, normalizer=None, converter=None):
                    'Conversion Baseline Risk Percent': None if p0 is None else p0 * 100,
                    'Conversion Identity Approximation': p0 is None})
     # Estimated case counts are a projection, never a replacement for reported cases.
-    if _number(study.get('Cases')) is None:
+    if not allow_case_estimation:
+        result['Estimated Cases'] = None
+    elif _number(study.get('Cases')) is None:
         size = _number(str(study.get('Sample Size', '')).replace(',', ''))
         result['Estimated Cases'] = round(size * p0) if size and p0 is not None else None
     return result
@@ -512,8 +514,13 @@ def _project(result, context):
         'baseline_risk': baseline['p0'], 'baseline_risk_percent': baseline['risk_percent'],
         'baseline_source': baseline, 'identity_approximation': baseline['identity_approximation'],
     }
+    allow_case_estimation = context.get('smoking_status', 'all') == 'all' or settings['baseline_source'] == 'manual'
+    if not allow_case_estimation:
+        result['effect_size_conversion']['case_estimation_note'] = (
+            'Missing smoking-stratum case counts are not estimated from the general-population reference risk.')
     result['studies'] = [_study_conversion(row, baseline['p0'], settings['effect_measure'],
-                        context.get('normalizer'), context.get('converter')) for row in result.get('studies', [])]
+                        context.get('normalizer'), context.get('converter'),
+                        allow_case_estimation=allow_case_estimation) for row in result.get('studies', [])]
     if 'pooled_study_keys' in context:
         for row in result['studies']:
             row['Settings Pooling Selected'] = _study_key(row) in context['pooled_study_keys']
@@ -633,11 +640,17 @@ def install_app(app, meta_analysis, app_file):
             catalog = {'defaults': {'sex': 'male' if repo.name == 'MetaVir' else 'female' if repo.name == 'metaFemina' else 'both'}}
         try:
             settings = normalize_settings(data.get('analysis_settings'), catalog)
+            smoking_status = 'all'
+            requested_smoking_status = data.get('smoking_status', request.args.get('smoking_status'))
+            if requested_smoking_status is not None:
+                from scripts.smoking_status_policy import normalize_selection
+                smoking_status = normalize_selection(requested_smoking_status, summary=False)
         except ValueError as exc:
             return jsonify({'error': str(exc)}), 400
         disease = data.get('disease', '')
         context = {'settings': settings, 'baseline': resolve_baseline(catalog, disease, data.get('subcategory'), settings),
                    'disease': disease, 'exposure': data.get('exposure', ''), 'repository': repo.name,
+                   'smoking_status': smoking_status,
                    'quality_filter': data.get('quality_filter', 'Moderate+')}
         g.seer_settings_token = _ACTIVE.set(context)
         g.seer_settings_context = context

@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         results: document.getElementById('results'),
         errorMsg: document.getElementById('error-message'),
         filterTiming: document.getElementById('filter-timing'),
+        filterSmokingStatus: document.getElementById('filter-smoking-status'),
         filterMinCases: document.getElementById('filter-min-cases'),
         filterStage: document.getElementById('filter-stage'),
         filterQuality: document.getElementById('filter-quality'),
@@ -630,7 +631,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             if (elements.scopeSummaryLink) {
-                elements.scopeSummaryLink.href = `/summary?scope=${encodeURIComponent(scopeKey)}`;
+                elements.scopeSummaryLink.href = `/summary?scope=${encodeURIComponent(scopeKey)}&smoking_status=${encodeURIComponent(selectedSmokingStatus())}&include_subexposures=${window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes'}`;
             }
             updateSynonymsBox(selectedExposureValue());
         };
@@ -881,8 +882,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             alert(uiText('No studies to export.'));
             return;
         }
+        const canEstimateCases = !elements.filterSmokingStatus || elements.filterSmokingStatus.value === 'all'
+            || window.AnalysisSettings.get().baseline_source === 'manual';
         const columns = [
-            'Include subexposures', 'Source exposure',
+            'Include subexposures', 'Smoking status scope', 'Source exposure',
             'Row', 'Record ID', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'P Value', 'P Value Relation', 'Primary Estimate',
             'Sample Size', 'Cases', 'Estimated Cases',
@@ -894,6 +897,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const checkbox = document.querySelector(`.study-checkbox[data-index="${index}"]`);
             return [
                 window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes',
+                selectedSmokingStatus(),
                 study['Direct Exposure'] || study.subexposure_source || '',
                 index + 1,
                 study['Record ID'] || '',
@@ -910,7 +914,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 uiText(isPrimaryPoolingEstimate(study) ? 'Yes' : 'No'),
                 study.Participants || study['Sample Size'],
                 study.Cases,
-                study['Estimated Cases'],
+                canEstimateCases ? study['Estimated Cases'] : '',
                 study['Quality Score'],
                 study.verifications || 0,
                 study.exclusion_flags || 0,
@@ -940,7 +944,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const downloadUrl = URL.createObjectURL(blob);
         const anchor = document.createElement('a');
         anchor.href = downloadUrl;
-        anchor.download = `metabreath_extracted_studies_subexposures-${window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes'}${scope ? `_${scope}` : ''}.csv`;
+        anchor.download = `metabreath_extracted_studies_smoking-${selectedSmokingStatus()}_subexposures-${window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes'}${scope ? `_${scope}` : ''}.csv`;
         anchor.style.display = 'none';
         document.body.appendChild(anchor);
         anchor.click();
@@ -973,6 +977,34 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    function selectedSmokingStatus() {
+        return window.MetaBreathSmoking.normalizeSelection(elements.filterSmokingStatus?.value);
+    }
+
+    function syncSmokingScopeLinks() {
+        const status = selectedSmokingStatus();
+        const pageUrl = new URL(location.href);
+        pageUrl.searchParams.set('smoking_status', status);
+        history.replaceState(null, '', pageUrl);
+        for (const link of document.querySelectorAll('a[href]')) {
+            const url = new URL(link.getAttribute('href'), location.href);
+            if (url.origin === location.origin && url.pathname === '/summary') {
+                url.searchParams.set('smoking_status', status);
+                link.setAttribute('href', url.pathname + url.search + url.hash);
+            }
+        }
+    }
+
+    if (elements.filterSmokingStatus) {
+        elements.filterSmokingStatus.addEventListener('change', () => {
+            syncSmokingScopeLinks();
+            applyFilters();
+            if (lastAnalysisContext || allStudies.length || !elements.loading.classList.contains('hidden')) {
+                runAnalysis();
+            }
+        });
+    }
+
     // Filtering
     if (elements.filterTiming) elements.filterTiming.addEventListener('change', applyFilters);
     if (elements.filterMinCases) elements.filterMinCases.addEventListener('input', renderStudiesTable);
@@ -988,14 +1020,36 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // Quality chooses inclusion; all grades remain visible for review.
+    function selectedQualityFilter() {
+        return elements.filterQuality ? elements.filterQuality.value : 'Moderate+';
+    }
+
+    function fairQualityRequested() {
+        return selectedQualityFilter() === 'All';
+    }
+
+    function qualitySelectionRow(study) {
+        if (!fairQualityRequested() || study.fair_quality_opt_in_available !== true) return study;
+        // The server supplies only the fields its quality-only review permits.
+        return { ...study, ...(study.fair_quality_selection_overrides || {}) };
+    }
+
+    function matchesQualitySelection(study) {
+        const grade = String(study['Quality Score'] || '').trim().toLowerCase();
+        if (grade === 'fair') return fairQualityRequested() && study.fair_quality_opt_in_available === true;
+        if (selectedQualityFilter() === 'Good') return grade === 'good';
+        return grade === 'good' || grade === 'moderate';
+    }
+
     function applyFilters() {
         const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
         const stage = elements.filterStage ? elements.filterStage.value : 'All';
-        const quality = elements.filterQuality ? elements.filterQuality.value : 'Fair+';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
         const exposureType = elements.filterExposureType ? elements.filterExposureType.value : 'Anything';
 
         currentStudies = allStudies.filter(study => {
+            if (!window.MetaBreathSmoking.matches(study, selectedSmokingStatus())) return false;
             if (timing !== 'All') {
                 if (timing === 'Clinical Trials') {
                     if (study.Design !== 'Clinical Trials') return false;
@@ -1004,9 +1058,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
             if (stage !== 'All' && study.Stage !== stage) return false;
-            if (quality === 'Moderate+') {
-                if (!meetsDefaultJbiThreshold(study)) return false;
-            } else if (quality !== 'All' && quality !== 'Fair+' && (study['Quality Score'] || 'Fair') !== quality) return false;
+            // Quality affects selection, not whether an extracted row is visible.
             if (measure !== 'All' && canonicalEffectMeasure(study['Effect Type']) !== measure) return false;
 
             const studyExpType = study.exposure_measurement_type || 'unclear';
@@ -1076,9 +1128,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 studies: selectedStudies,
                 disease: context.disease,
                 exposure: context.exposure,
+                smoking_status: context.smoking_status || selectedSmokingStatus(),
                 outcome: elements.outcome ? elements.outcome.value : 'Incidence',
                 exclude_meta: true,
-                quality_filter: 'Moderate+'
+                quality_filter: selectedQualityFilter(),
+                allow_fair_quality: fairQualityRequested()
             })
         });
         const data = await response.json();
@@ -1097,6 +1151,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const disease = selectedDiseaseValue();
         const exposure = selectedExposureValue();
         const outcome = elements.outcome.value;
+        const smokingStatus = selectedSmokingStatus();
         const excludeMeta = true;
 
         if (!disease || !exposure) {
@@ -1113,10 +1168,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                quality_filter: selectedQualityFilter(), allow_fair_quality: fairQualityRequested(),
                 analysis_settings: window.AnalysisSettings.get(),
                     disease,
                     exposure,
                     outcome,
+                    smoking_status: smokingStatus,
                     exclude_meta: excludeMeta
                 })
             });
@@ -1144,7 +1201,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
                 allStudies = Array.isArray(data.studies) ? data.studies : [];
                 applyFilters();
-                const analysisContext = { disease, exposure };
+                const analysisContext = { disease, exposure, smoking_status: smokingStatus };
                 let displayedAnalysis = data;
 
                 // Do not expose the cached all-quality result while waiting for
@@ -1155,9 +1212,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                     displayedAnalysis = { ...data, headline: null, plot_url: null, funnel_plot_url: null, baujat_plot_url: null,
                         summary_html: '<p>Eligible studies are listed below. No studies meet the default pooling criteria.</p>' };
                 } else {
-                    displayedAnalysis = data.subexposure_projection ? data : await requestReanalysis(selectedStudies, analysisContext);
+                    displayedAnalysis = (data.subexposure_projection && !fairQualityRequested()) ? data : await requestReanalysis(selectedStudies, analysisContext);
                 }
 
+                if (staleRequest()) return;
                 updateResultsUI(displayedAnalysis, analysisContext);
                 elements.results.classList.remove('hidden');
             }
@@ -1216,6 +1274,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.studiesTbody.innerHTML = '';
 
         currentStudies.forEach((study, index) => {
+            const sourceStudy = study;
+            study = qualitySelectionRow(study);
             const tr = document.createElement('tr');
             const outcomeTerm = 'Cases';
 
@@ -1228,7 +1288,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             delete study['Estimated Cases'];
             let estCasesVal = NaN; // Recompute against the current finite-interval baseline.
-            if (isNaN(estCasesVal)) {
+            const canEstimateCases = !elements.filterSmokingStatus || elements.filterSmokingStatus.value === 'all'
+                || window.AnalysisSettings.get().baseline_source === 'manual';
+            if (canEstimateCases) {
                 const totalN = parseInt(String(study.Participants || study['Sample Size'] || '').replace(/,/g, ''));
                 if (!isNaN(totalN)) {
                     estCasesVal = Math.round(totalN * selectedBaselineRisk());
@@ -1240,18 +1302,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             const eligibleEffectMeasurement = hasEligibleEffectMeasurement(study);
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 0;
             const qualityScore = String(study['Quality Score'] || 'Fair');
-            const qualityIsEligible = meetsDefaultJbiThreshold(study);
+            const qualityIsEligible = matchesQualitySelection(study);
             const sampleSizeValue = Number(String(study['Sample Size'] ?? '').replace(/,/g, ''));
             const hasRequiredSampleSize = Number.isInteger(sampleSizeValue) && sampleSizeValue > 0;
             const primaryEstimate = isPrimaryPoolingEstimate(study);
             const jbiEntries = itemizedJbiEntries(study);
-            const isChecked = (study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && hasRequiredSampleSize && eligibleEffectMeasurement && (minCases === 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases))) ? 'checked' : '';
+            const isChecked = (study.smoking_pooling_selected !== false && study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && hasRequiredSampleSize && eligibleEffectMeasurement && (minCases === 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases))) ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                const projectionReason = String(study.subexposure_pooling_reason || '').trim();
-                if (study.subexposure_pooling_selected === false && projectionReason && !['-', 'na', 'n/a', 'none'].includes(projectionReason.toLowerCase())) unselectedReason = projectionReason;
+                const projectionReason = String(study.smoking_pooling_reason || study.subexposure_pooling_reason || '').trim();
+                if ((study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false) && projectionReason && !['-', 'na', 'n/a', 'none'].includes(projectionReason.toLowerCase())) unselectedReason = projectionReason;
                 else if (!primaryEstimate) unselectedReason = uiText('Additional estimate from this article; one estimate is pooled by default to avoid counting the same participants twice.');
                 else if (!hasRequiredSampleSize) unselectedReason = 'Total sample size is required';
                 else if (!qualityIsEligible) unselectedReason = uiText('Excluded by default: JBI rating is below Moderate');
@@ -1277,7 +1339,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${study.display_only === true || study.subexposure_pooling_selected === false || qualityScore.toLowerCase() === 'fair' ? 'disabled' : ''}></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${study.display_only === true || study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false || (qualityScore.toLowerCase() === 'fair' && !study.fair_quality_opted_in) ? 'disabled' : ''}></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
@@ -1714,8 +1776,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (analysisContext) {
             lastAnalysisContext = {
                 disease: analysisContext.disease,
-                exposure: analysisContext.exposure
+                exposure: analysisContext.exposure,
+                smoking_status: analysisContext.smoking_status || 'all'
             };
+        }
+        for (const plot of [elements.forestPlot, elements.funnelPlot, elements.baujatPlot]) {
+            if (plot) plot.dataset.smokingStatus = data.smoking_status || lastAnalysisContext?.smoking_status || 'all';
+        }
+        const smokingScopeNotice = document.getElementById('analysis-smoking-status');
+        if (smokingScopeNotice) {
+            const scope = data.smoking_status || lastAnalysisContext?.smoking_status || 'all';
+            smokingScopeNotice.textContent = uiText('Smoking status: {status}', {
+                status: uiText(window.MetaBreathSmoking.label(scope))
+            });
+            const caseNote = data.effect_size_conversion?.case_estimation_note;
+            if (caseNote) smokingScopeNotice.textContent += ' · ' + uiText(caseNote);
         }
         if (elements.forestPlot && data.plot_url) elements.forestPlot.src = window.AnalysisSettings.plotUrl(data.plot_url);
         if (elements.funnelPlot && data.funnel_plot_url) elements.funnelPlot.src = window.AnalysisSettings.plotUrl(data.funnel_plot_url);

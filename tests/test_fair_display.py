@@ -53,8 +53,10 @@ class FairDisplayTests(unittest.TestCase):
     def test_default_table_filter_shows_fair_but_pooling_quality_stays_moderate(self):
         source=(ROOT/'static/script.js').read_text()
         html=(ROOT/'templates/index.html').read_text()
-        self.assertIn('<option value="Fair+" selected>',html)
-        self.assertIn("quality_filter: 'Moderate+'",source)
+        self.assertIn('<option value="Moderate+" selected>',html)
+        self.assertIn("quality_filter: selectedQualityFilter()",source)
+        self.assertIn("allow_fair_quality: fairQualityRequested()",source)
+        self.assertNotIn('<option value="Fair+"',html)
         self.assertNotRegex(source,r"study\['(?:Effect Size|Lower CI|Upper CI)'\] \|\| (?:1|0\.5|1\.5)")
         # Execute the real filtering function: Fair stays visible, Good remains selected quality.
         start=source.index('    function applyFilters() {')
@@ -62,7 +64,9 @@ class FairDisplayTests(unittest.TestCase):
         code=source[start:end]
         js="""const assert=require('assert');
 let allStudies=[{'Quality Score':'Fair'}, {'Quality Score':'Good'}], currentStudies=[];
-const elements={filterQuality:{value:'Fair+'}};
+const elements={filterQuality:{value:'Moderate+'}};
+const window={MetaBreathSmoking:{matches(){return true;}}};
+function selectedSmokingStatus(){return 'all';}
 function meetsDefaultJbiThreshold(s){return ['Moderate','Good'].includes(s['Quality Score']);}
 function sortCurrentStudies(){};function renderStudiesTable(){};
 """+code+"\napplyFilters();assert.equal(currentStudies.length,2);assert.equal(currentStudies.filter(meetsDefaultJbiThreshold).length,1);"

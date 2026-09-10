@@ -7,7 +7,7 @@
     <title>MetaBreath: Respiratory System Cancers &amp; Nutrition</title>
     <link rel="stylesheet" href="/static/style.css?v=plot-layout-20260907">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="/static/i18n.js?v=1.6" defer></script>
+    <script src="/static/i18n.js?v=smoking-status-20260908" defer></script>
 <script src="/static/subexposures.js" defer></script>
 </head>
 
@@ -21,7 +21,7 @@
         <nav class="header-actions" aria-label="Site navigation">
             {% include '_language_picker.html' %}
             {% include '_subexposure_toggle.html' %}
-            <a href="/summary?include_subexposures={{ include_subexposures }}" class="header-action">Summary</a>
+            <a href="/summary?include_subexposures={{ include_subexposures }}&amp;smoking_status={{ smoking_status|default('all') }}" class="header-action">Summary</a>
             <a href="/about" class="header-action header-action--primary">
                 <svg class="header-action-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -68,7 +68,7 @@
 
             <div class="saved-results-row">
                 <span id="saved-results-status" role="status" aria-live="polite">Loading saved results…</span>
-                <a id="scope-summary-link" href="/summary?include_subexposures={{ include_subexposures }}">View this disease summary →</a>
+                <a id="scope-summary-link" href="/summary?include_subexposures={{ include_subexposures }}&amp;smoking_status={{ smoking_status|default('all') }}">View this disease summary →</a>
             </div>
 
             <!-- Synonyms Info Box -->
@@ -95,7 +95,7 @@
         <!-- Results -->
         <div id="results" class="hidden">
             <section class="card">
-                <div class="forest-toolbar"><div><h2>Forest Plot</h2><p id="forest-scale-label" class="forest-scale-label">RR · logarithmic axis</p></div><a id="download-forest-png" class="download-forest-png" aria-disabled="true" download>Download</a></div><p id="analysis-baseline-notice" class="analysis-baseline-notice" role="status"></p>
+                <div class="forest-toolbar"><div><h2>Forest Plot</h2><p id="forest-scale-label" class="forest-scale-label">RR · logarithmic axis</p></div><a id="download-forest-png" class="download-forest-png" aria-disabled="true" download>Download</a></div><p id="analysis-baseline-notice" class="analysis-baseline-notice" role="status"></p><p id="analysis-smoking-status" class="analysis-baseline-notice" role="status"></p>
                 <div class="plot-container">
                     <img id="forest-plot" src="" alt="Forest Plot will appear here">
                 </div>
@@ -122,6 +122,16 @@
                         </select>
                     </div>
                     <div class="filter-group">
+                        <label for="filter-smoking-status"
+                            style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Smoking status</label>
+                        <select id="filter-smoking-status" aria-describedby="smoking-status-filter-note"
+                            style="padding: 0.4rem; border-radius: 4px; border: 1px solid #ccc; width: 200px;">
+                            {% for key, label in [('all', 'All'), ('never', 'Never'), ('never_past', 'Never or past'), ('past', 'Past smoker'), ('past_current', 'Past or current smoker'), ('current', 'Current smoker')] %}
+                            <option value="{{ key }}"{% if key == smoking_status|default('all') %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-group">
                         <label for="filter-min-cases"
                             style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Min. Cases</label>
                         <input type="number" id="filter-min-cases" value="0" min="0" step="50"
@@ -143,8 +153,7 @@
                         <select id="filter-quality"
                             style="padding: 0.4rem; border-radius: 4px; border: 1px solid #ccc; width: 190px;">
                             <option value="All">All</option>
-                            <option value="Fair+" selected>Fair and above</option>
-                            <option value="Moderate+">Moderate and above</option>
+                            <option value="Moderate+" selected>Moderate and above</option>
                             <option value="Good">Good</option>
                         </select>
                     </div>
@@ -185,6 +194,7 @@
                 </div>
 
 
+                <p id="smoking-status-filter-note" class="summary-method-note">Specific smoking groups include only explicitly reported status. Mixed or unreported status is included only in All. Past includes former and previous smokers.</p>
                 <div class="table-responsive">
                     <p id="pooling-status-notice" class="hidden">Eligible studies are listed below. No studies meet the default pooling criteria.</p>
                     <table id="studies-table"
@@ -375,8 +385,9 @@
     </main>
     <footer id="analysis-baseline-citation" class="analysis-baseline-citation" aria-live="polite">Loading baseline source…</footer>
 
-    <script src="/static/script.js?v=plot-layout-fair-20260907"></script>
-    <script src="/static/plot_controls.js?v=20260907"></script>
+    <script src="/static/smoking_status.js?v=20260908"></script>
+    <script src="/static/script.js?v=moderate-default-20260908"></script>
+    <script src="/static/plot_controls.js?v=smoking-status-20260907"></script>
 </body>
 
 </html>

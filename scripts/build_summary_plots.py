@@ -113,9 +113,15 @@ def eligible_effect_type(value: Any) -> bool:
     return str(normalized or "").upper() in {"OR", "RR", "IRR", "HR"}
 
 
-def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> dict[str, Any] | None:
+def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, smoking_status: str = "all") -> dict[str, Any] | None:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    frame = pd.DataFrame(payload.get("studies", []))
+    rows = payload.get("studies", [])
+    if smoking_status != "all":
+        from scripts.smoking_status_policy import project_rows
+        if dietary:
+            rows = [row for row in rows if str(row.get('exposure_measurement_type') or '').strip().lower() == 'dietary_intake']
+        rows = project_rows(rows, smoking_status, exposure)
+    frame = pd.DataFrame(rows)
     if 'subexposure_pooling_selected' in frame.columns:
         frame = frame.loc[~frame['subexposure_pooling_selected'].eq(False)].copy()
     if frame.empty:
@@ -136,7 +142,8 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
         "Effect Size", "Lower CI", "Upper CI", "Cases", "Sample Size", "Estimated Cases"
     ):
         frame[column] = _numeric(frame, column)
-    cases = analysis_cases(frame, disease)
+    # A general-population risk cannot supply missing smoking-stratum cases.
+    cases = analysis_cases(frame, disease) if smoking_status == "all" else _numeric(frame, "Cases")
     quality = frame.get("Quality Score", pd.Series("", index=frame.index)).fillna("").astype(str).str.strip().str.lower()
     effects = frame.get("Effect Type", pd.Series("", index=frame.index)).map(eligible_effect_type)
     primary_values = frame.get(
@@ -177,7 +184,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
     if not isinstance(headline, dict) or headline.get("pooled_es") is None:
         return None
     sample_sizes = valid["Sample Size"].fillna(0)
-    case_counts = cases.loc[valid.index].fillna(0)
+    case_counts = cases.loc[valid.index]
     return {
         "Exposure": exposure,
         "number studies": int(len(valid)),
@@ -189,7 +196,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
         "I^2 (%)": round(float(headline.get("i2") or 0), 1),
         "eggers p-value": headline.get("eggers_p"),
         "total N": int(sample_sizes.sum()),
-        "total Cases": int(case_counts.sum()),
+        "total Cases": (None if smoking_status != "all" and case_counts.isna().any() else int(case_counts.fillna(0).sum())),
         "category": exposure_category(exposure),
     }
 
@@ -204,14 +211,15 @@ def inventory(cache_root: Path) -> dict[str, list[tuple[Path, str]]]:
     return dict(grouped)
 
 
-def workbook(path: Path, rows: list[dict[str, Any]]) -> None:
+def workbook(path: Path, rows: list[dict[str, Any]], subexposure_mode: str | None = None) -> None:
     export = pd.DataFrame(rows, columns=COLUMNS)
     export.to_excel(path, index=False)
     book = load_workbook(path)
-    if SUBEXPOSURE_MODE is not None:
+    mode = subexposure_mode if subexposure_mode is not None else SUBEXPOSURE_MODE
+    if mode is not None:
         info = book.create_sheet('Analysis mode')
-        info.append(['Include subexposures', SUBEXPOSURE_MODE.title()])
-        info.append(['Scope', 'Transitive child evidence with overlap protection' if SUBEXPOSURE_MODE == 'yes' else 'Direct exposure evidence only'])
+        info.append(['Include subexposures', mode.title()])
+        info.append(['Scope', 'Transitive child evidence with overlap protection' if mode == 'yes' else 'Direct exposure evidence only'])
 
     sheet = book.active
     sheet.freeze_panes = "A2"
@@ -347,6 +355,8 @@ def forest_plot(
     direction: str,
     dietary: bool,
     locale: str = "en",
+    smoking_status_label: str = "",
+    subexposure_mode: str | None = None,
 ) -> int:
     rows = _ordered_plot_rows(rows, direction)
     if not rows:
@@ -462,7 +472,8 @@ def forest_plot(
             )
             table_ax.text(0.49, y, f'{row["number studies"]:,}', ha="center", va="center", fontsize=8.0, color=color)
             table_ax.text(0.62, y, f'{row["total N"]:,}', ha="center", va="center", fontsize=8.0, color=color)
-            table_ax.text(0.75, y, f'{row["total Cases"]:,}', ha="center", va="center", fontsize=8.0, color=color)
+            case_label = '-' if row["total Cases"] is None else f'{row["total Cases"]:,}'
+            table_ax.text(0.75, y, case_label, ha="center", va="center", fontsize=8.0, color=color)
             table_ax.text(0.98, y, f'{row["Pooled RR"]:.2f} ({row["lower CI RR"]:.2f}-{row["upper CI RR"]:.2f})', ha="right", va="center", fontsize=8.0, color=color, fontstyle="italic")
             if pd.notna(row.get("lower PI RR")) and pd.notna(row.get("upper PI RR")):
                 interval_truncated = _draw_bounded_interval(
@@ -552,8 +563,11 @@ def forest_plot(
             wrap=True,
         )
         path.parent.mkdir(parents=True, exist_ok=True)
-        if SUBEXPOSURE_MODE is not None:
-            fig.text(0.99, 0.005, 'Include subexposures: ' + SUBEXPOSURE_MODE.title(), ha='right', va='bottom', fontsize=7, color='#607D8B')
+        mode = subexposure_mode if subexposure_mode is not None else SUBEXPOSURE_MODE
+        if mode is not None:
+            fig.text(0.99, 0.005, 'Include subexposures: ' + mode.title(), ha='right', va='bottom', fontsize=7, color='#607D8B')
+        if smoking_status_label:
+            fig.text(0.02, -0.018, smoking_status_label, ha='left', va='top', fontsize=8, fontweight='bold')
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
     return len(rows)
@@ -583,119 +597,80 @@ def _close_label_candidates(
         22.5, 157.5, 337.5, 202.5, 67.5, 112.5, 292.5, 247.5,
     )
     candidates = []
-    for extra_gap in (0, 4, 8, 13, 19, 26, 34):
-        distance = base_gap + extra_gap
-        for angle in angles:
-            radians = math.radians(angle)
-            dx = distance * math.cos(radians)
-            dy = distance * math.sin(radians)
-            horizontal_alignment = "left" if dx > 1 else "right" if dx < -1 else "center"
-            vertical_alignment = "bottom" if dy > 1 else "top" if dy < -1 else "center"
-            anchor_x = point_x + dx * point_to_pixel
-            anchor_y = point_y + dy * point_to_pixel
-            if horizontal_alignment == "left":
-                x0 = anchor_x
-            elif horizontal_alignment == "right":
-                x0 = anchor_x - width
-            else:
-                x0 = anchor_x - width / 2.0
-            if vertical_alignment == "bottom":
-                y0 = anchor_y
-            elif vertical_alignment == "top":
-                y0 = anchor_y - height
-            else:
-                y0 = anchor_y - height / 2.0
-            candidates.append(
-                (
-                    dx,
-                    dy,
-                    horizontal_alignment,
-                    vertical_alignment,
-                    Bbox.from_bounds(x0, y0, width, height),
-                    distance,
-                )
+    distance = base_gap
+    for angle in angles:
+        radians = math.radians(angle)
+        dx = distance * math.cos(radians)
+        dy = distance * math.sin(radians)
+        horizontal_alignment = "left" if dx > 1 else "right" if dx < -1 else "center"
+        vertical_alignment = "bottom" if dy > 1 else "top" if dy < -1 else "center"
+        anchor_x = point_x + dx * point_to_pixel
+        anchor_y = point_y + dy * point_to_pixel
+        if horizontal_alignment == "left":
+            x0 = anchor_x
+        elif horizontal_alignment == "right":
+            x0 = anchor_x - width
+        else:
+            x0 = anchor_x - width / 2.0
+        if vertical_alignment == "bottom":
+            y0 = anchor_y
+        elif vertical_alignment == "top":
+            y0 = anchor_y - height
+        else:
+            y0 = anchor_y - height / 2.0
+        candidates.append(
+            (
+                dx,
+                dy,
+                horizontal_alignment,
+                vertical_alignment,
+                Bbox.from_bounds(x0, y0, width, height),
+                distance,
             )
+        )
     return candidates
 
 
 def _place_close_labels(fig: Any, ax: Any, labels: list[dict[str, Any]]) -> None:
-    """Place colored exposure labels near their markers without connector lines."""
+    """Keep every exposure name at its marker's edge, even when labels overlap."""
 
     if not labels:
         return
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     axes_box = ax.get_window_extent(renderer=renderer)
-    marker_points = [tuple(ax.transData.transform((label["x"], label["y"]))) for label in labels]
-    sizes = []
-    candidate_sets = []
-    for label, point in zip(labels, marker_points):
-        bounds = label["annotation"].get_window_extent(renderer=renderer)
-        width = max(bounds.width, 1.0)
-        height = max(bounds.height, 1.0)
-        sizes.append((width, height))
-        candidate_sets.append(
-            _close_label_candidates(
-                point,
-                width,
-                height,
-                label["marker_size"],
-                fig.dpi,
-            )
+    for label in labels:
+        annotation = label["annotation"]
+        bounds = annotation.get_window_extent(renderer=renderer)
+        point = tuple(ax.transData.transform((label["x"], label["y"])))
+        candidates = _close_label_candidates(
+            point,
+            max(bounds.width, 1.0),
+            max(bounds.height, 1.0),
+            label["marker_size"],
+            fig.dpi,
         )
-
-    indices = list(range(len(labels)))
-    orders = [
-        sorted(indices, key=lambda index: sizes[index][0], reverse=True),
-        sorted(indices, key=lambda index: marker_points[index][1], reverse=True),
-        sorted(indices, key=lambda index: marker_points[index][1]),
-        sorted(indices, key=lambda index: marker_points[index][0]),
-        sorted(indices, key=lambda index: marker_points[index][0], reverse=True),
-        sorted(indices, key=lambda index: labels[index]["marker_size"], reverse=True),
-    ]
-    best_score = math.inf
-    best_placements: dict[int, tuple[float, float, str, str, Bbox, float]] = {}
-    for order in orders:
-        placements: dict[int, tuple[float, float, str, str, Bbox, float]] = {}
-        placed_boxes: list[Bbox] = []
-        running_score = 0.0
-        for index in order:
-            best_candidate = None
-            best_candidate_score = math.inf
-            for candidate in candidate_sets[index]:
-                candidate_box = candidate[4]
-                candidate_area = candidate_box.width * candidate_box.height
-                inside_area = _intersection_area(candidate_box, axes_box)
-                outside_area = max(0.0, candidate_area - inside_area)
-                overlap_area = sum(_intersection_area(candidate_box, other) for other in placed_boxes)
-                marker_hits = sum(
-                    candidate_box.expanded(1.08, 1.18).contains(*point)
-                    for marker_index, point in enumerate(marker_points)
-                    if marker_index != index
-                )
-                candidate_score = (
-                    outside_area * 10_000.0
-                    + overlap_area * 220.0
-                    + marker_hits * 3_500.0
-                    + candidate[5] ** 2 * 0.06
-                )
-                if candidate_score < best_candidate_score:
-                    best_candidate_score = candidate_score
-                    best_candidate = candidate
-            assert best_candidate is not None
-            placements[index] = best_candidate
-            placed_boxes.append(best_candidate[4].expanded(1.04, 1.18))
-            running_score += best_candidate_score
-        if running_score < best_score:
-            best_score = running_score
-            best_placements = placements
-
-    for index, placement in best_placements.items():
+        # Change sides only to keep text inside the axes. Crowding must never
+        # push a name away from its own dot or hide an exposure's label.
+        placement = min(
+            candidates,
+            key=lambda candidate: max(
+                0.0,
+                candidate[4].width * candidate[4].height
+                - _intersection_area(candidate[4], axes_box),
+            ),
+        )
         dx, dy, horizontal_alignment, vertical_alignment, _, _ = placement
-        annotation = labels[index]["annotation"]
         annotation.set_position((dx, dy))
         annotation.set_ha(horizontal_alignment)
         annotation.set_va(vertical_alignment)
+
+
+def heterogeneity_rows(rows: list[dict[str, Any]], kind: str) -> list[dict[str, Any]]:
+    eligible = [row for row in rows if row["number studies"] >= (10 if kind == "egger" else 3) and row["I^2 (%)"] > 0]
+    if kind == "egger":
+        eligible = [row for row in eligible if row.get("eggers p-value") not in (None, 0) and 0 < float(row["eggers p-value"]) <= 1]
+    return eligible if len(eligible) >= 2 else []
 
 
 def heterogeneity_plot(
@@ -704,10 +679,10 @@ def heterogeneity_plot(
     disease: str,
     kind: str,
     locale: str = "en",
+    smoking_status_label: str = "",
+    subexposure_mode: str | None = None,
 ) -> int:
-    eligible = [row for row in rows if row["number studies"] >= (10 if kind == "egger" else 3) and row["I^2 (%)"] > 0]
-    if kind == "egger":
-        eligible = [row for row in eligible if row.get("eggers p-value") not in (None, 0) and 0 < float(row["eggers p-value"]) <= 1]
+    eligible = heterogeneity_rows(rows, kind)
     if len(eligible) < 2:
         path.unlink(missing_ok=True)
         return 0
@@ -799,8 +774,11 @@ def heterogeneity_plot(
             )
         _place_close_labels(fig, ax, labels)
         path.parent.mkdir(parents=True, exist_ok=True)
-        if SUBEXPOSURE_MODE is not None:
-            fig.text(0.99, 0.005, 'Include subexposures: ' + SUBEXPOSURE_MODE.title(), ha='right', va='bottom', fontsize=7, color='#607D8B')
+        mode = subexposure_mode if subexposure_mode is not None else SUBEXPOSURE_MODE
+        if mode is not None:
+            fig.text(0.99, 0.005, 'Include subexposures: ' + mode.title(), ha='right', va='bottom', fontsize=7, color='#607D8B')
+        if smoking_status_label:
+            fig.text(0.02, -0.018, smoking_status_label, ha='left', va='top', fontsize=8, fontweight='bold')
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
     return len(eligible)

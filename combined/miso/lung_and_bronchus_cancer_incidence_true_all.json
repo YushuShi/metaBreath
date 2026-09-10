@@ -31,7 +31,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 999,
-      "Cases": 333,
+      "Cases": 333.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -142,17 +142,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "wald_unavailable"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -272,17 +262,6 @@
           "exposure": "Miso",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "wald_unavailable"
         }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
@@ -307,12 +286,104 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": "males",
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 28,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 30,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Miso",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "f91f92e9255e92d19639ed74c17aac50dc07e5f5e38b08bba474f90f0ef9c840",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9419c4bd110fc4ba172b86c2980e30f6222c92bec149350740f9825461008d98"
     },
     {
       "Record ID": "combined:a57428e926dbe0c4aaa3",
@@ -342,7 +413,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 999,
-      "Cases": 333,
+      "Cases": 333.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -389,7 +460,7 @@
         "confidence_interval": null,
         "p_value": null,
         "comparison": {
-          "excerpt": "The more the miso soup intake, the higher the risk",
+          "excerpt": "",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/10512125/",
           "location": "abstract, finding (1)"
@@ -436,7 +507,7 @@
       "extraction_supporting_text": {
         "sample_size": "The analysis, based on 333 cases and 666 age-, sex- and residence-matched population controls, provided the following major findings.",
         "cases": "The analysis, based on 333 cases and 666 age-, sex- and residence-matched population controls, provided the following major findings.",
-        "comparison": "The more the miso soup intake, the higher the risk",
+        "comparison": "",
         "design": "we analyzed the data from a case-control study conducted in Okinawa, Japan, from 1988 to 1991",
         "timing": "conducted in Okinawa, Japan, from 1988 to 1991",
         "continent": "conducted in Okinawa, Japan",
@@ -452,23 +523,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "evidence.comparison.excerpt",
-          "value": "The more the miso soup intake, the higher the risk"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "wald_unavailable"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -516,7 +572,7 @@
           "confidence_interval": null,
           "p_value": null,
           "comparison": {
-            "excerpt": "The more the miso soup intake, the higher the risk",
+            "excerpt": "",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/10512125/",
             "location": "abstract, finding (1)"
@@ -563,8 +619,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "827d5d6cff1f390524df0196c30f3bfcc5ffac9f0de633cff5023f3a2f1dd5c0",
+        "estimate_bundle_digest": "9e60ded8297027ea9119ceffba7a391a9802556dc9b82054443b944e6a524749",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "b0d00d0b8b5f2e6800171ce34071412eb72121a92b0d630fdcf0189b0142e5e4",
         "ethnicity": "NA",
@@ -583,39 +644,7 @@
           "exposure": "Miso",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "wald_unavailable"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "827d5d6cff1f390524df0196c30f3bfcc5ffac9f0de633cff5023f3a2f1dd5c0",
-          "estimate_bundle_digest": "9e60ded8297027ea9119ceffba7a391a9802556dc9b82054443b944e6a524749",
-          "numeric_fields": {
-            "total_n": 999,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Female",
-            "stratum": "females",
-            "subgroup": null,
-            "comparison_type": "trend across miso soup intake levels",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -639,12 +668,104 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": "females",
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 28,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 30,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Miso",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "852552ddd1b34798b95268245395fa286a18bc390f9894fb9bd7683228c89e55",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b1f75d1b2bc77063327c424cfc9dcf8ccd7f266731f498e85dc5c13ff0d8a572"
     }
   ],
   "exposure": "Miso",
@@ -660,5 +781,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

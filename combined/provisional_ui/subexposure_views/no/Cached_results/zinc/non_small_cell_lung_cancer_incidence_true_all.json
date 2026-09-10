@@ -122,23 +122,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "wald_unavailable"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "OR",
@@ -213,8 +198,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "487a5b6c179b7ea2325b8ddaa5925e784cbec37a24a7d851178018eba2ab3d2c",
+        "estimate_bundle_digest": "4543f18e5836c2ac3742184b55cf0da148bed27c4ae88cce9ecd5c3f8e6b486e",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "543fb9ef1b6d10efbcc08156c323a7b179211d1e5cb3ec177e96615e2b7ffbaf",
         "ethnicity": "NA",
@@ -222,40 +212,7 @@
         "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "reported_effect_type": "OR",
-        "direction_imputed": false,
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "wald_unavailable"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "487a5b6c179b7ea2325b8ddaa5925e784cbec37a24a7d851178018eba2ab3d2c",
-          "estimate_bundle_digest": "4543f18e5836c2ac3742184b55cf0da148bed27c4ae88cce9ecd5c3f8e6b486e",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "OR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "NA",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high vs lower serum zinc concentration",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "direction_imputed": false
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "direction_imputed": false,
@@ -267,12 +224,73 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "p_value",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "exposure_unit",
+                "population",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Zinc",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "0c7429e44f0dad475145022f7fb9caca27ff130bd78d3f495f99e55f9c4ac7f0",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "0c7429e44f0dad475145022f7fb9caca27ff130bd78d3f495f99e55f9c4ac7f0"
     }
   ],
   "canonical_track": "combined",
@@ -286,5 +304,6 @@
     "mode": "no",
     "table_rows": 1,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

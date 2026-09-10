@@ -133,6 +133,28 @@ following added synonym groups. The machine-readable catalog is
 
 ## Cross-exposure summary
 
+**Smoking status** in Extracted Studies offers All (default), Never, Never or
+past, Past smoker, Past or current smoker, and Current smoker, in that order.
+The combined options include studies recorded in either named group. Changing
+the selection reloads the matching saved estimates and analysis. The Summary
+selector supports the same six groups. Navigation, plot, and workbook links
+preserve the selected smoking status and subexposure setting.
+
+These filters use recorded smoking strata; previous/former smoker is displayed
+as Past smoker. Mixed, ambiguous, or unreported status appears only in All.
+Existing scientific and quality restrictions still apply. Filtered summaries
+select one eligible estimate per study unless independent populations and their
+stratum denominators are explicitly documented, so repeated cohort totals are
+not added across smoking groups. Missing subgroup case counts are not estimated
+from a general-population risk; the main page can still use a user-supplied
+manual risk. Ratio conversions retain the selected reference risk.
+
+Filtered summary statistics are calculated from the installed saved evidence
+and cached separately in `Plot/smoking_status/`. Requested PDFs and workbooks are
+generated from those statistics. Cache identities include source evidence,
+selection, subexposure mode, and calculation code; All uses the existing saved
+summary without changing its evidence selection.
+
 The header's **Summary** link opens `/summary`, between the language selector
 and About. It presents protective and harmful forest plots across nutritional
 exposure categories, dietary-intake-only versions, and heterogeneity

@@ -333,7 +333,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 112547,
-      "Cases": 1122,
+      "Cases": 1122.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 72.7,
@@ -392,7 +392,7 @@
           "location": "title"
         },
         "timing": {
-          "excerpt": "Over an average 10.9-year follow-up, 1122 lung cancer cases occurred.",
+          "excerpt": "",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/39225141/",
           "location": "abstract, methods"
@@ -424,7 +424,7 @@
         "cases": "Over an average 10.9-year follow-up, 1122 lung cancer cases occurred.",
         "comparison": "PUFAs, particularly n-3 PUFAs, n-6 PUFAs, docosahexaenoic acid, and linoleic acid, were associated with a lower risk of lung cancer",
         "design": "A Prospective Cohort Study of the UK Biobank",
-        "timing": "Over an average 10.9-year follow-up, 1122 lung cancer cases occurred.",
+        "timing": "",
         "continent": "112 547 cancer-free participants from the UK Biobank",
         "exposure_quantification": "Cox regression models were employed to assess lung cancer risk according to plasma FA quartiles or 1-SD increments.",
         "exposure_measurement": "with measurements of plasma FAs, including saturated fatty acids (SFAs), monounsaturated fatty acids (MUFAs), and polyunsaturated fatty acids (PUFAs)"
@@ -437,23 +437,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "evidence.timing.excerpt",
-          "value": "Over an average 10.9-year follow-up, 1122 lung cancer cases occurred."
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "HR",
@@ -513,7 +498,7 @@
             "location": "title"
           },
           "timing": {
-            "excerpt": "Over an average 10.9-year follow-up, 1122 lung cancer cases occurred.",
+            "excerpt": "",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/39225141/",
             "location": "abstract, methods"
@@ -543,8 +528,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "74f63e1febbaae047b17ff29ceffe4ecd618b51410e53e701199b933484281ce",
+        "estimate_bundle_digest": "9d273e2bb14212ff355fc3ee2c8ce44ee8a38bdbb5ef5cb8653ae51b1eebefe4",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "b15cda4fc92782b15d2815fe705ec80c57a1ead23abdf458f5f1a156116d1684",
         "ethnicity": "NA",
@@ -557,39 +547,7 @@
         "direction_original_value": null,
         "direction_imputed": true,
         "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "74f63e1febbaae047b17ff29ceffe4ecd618b51410e53e701199b933484281ce",
-          "estimate_bundle_digest": "9d273e2bb14212ff355fc3ee2c8ce44ee8a38bdbb5ef5cb8653ae51b1eebefe4",
-          "numeric_fields": {
-            "total_n": 112547,
-            "effect_type": "HR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "High versus low",
-            "adjusted_model": "multivariable adjusted"
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_labels_imputed": true
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "direction_imputed": true,
@@ -602,12 +560,78 @@
       "adjusted_model": "multivariable adjusted",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 20,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Omega-3 fatty acids",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "ca437d12dacd1a4814b16c1e674d433a1bc59d941cee3a126a94672913f15c61",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "cab2a2ba361a02f3b77173cf2eb9cef2fca10b41b803636319624ce980c4cc1e"
     },
     {
       "Record ID": "combined:29a2a88812b386684130",
@@ -4177,5 +4201,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

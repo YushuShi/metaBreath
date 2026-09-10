@@ -493,7 +493,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -602,7 +602,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -734,17 +734,33 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Copper",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "6e3f21f6480db4e2b87d282bb4497280d20c4fa172bafe190ff84da62002a682",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
-      "Record ID": "combined:1c2f8f7ffceea4e9045e",
-      "Effect ID": "combined:1c2f8f7ffceea4e9045e",
+      "Record ID": "combined:25b3e1188a9f4e49675d",
+      "Effect ID": "combined:25b3e1188a9f4e49675d",
       "context_id": "20696660|Copper|Lung and bronchus cancer",
       "PMID": "20696660",
       "PMCID": "PMC2921219",
@@ -770,7 +786,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 482875,
-      "Cases": 7052,
+      "Cases": 7052.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -789,8 +805,8 @@
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "prospective cohort",
-      "Timing": "enrollment between 1995 and 2003 with mean follow-up of 7 years",
+      "Design": "prospective cohort study",
+      "Timing": "mean follow-up of 7 years",
       "Continent": "North America",
       "Population": "NIH-American Association of Retired Persons Diet and Health study participants who were cancer-free at enrollment",
       "Gender": "Mixed",
@@ -805,68 +821,62 @@
           "excerpt": "Due to dietary recall bias in case-control studies, our objective was to assess whether these findings hold in a prospective cohort study. We analyzed data from the NIH-American Association of Retired Persons Diet and Health study of 482,875 subjects (288,257 men and 194,618 women) who were cancer-free and completed a food frequency questionnaire at enrollment between 1995 and 2003.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
+          "location": "Methods sentence 2"
         },
         "cases": {
           "excerpt": "During a mean follow-up of 7 years, 7,052 lung cancer cases were identified.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
+          "location": "Results sentence 1"
         },
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
-        "comparison": {
-          "excerpt": "For all subjects, we observed no significant associations between total (diet + supplement) Ca, Mg, Fe, Cu, Se, and Zn intakes and lung cancer risk.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
-        },
+        "comparison": null,
         "design": {
-          "excerpt": "our objective was to assess whether these findings hold in a prospective cohort study",
+          "excerpt": "prospective cohort study",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
+          "location": "Objective sentence"
         },
         "timing": {
-          "excerpt": "completed a food frequency questionnaire at enrollment between 1995 and 2003",
+          "excerpt": "mean follow-up of 7 years",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
+          "location": "Results sentence 1"
         },
         "continent": {
           "excerpt": "NIH-American Association of Retired Persons Diet and Health study",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
+          "location": "Methods sentence 2"
         },
         "ethnicity": null,
         "gender": {
           "excerpt": "288,257 men and 194,618 women",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
+          "location": "Methods sentence 2"
         },
         "smoking_status": null,
         "exposure_quantification": {
           "excerpt": "total (diet + supplement) Ca, Mg, Fe, Cu, Se, and Zn intakes",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
+          "location": "Results sentence 2"
         },
         "exposure_measurement": {
           "excerpt": "completed a food frequency questionnaire at enrollment",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-          "location": "abstract"
+          "location": "Methods sentence 2"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "Due to dietary recall bias in case-control studies, our objective was to assess whether these findings hold in a prospective cohort study. We analyzed data from the NIH-American Association of Retired Persons Diet and Health study of 482,875 subjects (288,257 men and 194,618 women) who were cancer-free and completed a food frequency questionnaire at enrollment between 1995 and 2003.",
         "cases": "During a mean follow-up of 7 years, 7,052 lung cancer cases were identified.",
-        "comparison": "For all subjects, we observed no significant associations between total (diet + supplement) Ca, Mg, Fe, Cu, Se, and Zn intakes and lung cancer risk.",
-        "design": "our objective was to assess whether these findings hold in a prospective cohort study",
-        "timing": "completed a food frequency questionnaire at enrollment between 1995 and 2003",
+        "design": "prospective cohort study",
+        "timing": "mean follow-up of 7 years",
         "continent": "NIH-American Association of Retired Persons Diet and Health study",
         "gender": "288,257 men and 194,618 women",
         "exposure_quantification": "total (diet + supplement) Ca, Mg, Fe, Cu, Se, and Zn intakes",
@@ -877,54 +887,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "RR"
-        },
-        {
-          "field": "comparison_type",
-          "value": "High versus low"
-        },
-        {
-          "field": "evidence.exposure_quantification.excerpt",
-          "value": "total (diet + supplement) Ca, Mg, Fe, Cu, Se, and Zn intakes"
-        },
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_group",
-          "value": "higher"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "lower"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -934,17 +901,8 @@
         "total_n": 482875,
         "cases": 7052,
         "comparison_type": "High versus low",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher",
-        "reference_group": "lower",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "Cox proportional hazards models adjusted for potential confounders",
-        "subgroup": "all subjects",
-        "stratum": null,
-        "standard_error": null,
-        "design": "prospective cohort",
-        "timing": "enrollment between 1995 and 2003 with mean follow-up of 7 years",
+        "design": "prospective cohort study",
+        "timing": "mean follow-up of 7 years",
         "continent": "North America",
         "country": "United States",
         "population": "NIH-American Association of Retired Persons Diet and Health study participants who were cancer-free at enrollment",
@@ -960,124 +918,1037 @@
             "excerpt": "Due to dietary recall bias in case-control studies, our objective was to assess whether these findings hold in a prospective cohort study. We analyzed data from the NIH-American Association of Retired Persons Diet and Health study of 482,875 subjects (288,257 men and 194,618 women) who were cancer-free and completed a food frequency questionnaire at enrollment between 1995 and 2003.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
+            "location": "Methods sentence 2"
           },
           "cases": {
             "excerpt": "During a mean follow-up of 7 years, 7,052 lung cancer cases were identified.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
+            "location": "Results sentence 1"
           },
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
-          "comparison": {
-            "excerpt": "For all subjects, we observed no significant associations between total (diet + supplement) Ca, Mg, Fe, Cu, Se, and Zn intakes and lung cancer risk.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
-          },
+          "comparison": null,
           "design": {
-            "excerpt": "our objective was to assess whether these findings hold in a prospective cohort study",
+            "excerpt": "prospective cohort study",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
+            "location": "Objective sentence"
           },
           "timing": {
-            "excerpt": "completed a food frequency questionnaire at enrollment between 1995 and 2003",
+            "excerpt": "mean follow-up of 7 years",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
+            "location": "Results sentence 1"
           },
           "continent": {
             "excerpt": "NIH-American Association of Retired Persons Diet and Health study",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
+            "location": "Methods sentence 2"
           },
           "ethnicity": null,
           "gender": {
             "excerpt": "288,257 men and 194,618 women",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
+            "location": "Methods sentence 2"
           },
           "smoking_status": null,
           "exposure_quantification": {
             "excerpt": "total (diet + supplement) Ca, Mg, Fe, Cu, Se, and Zn intakes",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
+            "location": "Results sentence 2"
           },
           "exposure_measurement": {
             "excerpt": "completed a food frequency questionnaire at enrollment",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-            "location": "abstract"
+            "location": "Methods sentence 2"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "cd4381ab1b28ed160ad047b834f2d47646907d0275cc396693faca6da75e4d48",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
-        "r3_estimate_source": "r2_no_r3_estimate",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_original_comparison": null,
+        "direction_original_value": null,
+        "comparison_direction": "higher_vs_lower",
+        "direction_imputed": true,
         "direction_imputation_reason": "Protocol default high versus low",
+        "comparison_group": "higher",
         "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "0c1520a82f6830daae083177be3d0390cd09f41d0578a76e45404236f12a6dac",
-          "estimate_bundle_digest": "382fefc412e172562a8be1d9f97493d8a0d178839115947334b5b9c9dd87be54",
-          "numeric_fields": {
-            "total_n": 482875,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": "all subjects",
-            "comparison_type": null,
-            "adjusted_model": "Cox proportional hazards models adjusted for potential confounders"
-          }
-        },
-        "combined_derived_estimate": true
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d79294e09dcf389c5b13113a9ef4a9f24644cbe10e67200035afb891c762ebeb",
+        "estimate_bundle_digest": "26b4ad861ac89200729cd51d7bb0a126e8d684b898632bea8671013560f14e06"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "direction_imputed": true,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "higher",
       "reference_group": "lower",
       "unit": null,
       "scale": null,
-      "adjusted_model": "Cox proportional hazards models adjusted for potential confounders",
-      "subgroup": "all subjects",
+      "adjusted_model": null,
+      "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 49,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "ethnicity",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 46,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "exposure_unit",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Copper",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "19e0e32085d712579bee7eab9ddcbbd4c8a7b9252d9bfb263e2aa0349cf3f863",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e665be9c1fdd043755acf8c9436113ff3ed054e99d4ebfe8665db75a5d6489b1"
+    },
+    {
+      "Record ID": "combined:e99b40ce0e97432523df",
+      "Effect ID": "combined:e99b40ce0e97432523df",
+      "context_id": "20696660|Copper|Lung and bronchus cancer",
+      "PMID": "20696660",
+      "PMCID": "PMC2921219",
+      "Study": "Mahabir S et al. (2010) [PMID: 20696660] — estimate 2 · Mixed",
+      "Reference": "Mineral intake and lung cancer risk in the NIH-American Association of Retired Persons Diet and Health study.",
+      "Title": "Mineral intake and lung cancer risk in the NIH-American Association of Retired Persons Diet and Health study.",
+      "Authors": "Mahabir S, Forman MR, Dong YQ, Park Y, Hollenbeck A, Schatzkin A",
+      "Journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "Year": "2010",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+      "Direct Exposure": "Copper",
+      "direct_exposure": "Copper",
+      "Displayed Exposure": "Copper",
+      "Effect Type": "RR",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": null,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": "RR",
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 482875,
+      "Cases": 7052.0,
+      "SE": null,
+      "Quality Score": "Good",
+      "Quality %": 100.0,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "prospective cohort study",
+      "Timing": "mean follow-up of 7 years",
+      "Continent": "North America",
+      "Population": null,
+      "Gender": "Mixed",
+      "Ethnicity": "NA",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "High versus low",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": "supplement",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "Due to dietary recall bias in case-control studies, our objective was to assess whether these findings hold in a prospective cohort study. We analyzed data from the NIH-American Association of Retired Persons Diet and Health study of 482,875 subjects (288,257 men and 194,618 women) who were cancer-free and completed a food frequency questionnaire at enrollment between 1995 and 2003.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+          "location": "Methods sentence 2"
+        },
+        "cases": {
+          "excerpt": "During a mean follow-up of 7 years, 7,052 lung cancer cases were identified.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+          "location": "Results sentence 1"
+        },
+        "effect_size": null,
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": null,
+        "design": {
+          "excerpt": "prospective cohort study",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+          "location": "Objective sentence"
+        },
+        "timing": {
+          "excerpt": "mean follow-up of 7 years",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+          "location": "Results sentence 1"
+        },
+        "continent": {
+          "excerpt": "NIH-American Association of Retired Persons Diet and Health study",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+          "location": "Methods sentence 2"
+        },
+        "ethnicity": null,
+        "gender": {
+          "excerpt": "288,257 men and 194,618 women",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+          "location": "Methods sentence 2"
+        },
+        "smoking_status": null,
+        "exposure_quantification": {
+          "excerpt": "Mineral intake from supplements did not affect lung cancer risk.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+          "location": "Results sentence 9"
+        },
+        "exposure_measurement": {
+          "excerpt": "completed a food frequency questionnaire at enrollment",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+          "location": "Methods sentence 2"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "Due to dietary recall bias in case-control studies, our objective was to assess whether these findings hold in a prospective cohort study. We analyzed data from the NIH-American Association of Retired Persons Diet and Health study of 482,875 subjects (288,257 men and 194,618 women) who were cancer-free and completed a food frequency questionnaire at enrollment between 1995 and 2003.",
+        "cases": "During a mean follow-up of 7 years, 7,052 lung cancer cases were identified.",
+        "design": "prospective cohort study",
+        "timing": "mean follow-up of 7 years",
+        "continent": "NIH-American Association of Retired Persons Diet and Health study",
+        "gender": "288,257 men and 194,618 women",
+        "exposure_quantification": "Mineral intake from supplements did not affect lung cancer risk.",
+        "exposure_measurement": "completed a food frequency questionnaire at enrollment"
+      },
+      "exposure_measurement_supporting_text": "completed a food frequency questionnaire at enrollment",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 1,
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": null,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 482875,
+        "cases": 7052,
+        "comparison_type": "High versus low",
+        "design": "prospective cohort study",
+        "timing": "mean follow-up of 7 years",
+        "continent": "North America",
+        "country": "United States",
+        "population": null,
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "copper intake from supplements",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Due to dietary recall bias in case-control studies, our objective was to assess whether these findings hold in a prospective cohort study. We analyzed data from the NIH-American Association of Retired Persons Diet and Health study of 482,875 subjects (288,257 men and 194,618 women) who were cancer-free and completed a food frequency questionnaire at enrollment between 1995 and 2003.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+            "location": "Methods sentence 2"
+          },
+          "cases": {
+            "excerpt": "During a mean follow-up of 7 years, 7,052 lung cancer cases were identified.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+            "location": "Results sentence 1"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+            "location": "Objective sentence"
+          },
+          "timing": {
+            "excerpt": "mean follow-up of 7 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+            "location": "Results sentence 1"
+          },
+          "continent": {
+            "excerpt": "NIH-American Association of Retired Persons Diet and Health study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+            "location": "Methods sentence 2"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "288,257 men and 194,618 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+            "location": "Methods sentence 2"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Mineral intake from supplements did not affect lung cancer risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+            "location": "Results sentence 9"
+          },
+          "exposure_measurement": {
+            "excerpt": "completed a food frequency questionnaire at enrollment",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+            "location": "Methods sentence 2"
+          }
+        },
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_original_comparison": null,
+        "direction_original_value": null,
+        "comparison_direction": "higher_vs_lower",
+        "direction_imputed": true,
+        "direction_imputation_reason": "Protocol default high versus low",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "d79294e09dcf389c5b13113a9ef4a9f24644cbe10e67200035afb891c762ebeb",
+        "estimate_bundle_digest": "26b4ad861ac89200729cd51d7bb0a126e8d684b898632bea8671013560f14e06"
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "direction_imputed": true,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "higher",
+      "reference_group": "lower",
+      "unit": null,
+      "scale": null,
+      "adjusted_model": null,
+      "subgroup": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 49,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "ethnicity",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 46,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "exposure_unit",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Copper",
+      "subexposure_inherited": false,
+      "include_subexposures": "no",
+      "subexposure_projection_id": "fb7477398ac89860e2aea46bcbe203aabac4605c9d6d923058f2d445585bc06a"
+    },
+    {
+      "Record ID": "combined:dcdd9775c11009e2e1a0",
+      "Effect ID": "combined:dcdd9775c11009e2e1a0",
+      "context_id": "20696660|Copper|Lung and bronchus cancer",
+      "PMID": "20696660",
+      "PMCID": "PMC2921219",
+      "Study": "Mahabir S et al. (2010) [PMID: 20696660] — estimate 3 · Mixed",
+      "Reference": "Mineral intake and lung cancer risk in the NIH-American Association of Retired Persons Diet and Health study.",
+      "Title": "Mineral intake and lung cancer risk in the NIH-American Association of Retired Persons Diet and Health study.",
+      "Authors": "Mahabir S, Forman MR, Dong YQ, Park Y, Hollenbeck A, Schatzkin A",
+      "Journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "Year": "2010",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
+      "Direct Exposure": "Copper",
+      "direct_exposure": "Copper",
+      "Displayed Exposure": "Copper",
+      "Effect Type": "RR",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": null,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": "RR",
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 482875,
+      "Cases": 7052.0,
+      "SE": null,
+      "Quality Score": "Good",
+      "Quality %": 100.0,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "Prospective cohort",
+      "Timing": "Baseline intake assessed at enrollment; mean follow-up 7 years through 2003",
+      "Continent": "North America",
+      "Population": "NIH-AARP Diet and Health Study participants aged 50–71 years, cancer-free at baseline",
+      "Gender": "Mixed",
+      "Ethnicity": "Mixed",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "Mineral-intake categories versus lowest quintile; numerical copper estimates not shown",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": "dietary_component",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "After exclusions the analytical cohort consisted of 482,875 participants (n=288,257 men and n=194,618 women).",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Methods, Study population"
+        },
+        "cases": {
+          "excerpt": "Cases (7052)",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Results, baseline characteristics"
+        },
+        "effect_size": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Results, overall mineral associations"
+        },
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Methods, Statistical analysis"
+        },
+        "design": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Methods, Study population"
+        },
+        "timing": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Abstract, Results"
+        },
+        "continent": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Methods, Study population"
+        },
+        "ethnicity": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Results, baseline characteristics"
+        },
+        "gender": null,
+        "smoking_status": null,
+        "exposure_quantification": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Table footnote"
+        },
+        "exposure_measurement": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+          "location": "Methods, Dietary and risk factor assessment"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "After exclusions the analytical cohort consisted of 482,875 participants (n=288,257 men and n=194,618 women).",
+        "cases": "Cases (7052)",
+        "effect_size": "",
+        "comparison": "",
+        "design": "",
+        "timing": "",
+        "continent": "",
+        "ethnicity": "",
+        "exposure_quantification": "",
+        "exposure_measurement": ""
+      },
+      "exposure_measurement_supporting_text": "",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 2,
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": null,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 482875,
+        "cases": 7052,
+        "comparison_type": "Mineral-intake categories versus lowest quintile; numerical copper estimates not shown",
+        "design": "Prospective cohort",
+        "timing": "Baseline intake assessed at enrollment; mean follow-up 7 years through 2003",
+        "continent": "North America",
+        "country": "USA",
+        "population": "NIH-AARP Diet and Health Study participants aged 50–71 years, cancer-free at baseline",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Copper intake; numerical estimates not shown",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "After exclusions the analytical cohort consisted of 482,875 participants (n=288,257 men and n=194,618 women).",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Methods, Study population"
+          },
+          "cases": {
+            "excerpt": "Cases (7052)",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Results, baseline characteristics"
+          },
+          "effect_size": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Results, overall mineral associations"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Methods, Statistical analysis"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Methods, Study population"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Abstract, Results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Methods, Study population"
+          },
+          "ethnicity": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Results, baseline characteristics"
+          },
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Table footnote"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
+            "location": "Methods, Dietary and risk factor assessment"
+          }
+        },
+        "ethnicity": "Mixed",
+        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+        "ethnicity_supporting_text": "USA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_imputed": false,
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "04aaf02650424b9098dfbcdf7863b975b3057fff9d67ec345f62a861afd4e270",
+        "estimate_bundle_digest": "28758170efa656efc8811bae7182b52f122cb40725a081fa2e49e0512a0cac25"
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "direction_imputed": false,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "higher",
+      "reference_group": "lower",
+      "unit": null,
+      "scale": null,
+      "adjusted_model": null,
+      "subgroup": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 49,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "ethnicity",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 46,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "exposure_unit",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Copper",
+      "subexposure_inherited": false,
+      "include_subexposures": "no",
+      "subexposure_projection_id": "554fd5d06f1145567992405d0008c23473e1bf00602742845a31314bb102b53f"
     },
     {
       "Record ID": "combined:50aed437698dc52228ac",
@@ -1203,7 +2074,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -1315,7 +2186,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -1451,13 +2322,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": 3,
       "subexposure_source": "Copper",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "5c856481f6a6d32b23f7e49b26968b73b05fbd890026b00faefdc1e849609635",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:9adc47b3e71d3a829d2e",
@@ -1765,8 +2652,8 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:c08f4d14387697f4c0fd",
-      "Effect ID": "combined:c08f4d14387697f4c0fd",
+      "Record ID": "combined:5644605f7e8e52c01765",
+      "Effect ID": "combined:5644605f7e8e52c01765",
       "context_id": "30991224|Copper|Lung and bronchus cancer",
       "PMID": "30991224",
       "PMCID": "",
@@ -1792,29 +2679,29 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1760,
-      "Cases": 440,
+      "Cases": 440.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality Score": "Fair",
+      "Quality %": 50.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Unclear",
         "q7": "Unclear",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Yes",
         "q10": "Yes",
         "q11": "NA",
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "nested case-control",
-      "Timing": "baseline plasma measured before lung cancer incidence",
+      "Design": "Nested case-control study",
+      "Timing": "Baseline plasma measurement before incident lung cancer",
       "Continent": null,
-      "Population": "Dongfeng-Tongji Cohort participants",
+      "Population": "Dongfeng-Tongji Cohort",
       "Gender": "Mixed",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
@@ -1827,59 +2714,53 @@
           "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract; total_n derived from reported group counts 440 + 1320 = 1760"
+          "location": "Methods; total_n derived from reported group counts 440 + 1320 = 1760"
         },
         "cases": {
           "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         },
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
         "comparison": null,
         "design": {
-          "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls",
+          "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         },
         "timing": {
           "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         },
         "continent": null,
         "ethnicity": null,
-        "gender": {
-          "excerpt": "These effects were pronounced among males.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
-        },
+        "gender": null,
         "smoking_status": null,
         "exposure_quantification": {
-          "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured",
+          "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         },
         "exposure_measurement": {
           "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
         "cases": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
-        "design": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls",
+        "design": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
         "timing": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
-        "gender": "These effects were pronounced among males.",
-        "exposure_quantification": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured",
+        "exposure_quantification": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
         "exposure_measurement": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated."
       },
       "exposure_measurement_supporting_text": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
@@ -1887,30 +2768,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "evidence.timing.excerpt",
-          "value": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated."
-        },
-        {
-          "field": "evidence.exposure_measurement.excerpt",
-          "value": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated."
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -1920,23 +2782,14 @@
         "total_n": 1760,
         "cases": 440,
         "comparison_type": null,
-        "comparison_direction": null,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "nested case-control",
-        "timing": "baseline plasma measured before lung cancer incidence",
+        "design": "Nested case-control study",
+        "timing": "Baseline plasma measurement before incident lung cancer",
         "continent": null,
         "country": null,
-        "population": "Dongfeng-Tongji Cohort participants",
+        "population": "Dongfeng-Tongji Cohort",
         "gender": "Mixed",
         "smoking_status": "NA",
-        "exposure_quantification": "baseline plasma concentrations of essential metals including copper",
+        "exposure_quantification": "Baseline plasma concentration of copper",
         "exposure_subtype": "human_biomarker",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
@@ -1946,95 +2799,70 @@
             "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract; total_n derived from reported group counts 440 + 1320 = 1760"
+            "location": "Methods; total_n derived from reported group counts 440 + 1320 = 1760"
           },
           "cases": {
             "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           },
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
           "comparison": null,
           "design": {
-            "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls",
+            "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           },
           "timing": {
             "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           },
           "continent": null,
           "ethnicity": null,
-          "gender": {
-            "excerpt": "These effects were pronounced among males.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
-          },
+          "gender": null,
           "smoking_status": null,
           "exposure_quantification": {
-            "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured",
+            "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           },
           "exposure_measurement": {
             "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "9ea2a97d29bf1f2519f288b2a701462da510ed06952de01a4e543d9aac1741f4",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "9c81b7f89daef800c8ee62c1ceb5365934ff8e498feed469985117517bd38a72",
-          "estimate_bundle_digest": "f9b44a3c9a23bef229f6a09e1aa30de39568344ee4ee95396d4c0772fcc2ba51",
-          "numeric_fields": {
-            "total_n": 1760,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": null,
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9c81b7f89daef800c8ee62c1ceb5365934ff8e498feed469985117517bd38a72",
+        "estimate_bundle_digest": "f9b44a3c9a23bef229f6a09e1aa30de39568344ee4ee95396d4c0772fcc2ba51"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": null,
@@ -2045,12 +2873,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Copper",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "bb7d30f29bb7a26ba1cf4cecc8a9a5b480155f53cb3da63fa5ce7cf15b94090f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c850c3bf4f713dc6de9c9ee488b2d0eb749d212b08ac883aea967194a15cf6cb"
     },
     {
       "Record ID": "combined:16cf6d76a1b44145c0ef",
@@ -2133,7 +3017,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -2208,7 +3092,7 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -2307,13 +3191,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Copper",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "d210d2adf6bbb2575c65160663c98a3896b4b8a4c1869adda8f3357f51775da8",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:287487e63846ca17f1c6",
@@ -2713,7 +3613,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -2820,7 +3720,7 @@
       "adjusted_model": "matched for sex, age, smoking habits, and residence",
       "subgroup": null,
       "stratum": null,
-      "manual_review_pending": true,
+      "manual_review_pending": false,
       "provisional_ui_selection": {
         "version": "provisional-human-review-2026-09-07-v2",
         "pending": true,
@@ -2951,13 +3851,29 @@
         "overrides_pending_astra_partial": false
       },
       "manual_poolable": false,
-      "display_only_reason": "Use the non-excluded pipeline for display; quantitative inputs remain incomplete.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Copper",
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "ab9f6817875d45e9ada037c12dfa23e4dbc48f5fe4a071c83770f5480055de02",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": true
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:039b2c0c91ed36914643",
@@ -3986,381 +4902,6 @@
       "subexposure_projection_id": "0ae0690fa0593015d503c26ec7f9a98e722f40ae69b73627b3a34462e1c6a638",
       "subexposure_pooling_selected": false,
       "subexposure_pooling_reason": "Another exposure estimate from this study is selected to avoid counting the same population twice."
-    },
-    {
-      "Record ID": "combined:9f77ceadb59b8bd5a0f6",
-      "Effect ID": "combined:9f77ceadb59b8bd5a0f6",
-      "context_id": "20696660|Copper|Lung and bronchus cancer",
-      "PMID": "20696660",
-      "PMCID": "PMC2921219",
-      "Study": "Mahabir S et al. (2010) [PMID: 20696660] — estimate 3 · Mixed",
-      "Reference": "Mineral intake and lung cancer risk in the NIH-American Association of Retired Persons Diet and Health study.",
-      "Title": "Mineral intake and lung cancer risk in the NIH-American Association of Retired Persons Diet and Health study.",
-      "Authors": "Mahabir S, Forman MR, Dong YQ, Park Y, Hollenbeck A, Schatzkin A",
-      "Journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
-      "Year": "2010",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/20696660/",
-      "Direct Exposure": "Copper",
-      "direct_exposure": "Copper",
-      "Displayed Exposure": "Copper",
-      "Effect Type": "RR",
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "RR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 482875,
-      "Cases": 7052,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 100.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Yes",
-        "q10": "Yes",
-        "q11": "Yes",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "cohort",
-      "Timing": "prospective",
-      "Continent": "North America",
-      "Population": "NIH-AARP Diet and Health Study participants aged 50-71 years at baseline",
-      "Gender": "Mixed",
-      "Ethnicity": "Mixed",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": "quintiles",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": "dietary_component",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "After exclusions the analytical cohort consisted of 482,875 participants (n=288,257 men and n=194,618 women).",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Methods, Study population, paragraph 1"
-        },
-        "cases": {
-          "excerpt": "Cases (7052)",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Results, paragraph 1"
-        },
-        "effect_size": {
-          "excerpt": "",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Results, paragraph 3"
-        },
-        "confidence_interval": {
-          "excerpt": "data not shown for Cu, Se, Zn since no significant associations were found",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Results, paragraph 3"
-        },
-        "p_value": {
-          "excerpt": "no significant associations between total (diet + supplement) Ca, Fe, Cu, Se, and Zn intakes and lung cancer risk",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Results, paragraph 3"
-        },
-        "comparison": {
-          "excerpt": "estimate relative risks (RRs) and 95% confidence intervals (95% CI) for each quintile of mineral intake (total intake, dietary intake, and intake from supplements) compared with the lowest quintile",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Methods, Statistical analysis, paragraph 1"
-        },
-        "design": {
-          "excerpt": "The NIH-AARP Diet and Health prospective cohort study",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Methods, Study population, paragraph 1"
-        },
-        "timing": {
-          "excerpt": "followed from enrollment in 1995 through to December 31, 2003.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Methods, Follow-up of cohort, paragraph 1"
-        },
-        "continent": {
-          "excerpt": "eight states in the USA",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Methods, Study population, paragraph 1"
-        },
-        "ethnicity": {
-          "excerpt": "About 91% (441,752) were non-Hispanic whites.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Results, paragraph 1"
-        },
-        "gender": {
-          "excerpt": "482,875 subjects (288,257 men and 194,618 women)",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Methods, paragraph 1"
-        },
-        "smoking_status": {
-          "excerpt": "Most participants were former smokers (237,216 or 49%)",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Results, paragraph 1"
-        },
-        "exposure_quantification": {
-          "excerpt": "",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Table 1b"
-        },
-        "exposure_measurement": {
-          "excerpt": "dietary intake was assessed by using a validated 124-item food frequency questionnaire (FFQ)",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-          "location": "Methods, Dietary and risk factor assessment, paragraph 1"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "After exclusions the analytical cohort consisted of 482,875 participants (n=288,257 men and n=194,618 women).",
-        "cases": "Cases (7052)",
-        "effect_size": "",
-        "confidence_interval": "data not shown for Cu, Se, Zn since no significant associations were found",
-        "p_value": "no significant associations between total (diet + supplement) Ca, Fe, Cu, Se, and Zn intakes and lung cancer risk",
-        "comparison": "estimate relative risks (RRs) and 95% confidence intervals (95% CI) for each quintile of mineral intake (total intake, dietary intake, and intake from supplements) compared with the lowest quintile",
-        "design": "The NIH-AARP Diet and Health prospective cohort study",
-        "timing": "followed from enrollment in 1995 through to December 31, 2003.",
-        "continent": "eight states in the USA",
-        "ethnicity": "About 91% (441,752) were non-Hispanic whites.",
-        "gender": "482,875 subjects (288,257 men and 194,618 women)",
-        "smoking_status": "Most participants were former smokers (237,216 or 49%)",
-        "exposure_quantification": "",
-        "exposure_measurement": "dietary intake was assessed by using a validated 124-item food frequency questionnaire (FFQ)"
-      },
-      "exposure_measurement_supporting_text": "dietary intake was assessed by using a validated 124-item food frequency questionnaire (FFQ)",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 2,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "RR"
-        },
-        {
-          "field": "comparison_group",
-          "value": "higher"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "lower"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": "RR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 482875,
-        "cases": 7052,
-        "comparison_type": "quintiles",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher",
-        "reference_group": "lower",
-        "unit": "mg/d",
-        "scale": "quintiles",
-        "adjusted_model": "Adjusted for age (continuous), sex, race/ethnicity, education, cigarette smoke dose, smoke quit, BMI (continuous), physical activity, alcohol intake (continuous) and food calories + total other minerals (diet + supplement)",
-        "subgroup": "All subjects",
-        "stratum": null,
-        "standard_error": null,
-        "design": "cohort",
-        "timing": "prospective",
-        "continent": "North America",
-        "country": "United States",
-        "population": "NIH-AARP Diet and Health Study participants aged 50-71 years at baseline",
-        "gender": "Mixed",
-        "smoking_status": "NA",
-        "exposure_quantification": "Total Cu (diet + supplement)",
-        "exposure_subtype": "dietary_component",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "After exclusions the analytical cohort consisted of 482,875 participants (n=288,257 men and n=194,618 women).",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Methods, Study population, paragraph 1"
-          },
-          "cases": {
-            "excerpt": "Cases (7052)",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Results, paragraph 1"
-          },
-          "effect_size": {
-            "excerpt": "",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Results, paragraph 3"
-          },
-          "confidence_interval": {
-            "excerpt": "data not shown for Cu, Se, Zn since no significant associations were found",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Results, paragraph 3"
-          },
-          "p_value": {
-            "excerpt": "no significant associations between total (diet + supplement) Ca, Fe, Cu, Se, and Zn intakes and lung cancer risk",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Results, paragraph 3"
-          },
-          "comparison": {
-            "excerpt": "estimate relative risks (RRs) and 95% confidence intervals (95% CI) for each quintile of mineral intake (total intake, dietary intake, and intake from supplements) compared with the lowest quintile",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Methods, Statistical analysis, paragraph 1"
-          },
-          "design": {
-            "excerpt": "The NIH-AARP Diet and Health prospective cohort study",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Methods, Study population, paragraph 1"
-          },
-          "timing": {
-            "excerpt": "followed from enrollment in 1995 through to December 31, 2003.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Methods, Follow-up of cohort, paragraph 1"
-          },
-          "continent": {
-            "excerpt": "eight states in the USA",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Methods, Study population, paragraph 1"
-          },
-          "ethnicity": {
-            "excerpt": "About 91% (441,752) were non-Hispanic whites.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Results, paragraph 1"
-          },
-          "gender": {
-            "excerpt": "482,875 subjects (288,257 men and 194,618 women)",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Methods, paragraph 1"
-          },
-          "smoking_status": {
-            "excerpt": "Most participants were former smokers (237,216 or 49%)",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Results, paragraph 1"
-          },
-          "exposure_quantification": {
-            "excerpt": "",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Table 1b"
-          },
-          "exposure_measurement": {
-            "excerpt": "dietary intake was assessed by using a validated 124-item food frequency questionnaire (FFQ)",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921219/",
-            "location": "Methods, Dietary and risk factor assessment, paragraph 1"
-          }
-        },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "NA_no_exact_sol_identity",
-        "smoking_status_source_identity_digest": null,
-        "ethnicity": "Mixed",
-        "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
-        "ethnicity_supporting_text": "About 91% (441,752) were non-Hispanic whites.",
-        "r3_estimate_source": "r3_new_estimate_unmatched",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "86c0653338f60d2361ae22c9e4675914e448974b19ed1c0cb083e5f0e1a46799",
-          "estimate_bundle_digest": "b4135ef07c5efcad057d97618aefabcfdbd34a92373fd5c0de2dea860276b79d",
-          "numeric_fields": {
-            "total_n": 482875,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": "All subjects",
-            "comparison_type": "quintiles",
-            "adjusted_model": "Adjusted for age (continuous), sex, race/ethnicity, education, cigarette smoke dose, smoke quit, BMI (continuous), physical activity, alcohol intake (continuous) and food calories + total other minerals (diet + supplement)"
-          }
-        },
-        "combined_derived_estimate": true
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher",
-      "reference_group": "lower",
-      "unit": "mg/d",
-      "scale": "quintiles",
-      "adjusted_model": "Adjusted for age (continuous), sex, race/ethnicity, education, cigarette smoke dose, smoke quit, BMI (continuous), physical activity, alcohol intake (continuous) and food calories + total other minerals (diet + supplement)",
-      "subgroup": "All subjects",
-      "stratum": null,
-      "Estimated Cases": null,
-      "subexposure_source": "Copper",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "4b677eb340238e3a54bdaca492882035530a5d2c6607a245794e67e8fcb39de6",
-      "subexposure_pooling_selected": false
     }
   ],
   "exposure": "Copper",
@@ -4372,9 +4913,11 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

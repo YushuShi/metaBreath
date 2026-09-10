@@ -124,13 +124,14 @@
         const plots=data.forest_plots || {}, scale=state.forest_scale;
         const primary=plots.log;
         if ($('forest-plot') && (primary || data.plot_url)) $('forest-plot').src=plotUrl(primary || data.plot_url);
+        const smokingSuffix = data.smoking_status ? `-smoking-${normalize(data.smoking_status)}` : '';
         const main=$('download-forest-png');
-        if (main) {const url=plotUrl(primary || data.plot_url);if(url)main.href=url;else main.removeAttribute('href');main.download=`${disease()?.id || 'analysis'}-${state.effect_measure}-${scale}-forest.png`;main.setAttribute('aria-disabled',url ? 'false' : 'true');}
+        if (main) {const url=plotUrl(primary || data.plot_url);if(url)main.href=url;else main.removeAttribute('href');main.download=`${disease()?.id || 'analysis'}-${state.effect_measure}-${scale}${smokingSuffix}-forest.png`;main.setAttribute('aria-disabled',url ? 'false' : 'true');}
         const funnel=$('download-funnel-png'), funnelUrl=plotUrl(data.funnel_plot_url);
         if ($('funnel-plot') && funnelUrl) $('funnel-plot').src=funnelUrl;
         if (funnel) {
             if(funnelUrl)funnel.href=funnelUrl;else funnel.removeAttribute('href');
-            funnel.download=`${disease()?.id || normalize($('disease')?.selectedOptions?.[0]?.textContent || $('disease')?.value) || 'analysis'}-${normalize($('exposure')?.value) || 'exposure'}-funnel.png`;
+            funnel.download=`${disease()?.id || normalize($('disease')?.selectedOptions?.[0]?.textContent || $('disease')?.value) || 'analysis'}-${normalize($('exposure')?.value) || 'exposure'}${smokingSuffix}-funnel.png`;
             funnel.setAttribute('aria-disabled',funnelUrl ? 'false' : 'true');
         }
         if ($('forest-scale-label')) $('forest-scale-label').textContent=`${state.effect_measure} · logarithmic axis · ${scale==='both' ? 'original and natural-log' : scale==='log' ? 'natural-log' : 'original'} effect and CI labels`;

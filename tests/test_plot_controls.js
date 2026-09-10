@@ -29,6 +29,8 @@ const sandbox = {document,MutationObserver:class{constructor(cb){this.cb=cb;}obs
  assert.equal(draws[0],image);
  assert.deepEqual(sizes[0],[1120,770,'image/png']);
  assert.deepEqual(downloads,['breast_cancer-vitamin_a-baujat.png']);
+ image.dataset={smokingStatus:'past'};observers.get(image)();
+ assert.equal(button.download,'breast_cancer-vitamin_a-smoking-past-baujat.png');
  delete attrs.src;observers.get(image)();
  assert.equal(button.getAttribute('aria-disabled'),'true');assert.equal(button.href,undefined);
  await listeners.click({preventDefault(){}});assert.equal(downloads.length,1);

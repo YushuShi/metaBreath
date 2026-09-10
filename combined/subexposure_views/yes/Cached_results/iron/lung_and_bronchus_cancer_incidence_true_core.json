@@ -2056,7 +2056,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [
         "total_n",
         "effect_size",
@@ -2172,13 +2172,30 @@
       "subgroup": null,
       "stratum": null,
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": 3,
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "a080bb2578c24b76929acbea9b60be111ab75881f36dab4678ac73ba5f5e1df7",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
       "Record ID": "combined:dc7be24ae46d14405969",
@@ -2208,7 +2225,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1197,
-      "Cases": 332,
+      "Cases": 332.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 80.0,
@@ -2319,17 +2336,7 @@
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -2436,18 +2443,7 @@
         "ethnicity": "Mixed",
         "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
         "ethnicity_supporting_text": "among the multiethnic population of Hawaii",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": null,
@@ -2458,12 +2454,72 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 14,
+            "extraction_fields": [
+              [
+                "cases",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "8e8a5b403eaf7ab767d0010410422c43e9522d97da5c3103cedad1007cb33707",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "4e61277e839024bcd8973e3c6dc7717524e1e35f09ced082a76ccaa2d905f5ee"
     },
     {
       "Record ID": "combined:76aacb28789ed9c314e4",
@@ -3251,7 +3307,7 @@
       "context_id": "29574909|Iron|Lung and bronchus cancer",
       "PMID": "29574909",
       "PMCID": "",
-      "Study": "Quintana Pacheco DA et al. (2018) [PMID: 29574909] — estimate 1 · Mixed · ChatGPT review candidate",
+      "Study": "Quintana Pacheco DA et al. (2018) [PMID: 29574909] — estimate 1 · Mixed",
       "Reference": "Iron status in relation to cancer risk and mortality: Findings from a population-based prospective study.",
       "Title": "Iron status in relation to cancer risk and mortality: Findings from a population-based prospective study.",
       "Authors": "Quintana Pacheco DA, Sookthai D, Graf ME, Schübel R, Johnson T, Katzke VA, Kaaks R, Kühn T",
@@ -3273,7 +3329,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": null,
-      "Cases": 195,
+      "Cases": 195.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 45.5,
@@ -3357,10 +3413,8 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -3465,260 +3519,74 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
-      "subexposure_source": "Iron",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "7f7bf86bc4676adfe75ed6d1097943036ec9cf7fd810043972fa156bd4706f9e",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:63c2f3e287228c1881f5",
-      "Effect ID": "combined:63c2f3e287228c1881f5",
-      "context_id": "29574909|Iron|Lung and bronchus cancer",
-      "PMID": "29574909",
-      "PMCID": "",
-      "Study": "Quintana Pacheco DA et al. (2018) [PMID: 29574909] — estimate 1 · Mixed · Claude+Gemini review candidate",
-      "Reference": "Iron status in relation to cancer risk and mortality: Findings from a population-based prospective study.",
-      "Title": "Iron status in relation to cancer risk and mortality: Findings from a population-based prospective study.",
-      "Authors": "Quintana Pacheco DA, Sookthai D, Graf ME, Schübel R, Johnson T, Katzke VA, Kaaks R, Kühn T",
-      "Journal": "International journal of cancer",
-      "Year": "2018",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-      "Direct Exposure": "Iron",
-      "direct_exposure": "Iron",
-      "Displayed Exposure": "Iron",
-      "Effect Type": null,
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": null,
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 2738,
-      "Cases": 195,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 72.7,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Unclear",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "prospective case-cohort study",
-      "Timing": "prediagnostic serum concentrations measured before cancer diagnosis",
-      "Continent": "Europe",
-      "Population": "population-based EPIC-Heidelberg Study participants",
-      "Gender": "Mixed",
-      "Ethnicity": "NA",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": null,
-      "exposure_measurement_type": "human_biospecimen",
-      "exposure_subtype": "human_biomarker",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "A case-cohort sample of the population-based EPIC-Heidelberg Study including a random subcohort (n = 2738) and incident cases of breast cancer (n = 627), prostate cancer (n = 554), lung cancer (n = 195), colorectal cancer (n = 256) and cancer death (n = 759) was used. Ferritin levels were inversely associated with breast cancer risk in the multivariable Cox regression model, with a hazard ratio (HR) of 0.67 [95% confidence interval: 0.49, 0.92] for women in the highest quartile compared to those in the lowest quartile.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-          "location": "abstract, methods"
-        },
-        "cases": {
-          "excerpt": "A case-cohort sample of the population-based EPIC-Heidelberg Study including a random subcohort (n = 2738) and incident cases of breast cancer (n = 627), prostate cancer (n = 554), lung cancer (n = 195), colorectal cancer (n = 256) and cancer death (n = 759) was used.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-          "location": "abstract, methods"
-        },
-        "effect_size": null,
-        "confidence_interval": null,
-        "p_value": null,
-        "comparison": null,
-        "design": {
-          "excerpt": "A case-cohort sample of the population-based EPIC-Heidelberg Study",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-          "location": "abstract, methods"
-        },
-        "timing": {
-          "excerpt": "we evaluated prediagnostic serum concentrations of ferritin, iron and transferrin as well as transferrin saturation (TSAT) in relation to cancer risk",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-          "location": "abstract, methods"
-        },
-        "continent": {
-          "excerpt": "the population-based EPIC-Heidelberg Study",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-          "location": "abstract, methods"
-        },
-        "ethnicity": null,
-        "gender": null,
-        "smoking_status": null,
-        "exposure_quantification": {
-          "excerpt": "prediagnostic serum concentrations of ferritin, iron and transferrin as well as transferrin saturation (TSAT)",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-          "location": "abstract, methods"
-        },
-        "exposure_measurement": {
-          "excerpt": "prediagnostic serum concentrations of ferritin, iron and transferrin",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-          "location": "abstract, methods"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "A case-cohort sample of the population-based EPIC-Heidelberg Study including a random subcohort (n = 2738) and incident cases of breast cancer (n = 627), prostate cancer (n = 554), lung cancer (n = 195), colorectal cancer (n = 256) and cancer death (n = 759) was used. Ferritin levels were inversely associated with breast cancer risk in the multivariable Cox regression model, with a hazard ratio (HR) of 0.67 [95% confidence interval: 0.49, 0.92] for women in the highest quartile compared to those in the lowest quartile.",
-        "cases": "A case-cohort sample of the population-based EPIC-Heidelberg Study including a random subcohort (n = 2738) and incident cases of breast cancer (n = 627), prostate cancer (n = 554), lung cancer (n = 195), colorectal cancer (n = 256) and cancer death (n = 759) was used.",
-        "design": "A case-cohort sample of the population-based EPIC-Heidelberg Study",
-        "timing": "we evaluated prediagnostic serum concentrations of ferritin, iron and transferrin as well as transferrin saturation (TSAT) in relation to cancer risk",
-        "continent": "the population-based EPIC-Heidelberg Study",
-        "exposure_quantification": "prediagnostic serum concentrations of ferritin, iron and transferrin as well as transferrin saturation (TSAT)",
-        "exposure_measurement": "prediagnostic serum concentrations of ferritin, iron and transferrin"
-      },
-      "exposure_measurement_supporting_text": "prediagnostic serum concentrations of ferritin, iron and transferrin",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 2738,
-        "cases": 195,
-        "comparison_type": null,
-        "comparison_direction": null,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariable Cox regression",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "prospective case-cohort study",
-        "timing": "prediagnostic serum concentrations measured before cancer diagnosis",
-        "continent": "Europe",
-        "country": "Germany",
-        "population": "population-based EPIC-Heidelberg Study participants",
-        "gender": "Mixed",
-        "smoking_status": "NA",
-        "exposure_quantification": "prediagnostic serum concentrations of iron, ferritin, transferrin and transferrin saturation",
-        "exposure_subtype": "human_biomarker",
-        "exposure_measurement_type": "human_biospecimen",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "A case-cohort sample of the population-based EPIC-Heidelberg Study including a random subcohort (n = 2738) and incident cases of breast cancer (n = 627), prostate cancer (n = 554), lung cancer (n = 195), colorectal cancer (n = 256) and cancer death (n = 759) was used. Ferritin levels were inversely associated with breast cancer risk in the multivariable Cox regression model, with a hazard ratio (HR) of 0.67 [95% confidence interval: 0.49, 0.92] for women in the highest quartile compared to those in the lowest quartile.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-            "location": "abstract, methods"
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           },
-          "cases": {
-            "excerpt": "A case-cohort sample of the population-based EPIC-Heidelberg Study including a random subcohort (n = 2738) and incident cases of breast cancer (n = 627), prostate cancer (n = 554), lung cancer (n = 195), colorectal cancer (n = 256) and cancer death (n = 759) was used.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-            "location": "abstract, methods"
-          },
-          "effect_size": null,
-          "confidence_interval": null,
-          "p_value": null,
-          "comparison": null,
-          "design": {
-            "excerpt": "A case-cohort sample of the population-based EPIC-Heidelberg Study",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-            "location": "abstract, methods"
-          },
-          "timing": {
-            "excerpt": "we evaluated prediagnostic serum concentrations of ferritin, iron and transferrin as well as transferrin saturation (TSAT) in relation to cancer risk",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-            "location": "abstract, methods"
-          },
-          "continent": {
-            "excerpt": "the population-based EPIC-Heidelberg Study",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-            "location": "abstract, methods"
-          },
-          "ethnicity": null,
-          "gender": null,
-          "smoking_status": null,
-          "exposure_quantification": {
-            "excerpt": "prediagnostic serum concentrations of ferritin, iron and transferrin as well as transferrin saturation (TSAT)",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-            "location": "abstract, methods"
-          },
-          "exposure_measurement": {
-            "excerpt": "prediagnostic serum concentrations of ferritin, iron and transferrin",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29574909/",
-            "location": "abstract, methods"
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "ci_wald_source_estimate_identity_digest": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "p_value_wald_source_estimate_identity_digest": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "c8304003f1a3f96b91031f9b56a25e216b9c2679080e455e65bb0cdb18c230bb",
-        "estimate_bundle_digest": "974e5ae4fc84a2e465913383d6b884349e71da7f7acc7a9ea07190a562b31450",
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "bbeebbcdc0a1585ca4d32291ff1a18f12a36deb67f0acf657bcf2c8bee6d091e",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2"
+        "equal_information": true
       },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "comparison_direction": null,
-      "comparison_group": null,
-      "reference_group": null,
-      "unit": null,
-      "scale": null,
-      "adjusted_model": "multivariable Cox regression",
-      "subgroup": null,
-      "stratum": null,
-      "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "8875b3dd9aa5c1c1be15193fa1ddcff84f72f80b1559121b8bce5bd1397e89e2",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "9f55c0ef9843f7ca80fb6bc101875830d8cc9b98b8363cbdc9ea76731682a9d6"
     },
     {
       "Record ID": "combined:2eaa154effd81bcd80c2",
@@ -4177,7 +4045,7 @@
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
       "combined_source": "claude_gemini",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [
         "total_n",
         "effect_size",
@@ -4328,17 +4196,34 @@
       "subgroup": null,
       "stratum": null,
       "manual_poolable": false,
-      "display_only_reason": "Key numeric disagreement; both track candidates retained for manual review.",
+      "display_only_reason": "EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.",
       "Estimated Cases": null,
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "3073f36e9404ce4219b59fd3300f51672b261690e04fe898c9c507b202115a72",
-      "subexposure_pooling_selected": false
+      "subexposure_pooling_selected": false,
+      "nonpoolable_status_previous": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "scientific_pooling_eligible": null,
+        "policy_poolable": false,
+        "Primary Estimate": false,
+        "subexposure_pooling_selected": false,
+        "display_only": null,
+        "requires_key_review": true,
+        "manual_review_pending": null
+      },
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE"
+      }
     },
     {
-      "Record ID": "combined:371a8f037197ae56ea83",
-      "Effect ID": "combined:371a8f037197ae56ea83",
+      "Record ID": "combined:956cb7dfd898337efd52",
+      "Effect ID": "combined:956cb7dfd898337efd52",
       "context_id": "30991224|Iron|Lung and bronchus cancer",
       "PMID": "30991224",
       "PMCID": "",
@@ -4364,29 +4249,29 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1760,
-      "Cases": 440,
+      "Cases": 440.0,
       "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 80.0,
+      "Quality Score": "Fair",
+      "Quality %": 50.0,
       "JBI": {
         "q1": "Yes",
         "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
         "q5": "Yes",
         "q6": "Unclear",
         "q7": "Unclear",
-        "q8": "Yes",
+        "q8": "Unclear",
         "q9": "Yes",
         "q10": "Yes",
         "q11": "NA",
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "nested case-control",
-      "Timing": "baseline plasma measured before lung cancer incidence",
+      "Design": "Nested case-control study",
+      "Timing": "Baseline plasma measurement before incident lung cancer",
       "Continent": null,
-      "Population": "Dongfeng-Tongji Cohort participants",
+      "Population": "Dongfeng-Tongji Cohort",
       "Gender": "Mixed",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
@@ -4399,59 +4284,53 @@
           "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract; total_n derived from reported group counts 440 + 1320 = 1760"
+          "location": "Methods; total_n derived from reported group counts 440 + 1320 = 1760"
         },
         "cases": {
           "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         },
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
         "comparison": null,
         "design": {
-          "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls",
+          "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         },
         "timing": {
           "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         },
         "continent": null,
         "ethnicity": null,
-        "gender": {
-          "excerpt": "These effects were pronounced among males.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
-        },
+        "gender": null,
         "smoking_status": null,
         "exposure_quantification": {
-          "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured",
+          "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         },
         "exposure_measurement": {
           "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-          "location": "abstract"
+          "location": "Methods"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
         "cases": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
-        "design": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls",
+        "design": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
         "timing": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
-        "gender": "These effects were pronounced among males.",
-        "exposure_quantification": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured",
+        "exposure_quantification": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
         "exposure_measurement": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated."
       },
       "exposure_measurement_supporting_text": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
@@ -4459,30 +4338,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "evidence.timing.excerpt",
-          "value": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated."
-        },
-        {
-          "field": "evidence.exposure_measurement.excerpt",
-          "value": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated."
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -4492,23 +4352,14 @@
         "total_n": 1760,
         "cases": 440,
         "comparison_type": null,
-        "comparison_direction": null,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "nested case-control",
-        "timing": "baseline plasma measured before lung cancer incidence",
+        "design": "Nested case-control study",
+        "timing": "Baseline plasma measurement before incident lung cancer",
         "continent": null,
         "country": null,
-        "population": "Dongfeng-Tongji Cohort participants",
+        "population": "Dongfeng-Tongji Cohort",
         "gender": "Mixed",
         "smoking_status": "NA",
-        "exposure_quantification": "baseline plasma concentrations of essential metals including iron",
+        "exposure_quantification": "Baseline plasma concentration of iron",
         "exposure_subtype": "human_biomarker",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
@@ -4518,95 +4369,70 @@
             "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract; total_n derived from reported group counts 440 + 1320 = 1760"
+            "location": "Methods; total_n derived from reported group counts 440 + 1320 = 1760"
           },
           "cases": {
             "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           },
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
           "comparison": null,
           "design": {
-            "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls",
+            "excerpt": "A nested case-control study of 440 incident lung cancer cases and 1:3 frequency matched 1320 healthy controls from the Dongfeng-Tongji Cohort was conducted.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           },
           "timing": {
             "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           },
           "continent": null,
           "ethnicity": null,
-          "gender": {
-            "excerpt": "These effects were pronounced among males.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
-          },
+          "gender": null,
           "smoking_status": null,
           "exposure_quantification": {
-            "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured",
+            "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           },
           "exposure_measurement": {
             "excerpt": "The baseline plasma concentrations of 11 essential metals (cobalt, copper, iron, manganese, molybdenum, rubidium, selenium, strontium, stannum, vanadium, and zinc) were measured, and their associations with lung cancer incidence were estimated.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30991224/",
-            "location": "abstract"
+            "location": "Methods"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "c78bdb5347ed7f0ba1f82e0d9095c09e846a0aed26d43b8078d03055cf8ce4a5",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "9c81b7f89daef800c8ee62c1ceb5365934ff8e498feed469985117517bd38a72",
-          "estimate_bundle_digest": "f9b44a3c9a23bef229f6a09e1aa30de39568344ee4ee95396d4c0772fcc2ba51",
-          "numeric_fields": {
-            "total_n": 1760,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": null,
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9c81b7f89daef800c8ee62c1ceb5365934ff8e498feed469985117517bd38a72",
+        "estimate_bundle_digest": "f9b44a3c9a23bef229f6a09e1aa30de39568344ee4ee95396d4c0772fcc2ba51"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "comparison_direction": null,
@@ -4617,12 +4443,68 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 13,
+            "extraction_fields": [
+              [
+                "cases",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": true
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "d768d6aee651e523189738efbcec51f99f002dd1756e75cc572f29c98414137c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "04bf4de459160ce80475bc737f98a417b38088caa2c9b1b8d210a332e0eab5ba"
     },
     {
       "Record ID": "combined:021867e86ba148540527",
@@ -5039,23 +4921,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.51,
         "effect_type": "RR",
@@ -5150,8 +5017,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "6b51435475a581e57f32fdce505e3f6b5012b07258c075a847a54efa71c68c95",
+        "estimate_bundle_digest": "8f27caf4f8376874f2b578e9ba92a3b0d8463ef3f52cbb0fca4fbbfac0b91c6a",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "68f0673dced90b7984b5effabce5668644c0e18f078c212da28303176e7a622b",
         "ethnicity": "NA",
@@ -5160,40 +5032,7 @@
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "reported_effect_type": "RR",
         "effect_is_adjusted": true,
-        "direction_imputed": false,
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "6b51435475a581e57f32fdce505e3f6b5012b07258c075a847a54efa71c68c95",
-          "estimate_bundle_digest": "8f27caf4f8376874f2b578e9ba92a3b0d8463ef3f52cbb0fca4fbbfac0b91c6a",
-          "numeric_fields": {
-            "total_n": 41276,
-            "effect_type": "RR",
-            "effect_size": 1.51,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "transferrin saturation exceeding 60% versus lower levels",
-            "adjusted_model": "adjusted for age, sex and smoking"
-          }
-        },
-        "combined_derived_estimate": true
+        "direction_imputed": false
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "direction_imputed": false,
@@ -5206,12 +5045,963 @@
       "adjusted_model": "adjusted for age, sex and smoking",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": 2146,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 49,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 52,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Iron",
       "subexposure_inherited": false,
       "include_subexposures": "yes",
-      "subexposure_projection_id": "18de3b9fb91406c0da3f9f01af5f3a41a70dba29d5d69f0c09af26efcda2ee3c",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "18de3b9fb91406c0da3f9f01af5f3a41a70dba29d5d69f0c09af26efcda2ee3c"
+    },
+    {
+      "Record ID": "combined:4c8de129bbcb1f0abdcc",
+      "Effect ID": "combined:4c8de129bbcb1f0abdcc",
+      "context_id": "8314326|Iron|Lung and bronchus cancer",
+      "PMID": "8314326",
+      "PMCID": "",
+      "Study": "Knekt P et al. (1994) [PMID: 8314326] — estimate 2 · Male",
+      "Reference": "Body iron stores and risk of cancer.",
+      "Title": "Body iron stores and risk of cancer.",
+      "Authors": "Knekt P, Reunanen A, Takkunen H, Aromaa A, Heliövaara M, Hakulinen T",
+      "Journal": "International journal of cancer",
+      "Year": "1994",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+      "Direct Exposure": "Iron",
+      "direct_exposure": "Iron",
+      "Displayed Exposure": "Iron",
+      "Effect Type": "RR",
+      "Effect Size": 0.69,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": 0.69,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": "RR",
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 41276,
+      "Cases": null,
+      "SE": null,
+      "Quality Score": "Good",
+      "Quality %": 81.8,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "cohort",
+      "Timing": "mean follow-up of 14 years",
+      "Continent": "Europe",
+      "Population": "men and women aged 20-74 years initially free from cancer",
+      "Gender": "Male",
+      "Ethnicity": "NA",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "highest versus lowest quartile of serum TIBC",
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_subtype": "human_biomarker",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "cases": null,
+        "effect_size": {
+          "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": {
+          "excerpt": "a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "design": {
+          "excerpt": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "continent": {
+          "excerpt": "",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "MeSH terms"
+        },
+        "ethnicity": null,
+        "gender": {
+          "excerpt": "a relative risk between the highest and lowest quartiles of 0.69 for men",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "smoking_status": null,
+        "exposure_quantification": {
+          "excerpt": "relative risk between the highest and lowest quartiles",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "exposure_measurement": {
+          "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
+        "effect_size": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
+        "comparison": "a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women",
+        "design": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
+        "timing": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
+        "continent": "",
+        "gender": "a relative risk between the highest and lowest quartiles of 0.69 for men",
+        "exposure_quantification": "relative risk between the highest and lowest quartiles",
+        "exposure_measurement": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied"
+      },
+      "exposure_measurement_supporting_text": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 1,
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": 0.69,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 41276,
+        "cases": null,
+        "comparison_type": "highest versus lowest quartile of serum TIBC",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile of serum total iron-binding capacity",
+        "reference_group": "lowest quartile of serum total iron-binding capacity",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": null,
+        "subgroup": "serum total iron-binding capacity",
+        "stratum": "men",
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "mean follow-up of 14 years",
+        "continent": "Europe",
+        "country": "Finland",
+        "population": "men and women aged 20-74 years initially free from cancer",
+        "gender": "Male",
+        "smoking_status": "NA",
+        "exposure_quantification": "quartiles of serum total iron-binding capacity",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "a relative risk between the highest and lowest quartiles of 0.69 for men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "relative risk between the highest and lowest quartiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "3f52ed4e2913a04f8a50ddc0ec27e584e8202206586943e79c23b286a8b435ae",
+        "estimate_bundle_digest": "41412b32dd6a310f292e0c5c5254b6efad07e3d6ab417a08bb6f2d9221ffb2c1",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "ccf5dd00e3b6ae2e767fb89d8ab62af20c4d5c8472d694f03513c1ef12738d48",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_imputed": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "direction_imputed": false,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "highest quartile of serum total iron-binding capacity",
+      "reference_group": "lowest quartile of serum total iron-binding capacity",
+      "unit": null,
+      "scale": "ratio",
+      "adjusted_model": null,
+      "subgroup": "serum total iron-binding capacity",
+      "stratum": "men",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 49,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 52,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Iron",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "a8fcd066425720730b6c175a4d123f4e9171c891f237227f130d33276ae66b8b"
+    },
+    {
+      "Record ID": "combined:af912f30a99eddd98128",
+      "Effect ID": "combined:af912f30a99eddd98128",
+      "context_id": "8314326|Iron|Lung and bronchus cancer",
+      "PMID": "8314326",
+      "PMCID": "",
+      "Study": "Knekt P et al. (1994) [PMID: 8314326] — estimate 3 · Female",
+      "Reference": "Body iron stores and risk of cancer.",
+      "Title": "Body iron stores and risk of cancer.",
+      "Authors": "Knekt P, Reunanen A, Takkunen H, Aromaa A, Heliövaara M, Hakulinen T",
+      "Journal": "International journal of cancer",
+      "Year": "1994",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+      "Direct Exposure": "Iron",
+      "direct_exposure": "Iron",
+      "Displayed Exposure": "Iron",
+      "Effect Type": "RR",
+      "Effect Size": 0.19,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": 0.19,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": "RR",
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 41276,
+      "Cases": null,
+      "SE": null,
+      "Quality Score": "Good",
+      "Quality %": 81.8,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "cohort",
+      "Timing": "mean follow-up of 14 years",
+      "Continent": "Europe",
+      "Population": "men and women aged 20-74 years initially free from cancer",
+      "Gender": "Female",
+      "Ethnicity": "NA",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "highest versus lowest quartile of serum TIBC",
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_subtype": "human_biomarker",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "cases": null,
+        "effect_size": {
+          "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": {
+          "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "design": {
+          "excerpt": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "continent": {
+          "excerpt": "",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "MeSH terms"
+        },
+        "ethnicity": null,
+        "gender": {
+          "excerpt": "0.19 for women",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "smoking_status": null,
+        "exposure_quantification": {
+          "excerpt": "relative risk between the highest and lowest quartiles",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        },
+        "exposure_measurement": {
+          "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+          "location": "abstract"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
+        "effect_size": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
+        "comparison": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles",
+        "design": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
+        "timing": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
+        "continent": "",
+        "gender": "0.19 for women",
+        "exposure_quantification": "relative risk between the highest and lowest quartiles",
+        "exposure_measurement": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied"
+      },
+      "exposure_measurement_supporting_text": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 2,
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": 0.19,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 41276,
+        "cases": null,
+        "comparison_type": "highest versus lowest quartile of serum TIBC",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile of serum total iron-binding capacity",
+        "reference_group": "lowest quartile of serum total iron-binding capacity",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": null,
+        "subgroup": "serum total iron-binding capacity",
+        "stratum": "women",
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "mean follow-up of 14 years",
+        "continent": "Europe",
+        "country": "Finland",
+        "population": "men and women aged 20-74 years initially free from cancer",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "quartiles of serum total iron-binding capacity",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "0.19 for women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "relative risk between the highest and lowest quartiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cca6787e67476d90c67e6154a8154c88b0a7426924525023030c7d9752f75a1b",
+        "estimate_bundle_digest": "ccec6252fee8918a0378586080e696d6e2ac0e8ebd1d4ba17396029f345e930f",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "34de159d4ef2092b63b6e641868c8e4c457e6f859ea9ff90f3f1c5245b16c082",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_imputed": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "direction_imputed": false,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "highest quartile of serum total iron-binding capacity",
+      "reference_group": "lowest quartile of serum total iron-binding capacity",
+      "unit": null,
+      "scale": "ratio",
+      "adjusted_model": null,
+      "subgroup": "serum total iron-binding capacity",
+      "stratum": "women",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 49,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 52,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Iron",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "b210b13fb8557b01088c32dc36e75d5d98040a180b61a7fc8d5b7c790282a308"
     },
     {
       "Record ID": "combined:56c5670a224801b3c351",
@@ -7973,316 +8763,6 @@
       "subexposure_pooling_selected": false
     },
     {
-      "Record ID": "combined:4c8de129bbcb1f0abdcc",
-      "Effect ID": "combined:4c8de129bbcb1f0abdcc",
-      "context_id": "8314326|Iron|Lung and bronchus cancer",
-      "PMID": "8314326",
-      "PMCID": "",
-      "Study": "Knekt P et al. (1994) [PMID: 8314326] — estimate 2 · Male",
-      "Reference": "Body iron stores and risk of cancer.",
-      "Title": "Body iron stores and risk of cancer.",
-      "Authors": "Knekt P, Reunanen A, Takkunen H, Aromaa A, Heliövaara M, Hakulinen T",
-      "Journal": "International journal of cancer",
-      "Year": "1994",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-      "Direct Exposure": "Iron",
-      "direct_exposure": "Iron",
-      "Displayed Exposure": "Iron",
-      "Effect Type": "RR",
-      "Effect Size": 0.69,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 0.69,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "RR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 41276,
-      "Cases": null,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "cohort",
-      "Timing": "mean follow-up of 14 years",
-      "Continent": "Europe",
-      "Population": "men and women aged 20-74 years initially free from cancer",
-      "Gender": "Male",
-      "Ethnicity": "NA",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": "highest versus lowest quartile of serum TIBC",
-      "exposure_measurement_type": "human_biospecimen",
-      "exposure_subtype": "human_biomarker",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "cases": null,
-        "effect_size": {
-          "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "confidence_interval": null,
-        "p_value": null,
-        "comparison": {
-          "excerpt": "a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "design": {
-          "excerpt": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "timing": {
-          "excerpt": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "continent": {
-          "excerpt": "",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "MeSH terms"
-        },
-        "ethnicity": null,
-        "gender": {
-          "excerpt": "a relative risk between the highest and lowest quartiles of 0.69 for men",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "smoking_status": null,
-        "exposure_quantification": {
-          "excerpt": "relative risk between the highest and lowest quartiles",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "exposure_measurement": {
-          "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
-        "effect_size": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
-        "comparison": "a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women",
-        "design": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
-        "timing": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
-        "continent": "",
-        "gender": "a relative risk between the highest and lowest quartiles of 0.69 for men",
-        "exposure_quantification": "relative risk between the highest and lowest quartiles",
-        "exposure_measurement": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied"
-      },
-      "exposure_measurement_supporting_text": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 1,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": 0.69,
-        "effect_type": "RR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 41276,
-        "cases": null,
-        "comparison_type": "highest versus lowest quartile of serum TIBC",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of serum total iron-binding capacity",
-        "reference_group": "lowest quartile of serum total iron-binding capacity",
-        "unit": null,
-        "scale": "ratio",
-        "adjusted_model": null,
-        "subgroup": "serum total iron-binding capacity",
-        "stratum": "men",
-        "standard_error": null,
-        "design": "cohort",
-        "timing": "mean follow-up of 14 years",
-        "continent": "Europe",
-        "country": "Finland",
-        "population": "men and women aged 20-74 years initially free from cancer",
-        "gender": "Male",
-        "smoking_status": "NA",
-        "exposure_quantification": "quartiles of serum total iron-binding capacity",
-        "exposure_subtype": "human_biomarker",
-        "exposure_measurement_type": "human_biospecimen",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "cases": null,
-          "effect_size": {
-            "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "confidence_interval": null,
-          "p_value": null,
-          "comparison": {
-            "excerpt": "a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "design": {
-            "excerpt": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "timing": {
-            "excerpt": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "continent": {
-            "excerpt": "",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "MeSH terms"
-          },
-          "ethnicity": null,
-          "gender": {
-            "excerpt": "a relative risk between the highest and lowest quartiles of 0.69 for men",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "smoking_status": null,
-          "exposure_quantification": {
-            "excerpt": "relative risk between the highest and lowest quartiles",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "exposure_measurement": {
-            "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          }
-        },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "ccf5dd00e3b6ae2e767fb89d8ab62af20c4d5c8472d694f03513c1ef12738d48",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "reported_effect_type": "RR",
-        "direction_imputed": false,
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "3f52ed4e2913a04f8a50ddc0ec27e584e8202206586943e79c23b286a8b435ae",
-          "estimate_bundle_digest": "41412b32dd6a310f292e0c5c5254b6efad07e3d6ab417a08bb6f2d9221ffb2c1",
-          "numeric_fields": {
-            "total_n": 41276,
-            "effect_type": "RR",
-            "effect_size": 0.69,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Male",
-            "stratum": "men",
-            "subgroup": "serum total iron-binding capacity",
-            "comparison_type": "highest versus lowest quartile of serum TIBC",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "direction_imputed": false,
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of serum total iron-binding capacity",
-      "reference_group": "lowest quartile of serum total iron-binding capacity",
-      "unit": null,
-      "scale": "ratio",
-      "adjusted_model": null,
-      "subgroup": "serum total iron-binding capacity",
-      "stratum": "men",
-      "Estimated Cases": 2146,
-      "subexposure_source": "Iron",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "a8fcd066425720730b6c175a4d123f4e9171c891f237227f130d33276ae66b8b",
-      "subexposure_pooling_selected": false
-    },
-    {
       "Record ID": "combined:f99b44feaaa865e33010",
       "Effect ID": "combined:f99b44feaaa865e33010",
       "context_id": "16201844|Iron|Lung and bronchus cancer",
@@ -10138,316 +10618,6 @@
       "subexposure_inherited": false,
       "include_subexposures": "yes",
       "subexposure_projection_id": "72f0dd298488d19939c6631e332c505fb404e0d6202b9204bb1fbfa56c6d7b13",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:af912f30a99eddd98128",
-      "Effect ID": "combined:af912f30a99eddd98128",
-      "context_id": "8314326|Iron|Lung and bronchus cancer",
-      "PMID": "8314326",
-      "PMCID": "",
-      "Study": "Knekt P et al. (1994) [PMID: 8314326] — estimate 3 · Female",
-      "Reference": "Body iron stores and risk of cancer.",
-      "Title": "Body iron stores and risk of cancer.",
-      "Authors": "Knekt P, Reunanen A, Takkunen H, Aromaa A, Heliövaara M, Hakulinen T",
-      "Journal": "International journal of cancer",
-      "Year": "1994",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-      "Direct Exposure": "Iron",
-      "direct_exposure": "Iron",
-      "Displayed Exposure": "Iron",
-      "Effect Type": "RR",
-      "Effect Size": 0.19,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": 0.19,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "RR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 41276,
-      "Cases": null,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "cohort",
-      "Timing": "mean follow-up of 14 years",
-      "Continent": "Europe",
-      "Population": "men and women aged 20-74 years initially free from cancer",
-      "Gender": "Female",
-      "Ethnicity": "NA",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": "highest versus lowest quartile of serum TIBC",
-      "exposure_measurement_type": "human_biospecimen",
-      "exposure_subtype": "human_biomarker",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "cases": null,
-        "effect_size": {
-          "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "confidence_interval": null,
-        "p_value": null,
-        "comparison": {
-          "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "design": {
-          "excerpt": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "timing": {
-          "excerpt": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "continent": {
-          "excerpt": "",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "MeSH terms"
-        },
-        "ethnicity": null,
-        "gender": {
-          "excerpt": "0.19 for women",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "smoking_status": null,
-        "exposure_quantification": {
-          "excerpt": "relative risk between the highest and lowest quartiles",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        },
-        "exposure_measurement": {
-          "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-          "location": "abstract"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
-        "effect_size": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
-        "comparison": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles",
-        "design": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
-        "timing": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
-        "continent": "",
-        "gender": "0.19 for women",
-        "exposure_quantification": "relative risk between the highest and lowest quartiles",
-        "exposure_measurement": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied"
-      },
-      "exposure_measurement_supporting_text": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 2,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": 0.19,
-        "effect_type": "RR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 41276,
-        "cases": null,
-        "comparison_type": "highest versus lowest quartile of serum TIBC",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "highest quartile of serum total iron-binding capacity",
-        "reference_group": "lowest quartile of serum total iron-binding capacity",
-        "unit": null,
-        "scale": "ratio",
-        "adjusted_model": null,
-        "subgroup": "serum total iron-binding capacity",
-        "stratum": "women",
-        "standard_error": null,
-        "design": "cohort",
-        "timing": "mean follow-up of 14 years",
-        "continent": "Europe",
-        "country": "Finland",
-        "population": "men and women aged 20-74 years initially free from cancer",
-        "gender": "Female",
-        "smoking_status": "NA",
-        "exposure_quantification": "quartiles of serum total iron-binding capacity",
-        "exposure_subtype": "human_biomarker",
-        "exposure_measurement_type": "human_biospecimen",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied for their prediction of different cancers in a cohort of 41,276 men and women aged 20-74 years and initially free from cancer.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "cases": null,
-          "effect_size": {
-            "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles of 0.69 for men and 0.19 for women.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "confidence_interval": null,
-          "p_value": null,
-          "comparison": {
-            "excerpt": "The risk of lung cancer was inversely related to serum TIBC, with a relative risk between the highest and lowest quartiles",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "design": {
-            "excerpt": "were studied for their prediction of different cancers in a cohort of 41,276 men and women",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "timing": {
-            "excerpt": "During a mean follow-up of 14 years, 2,469 primary cancer cases were diagnosed.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "continent": {
-            "excerpt": "",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "MeSH terms"
-          },
-          "ethnicity": null,
-          "gender": {
-            "excerpt": "0.19 for women",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "smoking_status": null,
-          "exposure_quantification": {
-            "excerpt": "relative risk between the highest and lowest quartiles",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          },
-          "exposure_measurement": {
-            "excerpt": "Serum iron, total iron-binding capacity (TIBC) and transferrin saturation levels were studied",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8314326/",
-            "location": "abstract"
-          }
-        },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "34de159d4ef2092b63b6e641868c8e4c457e6f859ea9ff90f3f1c5245b16c082",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "reported_effect_type": "RR",
-        "direction_imputed": false,
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "cca6787e67476d90c67e6154a8154c88b0a7426924525023030c7d9752f75a1b",
-          "estimate_bundle_digest": "ccec6252fee8918a0378586080e696d6e2ac0e8ebd1d4ba17396029f345e930f",
-          "numeric_fields": {
-            "total_n": 41276,
-            "effect_type": "RR",
-            "effect_size": 0.19,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Female",
-            "stratum": "women",
-            "subgroup": "serum total iron-binding capacity",
-            "comparison_type": "highest versus lowest quartile of serum TIBC",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "direction_imputed": false,
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "highest quartile of serum total iron-binding capacity",
-      "reference_group": "lowest quartile of serum total iron-binding capacity",
-      "unit": null,
-      "scale": "ratio",
-      "adjusted_model": null,
-      "subgroup": "serum total iron-binding capacity",
-      "stratum": "women",
-      "Estimated Cases": 2146,
-      "subexposure_source": "Iron",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "b210b13fb8557b01088c32dc36e75d5d98040a180b61a7fc8d5b7c790282a308",
       "subexposure_pooling_selected": false
     },
     {
@@ -14317,7 +14487,9 @@
   "astra_adjudication_version": "astra-pmc-fulltext-2026-09-07-v1",
   "subexposure_projection": {
     "mode": "yes",
-    "table_rows": 43,
+    "table_rows": 42,
     "pooling_rows": 7
-  }
+  },
+  "nonpoolable_status_policy": "nonpoolable-status-reconciliation-2026-09-08-v1",
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

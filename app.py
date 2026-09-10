@@ -1,4 +1,5 @@
 from scripts import dietary_only_policy as dietary_policy
+from scripts import smoking_status_policy as smoking_policy
 from flask import has_request_context, Flask, render_template, request, jsonify, send_from_directory
 from contextlib import contextmanager
 import meta_analysis
@@ -97,6 +98,36 @@ def active_plot_dir():
     return os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', subexposure_mode(), 'Plot') if os.path.abspath(PLOT_DIR) == os.path.abspath(original) else PLOT_DIR
 
 
+from scripts.fair_quality_selection import adapt_trusted_source_rows, annotate_rows, is_fair_opt_in, prepare_quality_opt_in_rows
+
+
+@app.after_request
+def annotate_quality_selection(response):
+    """Expose trusted Fair-only permissions without changing saved analyses."""
+    if request.path in {'/analyze', '/reanalyze'} and response.is_json and response.status_code == 200:
+        payload = response.get_json(silent=True)
+        if isinstance(payload, dict) and isinstance(payload.get('studies'), list):
+            data = request.get_json(silent=True) or {}
+            trusted_rows = adapt_trusted_source_rows(payload['studies'], BASE_DIR, data.get('exposure'))
+            payload['studies'] = annotate_rows(trusted_rows, data.get('exposure'))
+            payload['quality_filter'] = data.get('quality_filter', 'Moderate+')
+            payload['allow_fair_quality'] = is_fair_opt_in(data)
+            response.set_data(app.json.dumps(payload))
+    return response
+
+
+def quality_request_rows(studies, data, exposure):
+    """Apply the user's inclusion threshold only to trusted request copies."""
+    quality = data.get('quality_filter', 'Moderate+')
+    trusted_rows = adapt_trusted_source_rows(studies, BASE_DIR, exposure)
+    rows = prepare_quality_opt_in_rows(
+        trusted_rows, quality, allow_fair_quality=is_fair_opt_in(data), target_exposure=exposure)
+    return [row for row in rows if
+            (str(row.get('Quality Score') or '').strip().lower() == 'good')
+            or (quality != 'Good' and str(row.get('Quality Score') or '').strip().lower() == 'moderate')
+            or (is_fair_opt_in(data) and row.get('fair_quality_opted_in') is True)]
+
+
 @app.before_request
 def require_current_saved_view():
     if (os.path.abspath(CACHE_DIR) == os.path.abspath(PROVISIONAL_UI_DIR)
@@ -114,6 +145,32 @@ def provisional_assets(mode, filename):
 
 def active_summary_manifest():
     return os.path.join(active_plot_dir(),'summary_manifest.json')
+
+
+def smoking_selection(summary=True):
+    payload = request.get_json(silent=True) or {}
+    return smoking_policy.normalize_selection(
+        payload.get('smoking_status', request.args.get('smoking_status')), summary=summary
+    )
+
+
+def smoking_summary_bundle(disease):
+    """Keep All on existing assets; derive other views from saved matching rows."""
+    selection = smoking_selection()
+    if selection == 'all':
+        return active_plot_dir(), load_summary_manifest()
+    from scripts.smoking_status_summary import ensure_view
+    return ensure_view(active_cache_dir(), os.path.join(BASE_DIR, 'Plot', 'smoking_status'),
+                       disease, selection, subexposure_mode())
+
+
+@app.before_request
+def validate_smoking_selection():
+    if request.path in {'/', '/analyze', '/reanalyze'} or request.path.startswith('/summary'):
+        try:
+            smoking_selection(summary=request.path.startswith('/summary'))
+        except ValueError as exc:
+            return jsonify({'error': str(exc)}), 400
 
 
 @app.before_request
@@ -679,7 +736,8 @@ def sanitize_data(data):
 @app.route('/')
 def index():
     response = app.make_response(
-        render_template('index.html', scope_config=get_scope_config())
+        render_template('index.html', scope_config=get_scope_config(),
+                        smoking_status=smoking_selection(summary=False))
     )
     if _decode_reporter_cookie() is None:
         _, signed_value = _new_reporter_cookie()
@@ -706,7 +764,6 @@ def about():
 @app.route('/summary')
 def summary():
     """Show the current cross-exposure respiratory-cancer evidence summary."""
-    manifest = load_summary_manifest()
     scopes = get_scope_config()
     requested_scope = request.args.get('scope', '').strip()
     if requested_scope:
@@ -716,12 +773,16 @@ def summary():
     else:
         selected_scope_key = get_major_scope_key(DEFAULT_DISEASE, scopes)
     selected_scope_label = scopes[selected_scope_key]['disease']
+    plot_root, manifest = smoking_summary_bundle(selected_scope_label)
     scope_key, summary_scope = summary_scope_for_label(
         selected_scope_label, manifest
     )
     plot_version = None
-    if os.path.isfile(active_summary_manifest()):
-        plot_version = int(os.path.getmtime(active_summary_manifest()))
+    manifest_path = os.path.join(plot_root, 'summary_manifest.json')
+    if os.path.isfile(manifest_path):
+        plot_version = int(os.path.getmtime(manifest_path))
+    selection = smoking_selection()
+    from scripts.smoking_status_summary import NOTE
     return render_template(
         'summary.html',
         selected_scope_key=scope_key,
@@ -731,6 +792,11 @@ def summary():
         eligibility_note=manifest.get('eligibility_note'),
         generated_at=manifest.get('generated_at'),
         plot_version=plot_version,
+        smoking_status=selection,
+        smoking_status_options=[{'key': key, 'label': smoking_policy.SELECTION_LABELS[key]}
+                                for key in smoking_policy.SUMMARY_SELECTIONS],
+        smoking_status_label=smoking_policy.SELECTION_LABELS[selection],
+        smoking_status_note=NOTE,
     )
 
 
@@ -739,12 +805,20 @@ def summary_plot(scope_key, plot_name):
     """Serve only generated PDF plots declared in the summary manifest."""
     if plot_name not in SUMMARY_PLOT_NAMES:
         return jsonify({"error": "Summary plot not found."}), 404
-    scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
+    scopes = get_scope_config()
+    major_key = get_major_scope_key(scope_key, scopes)
+    if not major_key:
+        return jsonify({'error': 'Summary plot not found.'}), 404
+    plot_root, manifest = smoking_summary_bundle(scopes[major_key]['disease'])
+    scope = manifest.get('scopes', {}).get(scope_key, {})
     plot = (scope.get('plots') or {}).get(plot_name, {})
     english_filename = os.path.basename(str(plot.get('filename') or ''))
     if not plot.get('available') or not english_filename:
         return jsonify({"error": "Summary plot is not available yet."}), 404
     language = request.args.get('lang', '').strip()
+    if smoking_selection() != 'all':
+        from scripts.smoking_status_summary import ensure_plot
+        ensure_plot(plot_root, manifest, scope_key, plot_name, language or 'en')
     localized_filename = _localized_summary_plot_path(english_filename, language)
     declared_locales = plot.get('locales') or {}
     localized_is_declared = (
@@ -753,12 +827,12 @@ def summary_plot(scope_key, plot_name):
     )
     filename = (
         localized_filename
-        if localized_is_declared and os.path.isfile(os.path.join(active_plot_dir(), localized_filename))
+        if localized_is_declared and os.path.isfile(os.path.join(plot_root, localized_filename))
         else english_filename
     )
-    if not os.path.isfile(os.path.join(active_plot_dir(), filename)):
+    if not os.path.isfile(os.path.join(plot_root, filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
-    response = send_from_directory(active_plot_dir(), filename, mimetype='application/pdf')
+    response = send_from_directory(plot_root, filename, mimetype='application/pdf')
     response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     return response
@@ -769,17 +843,25 @@ def summary_workbook(scope_key, dataset):
     """Download a generated combined or dietary cross-exposure workbook."""
     if dataset not in {'combined', 'dietary'}:
         return jsonify({"error": "Summary workbook not found."}), 404
-    scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
+    scopes = get_scope_config()
+    major_key = get_major_scope_key(scope_key, scopes)
+    if not major_key:
+        return jsonify({'error': 'Summary workbook not found.'}), 404
+    plot_root, manifest = smoking_summary_bundle(scopes[major_key]['disease'])
+    scope = manifest.get('scopes', {}).get(scope_key, {})
+    if smoking_selection() != 'all':
+        from scripts.smoking_status_summary import ensure_workbook
+        ensure_workbook(plot_root, manifest, scope_key, dataset)
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
     filename = os.path.basename(str(workbook.get('filename') or ''))
-    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(active_plot_dir(), filename)):
+    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(plot_root, filename)):
         return jsonify({"error": "Summary workbook is not available yet."}), 404
     return send_from_directory(
-        active_plot_dir(),
+        plot_root,
         filename,
         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         as_attachment=True,
-        download_name="subexposures-" + subexposure_mode() + "_" + filename,
+        download_name="subexposures-" + subexposure_mode() + "_smoking-" + smoking_selection() + "_" + filename,
     )
 
 @app.route('/analyze', methods=['POST'])
@@ -952,8 +1034,17 @@ def analyze():
     result = dietary_policy.apply_record(result, exposure)
     if isinstance(result, dict) and isinstance(result.get("studies"), list):
         result["studies"] = [dietary_policy.apply_row(row, exposure) for row in result["studies"]]
-    result = provisional_ui_runtime.ensure_plots(result, BASE_DIR, subexposure_mode(), data, meta_analysis)
     result = provisional_ui_runtime.identify_rows(result, BASE_DIR, subexposure_mode())
+    selection = smoking_selection(summary=False)
+    result['studies'] = smoking_policy.project_rows(result.get('studies', []), selection, exposure)
+    for study in result['studies']:
+        study['smoking_status_group'] = smoking_policy.status_for_row(study)
+    result['smoking_status'] = selection
+    result['smoking_status_label'] = smoking_policy.SELECTION_LABELS[selection]
+    if selection != 'all':
+        result.update(headline=None, plot_url=None, funnel_plot_url=None, baujat_plot_url=None,
+                      summary_html='<p>No matching studies meet the selected pooling criteria.</p>')
+    result = provisional_ui_runtime.ensure_plots(result, BASE_DIR, subexposure_mode(), data, meta_analysis)
     return jsonify(sanitize_data(result))
 
 @app.route('/verify', methods=['POST'])
@@ -1217,8 +1308,10 @@ def reanalyze():
     disease = scopes[major_key]['disease']
     exposure = data.get('exposure', 'Custom Exposure')
     saved = load_json(get_cache_path(disease, exposure, 'Incidence', True, False), {})
+    saved['studies'] = adapt_trusted_source_rows(saved.get('studies', []), BASE_DIR, exposure)
     try:
-        studies = provisional_ui_runtime.bind_submitted_rows(studies, saved, BASE_DIR, subexposure_mode())
+        studies = provisional_ui_runtime.bind_submitted_rows(
+            studies, saved, BASE_DIR, subexposure_mode(), smoking_status=smoking_selection(summary=False))
     except ValueError as exc:
         return jsonify({'error': str(exc)}), 409
 
@@ -1240,6 +1333,9 @@ def reanalyze():
 
     # Convert list of dicts to DataFrame
     studies = [dietary_policy.apply_row(row, exposure) for row in studies]
+    studies = quality_request_rows(studies, data, exposure)
+    if not studies:
+        return jsonify({"error": "No studies meet the selected analysis criteria."}), 400
     df = pd.DataFrame(studies)
 
     # Ensure numeric columns are floats
@@ -1262,6 +1358,10 @@ def reanalyze():
     result = dietary_policy.apply_record(result, exposure)
     if isinstance(result, dict) and isinstance(result.get("studies"), list):
         result["studies"] = [dietary_policy.apply_row(row, exposure) for row in result["studies"]]
+        for study in result['studies']:
+            study['smoking_status_group'] = smoking_policy.status_for_row(study)
+    result['smoking_status'] = smoking_selection(summary=False)
+    result['smoking_status_label'] = smoking_policy.SELECTION_LABELS[result['smoking_status']]
     return jsonify(sanitize_data(result))
 
 def get_last_updated_time():

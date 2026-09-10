@@ -31,8 +31,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:b47ef535a08342834b4c",
-      "Effect ID": "combined:b47ef535a08342834b4c",
+      "Record ID": "combined:c64446dedd9644484884",
+      "Effect ID": "combined:c64446dedd9644484884",
       "context_id": "26264348|Whole-grain intake|Lung and bronchus cancer",
       "PMID": "26264348",
       "PMCID": "",
@@ -58,7 +58,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 460770,
-      "Cases": 9272,
+      "Cases": 9272.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 72.7,
@@ -162,23 +162,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "whole grains"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -195,7 +180,7 @@
         "scale": null,
         "adjusted_model": null,
         "subgroup": "individual components of the dietary indices",
-        "stratum": "whole grains",
+        "stratum": null,
         "standard_error": null,
         "design": "prospective cohort",
         "timing": "baseline dietary assessment with median 10.5 years of follow-up",
@@ -268,8 +253,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "6734c0d9d67a1b81bdbf168d6728b2da7972d93e59dd2624d75fcb2b7ccaae47",
+        "estimate_bundle_digest": "7c17433e188c41cb755b300dc10aba95a421e43273a3a5157af3a42b1251bfa7",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "ecc0a68078bb74ecf05681e0a399c90396b47a2ed15e40ec6db4b61b29afce00",
         "ethnicity": "NA",
@@ -288,39 +278,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "6734c0d9d67a1b81bdbf168d6728b2da7972d93e59dd2624d75fcb2b7ccaae47",
-          "estimate_bundle_digest": "7c17433e188c41cb755b300dc10aba95a421e43273a3a5157af3a42b1251bfa7",
-          "numeric_fields": {
-            "total_n": 460770,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": "individual components of the dietary indices",
-            "comparison_type": "higher versus lower whole grain consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -343,13 +301,78 @@
       "scale": null,
       "adjusted_model": null,
       "subgroup": "individual components of the dietary indices",
-      "stratum": "whole grains",
-      "Estimated Cases": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "13763b542a51ca5bcf66c4c8148e5e5bcc50793655f1796e5f83b0388f1d453f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "1a045c987c5662b5ee0f92cd760ac80170da92cabf75fe791a2fec58d47bc35a"
     },
     {
       "Record ID": "combined:36211c5ca3aa2fc32fff",
@@ -670,8 +693,8 @@
       "subexposure_pooling_selected": true
     },
     {
-      "Record ID": "combined:d36b1b42b8833f1d4a26",
-      "Effect ID": "combined:d36b1b42b8833f1d4a26",
+      "Record ID": "combined:29f52c408506660134a5",
+      "Effect ID": "combined:29f52c408506660134a5",
       "context_id": "36689792|Whole-grain intake|Lung and bronchus cancer",
       "PMID": "36689792",
       "PMCID": "",
@@ -697,7 +720,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 5997,
-      "Cases": 127,
+      "Cases": 127.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 54.5,
@@ -807,23 +830,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "adjusted_model",
-          "value": "Logistic regression analysis"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -838,7 +846,7 @@
         "reference_group": null,
         "unit": null,
         "scale": null,
-        "adjusted_model": "Logistic regression analysis",
+        "adjusted_model": null,
         "subgroup": null,
         "stratum": null,
         "standard_error": null,
@@ -918,8 +926,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c39672be6c9e8be8cd7eb7a43b588d615d69daac4963c7e48f0bc984832fc0cd",
+        "estimate_bundle_digest": "b0b117e9a07441a1893ec0a5f2609336a687ed301f8344f16d9460988eea46f7",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "581cc95050a916cc2171cea8f0304dd8b26eebc56ee7ed2e9d25628ac37ed8a7",
         "ethnicity": "NA",
@@ -938,39 +951,7 @@
           "exposure": "Whole-grain intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "c39672be6c9e8be8cd7eb7a43b588d615d69daac4963c7e48f0bc984832fc0cd",
-          "estimate_bundle_digest": "b0b117e9a07441a1893ec0a5f2609336a687ed301f8344f16d9460988eea46f7",
-          "numeric_fields": {
-            "total_n": 5997,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "NA",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "lung cancer cases versus participants without lung cancer",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -991,15 +972,76 @@
       "reference_group": null,
       "unit": null,
       "scale": null,
-      "adjusted_model": "Logistic regression analysis",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "smoking_status",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "smoking_status",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Whole-grain intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "b0e51c8899b42785c6dfde4cbbccb373a2b66f8fb3b8a283718b9a7eacab3558",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c6a319698f318753215115b0ae6a7f8528d9598bdc7853b694006679fcb3a05d"
     },
     {
       "Record ID": "combined:84e4e85fc5b1fce876f1",
@@ -2684,5 +2726,6 @@
     "mode": "no",
     "table_rows": 7,
     "pooling_rows": 2
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

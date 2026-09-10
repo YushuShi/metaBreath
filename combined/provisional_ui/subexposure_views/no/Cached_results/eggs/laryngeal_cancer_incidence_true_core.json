@@ -36,7 +36,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1824,
-      "Cases": 527,
+      "Cases": 527.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -152,23 +152,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.7,
         "effect_type": "OR",
@@ -268,8 +253,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "c18d7f31a936f3b9ef104d3efbe9bcb5312f0085ca51bfa30db5c1a67a6c8b60",
+        "estimate_bundle_digest": "67ff0b8961501770b7a445311b913622dc1caab1a7d4a563087f313afe147ae7",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "e0f787f0f4e17374398362f44730fe2466eb14cdf4649c1cd5076bbc4d8de993",
         "ethnicity": "NA",
@@ -291,40 +281,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "c18d7f31a936f3b9ef104d3efbe9bcb5312f0085ca51bfa30db5c1a67a6c8b60",
-          "estimate_bundle_digest": "67ff0b8961501770b7a445311b913622dc1caab1a7d4a563087f313afe147ae7",
-          "numeric_fields": {
-            "total_n": 1824,
-            "effect_type": "OR",
-            "effect_size": 1.7,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "highest vs lowest quintile of intake",
-            "adjusted_model": "adjusted for major confounding factors"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -350,20 +307,90 @@
       "adjusted_model": "adjusted for major confounding factors",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 19,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 21,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "cfb3319c90c6de7df3a12d44b2afa2a1dfb04b4e16da0358a3f426c0545bc08f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "16f713123f4349e07b5d6dbbf41e6ba8ca92b2f032d9058d7ac8c7c53ed3e2fa"
     },
     {
-      "Record ID": "combined:cd9cf4865d3f4c06cb9f",
-      "Effect ID": "combined:cd9cf4865d3f4c06cb9f",
+      "Record ID": "combined:bed16c782c9f189a56a4",
+      "Effect ID": "combined:bed16c782c9f189a56a4",
       "context_id": "12439711|Eggs|Laryngeal cancer",
       "PMID": "12439711",
       "PMCID": "PMC2408902",
-      "Study": "Bosetti C et al. (2002) [PMID: 12439711] — estimate 1 · Mixed",
+      "Study": "Bosetti C et al. (2002) [PMID: 12439711] — estimate 1 · NA",
       "Reference": "Fried foods: a risk factor for laryngeal cancer?",
       "Title": "Fried foods: a risk factor for laryngeal cancer?",
       "Authors": "Bosetti C, Talamini R, Levi F, Negri E, Franceschi S, Airoldi L, La Vecchia C",
@@ -385,7 +412,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1824,
-      "Cases": 527,
+      "Cases": 527.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -408,7 +435,7 @@
       "Timing": null,
       "Continent": "Europe",
       "Population": "hospital controls and laryngeal cancer cases",
-      "Gender": "Mixed",
+      "Gender": "NA",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
       "Stage": null,
@@ -489,35 +516,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "gender",
-          "value": "Mixed"
-        },
-        {
-          "field": "direction_original_comparison",
-          "value": "high consumption of fried eggs"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.9,
         "effect_type": "OR",
@@ -541,7 +541,7 @@
         "continent": "Europe",
         "country": "Italy and Switzerland",
         "population": "hospital controls and laryngeal cancer cases",
-        "gender": "Mixed",
+        "gender": "NA",
         "smoking_status": "NA",
         "exposure_quantification": "high consumption of fried eggs",
         "exposure_subtype": "whole_food",
@@ -607,8 +607,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "517fa9bb0da07734f966e81db7b0caada3117f6f9cabcd3265410a5615e1524d",
+        "estimate_bundle_digest": "1c1fa10aaf7fa926a3742bde3dd780645f12b7cac82621bc8746f95cc8a2544f",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "a35eabb150019023282f373ed10921d2ef2ea060c9b0b841a627faaab76349ca",
         "ethnicity": "NA",
@@ -630,42 +635,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_original_comparison": "high consumption of fried eggs",
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "517fa9bb0da07734f966e81db7b0caada3117f6f9cabcd3265410a5615e1524d",
-          "estimate_bundle_digest": "1c1fa10aaf7fa926a3742bde3dd780645f12b7cac82621bc8746f95cc8a2544f",
-          "numeric_fields": {
-            "total_n": 1824,
-            "effect_type": "OR",
-            "effect_size": 1.9,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "NA",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high consumption of fried eggs versus low consumption",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -690,631 +660,117 @@
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 34,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "reference_category",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 37,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "reference_category",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "ethnicity",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "126e9ee15eb1ca03ff1fc7f78cf55c97e061223c7a056811c789d61d3c446ccf",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:688fff50abf97b9fe907",
-      "Effect ID": "combined:688fff50abf97b9fe907",
-      "context_id": "16101334|Eggs|Laryngeal cancer",
-      "PMID": "16101334",
-      "PMCID": "",
-      "Study": "Kapil U et al. (2005) [PMID: 16101334] — estimate 1 · Mixed",
-      "Reference": "Assessment of risk factors in laryngeal cancer in India: a case-control study.",
-      "Title": "Assessment of risk factors in laryngeal cancer in India: a case-control study.",
-      "Authors": "Kapil U, Singh P, Bahadur S, Dwivedi SN, Singh R, Shukla N",
-      "Journal": "Asian Pacific journal of cancer prevention : APJCP",
-      "Year": "2005",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-      "Direct Exposure": "Eggs",
-      "direct_exposure": "Eggs",
-      "Displayed Exposure": "Eggs",
-      "Effect Type": null,
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": null,
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 610,
-      "Cases": 305,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 70.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Unclear",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes",
-        "q11": "NA",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "case-control",
-      "Timing": null,
-      "Continent": "Asia",
-      "Population": "laryngeal cancer patients and healthy controls matched for age, sex and place of residence",
-      "Gender": "Mixed",
-      "Ethnicity": "Asian",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": "higher versus lower egg consumption (univariate logistic regression)",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": "whole_food",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "abstract"
-        },
-        "cases": {
-          "excerpt": "",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "abstract"
-        },
-        "effect_size": null,
-        "confidence_interval": null,
-        "p_value": null,
-        "comparison": {
-          "excerpt": "higher consumption of milk, eggs, meat, tea, alcohol , smoking, consumption of betel leaf with tobacco as well as a preference for spicy and fried foods emerged as significant positive variables",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "abstract"
-        },
-        "design": {
-          "excerpt": "the present hospital based matched case-control study was conducted",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "abstract"
-        },
-        "timing": null,
-        "continent": {
-          "excerpt": "Limited data are available from India",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "abstract"
-        },
-        "ethnicity": {
-          "excerpt": "the etiology of laryngeal cancer in the Indian population",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "abstract"
-        },
-        "gender": {
-          "excerpt": "matched for their age within 2 years, sex and place of residence",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "abstract"
-        },
-        "smoking_status": null,
-        "exposure_quantification": {
-          "excerpt": "higher consumption of milk, eggs",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "Abstract, sentence 6"
-        },
-        "exposure_measurement": {
-          "excerpt": "A pre-tested, semi-structured questionnaire was administered to each individual to elicit information on their socio-demographic profile, food habits and risk factors and dietary consumption patterns.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-          "location": "abstract"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "",
-        "cases": "",
-        "comparison": "higher consumption of milk, eggs, meat, tea, alcohol , smoking, consumption of betel leaf with tobacco as well as a preference for spicy and fried foods emerged as significant positive variables",
-        "design": "the present hospital based matched case-control study was conducted",
-        "continent": "Limited data are available from India",
-        "ethnicity": "the etiology of laryngeal cancer in the Indian population",
-        "gender": "matched for their age within 2 years, sex and place of residence",
-        "exposure_quantification": "higher consumption of milk, eggs",
-        "exposure_measurement": "A pre-tested, semi-structured questionnaire was administered to each individual to elicit information on their socio-demographic profile, food habits and risk factors and dietary consumption patterns."
-      },
-      "exposure_measurement_supporting_text": "A pre-tested, semi-structured questionnaire was administered to each individual to elicit information on their socio-demographic profile, food habits and risk factors and dietary consumption patterns.",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "exposure_quantification",
-          "value": "higher consumption of eggs"
-        },
-        {
-          "field": "evidence.exposure_quantification",
-          "value": {
-            "excerpt": "higher consumption of milk, eggs",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "Abstract, sentence 6"
-          }
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 610,
-        "cases": 305,
-        "comparison_type": "higher versus lower egg consumption (univariate logistic regression)",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher egg consumption",
-        "reference_group": "lower egg consumption",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "univariate logistic regression",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case-control",
-        "timing": null,
-        "continent": "Asia",
-        "country": "India",
-        "population": "laryngeal cancer patients and healthy controls matched for age, sex and place of residence",
-        "gender": "Mixed",
-        "smoking_status": "NA",
-        "exposure_quantification": "higher consumption of eggs",
-        "exposure_subtype": "whole_food",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "abstract"
-          },
-          "cases": {
-            "excerpt": "",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "abstract"
-          },
-          "effect_size": null,
-          "confidence_interval": null,
-          "p_value": null,
-          "comparison": {
-            "excerpt": "higher consumption of milk, eggs, meat, tea, alcohol , smoking, consumption of betel leaf with tobacco as well as a preference for spicy and fried foods emerged as significant positive variables",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "abstract"
-          },
-          "design": {
-            "excerpt": "the present hospital based matched case-control study was conducted",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "abstract"
-          },
-          "timing": null,
-          "continent": {
-            "excerpt": "Limited data are available from India",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "abstract"
-          },
-          "ethnicity": {
-            "excerpt": "the etiology of laryngeal cancer in the Indian population",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "abstract"
-          },
-          "gender": {
-            "excerpt": "matched for their age within 2 years, sex and place of residence",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "abstract"
-          },
-          "smoking_status": null,
-          "exposure_quantification": {
-            "excerpt": "higher consumption of milk, eggs",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "Abstract, sentence 6"
-          },
-          "exposure_measurement": {
-            "excerpt": "A pre-tested, semi-structured questionnaire was administered to each individual to elicit information on their socio-demographic profile, food habits and risk factors and dietary consumption patterns.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
-            "location": "abstract"
-          }
-        },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "ef9a0548ea930ad79061f2463499a77a3718cd7e439ab64e44b336345ee30647",
-        "ethnicity": "Asian",
-        "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
-        "ethnicity_supporting_text": "the etiology of laryngeal cancer in the Indian population",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Eggs",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "610366034e00d4dc93ffcb808a435e2ecc25e09a78ffca628830418925c1575d",
-          "estimate_bundle_digest": "34227cdc3d75e103bd6e1472624595a985ceec1e5661e5916b4acb0513232029",
-          "numeric_fields": {
-            "total_n": 610,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher versus lower egg consumption (univariate logistic regression)",
-            "adjusted_model": "univariate logistic regression"
-          }
-        },
-        "combined_derived_estimate": true
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Eggs",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher egg consumption",
-      "reference_group": "lower egg consumption",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": "univariate logistic regression",
-      "subgroup": null,
-      "stratum": null,
-      "Estimated Cases": null,
-      "subexposure_source": "Eggs",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "9f286b5301bf523da97b796c58f2d44bfb446423f694a06efbcd1e3ab14874d0",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:f5be456408a4369afa98",
-      "Effect ID": "combined:f5be456408a4369afa98",
-      "context_id": "22390032|Eggs|Laryngeal cancer",
-      "PMID": "22390032",
-      "PMCID": "",
-      "Study": "Wang C et al. (2011) [PMID: 22390032] — estimate 1 · Mixed",
-      "Reference": "[Case-control study on risk factors of laryngeal cancer in Heilongjiang province].",
-      "Title": "[Case-control study on risk factors of laryngeal cancer in Heilongjiang province].",
-      "Authors": "Wang C, Li Q, Wang Y, Feng J, Yao H, Xiao H",
-      "Journal": "Lin chuang er bi yan hou tou jing wai ke za zhi = Journal of clinical otorhinolaryngology head and neck surgery",
-      "Year": "2011",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-      "Direct Exposure": "Eggs",
-      "direct_exposure": "Eggs",
-      "Displayed Exposure": "Eggs",
-      "Effect Type": null,
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": null,
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": null,
-      "Cases": null,
-      "SE": null,
-      "Quality Score": "Fair",
-      "Quality %": 40.0,
-      "JBI": {
-        "q1": "Unclear",
-        "q2": "Yes",
-        "q3": "Unclear",
-        "q4": "Unclear",
-        "q5": "Unclear",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Unclear",
-        "q9": "Unclear",
-        "q10": "Yes",
-        "q11": "NA",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "case-control",
-      "Timing": null,
-      "Continent": "Asia",
-      "Population": null,
-      "Gender": "Mixed",
-      "Ethnicity": "NA",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": "regular consumption versus non-regular consumption of eggs",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": "whole_food",
-      "extraction_evidence": {
-        "sample_size": null,
-        "cases": null,
-        "effect_size": null,
-        "confidence_interval": null,
-        "p_value": null,
-        "comparison": {
-          "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk, and regular physical activity would reduce the risk of suffering from laryngeal cancer",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-          "location": "abstract, results"
-        },
-        "design": {
-          "excerpt": "A 1:One matched case control study was used to study the risk factors of laryngeal cancer in Heilongjiang province",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-          "location": "abstract, methods"
-        },
-        "timing": null,
-        "continent": {
-          "excerpt": "risk factors of laryngeal cancer in Heilongjiang province",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-          "location": "abstract, methods"
-        },
-        "ethnicity": null,
-        "gender": {
-          "excerpt": "distributing all tested staff by the same gender, age, urban and rural",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-          "location": "abstract, methods"
-        },
-        "smoking_status": null,
-        "exposure_quantification": {
-          "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-          "location": "abstract, results"
-        },
-        "exposure_measurement": {
-          "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-          "location": "abstract, results"
-        }
-      },
-      "extraction_supporting_text": {
-        "comparison": "regular consumption of fresh vegetables, coarse grains, eggs, milk, and regular physical activity would reduce the risk of suffering from laryngeal cancer",
-        "design": "A 1:One matched case control study was used to study the risk factors of laryngeal cancer in Heilongjiang province",
-        "continent": "risk factors of laryngeal cancer in Heilongjiang province",
-        "gender": "distributing all tested staff by the same gender, age, urban and rural",
-        "exposure_quantification": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
-        "exposure_measurement": "regular consumption of fresh vegetables, coarse grains, eggs, milk"
-      },
-      "exposure_measurement_supporting_text": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": null,
-        "cases": null,
-        "comparison_type": "regular consumption versus non-regular consumption of eggs",
-        "comparison_direction": null,
-        "comparison_group": "regular consumption of eggs",
-        "reference_group": "not regular consumption of eggs",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "single Logistic regression models",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "case-control",
-        "timing": null,
-        "continent": "Asia",
-        "country": "China",
-        "population": null,
-        "gender": "Mixed",
-        "smoking_status": "NA",
-        "exposure_quantification": "regular consumption of eggs",
-        "exposure_subtype": "whole_food",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": null,
-          "cases": null,
-          "effect_size": null,
-          "confidence_interval": null,
-          "p_value": null,
-          "comparison": {
-            "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk, and regular physical activity would reduce the risk of suffering from laryngeal cancer",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-            "location": "abstract, results"
-          },
-          "design": {
-            "excerpt": "A 1:One matched case control study was used to study the risk factors of laryngeal cancer in Heilongjiang province",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-            "location": "abstract, methods"
-          },
-          "timing": null,
-          "continent": {
-            "excerpt": "risk factors of laryngeal cancer in Heilongjiang province",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-            "location": "abstract, methods"
-          },
-          "ethnicity": null,
-          "gender": {
-            "excerpt": "distributing all tested staff by the same gender, age, urban and rural",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-            "location": "abstract, methods"
-          },
-          "smoking_status": null,
-          "exposure_quantification": {
-            "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-            "location": "abstract, results"
-          },
-          "exposure_measurement": {
-            "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
-            "location": "abstract, results"
-          }
-        },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "ci_wald_source_estimate_identity_digest": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "p_value_wald_source_estimate_identity_digest": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "0cb8b4552615394a9a71398797b7a96e1a8c0e12a1971c753c275dd3112d85a1",
-        "estimate_bundle_digest": "4d099e89f55c1bed7ea48f96e042b922fdf8c87c208e90769426e30c4f13301e",
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "f6c6307545c085f000492a6b257ad17b505d3fd0f1cd2f3429afd1ae5c870dbc",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Eggs",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Eggs",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": null,
-      "comparison_group": "regular consumption of eggs",
-      "reference_group": "not regular consumption of eggs",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": "single Logistic regression models",
-      "subgroup": null,
-      "stratum": null,
-      "Estimated Cases": null,
-      "subexposure_source": "Eggs",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "13fa38b92584a4b9d4216a931bb8caabb265fe4234a84d5801c5db3eb86cb3a1",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e158a5d69a5dc8c9430ff0ea30aed63a3995433e9115e009f8f874b7be66e270"
     },
     {
       "Record ID": "combined:290a3a1342fca5103c61",
@@ -1344,7 +800,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1824,
-      "Cases": 527,
+      "Cases": 527.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -1484,23 +940,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 1.85,
         "effect_type": "OR",
@@ -1620,8 +1061,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e371d9e5770401a20a8e7089e7a7d05d07284c2d9130ce32817bb18f3238a80c",
+        "estimate_bundle_digest": "c32a4daf0eb40681843ffb68f7d7d77ba88e4d3e99dc9847d0739a03e707b947",
         "smoking_status_source_stage": "NA_no_exact_sol_identity",
         "smoking_status_source_identity_digest": null,
         "ethnicity": "White",
@@ -1646,40 +1092,7 @@
           "exposure": "Eggs",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "e371d9e5770401a20a8e7089e7a7d05d07284c2d9130ce32817bb18f3238a80c",
-          "estimate_bundle_digest": "c32a4daf0eb40681843ffb68f7d7d77ba88e4d3e99dc9847d0739a03e707b947",
-          "numeric_fields": {
-            "total_n": 1824,
-            "effect_type": "OR",
-            "effect_size": 1.85,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "categorical",
-            "adjusted_model": "age, sex, area of residence, years of education, tobacco smoking, alcohol drinking, and non-alcohol energy intake"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1705,12 +1118,770 @@
       "adjusted_model": "age, sex, area of residence, years of education, tobacco smoking, alcohol drinking, and non-alcohol energy intake",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 34,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "reference_category",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 37,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "reference_category",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "ethnicity",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Eggs",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "7da5dd34d426a1c98054a049432114c0375f595f77d5f5c27b375f6814566787",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c214108905fc0a733451e9feff0804fb4ef73407890904e149dd6884bec1f785"
+    },
+    {
+      "Record ID": "combined:688fff50abf97b9fe907",
+      "Effect ID": "combined:688fff50abf97b9fe907",
+      "context_id": "16101334|Eggs|Laryngeal cancer",
+      "PMID": "16101334",
+      "PMCID": "",
+      "Study": "Kapil U et al. (2005) [PMID: 16101334] — estimate 1 · Mixed",
+      "Reference": "Assessment of risk factors in laryngeal cancer in India: a case-control study.",
+      "Title": "Assessment of risk factors in laryngeal cancer in India: a case-control study.",
+      "Authors": "Kapil U, Singh P, Bahadur S, Dwivedi SN, Singh R, Shukla N",
+      "Journal": "Asian Pacific journal of cancer prevention : APJCP",
+      "Year": "2005",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+      "Direct Exposure": "Eggs",
+      "direct_exposure": "Eggs",
+      "Displayed Exposure": "Eggs",
+      "Effect Type": null,
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": null,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": null,
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 610,
+      "Cases": 305.0,
+      "SE": null,
+      "Quality Score": "Moderate",
+      "Quality %": 70.0,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "case-control",
+      "Timing": null,
+      "Continent": "Asia",
+      "Population": "laryngeal cancer patients and healthy controls matched for age, sex and place of residence",
+      "Gender": "Mixed",
+      "Ethnicity": "Asian",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "higher versus lower egg consumption (univariate logistic regression)",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": "whole_food",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+          "location": "abstract"
+        },
+        "cases": {
+          "excerpt": "",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+          "location": "abstract"
+        },
+        "effect_size": null,
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": {
+          "excerpt": "higher consumption of milk, eggs, meat, tea, alcohol , smoking, consumption of betel leaf with tobacco as well as a preference for spicy and fried foods emerged as significant positive variables",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+          "location": "abstract"
+        },
+        "design": {
+          "excerpt": "the present hospital based matched case-control study was conducted",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+          "location": "abstract"
+        },
+        "timing": null,
+        "continent": {
+          "excerpt": "Limited data are available from India",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+          "location": "abstract"
+        },
+        "ethnicity": {
+          "excerpt": "the etiology of laryngeal cancer in the Indian population",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+          "location": "abstract"
+        },
+        "gender": {
+          "excerpt": "matched for their age within 2 years, sex and place of residence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+          "location": "abstract"
+        },
+        "smoking_status": null,
+        "exposure_quantification": null,
+        "exposure_measurement": {
+          "excerpt": "A pre-tested, semi-structured questionnaire was administered to each individual to elicit information on their socio-demographic profile, food habits and risk factors and dietary consumption patterns.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+          "location": "abstract"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "",
+        "cases": "",
+        "comparison": "higher consumption of milk, eggs, meat, tea, alcohol , smoking, consumption of betel leaf with tobacco as well as a preference for spicy and fried foods emerged as significant positive variables",
+        "design": "the present hospital based matched case-control study was conducted",
+        "continent": "Limited data are available from India",
+        "ethnicity": "the etiology of laryngeal cancer in the Indian population",
+        "gender": "matched for their age within 2 years, sex and place of residence",
+        "exposure_measurement": "A pre-tested, semi-structured questionnaire was administered to each individual to elicit information on their socio-demographic profile, food habits and risk factors and dietary consumption patterns."
+      },
+      "exposure_measurement_supporting_text": "A pre-tested, semi-structured questionnaire was administered to each individual to elicit information on their socio-demographic profile, food habits and risk factors and dietary consumption patterns.",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 0,
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 610,
+        "cases": 305,
+        "comparison_type": "higher versus lower egg consumption (univariate logistic regression)",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher egg consumption",
+        "reference_group": "lower egg consumption",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "univariate logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "India",
+        "population": "laryngeal cancer patients and healthy controls matched for age, sex and place of residence",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": null,
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "higher consumption of milk, eggs, meat, tea, alcohol , smoking, consumption of betel leaf with tobacco as well as a preference for spicy and fried foods emerged as significant positive variables",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "the present hospital based matched case-control study was conducted",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "Limited data are available from India",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+            "location": "abstract"
+          },
+          "ethnicity": {
+            "excerpt": "the etiology of laryngeal cancer in the Indian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "matched for their age within 2 years, sex and place of residence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+            "location": "abstract"
+          },
+          "smoking_status": null,
+          "exposure_quantification": null,
+          "exposure_measurement": {
+            "excerpt": "A pre-tested, semi-structured questionnaire was administered to each individual to elicit information on their socio-demographic profile, food habits and risk factors and dietary consumption patterns.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16101334/",
+            "location": "abstract"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "610366034e00d4dc93ffcb808a435e2ecc25e09a78ffca628830418925c1575d",
+        "estimate_bundle_digest": "34227cdc3d75e103bd6e1472624595a985ceec1e5661e5916b4acb0513232029",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "ef9a0548ea930ad79061f2463499a77a3718cd7e439ab64e44b336345ee30647",
+        "ethnicity": "Asian",
+        "ethnicity_basis": "Population imputation: stated Asian country/population -> Asian",
+        "ethnicity_supporting_text": "the etiology of laryngeal cancer in the Indian population",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "exposure_measurement_original_fields": {
+          "exposure_measurement_type": "dietary_intake"
+        },
+        "exposure_measurement_type_original": "dietary_intake",
+        "exposure_measurement_overridden": true,
+        "exposure_measurement_policy": {
+          "id": "dietary-only-exposures-2026-09-05",
+          "version": 1,
+          "source": "user_confirmed_project_classification",
+          "exposure": "Eggs",
+          "label": "Dietary intake only",
+          "reason": "User-approved classification for this exposure; original source classification is retained."
+        }
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Eggs",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "higher egg consumption",
+      "reference_group": "lower egg consumption",
+      "unit": null,
+      "scale": null,
+      "adjusted_model": "univariate logistic regression",
+      "subgroup": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Eggs",
+      "subexposure_inherited": false,
+      "include_subexposures": "no",
+      "subexposure_projection_id": "e1e1301255492f2f4bc976de3cc0c5d8bb3a05cdc873772c8d4195a500aee660"
+    },
+    {
+      "Record ID": "combined:f5be456408a4369afa98",
+      "Effect ID": "combined:f5be456408a4369afa98",
+      "context_id": "22390032|Eggs|Laryngeal cancer",
+      "PMID": "22390032",
+      "PMCID": "",
+      "Study": "Wang C et al. (2011) [PMID: 22390032] — estimate 1 · Mixed",
+      "Reference": "[Case-control study on risk factors of laryngeal cancer in Heilongjiang province].",
+      "Title": "[Case-control study on risk factors of laryngeal cancer in Heilongjiang province].",
+      "Authors": "Wang C, Li Q, Wang Y, Feng J, Yao H, Xiao H",
+      "Journal": "Lin chuang er bi yan hou tou jing wai ke za zhi = Journal of clinical otorhinolaryngology head and neck surgery",
+      "Year": "2011",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+      "Direct Exposure": "Eggs",
+      "direct_exposure": "Eggs",
+      "Displayed Exposure": "Eggs",
+      "Effect Type": null,
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": null,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": null,
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": null,
+      "Cases": null,
+      "SE": null,
+      "Quality Score": "Fair",
+      "Quality %": 40.0,
+      "JBI": {
+        "q1": "Unclear",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "case-control",
+      "Timing": null,
+      "Continent": "Asia",
+      "Population": null,
+      "Gender": "Mixed",
+      "Ethnicity": "NA",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "regular consumption versus non-regular consumption of eggs",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": "whole_food",
+      "extraction_evidence": {
+        "sample_size": null,
+        "cases": null,
+        "effect_size": null,
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": {
+          "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk, and regular physical activity would reduce the risk of suffering from laryngeal cancer",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+          "location": "abstract, results"
+        },
+        "design": {
+          "excerpt": "A 1:One matched case control study was used to study the risk factors of laryngeal cancer in Heilongjiang province",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+          "location": "abstract, methods"
+        },
+        "timing": null,
+        "continent": {
+          "excerpt": "risk factors of laryngeal cancer in Heilongjiang province",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+          "location": "abstract, methods"
+        },
+        "ethnicity": null,
+        "gender": {
+          "excerpt": "distributing all tested staff by the same gender, age, urban and rural",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+          "location": "abstract, methods"
+        },
+        "smoking_status": null,
+        "exposure_quantification": {
+          "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+          "location": "abstract, results"
+        },
+        "exposure_measurement": {
+          "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+          "location": "abstract, results"
+        }
+      },
+      "extraction_supporting_text": {
+        "comparison": "regular consumption of fresh vegetables, coarse grains, eggs, milk, and regular physical activity would reduce the risk of suffering from laryngeal cancer",
+        "design": "A 1:One matched case control study was used to study the risk factors of laryngeal cancer in Heilongjiang province",
+        "continent": "risk factors of laryngeal cancer in Heilongjiang province",
+        "gender": "distributing all tested staff by the same gender, age, urban and rural",
+        "exposure_quantification": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
+        "exposure_measurement": "regular consumption of fresh vegetables, coarse grains, eggs, milk"
+      },
+      "exposure_measurement_supporting_text": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 0,
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "regular consumption versus non-regular consumption of eggs",
+        "comparison_direction": null,
+        "comparison_group": "regular consumption of eggs",
+        "reference_group": "not regular consumption of eggs",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "single Logistic regression models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "case-control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "China",
+        "population": null,
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "regular consumption of eggs",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk, and regular physical activity would reduce the risk of suffering from laryngeal cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A 1:One matched case control study was used to study the risk factors of laryngeal cancer in Heilongjiang province",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "risk factors of laryngeal cancer in Heilongjiang province",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "distributing all tested staff by the same gender, age, urban and rural",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "regular consumption of fresh vegetables, coarse grains, eggs, milk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22390032/",
+            "location": "abstract, results"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "0cb8b4552615394a9a71398797b7a96e1a8c0e12a1971c753c275dd3112d85a1",
+        "estimate_bundle_digest": "4d099e89f55c1bed7ea48f96e042b922fdf8c87c208e90769426e30c4f13301e",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "f6c6307545c085f000492a6b257ad17b505d3fd0f1cd2f3429afd1ae5c870dbc",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "exposure_measurement_original_fields": {
+          "exposure_measurement_type": "dietary_intake"
+        },
+        "exposure_measurement_type_original": "dietary_intake",
+        "exposure_measurement_overridden": true,
+        "exposure_measurement_policy": {
+          "id": "dietary-only-exposures-2026-09-05",
+          "version": 1,
+          "source": "user_confirmed_project_classification",
+          "exposure": "Eggs",
+          "label": "Dietary intake only",
+          "reason": "User-approved classification for this exposure; original source classification is retained."
+        }
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Eggs",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "comparison_direction": null,
+      "comparison_group": "regular consumption of eggs",
+      "reference_group": "not regular consumption of eggs",
+      "unit": null,
+      "scale": null,
+      "adjusted_model": "single Logistic regression models",
+      "subgroup": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 9,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Eggs",
+      "subexposure_inherited": false,
+      "include_subexposures": "no",
+      "subexposure_projection_id": "13fa38b92584a4b9d4216a931bb8caabb265fe4234a84d5801c5db3eb86cb3a1"
     }
   ],
   "canonical_track": "combined",
@@ -1724,5 +1895,6 @@
     "mode": "no",
     "table_rows": 5,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

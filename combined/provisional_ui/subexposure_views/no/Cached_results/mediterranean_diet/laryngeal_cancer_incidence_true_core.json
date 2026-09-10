@@ -508,31 +508,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "direction_original_comparison",
-          "value": "increasing adherence to Mediterranean diet"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": 4.1428531988188396e-11,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": 4.1428531988188396e-11,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.64,
         "effect_type": "OR",
@@ -629,6 +606,11 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "a45b1cbdb8788d8cbf43c2daa48ecc9a3216cf8faf034f169405375439179879",
+        "inversion_applied": false,
+        "estimate_identity_digest": "a45b1cbdb8788d8cbf43c2daa48ecc9a3216cf8faf034f169405375439179879",
+        "estimate_bundle_digest": "10341ea1eb0c760561076189322ee7c2c4d52a016436c58a894d9aba13daa411",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "0b45200ad4a7d707f5d66c649d0014d360bd2eb2a5043abf338a373f9f43b172",
         "ethnicity": "NA",
@@ -652,42 +634,7 @@
           "exposure": "Mediterranean diet",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_original_comparison": "increasing adherence to Mediterranean diet",
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": 4.1428531988188396e-11,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": 4.1428531988188396e-11,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": "a45b1cbdb8788d8cbf43c2daa48ecc9a3216cf8faf034f169405375439179879",
-          "inversion_applied": false,
-          "estimate_identity_digest": "a45b1cbdb8788d8cbf43c2daa48ecc9a3216cf8faf034f169405375439179879",
-          "estimate_bundle_digest": "10341ea1eb0c760561076189322ee7c2c4d52a016436c58a894d9aba13daa411",
-          "numeric_fields": {
-            "total_n": 933,
-            "effect_type": "OR",
-            "effect_size": 0.64,
-            "ci_lower": 0.56,
-            "ci_upper": 0.73,
-            "p_value": 4.1428531988188396e-11,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": "larynx cancer",
-            "comparison_type": "increasing adherence to Mediterranean diet",
-            "adjusted_model": "multiple logistic regression model"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -713,12 +660,89 @@
       "adjusted_model": "multiple logistic regression model",
       "subgroup": "larynx cancer",
       "stratum": null,
-      "Estimated Cases": 3,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 22,
+            "extraction_fields": [
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "reference_category",
+                "standard_error",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 25,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "standard_error",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Mediterranean diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "acbf43f6a88de1bb1231c096de87d7e4aacb2d2847bb0b02c2c925975250e6bc",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "acbf43f6a88de1bb1231c096de87d7e4aacb2d2847bb0b02c2c925975250e6bc"
     }
   ],
   "canonical_track": "combined",
@@ -732,5 +756,6 @@
     "mode": "no",
     "table_rows": 2,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

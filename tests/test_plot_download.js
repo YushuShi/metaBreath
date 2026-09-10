@@ -55,6 +55,9 @@ const sandbox = {window,document,location:{pathname:'/'},localStorage:{getItem()
     await listeners['download-forest-png:click']({preventDefault(){}});
     assert.equal(draws[1],nodes['forest-plot']);
     assert.deepEqual(blobs[1],{width:1890,height:700,type:'image/png'});
+    window.AnalysisSettings.receive({...response, smoking_status:'past'});
+    assert.match(nodes['download-forest-png'].download, /-smoking-past-forest\.png$/);
+    assert.match(nodes['download-funnel-png'].download, /-smoking-past-funnel\.png$/);
     window.AnalysisSettings.receive({headline:null,funnel_plot_url:'data:image/png;base64,OLD'});
     assert.equal(nodes['download-funnel-png'].getAttribute('aria-disabled'),'true');
     assert.equal(nodes['download-funnel-png'].href,undefined);

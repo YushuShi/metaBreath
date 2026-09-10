@@ -1256,31 +1256,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "direction_original_comparison",
-          "value": "different frequencies of fresh soybean intake"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": true,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "wald_unavailable"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -1360,8 +1337,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "02562c29c1e9d992c23334144abd348479e08423c225de3f1e9071e990dea0fc",
+        "estimate_bundle_digest": "3000e0a85575ec1a4768a6f6b0dc6c0dcf7248f67fe245e74a314b566bcfcdc1",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "a4858a98fd9c9b315926842f377652777055074061bd8ef20b7427ec54ffd246",
         "ethnicity": "NA",
@@ -1383,42 +1365,7 @@
           "exposure": "Soy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_original_comparison": "different frequencies of fresh soybean intake",
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": true,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "wald_unavailable"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "02562c29c1e9d992c23334144abd348479e08423c225de3f1e9071e990dea0fc",
-          "estimate_bundle_digest": "3000e0a85575ec1a4768a6f6b0dc6c0dcf7248f67fe245e74a314b566bcfcdc1",
-          "numeric_fields": {
-            "total_n": null,
-            "effect_type": "RR",
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "NA",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "higher frequency of fresh soybean intake versus lower intake",
-            "adjusted_model": "single- and multi-Cox regression; adjusting confounders such as age, occupational history, and smoking"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1444,16 +1391,79 @@
       "adjusted_model": "single- and multi-Cox regression; adjusting confounders such as age, occupational history, and smoking",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 16,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "p_value",
+                "population",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "exposure_unit",
+                "population",
+                "reference_category"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Soy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "b82e3f2cb1e3d872c3ae06d40d3d716e9e3a04232b7cc1089dc990b592d3c825",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "b82e3f2cb1e3d872c3ae06d40d3d716e9e3a04232b7cc1089dc990b592d3c825"
     },
     {
-      "Record ID": "combined:bce378735122b8b5b9a5",
-      "Effect ID": "combined:bce378735122b8b5b9a5",
+      "Record ID": "combined:b643345fc4ef84e0659d",
+      "Effect ID": "combined:b643345fc4ef84e0659d",
       "context_id": "19158208|Soy|Lung and bronchus cancer",
       "PMID": "19158208",
       "PMCID": "PMC2667658",
@@ -1498,15 +1508,15 @@
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "prospective cohort",
-      "Timing": "prospective, 11.5 y of follow-up",
-      "Continent": "North America",
-      "Population": "women aged >= 45 y in the Women's Health Study",
+      "Design": "prospective cohort study",
+      "Timing": "11.5 years of follow-up",
+      "Continent": null,
+      "Population": "Women aged 45 years or older in the Women's Health Study",
       "Gender": "Female",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
       "Stage": null,
-      "comparison_type": "increasing intake categories of flavonoid-rich foods (tofu)",
+      "comparison_type": "High versus low",
       "exposure_measurement_type": "dietary_intake",
       "exposure_subtype": "whole_food",
       "extraction_evidence": {
@@ -1514,64 +1524,58 @@
           "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged > or = 45 y.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         },
         "cases": null,
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
         "comparison": {
-          "excerpt": "There was also no significant association between intake of flavonoid-rich foods and the incidence of total and site-specific cancers.",
+          "excerpt": "across increasing intakes of total and individual selected flavonoids and flavonoid-rich foods",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         },
         "design": {
-          "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+          "excerpt": "We prospectively investigated the association",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         },
         "timing": {
           "excerpt": "during 11.5 y of follow-up",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         },
-        "continent": {
-          "excerpt": "in the Women's Health Study",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, methods"
-        },
+        "continent": null,
         "ethnicity": null,
         "gender": {
-          "excerpt": "38,408 women aged > or = 45 y",
+          "excerpt": "among 38,408 women aged > or = 45 y",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, results"
+          "location": "Abstract, methods"
         },
         "smoking_status": null,
         "exposure_quantification": {
           "excerpt": "flavonoid-rich foods (tea, apple, broccoli, onion, and tofu)",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         },
         "exposure_measurement": {
           "excerpt": "was assessed from food-frequency questionnaires",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-          "location": "abstract, methods"
+          "location": "Abstract, methods"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged > or = 45 y.",
-        "comparison": "There was also no significant association between intake of flavonoid-rich foods and the incidence of total and site-specific cancers.",
-        "design": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+        "comparison": "across increasing intakes of total and individual selected flavonoids and flavonoid-rich foods",
+        "design": "We prospectively investigated the association",
         "timing": "during 11.5 y of follow-up",
-        "continent": "in the Women's Health Study",
-        "gender": "38,408 women aged > or = 45 y",
+        "gender": "among 38,408 women aged > or = 45 y",
         "exposure_quantification": "flavonoid-rich foods (tea, apple, broccoli, onion, and tofu)",
         "exposure_measurement": "was assessed from food-frequency questionnaires"
       },
@@ -1580,50 +1584,11 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "RR"
-        },
-        {
-          "field": "direction_original_comparison",
-          "value": "increasing dietary intake"
-        },
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "direction_imputation_reason",
-          "value": "Protocol default high versus low"
-        },
-        {
-          "field": "comparison_group",
-          "value": "higher"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "lower"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -1632,24 +1597,15 @@
         "p_value": null,
         "total_n": 38408,
         "cases": null,
-        "comparison_type": "increasing intake categories of flavonoid-rich foods (tofu)",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher",
-        "reference_group": "lower",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "multivariate Cox regression",
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "prospective cohort",
-        "timing": "prospective, 11.5 y of follow-up",
-        "continent": "North America",
+        "comparison_type": "High versus low",
+        "design": "prospective cohort study",
+        "timing": "11.5 years of follow-up",
+        "continent": null,
         "country": null,
-        "population": "women aged >= 45 y in the Women's Health Study",
+        "population": "Women aged 45 years or older in the Women's Health Study",
         "gender": "Female",
         "smoking_status": "NA",
-        "exposure_quantification": "intake of flavonoid-rich food tofu from food-frequency questionnaires",
+        "exposure_quantification": "tofu intake assessed from a food-frequency questionnaire",
         "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -1659,68 +1615,81 @@
             "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged > or = 45 y.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           },
           "cases": null,
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
           "comparison": {
-            "excerpt": "There was also no significant association between intake of flavonoid-rich foods and the incidence of total and site-specific cancers.",
+            "excerpt": "across increasing intakes of total and individual selected flavonoids and flavonoid-rich foods",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           },
           "design": {
-            "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+            "excerpt": "We prospectively investigated the association",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           },
           "timing": {
             "excerpt": "during 11.5 y of follow-up",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           },
-          "continent": {
-            "excerpt": "in the Women's Health Study",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, methods"
-          },
+          "continent": null,
           "ethnicity": null,
           "gender": {
-            "excerpt": "38,408 women aged > or = 45 y",
+            "excerpt": "among 38,408 women aged > or = 45 y",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, results"
+            "location": "Abstract, methods"
           },
           "smoking_status": null,
           "exposure_quantification": {
             "excerpt": "flavonoid-rich foods (tea, apple, broccoli, onion, and tofu)",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           },
           "exposure_measurement": {
             "excerpt": "was assessed from food-frequency questionnaires",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-            "location": "abstract, methods"
+            "location": "Abstract, methods"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "5cf56c1093cd81a3b1a3b73d6f087ebd76ceab656e29f3e04a472d45ed5c52f7",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_original_comparison": "increasing dietary intake",
+        "direction_original_value": null,
+        "comparison_direction": "higher_vs_lower",
+        "direction_imputed": true,
+        "direction_imputation_reason": "Protocol default high versus low",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "941afcba087a48da924280bce22d28aa893caece9034c04040d7bb46c3e8bc27",
+        "estimate_bundle_digest": "3ace786de133e8459754642bb30ab3ee81e22b194632c20c052302e13e42ae12",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -1733,42 +1702,7 @@
           "exposure": "Soy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "direction_original_comparison": "increasing dietary intake",
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "cad36b79dfed8305423014ab55770a9027b2bfd32140d8c7b01aeb070db0cd5f",
-          "estimate_bundle_digest": "40dcdfbcf44361d680b505bf4e19618ca8f294670c70131251582acebffa4d41",
-          "numeric_fields": {
-            "total_n": 38408,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Female",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "increasing intake categories of flavonoid-rich foods (tofu)",
-            "adjusted_model": "multivariate Cox regression"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1784,20 +1718,446 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
+      "direction_imputed": true,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "higher",
       "reference_group": "lower",
       "unit": null,
       "scale": null,
-      "adjusted_model": "multivariate Cox regression",
+      "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": 1997,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 29,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Soy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "daea95764976399dfbf4c97fdd18f9824a1629fef2851e68902af9e8d9f93222",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f8a93be0e4c902b44dfe887fd79205dc61e73beed1348af8b9eb7162440520e3"
+    },
+    {
+      "Record ID": "combined:fd2d66ba0fd999cb976a",
+      "Effect ID": "combined:fd2d66ba0fd999cb976a",
+      "context_id": "19158208|Soy|Lung and bronchus cancer",
+      "PMID": "19158208",
+      "PMCID": "PMC2667658",
+      "Study": "Wang L et al. (2009) [PMID: 19158208] — estimate 2 · Female",
+      "Reference": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
+      "Title": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
+      "Authors": "Wang L, Lee IM, Zhang SM, Blumberg JB, Buring JE, Sesso HD",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2009",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
+      "Direct Exposure": "Soy",
+      "direct_exposure": "Soy",
+      "Displayed Exposure": "Soy",
+      "Effect Type": "RR",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": null,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": "RR",
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 38408,
+      "Cases": 3234.0,
+      "SE": null,
+      "Quality Score": "Good",
+      "Quality %": 81.8,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "Prospective cohort",
+      "Timing": "11.5 years of follow-up",
+      "Continent": null,
+      "Population": "Women aged ≥45 years in the Women's Health Study",
+      "Gender": "Female",
+      "Ethnicity": "NA",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "High versus low",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": "whole_food",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "cases": {
+          "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "effect_size": null,
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": null,
+        "design": {
+          "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Objective"
+        },
+        "timing": {
+          "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "continent": null,
+        "ethnicity": null,
+        "gender": {
+          "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "smoking_status": null,
+        "exposure_quantification": {
+          "excerpt": "Intake of individual flavonols (quercetin, kaempferol, and myricetin) and flavones (apigenin and luteolin) was assessed from food-frequency questionnaires.",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        },
+        "exposure_measurement": {
+          "excerpt": "",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+          "location": "Abstract, Design"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+        "cases": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+        "design": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+        "timing": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+        "gender": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+        "exposure_quantification": "Intake of individual flavonols (quercetin, kaempferol, and myricetin) and flavones (apigenin and luteolin) was assessed from food-frequency questionnaires.",
+        "exposure_measurement": ""
+      },
+      "exposure_measurement_supporting_text": "",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 1,
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": null,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 38408,
+        "cases": 3234,
+        "comparison_type": "High versus low",
+        "design": "Prospective cohort",
+        "timing": "11.5 years of follow-up",
+        "continent": null,
+        "country": null,
+        "population": "Women aged ≥45 years in the Women's Health Study",
+        "gender": "Female",
+        "smoking_status": "NA",
+        "exposure_quantification": "Intake assessed by food-frequency questionnaire; increasing intake categories/quintiles",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "cases": {
+            "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Objective"
+          },
+          "timing": {
+            "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Intake of individual flavonols (quercetin, kaempferol, and myricetin) and flavones (apigenin and luteolin) was assessed from food-frequency questionnaires.",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
+            "location": "Abstract, Design"
+          }
+        },
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_original_comparison": null,
+        "direction_original_value": null,
+        "comparison_direction": "higher_vs_lower",
+        "direction_imputed": true,
+        "direction_imputation_reason": "Protocol default high versus low",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "af22f5b8636242110151fca9763c90b0a0f613ad60ef671015d785ff83259414",
+        "estimate_bundle_digest": "3b28da3a89f4f716de330c4236d9cca3d4576bf2d184e668ccea0ef622a02cd3",
+        "exposure_measurement_original_fields": {
+          "exposure_measurement_type": "dietary_intake"
+        },
+        "exposure_measurement_type_original": "dietary_intake",
+        "exposure_measurement_overridden": true,
+        "exposure_measurement_policy": {
+          "id": "dietary-only-exposures-2026-09-05",
+          "version": 1,
+          "source": "user_confirmed_project_classification",
+          "exposure": "Soy",
+          "label": "Dietary intake only",
+          "reason": "User-approved classification for this exposure; original source classification is retained."
+        }
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Soy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "direction_imputed": true,
+      "comparison_direction": "higher_vs_lower",
+      "comparison_group": "higher",
+      "reference_group": "lower",
+      "unit": null,
+      "scale": null,
+      "adjusted_model": null,
+      "subgroup": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 29,
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ],
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Soy",
+      "subexposure_inherited": false,
+      "include_subexposures": "no",
+      "subexposure_projection_id": "1e0c96a83fa173186e3a786a9ca03882922978571d4806c0f164ba1246887234"
     },
     {
       "Record ID": "combined:2734d350bbe4b0d7d537",
@@ -2955,7 +3315,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1693,
-      "Cases": 705,
+      "Cases": 705.0,
       "SE": null,
       "Quality Score": "Fair",
       "Quality %": 30.0,
@@ -2979,7 +3339,7 @@
       "Continent": "Asia",
       "Population": "lung cancer patients and population-based controls",
       "Gender": "Mixed",
-      "Ethnicity": "Asian",
+      "Ethnicity": "NA",
       "Smoking Status": "NA",
       "Stage": null,
       "comparison_type": "lower soybean product intake versus higher intake (qualitative statement, no numeric estimate reported)",
@@ -3002,7 +3362,7 @@
         "confidence_interval": null,
         "p_value": null,
         "comparison": {
-          "excerpt": "a diet with less seafood, vegetables, fruits, dairy products, soybean products and nuts",
+          "excerpt": "",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/25702657/",
           "location": "abstract, results"
@@ -3015,12 +3375,7 @@
         },
         "timing": null,
         "continent": null,
-        "ethnicity": {
-          "excerpt": "An individual risk prediction model for lung cancer based on a study in a Chinese population.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/25702657/",
-          "location": "title"
-        },
+        "ethnicity": null,
         "gender": {
           "excerpt": "lung cancer risk factors included older age, male gender",
           "source": "abstract",
@@ -3044,9 +3399,8 @@
       "extraction_supporting_text": {
         "sample_size": "Clinical data from 705 lung cancer patients and 988 population-based controls were used for the development and evaluation of the model.",
         "cases": "Clinical data from 705 lung cancer patients and 988 population-based controls were used for the development and evaluation of the model.",
-        "comparison": "a diet with less seafood, vegetables, fruits, dairy products, soybean products and nuts",
+        "comparison": "",
         "design": "We conducted a case-control study to develop a predictive model for identification of such high-risk individuals.",
-        "ethnicity": "An individual risk prediction model for lung cancer based on a study in a Chinese population.",
         "gender": "lung cancer risk factors included older age, male gender",
         "exposure_quantification": "a diet with less seafood, vegetables, fruits, dairy products, soybean products and nuts",
         "exposure_measurement": "Associations between environmental variants and lung cancer risk were analyzed with a logistic regression model."
@@ -3059,44 +3413,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "evidence.comparison.excerpt",
-          "value": "a diet with less seafood, vegetables, fruits, dairy products, soybean products and nuts"
-        },
-        {
-          "field": "evidence.ethnicity",
-          "value": {
-            "excerpt": "An individual risk prediction model for lung cancer based on a study in a Chinese population.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/25702657/",
-            "location": "title"
-          }
-        },
-        {
-          "field": "ethnicity",
-          "value": "Asian"
-        },
-        {
-          "field": "ethnicity_supporting_text",
-          "value": "An individual risk prediction model for lung cancer based on a study in a Chinese population."
-        },
-        {
-          "field": "poolability_policy_validation_error",
-          "value": "needs_inversion=true requires explicit lower_vs_higher direction"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": null,
@@ -3144,7 +3462,7 @@
           "confidence_interval": null,
           "p_value": null,
           "comparison": {
-            "excerpt": "a diet with less seafood, vegetables, fruits, dairy products, soybean products and nuts",
+            "excerpt": "",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/25702657/",
             "location": "abstract, results"
@@ -3157,12 +3475,7 @@
           },
           "timing": null,
           "continent": null,
-          "ethnicity": {
-            "excerpt": "An individual risk prediction model for lung cancer based on a study in a Chinese population.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/25702657/",
-            "location": "title"
-          },
+          "ethnicity": null,
           "gender": {
             "excerpt": "lung cancer risk factors included older age, male gender",
             "source": "abstract",
@@ -3186,13 +3499,18 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "e7768f4e60fffecf63cb27f9f8a4c6ac55e1135cf16282a84c8081274a18ab0d",
+        "estimate_bundle_digest": "8c49992282261e48fef21068dc8cba5ef596c33f98729efd5b84591edea3bb85",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "aa1d1402e6f252401738b300e9a15753968ac64dc802b3b3463cd35ce452ace6",
-        "ethnicity": "Asian",
+        "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "An individual risk prediction model for lung cancer based on a study in a Chinese population.",
+        "ethnicity_supporting_text": "NA",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
@@ -3206,40 +3524,7 @@
           "exposure": "Soy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "poolability_policy_validation_error": "needs_inversion=true requires explicit lower_vs_higher direction",
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "e7768f4e60fffecf63cb27f9f8a4c6ac55e1135cf16282a84c8081274a18ab0d",
-          "estimate_bundle_digest": "8c49992282261e48fef21068dc8cba5ef596c33f98729efd5b84591edea3bb85",
-          "numeric_fields": {
-            "total_n": 1693,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "lower soybean product intake versus higher intake (qualitative statement, no numeric estimate reported)",
-            "adjusted_model": "logistic regression model of environmental variables"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3263,16 +3548,79 @@
       "adjusted_model": "logistic regression model of environmental variables",
       "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 15,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Soy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "03d75de4e461ccd8515e0c20739dc4ffff1ed9f7effd8985173ce3d6880101d8",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "1012345cdc2fce142251be55cb1531051e9ff75bb271eb5abe437e9675997f4c"
     },
     {
-      "Record ID": "combined:6b643e38bf37dacb9d3e",
-      "Effect ID": "combined:6b643e38bf37dacb9d3e",
+      "Record ID": "combined:31574a790ab7af1f323a",
+      "Effect ID": "combined:31574a790ab7af1f323a",
       "context_id": "2841651|Soy|Lung and bronchus cancer",
       "PMID": "2841651",
       "PMCID": "",
@@ -3298,7 +3646,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 225,
-      "Cases": 88,
+      "Cases": 88.0,
       "SE": null,
       "Quality Score": "Moderate",
       "Quality %": 60.0,
@@ -3311,16 +3659,16 @@
         "q6": "Yes",
         "q7": "Yes",
         "q8": "Unclear",
-        "q9": "Unclear",
-        "q10": "Yes",
+        "q9": "Yes",
+        "q10": "Unclear",
         "q11": "NA",
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "case_control",
+      "Design": "retrospective case-control study",
       "Timing": null,
       "Continent": "Asia",
-      "Population": "Hong Kong Chinese women who never smoked",
+      "Population": "Hong Kong Chinese women who never smoked tobacco",
       "Gender": "Female",
       "Ethnicity": "Asian",
       "Smoking Status": "never smoker",
@@ -3333,124 +3681,89 @@
           "excerpt": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed concerning the effects of diet on lung cancer risk among Hong Kong Chinese women who never smoked tobacco.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, first sentence; total_n derived from reported group counts 88 + 137 = 225"
+          "location": "Abstract, sentence 1; total_n derived from reported group counts 88 + 137 = 225"
         },
         "cases": {
           "excerpt": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed concerning the effects of diet on lung cancer risk among Hong Kong Chinese women who never smoked tobacco.",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, sentence 1"
         },
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
         "comparison": {
-          "excerpt": "The protective effects of diet, i.e., higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish, were confined mostly to those with adenocarcinoma or large cell tumors.",
+          "excerpt": "The protective effects of diet, i.e., higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, results"
+          "location": "Abstract, sentence 3"
         },
         "design": {
-          "excerpt": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed",
+          "excerpt": "This describes a retrospective study",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, sentence 1"
         },
         "timing": null,
         "continent": {
-          "excerpt": "among Hong Kong Chinese women who never smoked tobacco",
+          "excerpt": "Hong Kong Chinese women",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, sentence 1"
         },
         "ethnicity": {
           "excerpt": "Hong Kong Chinese women",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, sentence 1"
         },
         "gender": {
-          "excerpt": "Chinese Females in Hong Kong who never smoked",
+          "excerpt": "Hong Kong Chinese women who never smoked tobacco",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "title"
+          "location": "Abstract, sentence 1"
         },
         "smoking_status": {
-          "excerpt": "women who never smoked tobacco",
+          "excerpt": "who never smoked tobacco",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, sentence 1"
         },
         "exposure_quantification": {
           "excerpt": "higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, results"
+          "location": "Abstract, sentence 3"
         },
         "exposure_measurement": {
-          "excerpt": "interviewed concerning the effects of diet on lung cancer risk",
+          "excerpt": "were interviewed concerning the effects of diet on lung cancer risk",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-          "location": "abstract, first sentence"
+          "location": "Abstract, sentence 1"
         }
       },
       "extraction_supporting_text": {
         "sample_size": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed concerning the effects of diet on lung cancer risk among Hong Kong Chinese women who never smoked tobacco.",
         "cases": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed concerning the effects of diet on lung cancer risk among Hong Kong Chinese women who never smoked tobacco.",
-        "comparison": "The protective effects of diet, i.e., higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish, were confined mostly to those with adenocarcinoma or large cell tumors.",
-        "design": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed",
-        "continent": "among Hong Kong Chinese women who never smoked tobacco",
+        "comparison": "The protective effects of diet, i.e., higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish",
+        "design": "This describes a retrospective study",
+        "continent": "Hong Kong Chinese women",
         "ethnicity": "Hong Kong Chinese women",
-        "gender": "Chinese Females in Hong Kong who never smoked",
-        "smoking_status": "women who never smoked tobacco",
+        "gender": "Hong Kong Chinese women who never smoked tobacco",
+        "smoking_status": "who never smoked tobacco",
         "exposure_quantification": "higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish",
-        "exposure_measurement": "interviewed concerning the effects of diet on lung cancer risk"
+        "exposure_measurement": "were interviewed concerning the effects of diet on lung cancer risk"
       },
-      "exposure_measurement_supporting_text": "interviewed concerning the effects of diet on lung cancer risk",
+      "exposure_measurement_supporting_text": "were interviewed concerning the effects of diet on lung cancer risk",
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "effect_type",
-          "value": "RR"
-        },
-        {
-          "field": "comparison_type",
-          "value": "higher consumption versus lower consumption"
-        },
-        {
-          "field": "comparison_direction",
-          "value": "higher_vs_lower"
-        },
-        {
-          "field": "comparison_group",
-          "value": "higher"
-        },
-        {
-          "field": "comparison_labels_imputed",
-          "value": true
-        },
-        {
-          "field": "reference_group",
-          "value": "lower"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": null,
         "effect_type": "RR",
@@ -3460,23 +3773,14 @@
         "total_n": 225,
         "cases": 88,
         "comparison_type": "higher consumption versus lower consumption",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher",
-        "reference_group": "lower",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": "adenocarcinoma or large cell tumors",
-        "stratum": null,
-        "standard_error": null,
-        "design": "case_control",
+        "design": "retrospective case-control study",
         "timing": null,
         "continent": "Asia",
         "country": "Hong Kong",
-        "population": "Hong Kong Chinese women who never smoked",
+        "population": "Hong Kong Chinese women who never smoked tobacco",
         "gender": "Female",
         "smoking_status": "never smoker",
-        "exposure_quantification": "higher consumption of tofu",
+        "exposure_quantification": "higher tofu consumption",
         "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
@@ -3486,78 +3790,93 @@
             "excerpt": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed concerning the effects of diet on lung cancer risk among Hong Kong Chinese women who never smoked tobacco.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, first sentence; total_n derived from reported group counts 88 + 137 = 225"
+            "location": "Abstract, sentence 1; total_n derived from reported group counts 88 + 137 = 225"
           },
           "cases": {
             "excerpt": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed concerning the effects of diet on lung cancer risk among Hong Kong Chinese women who never smoked tobacco.",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, sentence 1"
           },
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
           "comparison": {
-            "excerpt": "The protective effects of diet, i.e., higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish, were confined mostly to those with adenocarcinoma or large cell tumors.",
+            "excerpt": "The protective effects of diet, i.e., higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, results"
+            "location": "Abstract, sentence 3"
           },
           "design": {
-            "excerpt": "This describes a retrospective study in which 88 lung cancer patients and 137 district-matched controls were interviewed",
+            "excerpt": "This describes a retrospective study",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, sentence 1"
           },
           "timing": null,
           "continent": {
-            "excerpt": "among Hong Kong Chinese women who never smoked tobacco",
+            "excerpt": "Hong Kong Chinese women",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, sentence 1"
           },
           "ethnicity": {
             "excerpt": "Hong Kong Chinese women",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, sentence 1"
           },
           "gender": {
-            "excerpt": "Chinese Females in Hong Kong who never smoked",
+            "excerpt": "Hong Kong Chinese women who never smoked tobacco",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "title"
+            "location": "Abstract, sentence 1"
           },
           "smoking_status": {
-            "excerpt": "women who never smoked tobacco",
+            "excerpt": "who never smoked tobacco",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, sentence 1"
           },
           "exposure_quantification": {
             "excerpt": "higher consumption of leafy green vegetables, carrots, tofu, fresh fruit, and fresh fish",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, results"
+            "location": "Abstract, sentence 3"
           },
           "exposure_measurement": {
-            "excerpt": "interviewed concerning the effects of diet on lung cancer risk",
+            "excerpt": "were interviewed concerning the effects of diet on lung cancer risk",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/2841651/",
-            "location": "abstract, first sentence"
+            "location": "Abstract, sentence 1"
           }
         },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "ff5a75248da88c72ed927d4eb2e36792bf102361ff9d01ac22426f763be21404",
         "ethnicity": "Asian",
         "ethnicity_basis": "Country imputation: China -> Asian",
         "ethnicity_supporting_text": "Hong Kong Chinese women",
         "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "direction_imputed": false,
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "31e5730e427bb154be66bb59b6b87ca7c417470ebd0adfa84e025be062331a8f",
+        "estimate_bundle_digest": "9462ec89e0d31ac78d0ba17af479c80ab0da8bb13de640ea6e18393a569db588",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -3570,40 +3889,7 @@
           "exposure": "Soy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "comparison_labels_imputed": true,
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "e8cf6259c21a08870a016642f88ccd3d3a9070b72945fb303a34fb892a0b25da",
-          "estimate_bundle_digest": "15be6d9179611c5a6430ac59dda6387a4e9ed337540229df4143e22d9f19d556",
-          "numeric_fields": {
-            "total_n": 225,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Female",
-            "stratum": null,
-            "subgroup": "adenocarcinoma or large cell tumors",
-            "comparison_type": null,
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -3619,24 +3905,92 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
+      "direction_imputed": false,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "higher",
       "reference_group": "lower",
       "unit": null,
       "scale": null,
       "adjusted_model": null,
-      "subgroup": "adenocarcinoma or large cell tumors",
+      "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 20,
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "ethnicity",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "smoking_status",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "smoking_status",
+                "stratum",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Soy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "b886c46fbf0ebff16561ef36967d869804214f0d52e56be542ec6cc9aca6e6bd",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "83e87e8d95c0433d8598d093d91f3c00f884a635fdcc337ed2a050d86369eb4b"
     },
     {
-      "Record ID": "combined:42040917b0d10cb81d9e",
-      "Effect ID": "combined:42040917b0d10cb81d9e",
+      "Record ID": "combined:d5060719d81b43e51caf",
+      "Effect ID": "combined:d5060719d81b43e51caf",
       "context_id": "35913505|Soy|Lung and bronchus cancer",
       "PMID": "35913505",
       "PMCID": "",
@@ -3662,7 +4016,7 @@
       "combined_direction_harmonization": null,
       "P Value": 0.020763936887852916,
       "Sample Size": 147296,
-      "Cases": 1247,
+      "Cases": null,
       "SE": 0.10745438905989642,
       "Quality Score": "Fair",
       "Quality %": 45.5,
@@ -3683,7 +4037,7 @@
       },
       "Design": "Pooled prospective cohort analysis",
       "Timing": "1,990,040 person-years of follow-up",
-      "Continent": "Asia",
+      "Continent": null,
       "Population": "Never smokers aged 40-74 years with no history of cancer",
       "Gender": "Mixed",
       "Ethnicity": "NA",
@@ -3699,12 +4053,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
           "location": "Abstract, sentence 5"
         },
-        "cases": {
-          "excerpt": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "abstract"
-        },
+        "cases": null,
         "effect_size": {
           "excerpt": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively.",
           "source": "abstract",
@@ -3736,12 +4085,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
           "location": "Abstract, sentence 6"
         },
-        "continent": {
-          "excerpt": "prospective studies in Japan and China",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "title"
-        },
+        "continent": null,
         "ethnicity": null,
         "gender": {
           "excerpt": "Shanghai Women's Health Study and Shanghai Men's Study",
@@ -3770,13 +4114,11 @@
       },
       "extraction_supporting_text": {
         "sample_size": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study with 147,296 never smokers aged 40-74 years with no history of cancer. During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-        "cases": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
         "effect_size": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively.",
         "confidence_interval": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively.",
         "comparison": "highest versus lowest intakes of isoflavone and soy food",
         "design": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study",
         "timing": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-        "continent": "prospective studies in Japan and China",
         "gender": "Shanghai Women's Health Study and Shanghai Men's Study",
         "smoking_status": "147,296 never smokers aged 40-74 years with no history of cancer",
         "exposure_quantification": "highest versus lowest intakes of isoflavone and soy food",
@@ -3790,50 +4132,7 @@
       "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "cases",
-          "value": 1247
-        },
-        {
-          "field": "adjusted_model",
-          "value": "Multivariable Cox proportional hazards models"
-        },
-        {
-          "field": "subgroup",
-          "value": "never smokers"
-        },
-        {
-          "field": "continent",
-          "value": "Asia"
-        },
-        {
-          "field": "evidence.cases",
-          "value": {
-            "excerpt": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "abstract"
-          }
-        },
-        {
-          "field": "evidence.continent",
-          "value": {
-            "excerpt": "prospective studies in Japan and China",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "title"
-          }
-        },
-        {
-          "field": "smoking_status_source_stage",
-          "value": "second"
-        },
-        {
-          "field": "smoking_status_source_identity_digest",
-          "value": "699f4636693c192f1e0efd2623f224d157e61eaea5a2c0c5a0e2616489f95d5a"
-        }
-      ],
+      "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.78,
@@ -3842,11 +4141,11 @@
         "ci_upper": 0.96,
         "p_value": 0.020763936887852916,
         "total_n": 147296,
-        "cases": 1247,
+        "cases": null,
         "comparison_type": "Highest versus lowest soy food intake",
         "design": "Pooled prospective cohort analysis",
         "timing": "1,990,040 person-years of follow-up",
-        "continent": "Asia",
+        "continent": null,
         "country": "Japan and China",
         "population": "Never smokers aged 40-74 years with no history of cancer",
         "gender": "Mixed",
@@ -3863,12 +4162,7 @@
             "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
             "location": "Abstract, sentence 5"
           },
-          "cases": {
-            "excerpt": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "abstract"
-          },
+          "cases": null,
           "effect_size": {
             "excerpt": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively.",
             "source": "abstract",
@@ -3900,12 +4194,7 @@
             "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
             "location": "Abstract, sentence 6"
           },
-          "continent": {
-            "excerpt": "prospective studies in Japan and China",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "title"
-          },
+          "continent": null,
           "ethnicity": null,
           "gender": {
             "excerpt": "Shanghai Women's Health Study and Shanghai Men's Study",
@@ -3949,12 +4238,17 @@
         "standard_error": 0.10745438905989645,
         "unit": null,
         "scale": null,
-        "adjusted_model": "Multivariable Cox proportional hazards models",
-        "subgroup": "never smokers",
+        "adjusted_model": null,
+        "subgroup": null,
         "stratum": null,
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "f40ccf4ac1747fa7cbd6c65972cf12764cb2364c7fe891ad6b7dfd8327fef20c",
+        "inversion_applied": false,
+        "estimate_identity_digest": "f40ccf4ac1747fa7cbd6c65972cf12764cb2364c7fe891ad6b7dfd8327fef20c",
+        "estimate_bundle_digest": "fb55b06c8a64f93af631b5f8402956259b4ebcb1dea9c3980f7d37d666a0cada",
         "exposure_measurement_original_fields": {
           "exposure_measurement_type": "dietary_intake"
         },
@@ -3967,36 +4261,7 @@
           "exposure": "Soy",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "699f4636693c192f1e0efd2623f224d157e61eaea5a2c0c5a0e2616489f95d5a",
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": "f40ccf4ac1747fa7cbd6c65972cf12764cb2364c7fe891ad6b7dfd8327fef20c",
-          "inversion_applied": false,
-          "estimate_identity_digest": "f40ccf4ac1747fa7cbd6c65972cf12764cb2364c7fe891ad6b7dfd8327fef20c",
-          "estimate_bundle_digest": "fb55b06c8a64f93af631b5f8402956259b4ebcb1dea9c3980f7d37d666a0cada",
-          "numeric_fields": {
-            "total_n": 147296,
-            "effect_type": "HR",
-            "effect_size": 0.78,
-            "ci_lower": 0.63,
-            "ci_upper": 0.96,
-            "p_value": 0.020763936887852916,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "Highest versus lowest soy food intake",
-            "adjusted_model": null
-          }
-        },
-        "combined_derived_estimate": true,
-        "effect_is_adjusted": true,
-        "ci_wald_source_estimate_identity_digest": null,
-        "p_value_wald_source_estimate_identity_digest": "f54af68de3aa04595af2ed4d48d0c8b0d3336ac94e61d39fafedb58e5157b546",
-        "inversion_applied": false,
-        "estimate_identity_digest": "f54af68de3aa04595af2ed4d48d0c8b0d3336ac94e61d39fafedb58e5157b546",
-        "estimate_bundle_digest": "8d84284ba85ff0e6c3d4c9cb2bb44872df63c001d44d6dc026b5d7844e8b162a"
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -4013,21 +4278,508 @@
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
       "direction_imputed": false,
-      "effect_is_adjusted": true,
       "comparison_direction": "higher_vs_lower",
       "comparison_group": "higher",
       "reference_group": "lower",
       "unit": null,
       "scale": null,
-      "adjusted_model": "Multivariable Cox proportional hazards models",
-      "subgroup": "never smokers",
+      "adjusted_model": null,
+      "subgroup": null,
       "stratum": null,
-      "Estimated Cases": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 42,
+            "extraction_fields": [
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "smoking_status",
+                "standard_error",
+                "timing",
+                "total_n"
+              ],
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "smoking_status",
+                "standard_error",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "smoking_status",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Soy",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1ac048425f611240eedc983ca8437d4bb733abeb99283b720db40c6d97765105",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "1d1344f17a391e2f8fe038d77f0a40889ce38fcf9057287135cbedf814b91d36"
+    },
+    {
+      "Record ID": "combined:a2d1b78cef20d6bf9239",
+      "Effect ID": "combined:a2d1b78cef20d6bf9239",
+      "context_id": "35913505|Soy|Lung and bronchus cancer",
+      "PMID": "35913505",
+      "PMCID": "",
+      "Study": "Chei CL et al. (2023) [PMID: 35913505] — estimate 2 · Mixed",
+      "Reference": "Isoflavone and soy food intake and risk of lung cancer in never smokers: report from prospective studies in Japan and China.",
+      "Title": "Isoflavone and soy food intake and risk of lung cancer in never smokers: report from prospective studies in Japan and China.",
+      "Authors": "Chei CL, Sawada N, Khankari NK, Iwasaki M, Yamaji T, Cai H, Shimazu T, Inoue M, Shu XO, Zheng W, Tsugane S",
+      "Journal": "European journal of nutrition",
+      "Year": "2023",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+      "Direct Exposure": "Soy",
+      "direct_exposure": "Soy",
+      "Displayed Exposure": "Soy",
+      "Effect Type": "HR",
+      "Effect Size": 0.84,
+      "Lower CI": 0.73,
+      "Upper CI": 0.96,
+      "Original Effect Size": 0.84,
+      "Original Lower CI": 0.73,
+      "Original Upper CI": 0.96,
+      "Original Effect Type": "HR",
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": 0.012582721378061514,
+      "Sample Size": 147296,
+      "Cases": null,
+      "SE": 0.06987086305662875,
+      "Quality Score": "Fair",
+      "Quality %": 45.5,
+      "JBI": {
+        "q1": "Unclear",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "Pooled prospective cohort analysis",
+      "Timing": "1,990,040 person-years of follow-up",
+      "Continent": null,
+      "Population": "Never smokers aged 40-74 years with no history of cancer",
+      "Gender": "Mixed",
+      "Ethnicity": "NA",
+      "Smoking Status": "never smoker",
+      "Stage": null,
+      "comparison_type": "Each 50 g/day increase in soy food intake",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": "whole_food",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study with 147,296 never smokers aged 40-74 years with no history of cancer. During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 5"
+        },
+        "cases": null,
+        "effect_size": {
+          "excerpt": "The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 11"
+        },
+        "confidence_interval": {
+          "excerpt": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively. The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 11"
+        },
+        "p_value": null,
+        "comparison": {
+          "excerpt": "each 50 g/day increase in soy food intake",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 11"
+        },
+        "design": {
+          "excerpt": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 5"
+        },
+        "timing": {
+          "excerpt": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 6"
+        },
+        "continent": null,
+        "ethnicity": null,
+        "gender": {
+          "excerpt": "Shanghai Women's Health Study and Shanghai Men's Study",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 5"
+        },
+        "smoking_status": {
+          "excerpt": "147,296 never smokers aged 40-74 years with no history of cancer",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 5"
+        },
+        "exposure_quantification": {
+          "excerpt": "each 50 g/day increase in soy food intake",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 11"
+        },
+        "exposure_measurement": {
+          "excerpt": "Dietary isoflavone and soy food intake were assessed using a food-frequency questionnaire.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+          "location": "Abstract, sentence 7"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study with 147,296 never smokers aged 40-74 years with no history of cancer. During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
+        "effect_size": "The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
+        "confidence_interval": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively. The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
+        "comparison": "each 50 g/day increase in soy food intake",
+        "design": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study",
+        "timing": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
+        "gender": "Shanghai Women's Health Study and Shanghai Men's Study",
+        "smoking_status": "147,296 never smokers aged 40-74 years with no history of cancer",
+        "exposure_quantification": "each 50 g/day increase in soy food intake",
+        "exposure_measurement": "Dietary isoflavone and soy food intake were assessed using a food-frequency questionnaire."
+      },
+      "exposure_measurement_supporting_text": "Dietary isoflavone and soy food intake were assessed using a food-frequency questionnaire.",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 1,
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": 0.84,
+        "effect_type": "HR",
+        "ci_lower": 0.73,
+        "ci_upper": 0.96,
+        "p_value": 0.012582721378061514,
+        "total_n": 147296,
+        "cases": null,
+        "comparison_type": "Each 50 g/day increase in soy food intake",
+        "design": "Pooled prospective cohort analysis",
+        "timing": "1,990,040 person-years of follow-up",
+        "continent": null,
+        "country": "Japan and China",
+        "population": "Never smokers aged 40-74 years with no history of cancer",
+        "gender": "Mixed",
+        "smoking_status": "never smoker",
+        "exposure_quantification": "Each 50 g/day increase in soy food intake",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study with 147,296 never smokers aged 40-74 years with no history of cancer. During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 5"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 11"
+          },
+          "confidence_interval": {
+            "excerpt": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively. The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 11"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "each 50 g/day increase in soy food intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 11"
+          },
+          "design": {
+            "excerpt": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 5"
+          },
+          "timing": {
+            "excerpt": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 6"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Shanghai Women's Health Study and Shanghai Men's Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 5"
+          },
+          "smoking_status": {
+            "excerpt": "147,296 never smokers aged 40-74 years with no history of cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 5"
+          },
+          "exposure_quantification": {
+            "excerpt": "each 50 g/day increase in soy food intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 11"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary isoflavone and soy food intake were assessed using a food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
+            "location": "Abstract, sentence 7"
+          }
+        },
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "ci_confidence_level": 95.0,
+        "ci_confidence_level_source": "Explicit confidence interval evidence",
+        "direction_imputed": false,
+        "comparison_direction": "per_unit_increase",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "standard_error": 0.06987086305662878,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "78708efd482dc07774b675dd5d9039e9bb4f46d6ffedd17046858f1a21c08538",
+        "inversion_applied": false,
+        "estimate_identity_digest": "78708efd482dc07774b675dd5d9039e9bb4f46d6ffedd17046858f1a21c08538",
+        "estimate_bundle_digest": "dae11adbc5110c67a88b9a3f0fca6e64400cccfe3016363f4e0a7232aa121446",
+        "exposure_measurement_original_fields": {
+          "exposure_measurement_type": "dietary_intake"
+        },
+        "exposure_measurement_type_original": "dietary_intake",
+        "exposure_measurement_overridden": true,
+        "exposure_measurement_policy": {
+          "id": "dietary-only-exposures-2026-09-05",
+          "version": 1,
+          "source": "user_confirmed_project_classification",
+          "exposure": "Soy",
+          "label": "Dietary intake only",
+          "reason": "User-approved classification for this exposure; original source classification is retained."
+        }
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Soy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "direction_imputed": false,
+      "comparison_direction": "per_unit_increase",
+      "comparison_group": null,
+      "reference_group": null,
+      "unit": null,
+      "scale": null,
+      "adjusted_model": null,
+      "subgroup": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 42,
+            "extraction_fields": [
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "reference_category",
+                "smoking_status",
+                "standard_error",
+                "timing",
+                "total_n"
+              ],
+              [
+                "ci_confidence_level",
+                "ci_lower",
+                "ci_upper",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "p_value",
+                "population",
+                "smoking_status",
+                "standard_error",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "smoking_status",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Soy",
+      "subexposure_inherited": false,
+      "include_subexposures": "no",
+      "subexposure_projection_id": "0ca45007790f9b1a816a719367e2f8905e8352c5a5e20a93769c19a2069add40"
     },
     {
       "Record ID": "combined:504f3bddf97f808534fc",
@@ -5792,279 +6544,6 @@
       "subexposure_pooling_reason": "Another exposure estimate from this study is selected to avoid counting the same population twice."
     },
     {
-      "Record ID": "combined:fd2d66ba0fd999cb976a",
-      "Effect ID": "combined:fd2d66ba0fd999cb976a",
-      "context_id": "19158208|Soy|Lung and bronchus cancer",
-      "PMID": "19158208",
-      "PMCID": "PMC2667658",
-      "Study": "Wang L et al. (2009) [PMID: 19158208] — estimate 2 · Female",
-      "Reference": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
-      "Title": "Dietary intake of selected flavonols, flavones, and flavonoid-rich foods and risk of cancer in middle-aged and older women.",
-      "Authors": "Wang L, Lee IM, Zhang SM, Blumberg JB, Buring JE, Sesso HD",
-      "Journal": "The American journal of clinical nutrition",
-      "Year": "2009",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/19158208/",
-      "Direct Exposure": "Soy",
-      "direct_exposure": "Soy",
-      "Displayed Exposure": "Soy",
-      "Effect Type": "RR",
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": "RR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 38408,
-      "Cases": 3234,
-      "SE": null,
-      "Quality Score": "Good",
-      "Quality %": 81.8,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "Prospective cohort",
-      "Timing": "11.5 years of follow-up",
-      "Continent": null,
-      "Population": "Women aged ≥45 years in the Women's Health Study",
-      "Gender": "Female",
-      "Ethnicity": "NA",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": "High versus low",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": "whole_food",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract, Design"
-        },
-        "cases": {
-          "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract, Design"
-        },
-        "effect_size": null,
-        "confidence_interval": null,
-        "p_value": null,
-        "comparison": null,
-        "design": {
-          "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract, Objective"
-        },
-        "timing": {
-          "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract, Design"
-        },
-        "continent": null,
-        "ethnicity": null,
-        "gender": {
-          "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract, Design"
-        },
-        "smoking_status": null,
-        "exposure_quantification": {
-          "excerpt": "Intake of individual flavonols (quercetin, kaempferol, and myricetin) and flavones (apigenin and luteolin) was assessed from food-frequency questionnaires.",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract, Design"
-        },
-        "exposure_measurement": {
-          "excerpt": "",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-          "location": "Abstract, Design"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-        "cases": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-        "design": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
-        "timing": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-        "gender": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-        "exposure_quantification": "Intake of individual flavonols (quercetin, kaempferol, and myricetin) and flavones (apigenin and luteolin) was assessed from food-frequency questionnaires.",
-        "exposure_measurement": ""
-      },
-      "exposure_measurement_supporting_text": "",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 1,
-      "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": "RR",
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 38408,
-        "cases": 3234,
-        "comparison_type": "High versus low",
-        "design": "Prospective cohort",
-        "timing": "11.5 years of follow-up",
-        "continent": null,
-        "country": null,
-        "population": "Women aged ≥45 years in the Women's Health Study",
-        "gender": "Female",
-        "smoking_status": "NA",
-        "exposure_quantification": "Intake assessed by food-frequency questionnaire; increasing intake categories/quintiles",
-        "exposure_subtype": "whole_food",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract, Design"
-          },
-          "cases": {
-            "excerpt": "Design: A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract, Design"
-          },
-          "effect_size": null,
-          "confidence_interval": null,
-          "p_value": null,
-          "comparison": null,
-          "design": {
-            "excerpt": "We prospectively investigated the association between the intake of selected flavonoids and flavonoid-rich foods and risk of cancers in the Women's Health Study.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract, Objective"
-          },
-          "timing": {
-            "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract, Design"
-          },
-          "continent": null,
-          "ethnicity": null,
-          "gender": {
-            "excerpt": "A total of 3234 incident cancer cases were identified during 11.5 y of follow-up among 38,408 women aged ≥45 y.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract, Design"
-          },
-          "smoking_status": null,
-          "exposure_quantification": {
-            "excerpt": "Intake of individual flavonols (quercetin, kaempferol, and myricetin) and flavones (apigenin and luteolin) was assessed from food-frequency questionnaires.",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract, Design"
-          },
-          "exposure_measurement": {
-            "excerpt": "",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2667658/",
-            "location": "Abstract, Design"
-          }
-        },
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "reported_effect_type": "RR",
-        "direction_original_comparison": null,
-        "direction_original_value": null,
-        "comparison_direction": "higher_vs_lower",
-        "direction_imputed": true,
-        "direction_imputation_reason": "Protocol default high versus low",
-        "comparison_group": "higher",
-        "comparison_labels_imputed": true,
-        "reference_group": "lower",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "ci_wald_source_estimate_identity_digest": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "p_value_wald_source_estimate_identity_digest": null,
-        "inversion_applied": false,
-        "estimate_identity_digest": "af22f5b8636242110151fca9763c90b0a0f613ad60ef671015d785ff83259414",
-        "estimate_bundle_digest": "3b28da3a89f4f716de330c4236d9cca3d4576bf2d184e668ccea0ef622a02cd3",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Soy",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Soy",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "direction_imputed": true,
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher",
-      "reference_group": "lower",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "Estimated Cases": null,
-      "subexposure_source": "Soy",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "5624c9db8ededb3f352d61080a44e033d35bb6f44bc42cf9b174d2b7e727a779",
-      "subexposure_pooling_selected": false
-    },
-    {
       "Record ID": "combined:7789438f7a58c1c8757f",
       "Effect ID": "combined:7789438f7a58c1c8757f",
       "context_id": "19240237|Soy|Lung and bronchus cancer",
@@ -7238,310 +7717,6 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "fb39a05ed2cc1cc2fe0b93b8431b5b8fd018afe5514aaa7398c9e70e8e3aa106",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:a2d1b78cef20d6bf9239",
-      "Effect ID": "combined:a2d1b78cef20d6bf9239",
-      "context_id": "35913505|Soy|Lung and bronchus cancer",
-      "PMID": "35913505",
-      "PMCID": "",
-      "Study": "Chei CL et al. (2023) [PMID: 35913505] — estimate 2 · Mixed",
-      "Reference": "Isoflavone and soy food intake and risk of lung cancer in never smokers: report from prospective studies in Japan and China.",
-      "Title": "Isoflavone and soy food intake and risk of lung cancer in never smokers: report from prospective studies in Japan and China.",
-      "Authors": "Chei CL, Sawada N, Khankari NK, Iwasaki M, Yamaji T, Cai H, Shimazu T, Inoue M, Shu XO, Zheng W, Tsugane S",
-      "Journal": "European journal of nutrition",
-      "Year": "2023",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-      "Direct Exposure": "Soy",
-      "direct_exposure": "Soy",
-      "Displayed Exposure": "Soy",
-      "Effect Type": "HR",
-      "Effect Size": 0.84,
-      "Lower CI": 0.73,
-      "Upper CI": 0.96,
-      "Original Effect Size": 0.84,
-      "Original Lower CI": 0.73,
-      "Original Upper CI": 0.96,
-      "Original Effect Type": "HR",
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": 0.012582721378061514,
-      "Sample Size": 147296,
-      "Cases": null,
-      "SE": 0.06987086305662875,
-      "Quality Score": "Fair",
-      "Quality %": 45.5,
-      "JBI": {
-        "q1": "Unclear",
-        "q2": "Yes",
-        "q3": "Unclear",
-        "q4": "Unclear",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Unclear",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Unclear",
-        "q11": "Yes",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "Pooled prospective cohort analysis",
-      "Timing": "1,990,040 person-years of follow-up",
-      "Continent": null,
-      "Population": "Never smokers aged 40-74 years with no history of cancer",
-      "Gender": "Mixed",
-      "Ethnicity": "NA",
-      "Smoking Status": "never smoker",
-      "Stage": null,
-      "comparison_type": "Each 50 g/day increase in soy food intake",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": "whole_food",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study with 147,296 never smokers aged 40-74 years with no history of cancer. During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 5"
-        },
-        "cases": null,
-        "effect_size": {
-          "excerpt": "The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 11"
-        },
-        "confidence_interval": {
-          "excerpt": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively. The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 11"
-        },
-        "p_value": null,
-        "comparison": {
-          "excerpt": "each 50 g/day increase in soy food intake",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 11"
-        },
-        "design": {
-          "excerpt": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 5"
-        },
-        "timing": {
-          "excerpt": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 6"
-        },
-        "continent": null,
-        "ethnicity": null,
-        "gender": {
-          "excerpt": "Shanghai Women's Health Study and Shanghai Men's Study",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 5"
-        },
-        "smoking_status": {
-          "excerpt": "147,296 never smokers aged 40-74 years with no history of cancer",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 5"
-        },
-        "exposure_quantification": {
-          "excerpt": "each 50 g/day increase in soy food intake",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 11"
-        },
-        "exposure_measurement": {
-          "excerpt": "Dietary isoflavone and soy food intake were assessed using a food-frequency questionnaire.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-          "location": "Abstract, sentence 7"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study with 147,296 never smokers aged 40-74 years with no history of cancer. During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-        "effect_size": "The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
-        "confidence_interval": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively. The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
-        "comparison": "each 50 g/day increase in soy food intake",
-        "design": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study",
-        "timing": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-        "gender": "Shanghai Women's Health Study and Shanghai Men's Study",
-        "smoking_status": "147,296 never smokers aged 40-74 years with no history of cancer",
-        "exposure_quantification": "each 50 g/day increase in soy food intake",
-        "exposure_measurement": "Dietary isoflavone and soy food intake were assessed using a food-frequency questionnaire."
-      },
-      "exposure_measurement_supporting_text": "Dietary isoflavone and soy food intake were assessed using a food-frequency questionnaire.",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 1,
-      "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [],
-      "combined_p_value_resolution": null,
-      "combined_source_extraction": {
-        "effect_size": 0.84,
-        "effect_type": "HR",
-        "ci_lower": 0.73,
-        "ci_upper": 0.96,
-        "p_value": 0.012582721378061514,
-        "total_n": 147296,
-        "cases": null,
-        "comparison_type": "Each 50 g/day increase in soy food intake",
-        "design": "Pooled prospective cohort analysis",
-        "timing": "1,990,040 person-years of follow-up",
-        "continent": null,
-        "country": "Japan and China",
-        "population": "Never smokers aged 40-74 years with no history of cancer",
-        "gender": "Mixed",
-        "smoking_status": "never smoker",
-        "exposure_quantification": "Each 50 g/day increase in soy food intake",
-        "exposure_subtype": "whole_food",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study with 147,296 never smokers aged 40-74 years with no history of cancer. During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 5"
-          },
-          "cases": null,
-          "effect_size": {
-            "excerpt": "The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 11"
-          },
-          "confidence_interval": {
-            "excerpt": "The multivariable hazard ratios (HRs) (95% CI) of risk of lung adenocarcinoma for the highest versus lowest intakes of isoflavone and soy food were 0.74 (0.60-0.92) and 0.78 (0.63-0.96), respectively. The multivariable HRs of risk of lung adenocarcinoma associated with each 10 mg/day increase in isoflavone and each 50 g/day increase in soy food intake were 0.81 (0.70-0.94) and 0.84 (0.73-0.96), respectively.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 11"
-          },
-          "p_value": null,
-          "comparison": {
-            "excerpt": "each 50 g/day increase in soy food intake",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 11"
-          },
-          "design": {
-            "excerpt": "We performed a pooled analysis using data from the Japan Public Health Center-based Prospective Study, Shanghai Women's Health Study and Shanghai Men's Study",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 5"
-          },
-          "timing": {
-            "excerpt": "During 1,990,040 person-years of follow-up, 1247 lung cancer cases were documented.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 6"
-          },
-          "continent": null,
-          "ethnicity": null,
-          "gender": {
-            "excerpt": "Shanghai Women's Health Study and Shanghai Men's Study",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 5"
-          },
-          "smoking_status": {
-            "excerpt": "147,296 never smokers aged 40-74 years with no history of cancer",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 5"
-          },
-          "exposure_quantification": {
-            "excerpt": "each 50 g/day increase in soy food intake",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 11"
-          },
-          "exposure_measurement": {
-            "excerpt": "Dietary isoflavone and soy food intake were assessed using a food-frequency questionnaire.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/35913505/",
-            "location": "Abstract, sentence 7"
-          }
-        },
-        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "reported_effect_type": "HR",
-        "ci_confidence_level": 95.0,
-        "ci_confidence_level_source": "Explicit confidence interval evidence",
-        "direction_imputed": false,
-        "comparison_direction": "per_unit_increase",
-        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
-        "standard_error": 0.06987086305662878,
-        "comparison_group": null,
-        "reference_group": null,
-        "unit": null,
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "ci_wald_source_estimate_identity_digest": null,
-        "p_value_wald_source_estimate_identity_digest": "78708efd482dc07774b675dd5d9039e9bb4f46d6ffedd17046858f1a21c08538",
-        "inversion_applied": false,
-        "estimate_identity_digest": "78708efd482dc07774b675dd5d9039e9bb4f46d6ffedd17046858f1a21c08538",
-        "estimate_bundle_digest": "dae11adbc5110c67a88b9a3f0fca6e64400cccfe3016363f4e0a7232aa121446",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Soy",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        }
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Soy",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "direction_imputed": false,
-      "comparison_direction": "per_unit_increase",
-      "comparison_group": null,
-      "reference_group": null,
-      "unit": null,
-      "scale": null,
-      "adjusted_model": null,
-      "subgroup": null,
-      "stratum": null,
-      "Estimated Cases": 7659,
-      "subexposure_source": "Soy",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "0ca45007790f9b1a816a719367e2f8905e8352c5a5e20a93769c19a2069add40",
       "subexposure_pooling_selected": false
     },
     {
@@ -11530,5 +11705,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

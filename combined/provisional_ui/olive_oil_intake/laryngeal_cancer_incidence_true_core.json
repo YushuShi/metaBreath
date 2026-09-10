@@ -11,8 +11,8 @@
   "screening_stats": null,
   "studies": [
     {
-      "Record ID": "combined:e560f50f4689aefcc334",
-      "Effect ID": "combined:e560f50f4689aefcc334",
+      "Record ID": "combined:7eceb3539275225656cc",
+      "Effect ID": "combined:7eceb3539275225656cc",
       "context_id": "12115553|Olive oil intake|Laryngeal cancer",
       "PMID": "12115553",
       "PMCID": "",
@@ -38,7 +38,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1824,
-      "Cases": 527,
+      "Cases": 527.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -154,23 +154,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "olive oil"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.4,
         "effect_type": "OR",
@@ -187,7 +172,7 @@
         "scale": null,
         "adjusted_model": "adjusted for major confounding factors",
         "subgroup": null,
-        "stratum": "olive oil",
+        "stratum": null,
         "standard_error": null,
         "design": "case-control",
         "timing": "1992 to 2000",
@@ -270,8 +255,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ff9c4536e043507da4d6318d44777a89704fa84b6827e1b48837765566fb7b00",
+        "estimate_bundle_digest": "f39d03576374120297ed03eab76ab9ca3848c5d658aa40add6cffb1296ee9cff",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "45d792f387472f11a7d5fb3564825cb354b9cc1d560f45e806c7894fc9629e51",
         "ethnicity": "NA",
@@ -293,39 +283,7 @@
           "exposure": "Olive oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "ff9c4536e043507da4d6318d44777a89704fa84b6827e1b48837765566fb7b00",
-          "estimate_bundle_digest": "f39d03576374120297ed03eab76ab9ca3848c5d658aa40add6cffb1296ee9cff",
-          "numeric_fields": {
-            "total_n": 1824,
-            "effect_type": "OR",
-            "effect_size": 0.4,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "highest vs lowest quintile of intake",
-            "adjusted_model": "adjusted for major confounding factors"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -350,13 +308,84 @@
       "scale": null,
       "adjusted_model": "adjusted for major confounding factors",
       "subgroup": null,
-      "stratum": "olive oil",
-      "Estimated Cases": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 20,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 21,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Olive oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "d7d6b2089ebb1cf66791d6c76e1395d41ee0cbea9bafea38417370ed25410aae",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "34ccdb969102ba19c278ee8eb0cf42266a38d7c3104f87e7347138df370c0ca7"
     },
     {
       "Record ID": "combined:8adc9c6413aa3389a24f",
@@ -712,5 +741,6 @@
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }

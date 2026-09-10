@@ -9,8 +9,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:f4323e321c7dcf4f1231",
-      "Effect ID": "combined:f4323e321c7dcf4f1231",
+      "Record ID": "combined:256889632870ecebfbbd",
+      "Effect ID": "combined:256889632870ecebfbbd",
       "context_id": "12115553|Vegetable and seed oil intake|Laryngeal cancer",
       "PMID": "12115553",
       "PMCID": "",
@@ -36,7 +36,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1824,
-      "Cases": 527,
+      "Cases": 527.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -152,23 +152,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "specific seed oils"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 0.6,
         "effect_type": "OR",
@@ -185,7 +170,7 @@
         "scale": null,
         "adjusted_model": "adjusted for major confounding factors",
         "subgroup": "specific seed oils",
-        "stratum": "specific seed oils",
+        "stratum": null,
         "standard_error": null,
         "design": "case-control",
         "timing": "1992 to 2000",
@@ -268,8 +253,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "fed5c11288e684b5730cb6828450b298d6a149a651b9e92c24ef301427b69dce",
+        "estimate_bundle_digest": "6f5e2819922f3238eff7732bd5208232265b4ff5542d795d4c7837fe052d7697",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "767fee70b53b77ee948b4690f978df348d34c32279edeeb618698392f0c4b1b3",
         "ethnicity": "NA",
@@ -291,39 +281,7 @@
           "exposure": "Vegetable and seed oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "fed5c11288e684b5730cb6828450b298d6a149a651b9e92c24ef301427b69dce",
-          "estimate_bundle_digest": "6f5e2819922f3238eff7732bd5208232265b4ff5542d795d4c7837fe052d7697",
-          "numeric_fields": {
-            "total_n": 1824,
-            "effect_type": "OR",
-            "effect_size": 0.6,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": "specific seed oils",
-            "comparison_type": "highest vs lowest quintile of intake",
-            "adjusted_model": "adjusted for major confounding factors"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -348,366 +306,127 @@
       "scale": null,
       "adjusted_model": "adjusted for major confounding factors",
       "subgroup": "specific seed oils",
-      "stratum": "specific seed oils",
-      "Estimated Cases": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 36,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 40,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vegetable and seed oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "aa996d6aef1e35ef21945877e77fdbde519f3af7cab25c6b82faedc5f738111f",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "58b831e834bcacc4925667159f50f00e915eb4ee8530da2406c1664488b53d8f"
     },
     {
-      "Record ID": "combined:3b94516663acab3e01dc",
-      "Effect ID": "combined:3b94516663acab3e01dc",
-      "context_id": "8740737|Vegetable and seed oil intake|Laryngeal cancer",
-      "PMID": "8740737",
-      "PMCID": "",
-      "Study": "Estève J et al. (1996) [PMID: 8740737] — estimate 1 · Male",
-      "Reference": "Diet and cancers of the larynx and hypopharynx: the IARC multi-center study in southwestern Europe.",
-      "Title": "Diet and cancers of the larynx and hypopharynx: the IARC multi-center study in southwestern Europe.",
-      "Authors": "Estève J, Riboli E, Péquignot G, Terracini B, Merletti F, Crosignani P, Ascunce N, Zubiri L, Blanchet F, Raymond L, Repetto F, Tuyns AJ",
-      "Journal": "Cancer causes & control : CCC",
-      "Year": "1996",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-      "Direct Exposure": "Vegetable and seed oil intake",
-      "direct_exposure": "Vegetable and seed oil intake",
-      "Displayed Exposure": "Vegetable and seed oil intake",
-      "Effect Type": null,
-      "Effect Size": null,
-      "Lower CI": null,
-      "Upper CI": null,
-      "Original Effect Size": null,
-      "Original Lower CI": null,
-      "Original Upper CI": null,
-      "Original Effect Type": null,
-      "effect_inverted": false,
-      "combined_direction_harmonization": null,
-      "P Value": null,
-      "Sample Size": 4204,
-      "Cases": 1147,
-      "SE": null,
-      "Quality Score": "Moderate",
-      "Quality %": 80.0,
-      "JBI": {
-        "q1": "Yes",
-        "q2": "Unclear",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes",
-        "q11": "NA",
-        "q12": "NA",
-        "q13": "NA"
-      },
-      "Design": "case-control",
-      "Timing": "Usual diet",
-      "Continent": "Europe",
-      "Population": "Males with cancer and population controls from six regions of southwestern Europe",
-      "Gender": "Male",
-      "Ethnicity": "NA",
-      "Smoking Status": "NA",
-      "Stage": null,
-      "comparison_type": "high vs low intake of vegetable oil",
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": "whole_food",
-      "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "abstract; total_n derived from reported group counts 1147 + 3057 = 4204"
-        },
-        "cases": {
-          "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "abstract"
-        },
-        "effect_size": null,
-        "confidence_interval": null,
-        "p_value": null,
-        "comparison": {
-          "excerpt": "high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "abstract"
-        },
-        "design": {
-          "excerpt": "We report results from a multicenter case-control study carried out in six regions of Europe",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "abstract"
-        },
-        "timing": {
-          "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "Abstract, sentence 3"
-        },
-        "continent": {
-          "excerpt": "six regions of Europe located in northern Spain, northern Italy, Switzerland, and France",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "abstract"
-        },
-        "ethnicity": null,
-        "gender": {
-          "excerpt": "A total of 1,147 males with cancer (cases)",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "abstract"
-        },
-        "smoking_status": null,
-        "exposure_quantification": {
-          "excerpt": "high intake of fruit, vegetables, vegetable oil, fish",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "abstract"
-        },
-        "exposure_measurement": {
-          "excerpt": "interviewed on usual diet, lifelong drinking and smoking habits, and occupational history",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-          "location": "abstract"
-        }
-      },
-      "extraction_supporting_text": {
-        "sample_size": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-        "cases": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-        "comparison": "high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake",
-        "design": "We report results from a multicenter case-control study carried out in six regions of Europe",
-        "timing": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-        "continent": "six regions of Europe located in northern Spain, northern Italy, Switzerland, and France",
-        "gender": "A total of 1,147 males with cancer (cases)",
-        "exposure_quantification": "high intake of fruit, vegetables, vegetable oil, fish",
-        "exposure_measurement": "interviewed on usual diet, lifelong drinking and smoking habits, and occupational history"
-      },
-      "exposure_measurement_supporting_text": "interviewed on usual diet, lifelong drinking and smoking habits, and occupational history",
-      "policy_poolable": false,
-      "Primary Estimate": false,
-      "combined_source_estimate_index": 0,
-      "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": false,
-      "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "Epilaryngeal and endolaryngeal cancers"
-        },
-        {
-          "field": "timing",
-          "value": "Usual diet"
-        },
-        {
-          "field": "population",
-          "value": "Males with cancer and population controls from six regions of southwestern Europe"
-        },
-        {
-          "field": "evidence.timing",
-          "value": {
-            "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "Abstract, sentence 3"
-          }
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
-      "combined_source_extraction": {
-        "effect_size": null,
-        "effect_type": null,
-        "ci_lower": null,
-        "ci_upper": null,
-        "p_value": null,
-        "total_n": 4204,
-        "cases": 1147,
-        "comparison_type": "high vs low intake of vegetable oil",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "high intake of vegetable oil",
-        "reference_group": "low intake of vegetable oil",
-        "unit": null,
-        "scale": null,
-        "adjusted_model": "adjusted for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake",
-        "subgroup": null,
-        "stratum": "Epilaryngeal and endolaryngeal cancers",
-        "standard_error": null,
-        "design": "case-control",
-        "timing": "Usual diet",
-        "continent": "Europe",
-        "country": "Spain; Italy; Switzerland; France",
-        "population": "Males with cancer and population controls from six regions of southwestern Europe",
-        "gender": "Male",
-        "smoking_status": "NA",
-        "exposure_quantification": "high intake of vegetable oil reported from interview on usual diet",
-        "exposure_subtype": "whole_food",
-        "exposure_measurement_type": "dietary_intake",
-        "needs_inversion": false,
-        "p_value_relation": null,
-        "evidence": {
-          "sample_size": {
-            "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "abstract; total_n derived from reported group counts 1147 + 3057 = 4204"
-          },
-          "cases": {
-            "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "abstract"
-          },
-          "effect_size": null,
-          "confidence_interval": null,
-          "p_value": null,
-          "comparison": {
-            "excerpt": "high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "abstract"
-          },
-          "design": {
-            "excerpt": "We report results from a multicenter case-control study carried out in six regions of Europe",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "abstract"
-          },
-          "timing": {
-            "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "Abstract, sentence 3"
-          },
-          "continent": {
-            "excerpt": "six regions of Europe located in northern Spain, northern Italy, Switzerland, and France",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "abstract"
-          },
-          "ethnicity": null,
-          "gender": {
-            "excerpt": "A total of 1,147 males with cancer (cases)",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "abstract"
-          },
-          "smoking_status": null,
-          "exposure_quantification": {
-            "excerpt": "high intake of fruit, vegetables, vegetable oil, fish",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "abstract"
-          },
-          "exposure_measurement": {
-            "excerpt": "interviewed on usual diet, lifelong drinking and smoking habits, and occupational history",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
-            "location": "abstract"
-          }
-        },
-        "ci_source_p_value": null,
-        "ci_method": null,
-        "ci_source_p_value_role": null,
-        "p_value_method": null,
-        "p_source_ci_role": null,
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "845d5b60dd3daec9a4445e54731596be204de7789869b38c9d96821907c79cd3",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "exposure_measurement_original_fields": {
-          "exposure_measurement_type": "dietary_intake"
-        },
-        "exposure_measurement_type_original": "dietary_intake",
-        "exposure_measurement_overridden": true,
-        "exposure_measurement_policy": {
-          "id": "dietary-only-exposures-2026-09-05",
-          "version": 1,
-          "source": "user_confirmed_project_classification",
-          "exposure": "Vegetable and seed oil intake",
-          "label": "Dietary intake only",
-          "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "73dfefac659a5416ab25fe140da72202f3a1578f29c1501418a33d3e66b88414",
-          "estimate_bundle_digest": "736a76995c09a30bdf5b9bd8badf1d460053522431ca5fc2cea4ba97c0816573",
-          "numeric_fields": {
-            "total_n": 4204,
-            "effect_type": null,
-            "effect_size": null,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Male",
-            "stratum": null,
-            "subgroup": null,
-            "comparison_type": "high vs low intake of vegetable oil",
-            "adjusted_model": "adjusted for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake"
-          }
-        },
-        "combined_derived_estimate": true
-      },
-      "final_status": "ELIGIBLE_NOT_POOLABLE",
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Vegetable and seed oil intake",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "high intake of vegetable oil",
-      "reference_group": "low intake of vegetable oil",
-      "unit": null,
-      "scale": null,
-      "adjusted_model": "adjusted for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake",
-      "subgroup": null,
-      "stratum": "Epilaryngeal and endolaryngeal cancers",
-      "Estimated Cases": null,
-      "subexposure_source": "Vegetable and seed oil intake",
-      "subexposure_inherited": false,
-      "include_subexposures": "no",
-      "subexposure_projection_id": "5f31695affc5ca57b0632181a5ddf8cbcc2f8b7f9fa033745424d8b882dee5fc",
-      "subexposure_pooling_selected": false
-    },
-    {
-      "Record ID": "combined:00aebb202da7d4e31990",
-      "Effect ID": "combined:00aebb202da7d4e31990",
+      "Record ID": "combined:48581235a6dea2b2c08a",
+      "Effect ID": "combined:48581235a6dea2b2c08a",
       "context_id": "12115553|Vegetable and seed oil intake|Laryngeal cancer",
       "PMID": "12115553",
       "PMCID": "",
@@ -733,7 +452,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 1824,
-      "Cases": 527,
+      "Cases": 527.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 90.0,
@@ -849,23 +568,8 @@
       "combined_source": "claude_gemini",
       "requires_key_review": false,
       "key_differences": [],
-      "combined_nonkey_fills": [
-        {
-          "field": "stratum",
-          "value": "mixed seed oils"
-        }
-      ],
-      "combined_p_value_resolution": {
-        "needed": false,
-        "wald_p_value": null,
-        "chatgpt_matches": null,
-        "claude_gemini_matches": null,
-        "matching_source": null,
-        "combined_p_value": null,
-        "combined_p_value_relation": null,
-        "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-        "resolution": "no_p_discrepancy"
-      },
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
       "combined_source_extraction": {
         "effect_size": 2.2,
         "effect_type": "OR",
@@ -882,7 +586,7 @@
         "scale": null,
         "adjusted_model": "adjusted for major confounding factors",
         "subgroup": "mixed seed oils",
-        "stratum": "mixed seed oils",
+        "stratum": null,
         "standard_error": null,
         "design": "case-control",
         "timing": "1992 to 2000",
@@ -965,8 +669,13 @@
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "cc910d3474f7e25a61cbc55093c0b90db39c32c96ef7631ab66694ec88b213fc",
+        "estimate_bundle_digest": "0a7f8c9ae9b617e57c03e3f2edd7df7d3727fb4d9ee726e8c6b9592ecd023bc1",
         "smoking_status_source_stage": "second",
         "smoking_status_source_identity_digest": "8deedec76edede948d55a0d173075bb75cad70795f7409626d2d7078b4650c36",
         "ethnicity": "NA",
@@ -988,39 +697,7 @@
           "exposure": "Vegetable and seed oil intake",
           "label": "Dietary intake only",
           "reason": "User-approved classification for this exposure; original source classification is retained."
-        },
-        "combined_p_value_resolution": {
-          "needed": false,
-          "wald_p_value": null,
-          "chatgpt_matches": null,
-          "claude_gemini_matches": null,
-          "matching_source": null,
-          "combined_p_value": null,
-          "combined_p_value_relation": null,
-          "method": "Two-sided Wald test on the log ratio (null 1), using the 95% CI width.",
-          "resolution": "no_p_discrepancy"
-        },
-        "combined_source_estimate_provenance": {
-          "ci_wald_source_estimate_identity_digest": null,
-          "p_value_wald_source_estimate_identity_digest": null,
-          "inversion_applied": false,
-          "estimate_identity_digest": "cc910d3474f7e25a61cbc55093c0b90db39c32c96ef7631ab66694ec88b213fc",
-          "estimate_bundle_digest": "0a7f8c9ae9b617e57c03e3f2edd7df7d3727fb4d9ee726e8c6b9592ecd023bc1",
-          "numeric_fields": {
-            "total_n": 1824,
-            "effect_type": "OR",
-            "effect_size": 2.2,
-            "ci_lower": null,
-            "ci_upper": null,
-            "p_value": null,
-            "gender": "Mixed",
-            "stratum": null,
-            "subgroup": "mixed seed oils",
-            "comparison_type": "highest vs lowest quintile of intake",
-            "adjusted_model": "adjusted for major confounding factors"
-          }
-        },
-        "combined_derived_estimate": true
+        }
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "exposure_measurement_type_original": "dietary_intake",
@@ -1045,13 +722,467 @@
       "scale": null,
       "adjusted_model": "adjusted for major confounding factors",
       "subgroup": "mixed seed oils",
-      "stratum": "mixed seed oils",
-      "Estimated Cases": null,
+      "stratum": null,
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "claude_gemini",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 36,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 40,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ],
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "reference_category",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vegetable and seed oil intake",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "3267ae23ed96dc10d694c0703f491487d78066f0f121a8f93a487d46eb387060",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "f6d2571c0f76191b60a26c5489ab3a080c49625d7041adffa14644818d547ca5"
+    },
+    {
+      "Record ID": "combined:8c489d009d4b990cec30",
+      "Effect ID": "combined:8c489d009d4b990cec30",
+      "context_id": "8740737|Vegetable and seed oil intake|Laryngeal cancer",
+      "PMID": "8740737",
+      "PMCID": "",
+      "Study": "Estève J et al. (1996) [PMID: 8740737] — estimate 1 · Male",
+      "Reference": "Diet and cancers of the larynx and hypopharynx: the IARC multi-center study in southwestern Europe.",
+      "Title": "Diet and cancers of the larynx and hypopharynx: the IARC multi-center study in southwestern Europe.",
+      "Authors": "Estève J, Riboli E, Péquignot G, Terracini B, Merletti F, Crosignani P, Ascunce N, Zubiri L, Blanchet F, Raymond L, Repetto F, Tuyns AJ",
+      "Journal": "Cancer causes & control : CCC",
+      "Year": "1996",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+      "Direct Exposure": "Vegetable and seed oil intake",
+      "direct_exposure": "Vegetable and seed oil intake",
+      "Displayed Exposure": "Vegetable and seed oil intake",
+      "Effect Type": null,
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "Original Effect Size": null,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
+      "Original Effect Type": null,
+      "effect_inverted": false,
+      "combined_direction_harmonization": null,
+      "P Value": null,
+      "Sample Size": 4204,
+      "Cases": null,
+      "SE": null,
+      "Quality Score": "Fair",
+      "Quality %": 50.0,
+      "JBI": {
+        "q1": "Yes",
+        "q2": "Unclear",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear",
+        "q10": "Unclear",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA"
+      },
+      "Design": "Multicenter case-control study",
+      "Timing": "Usual diet",
+      "Continent": "Europe",
+      "Population": "Males with cancer and population controls from six regions of southwestern Europe",
+      "Gender": "Male",
+      "Ethnicity": "NA",
+      "Smoking Status": "NA",
+      "Stage": null,
+      "comparison_type": "High intake",
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_subtype": "dietary_component",
+      "extraction_evidence": {
+        "sample_size": {
+          "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+          "location": "Abstract, sentence 3; total_n derived from reported group counts 1147 + 3057 = 4204"
+        },
+        "cases": null,
+        "effect_size": null,
+        "confidence_interval": null,
+        "p_value": null,
+        "comparison": {
+          "excerpt": "The main results regarding diet indicate that high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+          "location": "Abstract, sentence 8"
+        },
+        "design": {
+          "excerpt": "We report results from a multicenter case-control study carried out in six regions of Europe located in northern Spain, northern Italy, Switzerland, and France.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+          "location": "Abstract, sentence 2"
+        },
+        "timing": {
+          "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+          "location": "Abstract, sentence 3"
+        },
+        "continent": {
+          "excerpt": "We report results from a multicenter case-control study carried out in six regions of Europe located in northern Spain, northern Italy, Switzerland, and France.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+          "location": "Abstract, sentence 2"
+        },
+        "ethnicity": null,
+        "gender": {
+          "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+          "location": "Abstract, sentence 3"
+        },
+        "smoking_status": null,
+        "exposure_quantification": {
+          "excerpt": "The main results regarding diet indicate that high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+          "location": "Abstract, sentence 8"
+        },
+        "exposure_measurement": {
+          "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+          "location": "Abstract, sentence 3"
+        }
+      },
+      "extraction_supporting_text": {
+        "sample_size": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+        "comparison": "The main results regarding diet indicate that high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake.",
+        "design": "We report results from a multicenter case-control study carried out in six regions of Europe located in northern Spain, northern Italy, Switzerland, and France.",
+        "timing": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+        "continent": "We report results from a multicenter case-control study carried out in six regions of Europe located in northern Spain, northern Italy, Switzerland, and France.",
+        "gender": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+        "exposure_quantification": "The main results regarding diet indicate that high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake.",
+        "exposure_measurement": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history."
+      },
+      "exposure_measurement_supporting_text": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+      "policy_poolable": false,
+      "Primary Estimate": false,
+      "combined_source_estimate_index": 0,
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "requires_key_review": false,
+      "key_differences": [],
+      "combined_nonkey_fills": [],
+      "combined_p_value_resolution": null,
+      "combined_source_extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 4204,
+        "cases": null,
+        "comparison_type": "High intake",
+        "comparison_direction": null,
+        "comparison_group": "High intake of vegetable oil",
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Adjusted for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake",
+        "subgroup": null,
+        "stratum": "Epilaryngeal and endolaryngeal cancers",
+        "standard_error": null,
+        "design": "Multicenter case-control study",
+        "timing": "Usual diet",
+        "continent": "Europe",
+        "country": "Spain; Italy; Switzerland; France",
+        "population": "Males with cancer and population controls from six regions of southwestern Europe",
+        "gender": "Male",
+        "smoking_status": "NA",
+        "exposure_quantification": "High intake of vegetable oil",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+            "location": "Abstract, sentence 3; total_n derived from reported group counts 1147 + 3057 = 4204"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The main results regarding diet indicate that high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+            "location": "Abstract, sentence 8"
+          },
+          "design": {
+            "excerpt": "We report results from a multicenter case-control study carried out in six regions of Europe located in northern Spain, northern Italy, Switzerland, and France.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+            "location": "Abstract, sentence 2"
+          },
+          "timing": {
+            "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+            "location": "Abstract, sentence 3"
+          },
+          "continent": {
+            "excerpt": "We report results from a multicenter case-control study carried out in six regions of Europe located in northern Spain, northern Italy, Switzerland, and France.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+            "location": "Abstract, sentence 2"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+            "location": "Abstract, sentence 3"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "The main results regarding diet indicate that high intake of fruit, vegetables, vegetable oil, fish, and low intake of butter and preserved meats were associated with reduced risk of both epilaryngeal and endolaryngeal cancers, after adjustment for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+            "location": "Abstract, sentence 8"
+          },
+          "exposure_measurement": {
+            "excerpt": "A total of 1,147 males with cancer (cases) and 3,057 population controls were interviewed on usual diet, lifelong drinking and smoking habits, and occupational history.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8740737/",
+            "location": "Abstract, sentence 3"
+          }
+        },
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "8c405c6c109f5cfab124359ed460e5f4ce5fdd0c4109debd419c5aa887cfaa33",
+        "estimate_bundle_digest": "30b3f4279a093a9494c8b26bcf030e84b53e8370dd5c0287334d1970dd2603e3",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "d8ffa7686633ce1459fa4d31ebfce971dcb96efc03d96556fa868bdacd26e032",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "exposure_measurement_original_fields": {
+          "exposure_measurement_type": "dietary_intake"
+        },
+        "exposure_measurement_type_original": "dietary_intake",
+        "exposure_measurement_overridden": true,
+        "exposure_measurement_policy": {
+          "id": "dietary-only-exposures-2026-09-05",
+          "version": 1,
+          "source": "user_confirmed_project_classification",
+          "exposure": "Vegetable and seed oil intake",
+          "label": "Dietary intake only",
+          "reason": "User-approved classification for this exposure; original source classification is retained."
+        }
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Vegetable and seed oil intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "comparison_direction": null,
+      "comparison_group": "High intake of vegetable oil",
+      "reference_group": null,
+      "unit": null,
+      "scale": null,
+      "adjusted_model": "Adjusted for alcohol, tobacco, socioeconomic status, and non-alcohol energy intake",
+      "subgroup": null,
+      "stratum": "Epilaryngeal and endolaryngeal cancers",
+      "scientific_pooling_eligible": false,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "resolution_kind": "both_eligible_not_poolable",
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "information_profiles": {
+          "chatgpt": {
+            "score": 18,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "stratum",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "score": 17,
+            "extraction_fields": [
+              [
+                "adjustment",
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_category",
+                "exposure_measurement_type",
+                "exposure_quantification",
+                "exposure_subtype",
+                "gender",
+                "reference_category",
+                "total_n"
+              ]
+            ],
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "equal_information": false
+      },
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "manual_review_pending": false,
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "subexposure_source": "Vegetable and seed oil intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "no",
+      "subexposure_projection_id": "4bdf9d74ac10d40fe6f25bc3804b36fe8fd870d2162ec6605f38a06cfd0d52cb"
     }
   ],
   "canonical_track": "combined",
@@ -1065,5 +1196,6 @@
     "mode": "no",
     "table_rows": 3,
     "pooling_rows": 0
-  }
+  },
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
 }
