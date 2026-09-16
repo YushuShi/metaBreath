@@ -207,10 +207,12 @@ remain outside synthesis. This is an incomplete campaign, not a completed
 screening run. The review downloads retain the outstanding records.
 
 Both subexposure modes expose COPD and IPF through the main tool and Summary.
-Coverage charts count unique PMIDs once per exposure, distinguishing articles
+The UI displays the synthesis panels without screening-progress notices or
+evidence-coverage panels. Saved coverage charts remain in the evidence bundle
+and count unique PMIDs once per exposure, distinguishing articles
 selected for RR summaries from articles visible without RR synthesis. Articles
 can occur under multiple exposures, so the bars cannot be summed as independent
-studies. The linked table opens the selected disease/exposure in the main tool.
+studies.
 
 The saved subset contains 39 COPD articles across 26 exposures with subexposures
 (or 25 exposures with direct evidence only), and four IPF articles across nine
@@ -225,5 +227,5 @@ To reproduce summaries from the saved caches, run
 builds both modes and five plot languages in temporary storage, preserves
 screening decisions and coverage, then refreshes asset hashes and the active
 pointer. No discovery, model screening or full-text retrieval is performed.
-The evidence coverage chart follows the All smoking-status view; other strata
-continue to use the existing saved-row filtering and link to overall coverage.
+The saved coverage chart follows the All smoking-status view; other strata
+continue to use the existing saved-row filtering.

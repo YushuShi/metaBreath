@@ -866,7 +866,6 @@ def summary():
                                 for key in smoking_policy.SUMMARY_SELECTIONS],
         smoking_status_label=smoking_policy.SELECTION_LABELS[selection],
         smoking_status_note=NOTE,
-        nonmalignant_scope=is_new_disease(selected_scope_label),
     )
 
 

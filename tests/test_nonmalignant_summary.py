@@ -65,8 +65,11 @@ def test_real_saved_summary_routes_and_analyses(mode, monkeypatch):
             response = client.get('/summary', query_string={**query, 'scope': scope})
             assert response.status_code == 200
             html = response.get_data(as_text=True)
-            assert 'Evidence coverage' in html and 'Browse evidence by exposure' in html
-            assert '18116 / 18124' in html
+            assert 'Evidence coverage' not in html and 'Browse evidence by exposure' not in html
+            assert '/evidence-coverage' not in html
+            assert 'View article coverage' not in html
+            assert 'Screening incomplete' not in html
+            assert '18116 / 18124' not in html
             for locale in ('en', 'zh-CN', 'zh-TW', 'nl', 'ko'):
                 for output, mime in [('pdf', 'application/pdf'), ('png', 'image/png')]:
                     result = client.get(f'/summary/plots/{scope}/evidence-coverage', query_string={**query, 'format': output, 'lang': locale})

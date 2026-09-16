@@ -33,7 +33,6 @@
     </header>
 
     <main class="summary-main">
-        {% if nonmalignant_scope %}{% include '_interim_notice.html' %}{% endif %}
         <a href="/?include_subexposures={{ include_subexposures }}&amp;smoking_status={{ smoking_status|default('all') }}" class="summary-back-link">← Back to evidence tool</a>
 
         <section class="summary-intro" aria-labelledby="summary-title">
@@ -61,40 +60,6 @@
 
         {% if summary_scope %}
         <div class="summary-results">
-            {% if summary_scope.evidence_coverage %}
-            {% set coverage = summary_scope.evidence_coverage %}
-            <section class="summary-section summary-coverage" aria-labelledby="coverage-heading">
-                <div class="summary-section-heading">
-                    <div>
-                        <h2 id="coverage-heading">Evidence coverage</h2>
-                        <p>{{ coverage.article_count }} unique articles across {{ coverage.exposure_count }} exposures; {{ coverage.rr_estimate_count }} selected RR estimates.</p>
-                    </div>
-                    <a class="summary-download" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name='evidence-coverage', include_subexposures=include_subexposures, smoking_status='all') }}">Download coverage PDF</a>
-                </div>
-                <p class="summary-method-note">HR, OR and IRR estimates require a validated disease-specific baseline risk for RR conversion. Other records may lack eligible estimates or meet only the display criteria. These articles remain available in the evidence tables.</p>
-                {% if not coverage.rr_estimate_count %}
-                <p class="summary-coverage-note">The reviewed evidence currently contains no eligible RR estimates for this disease. The coverage plot shows the available articles; a pooled RR forest is not available.</p>
-                {% endif %}
-                <img class="summary-coverage-image" data-localized-plot
-                     src="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name='evidence-coverage', format='png', include_subexposures=include_subexposures, smoking_status='all', v=plot_version) }}"
-                     alt="Article coverage by exposure for {{ selected_scope_label }}. Counts and evidence links are in the table below.">
-                <p class="summary-method-note">Each article is counted once per exposure. An article may appear under several exposures. Single-study estimates appear in the workbook; forest summaries require at least two studies.</p>
-                <details class="summary-evidence-details">
-                    <summary>Browse evidence by exposure</summary>
-                    <div class="summary-evidence-scroll">
-                        <table class="summary-evidence-table">
-                            <caption>Open an exposure to view its saved studies.</caption>
-                            <thead><tr><th scope="col">Exposure</th><th scope="col">Articles</th><th scope="col">Articles selected for RR summary</th><th scope="col">Visible without RR synthesis</th></tr></thead>
-                            <tbody>{% for row in coverage.exposures %}
-                                <tr><th scope="row"><a href="{{ url_for('index', scope=selected_scope_key, exposure=row.exposure, include_subexposures=include_subexposures, smoking_status='all', load='1') }}">{{ row.label }}</a></th><td>{{ row.article_count }}</td><td>{{ row.rr_article_count }}</td><td>{{ row.display_article_count }}</td></tr>
-                            {% endfor %}</tbody>
-                        </table>
-                    </div>
-                </details>
-            </section>
-            {% elif nonmalignant_scope %}
-            <p class="summary-method-note">This view includes only the selected smoking stratum. <a href="{{ url_for('summary', scope=selected_scope_key, include_subexposures=include_subexposures, smoking_status='all') }}">View article coverage for all smoking statuses</a>.</p>
-            {% endif %}
             <div class="summary-results-heading">
                 <div>
                     <p class="summary-eyebrow">Current scope</p>
