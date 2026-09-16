@@ -198,3 +198,32 @@ tampering. The disease/search, native three-round screening and publication
 tests exercise the repository-specific engines and UI/data paths separately.
 Tests use synthetic artifacts and temporary directories; no paid classification
 or old scientific-output modification is necessary to run them.
+## Saved interim summaries (September 16, 2026)
+
+The active pointer in `combined/nonmalignant_active_view.json` publishes the
+validated September 14 subset. Its checksum-bound manifest covers 18,116 of
+18,124 original article/exposure/disease contexts; eight unresolved contexts
+remain outside synthesis. This is an incomplete campaign, not a completed
+screening run. The review downloads retain the outstanding records.
+
+Both subexposure modes expose COPD and IPF through the main tool and Summary.
+Coverage charts count unique PMIDs once per exposure, distinguishing articles
+selected for RR summaries from articles visible without RR synthesis. Articles
+can occur under multiple exposures, so the bars cannot be summed as independent
+studies. The linked table opens the selected disease/exposure in the main tool.
+
+The saved subset contains 39 COPD articles across 26 exposures with subexposures
+(or 25 exposures with direct evidence only), and four IPF articles across nine
+exposures. Three COPD RR estimates enter the workbooks:
+two for processed meat and one for total dietary fiber. Only processed meat
+meets the existing two-study forest threshold. IPF has no eligible RR summary.
+HR/OR/IRR conversion still requires a validated disease baseline; these plots
+do not relax the existing scientific gates or treat unavailable effects as null.
+
+To reproduce summaries from the saved caches, run
+`python -m scripts.nonmalignant_summary`. It verifies all declared assets,
+builds both modes and five plot languages in temporary storage, preserves
+screening decisions and coverage, then refreshes asset hashes and the active
+pointer. No discovery, model screening or full-text retrieval is performed.
+The evidence coverage chart follows the All smoking-status view; other strata
+continue to use the existing saved-row filtering and link to overall coverage.

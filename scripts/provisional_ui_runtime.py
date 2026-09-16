@@ -6,12 +6,34 @@ import shutil
 import hashlib
 import inspect
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
 
 def view_root(repo_root):
     return Path(repo_root) / 'combined/provisional_ui'
+
+
+def result_view_root(result, repo_root):
+    """Bind interim row selection and interactive plots to their own generation."""
+    if (result.get('screening_coverage') or {}).get('status') != 'screening_incomplete':
+        return view_root(repo_root)
+    from nonmalignant_disease_config import CAMPAIGN_DIRECTORY
+    root=Path(repo_root)
+    pointer=json.loads((root/'combined/nonmalignant_active_view.json').read_text())
+    namespace=pointer.get('namespace','')
+    if not re.fullmatch(re.escape(CAMPAIGN_DIRECTORY)+r'_interim_[a-z0-9_\-]+',namespace):
+        raise ValueError('Invalid interim view namespace')
+    selected=root/'combined'/namespace
+    content=(selected/'interim_manifest.json').read_bytes()
+    if hashlib.sha256(content).hexdigest()!=pointer.get('manifest_sha256'):
+        raise ValueError('Interim view manifest changed')
+    manifest=json.loads(content)
+    source_digest=(result.get('combined_reconciliation') or {}).get('source_digest')
+    if not source_digest or source_digest!=manifest.get('reconciliation_packet_digest'):
+        raise ValueError('Interim evidence belongs to another saved generation')
+    return selected
 
 
 @lru_cache(maxsize=12)
@@ -61,16 +83,20 @@ def ensure_plots(result, repo_root, mode, request_data, backend):
                 (request_data or {}).get('analysis_settings'),
                 (request_data or {}).get('locale') or (request_data or {}).get('language') or (request_data or {}).get('lang') or 'en']
     digest = hashlib.sha256(json.dumps(identity, sort_keys=True, default=str).encode()).hexdigest()[:20]
-    folder = view_root(repo_root) / 'static' / mode / digest
+    selected_root=result_view_root(result,repo_root)
+    interim=selected_root != view_root(repo_root)
+    asset_root=selected_root / 'interactive' / 'static' if interim else selected_root/'static'
+    route='nonmalignant-assets/' if interim else 'provisional-assets/'
+    folder = asset_root / mode / digest
     receipt = folder / 'plot_result.json'
     fields = ('plot_url', 'funnel_plot_url', 'baujat_plot_url')
     if receipt.exists():
         saved = json.loads(receipt.read_text())
-        if all((view_root(repo_root) / 'static' / str(saved[key]).split('provisional-assets/', 1)[-1].split('?', 1)[0]).is_file()
+        if all((asset_root / str(saved[key]).split(route, 1)[-1].split('?', 1)[0]).is_file()
                for key in fields if saved.get(key)):
             return {**result, **{key: saved.get(key) for key in fields}}
     folder.mkdir(parents=True, exist_ok=True)
-    prefix = 'provisional-assets/' + mode + '/' + digest
+    prefix = route + mode + '/' + digest
     options = {'outcome': endpoint, 'exclude_meta': True,
                'df_all': pd.DataFrame(rows), 'generate_plots': True}
     parameters = inspect.signature(backend.perform_meta_analysis).parameters
@@ -113,7 +139,10 @@ def generation(repo_root):
 
 
 def row_id(result, repo_root, mode, index, row):
-    context = [generation(repo_root), mode, result.get('disease') or result.get('cancer'),
+    selected_root=result_view_root(result,repo_root)
+    selected_generation=(hashlib.sha256((selected_root/'interim_manifest.json').read_bytes()).hexdigest()
+                         if selected_root!=view_root(repo_root) else generation(repo_root))
+    context = [selected_generation, mode, result.get('disease') or result.get('cancer'),
                result.get('exposure'), result.get('endpoint') or result.get('outcome'),
                index, row.get('Record ID') or row.get('Effect ID')]
     return hashlib.sha256(json.dumps(context, sort_keys=True, default=str).encode()).hexdigest()[:24]

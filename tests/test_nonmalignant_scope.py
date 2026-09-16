@@ -106,7 +106,7 @@ def test_non_native_ratios_without_baseline_are_retained_without_offline_pooling
 
 
 def test_new_ui_scopes_and_isolated_cache_routing():
-    with tempfile.TemporaryDirectory() as directory, patch.object(web, 'NONMALIGNANT_UI_DIR', directory):
+    with tempfile.TemporaryDirectory() as directory, patch.object(web, 'NONMALIGNANT_UI_DIR', directory), patch.object(web, 'nonmalignant_interim_view', return_value=None):
         web.app.config['TESTING'] = True
         scopes = web.get_scope_config()
         for disease in NEW_DISEASES:
@@ -133,7 +133,7 @@ def test_new_ui_scopes_and_isolated_cache_routing():
 
 
 def test_new_nonpoolable_evidence_is_visible_and_client_edits_cannot_enable_pooling():
-    with tempfile.TemporaryDirectory() as directory, patch.object(web, 'NONMALIGNANT_UI_DIR', directory):
+    with tempfile.TemporaryDirectory() as directory, patch.object(web, 'NONMALIGNANT_UI_DIR', directory), patch.object(web, 'nonmalignant_interim_view', return_value=None):
         web.app.config['TESTING'] = True
         source = row('eligible but not poolable')
         with web.app.test_request_context('/'):

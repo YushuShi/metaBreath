@@ -636,7 +636,21 @@ document.addEventListener('DOMContentLoaded', async () => {
             updateSynonymsBox(selectedExposureValue());
         };
 
+        // Summary links select only an installed disease and a saved exposure.
+        const evidenceLink = new URLSearchParams(location.search);
+        const linkedScope = evidenceLink.get('scope');
+        const linkedDisease = Array.from(elements.disease?.options || []).find(option => option.dataset.scopeKey === linkedScope);
+        if (linkedDisease) elements.disease.value = linkedDisease.value;
         refreshAvailableExposures();
+        const linkedExposure = linkedDisease && exposures.find(value => safePathComponent(value) === safePathComponent(evidenceLink.get('exposure')));
+        if (linkedExposure) {
+            setSelectedExposure(linkedExposure);
+            updateBaselineIncidence();
+            if (evidenceLink.get('load') === '1') {
+                // Run after the rest of this page's controls have initialized.
+                setTimeout(() => runAnalysis(), 0);
+            }
+        }
 
         // Show synonyms for current exposure value on load
         updateSynonymsBox(selectedExposureValue());

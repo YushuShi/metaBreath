@@ -39,6 +39,9 @@ def _parse_table(table: str) -> dict[str, dict[str, str]]:
 PLOT_STRINGS = _parse_table(
     """
 key\ten\tzh-CN\tes\tfr\tzh-TW\tnl\tko
+include_subexposures\tInclude subexposures\t纳入相关暴露\tIncluir subexposiciones\tInclure les sous-expositions\t納入相關暴露\tSubblootstellingen opnemen\t관련 노출 포함
+yes\tYes\t是\tSí\tOui\t是\tJa\t예
+no\tNo\t否\tNo\tNon\t否\tNee\t아니요
 exposure\tExposure\t暴露因素\tExposición\tExposition\t暴露因子\tBlootstelling\t노출 요인
 number_of_studies\tStudies\t研究数\tEstudios\tÉtudes\t研究數\tOnderzoeken\t연구 수
 sample_size\tN\t样本量\tN\tN\t樣本數\tN\t표본 크기
@@ -193,6 +196,8 @@ Laryngeal cancer\t喉癌\tcáncer de laringe\tcancer du larynx\t喉癌\tstrotten
 Nasal cavity and paranasal sinus cancer\t鼻腔和鼻旁窦癌\tcáncer de cavidad nasal y senos paranasales\tcancer des fosses nasales et des sinus paranasaux\t鼻腔及鼻竇癌\tneus- en bijholtekanker\t비강 및 부비동암
 Tracheal cancer\t气管癌\tcáncer de tráquea\tcancer de la trachée\t氣管癌\tluchtpijpkanker\t기관암
 Pleural mesothelioma\t胸膜间皮瘤\tmesotelioma pleural\tmésothéliome pleural\t胸膜間皮瘤\tpleuraal mesothelioom\t흉막 중피종
+Chronic obstructive pulmonary disease (COPD)\t慢性阻塞性肺疾病（COPD）\tenfermedad pulmonar obstructiva crónica (EPOC)\tbronchopneumopathie chronique obstructive (BPCO)\t慢性阻塞性肺病（COPD）\tchronische obstructieve longziekte (COPD)\t만성 폐쇄성 폐질환(COPD)
+Idiopathic pulmonary fibrosis (IPF)\t特发性肺纤维化（IPF）\tfibrosis pulmonar idiopática (FPI)\tfibrose pulmonaire idiopathique (FPI)\t特發性肺纖維化（IPF）\tidiopathische longfibrose (IPF)\t특발성 폐섬유증(IPF)
 """
 )
 

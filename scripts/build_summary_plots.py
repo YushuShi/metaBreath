@@ -137,6 +137,13 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, smok
     frame = meta_analysis.human_pooling_rows(frame)
     if frame.empty:
         return None
+    if meta_analysis.is_new_disease(disease):
+        # Count the rows the existing nonmalignant analysis can actually use.
+        frame = meta_analysis.nonmalignant_evidence_rows(frame, for_pooling=True)
+        if meta_analysis.baseline_risk_for_disease(disease) is None and 'Effect Type' in frame:
+            frame = frame.loc[frame['Effect Type'].map(meta_analysis.normalize_effect_type).eq('RR')].copy()
+        if frame.empty:
+            return None
 
     for column in (
         "Effect Size", "Lower CI", "Upper CI", "Cases", "Sample Size", "Estimated Cases"
@@ -565,7 +572,7 @@ def forest_plot(
         path.parent.mkdir(parents=True, exist_ok=True)
         mode = subexposure_mode if subexposure_mode is not None else SUBEXPOSURE_MODE
         if mode is not None:
-            fig.text(0.99, 0.005, 'Include subexposures: ' + mode.title(), ha='right', va='bottom', fontsize=7, color='#607D8B')
+            fig.text(0.99, 0.005, plot_text('include_subexposures', locale) + ': ' + plot_text(mode, locale), ha='right', va='bottom', fontsize=7, color='#607D8B')
         if smoking_status_label:
             fig.text(0.02, -0.018, smoking_status_label, ha='left', va='top', fontsize=8, fontweight='bold')
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
@@ -776,7 +783,7 @@ def heterogeneity_plot(
         path.parent.mkdir(parents=True, exist_ok=True)
         mode = subexposure_mode if subexposure_mode is not None else SUBEXPOSURE_MODE
         if mode is not None:
-            fig.text(0.99, 0.005, 'Include subexposures: ' + mode.title(), ha='right', va='bottom', fontsize=7, color='#607D8B')
+            fig.text(0.99, 0.005, plot_text('include_subexposures', locale) + ': ' + plot_text(mode, locale), ha='right', va='bottom', fontsize=7, color='#607D8B')
         if smoking_status_label:
             fig.text(0.02, -0.018, smoking_status_label, ha='left', va='top', fontsize=8, fontweight='bold')
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})

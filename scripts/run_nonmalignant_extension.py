@@ -626,6 +626,16 @@ def full_text_loader(run, monthly, comparison):
 
 
 def publish(run, engine):
+    coverage = read(run/"coverage_manifest.json", {}) or read(run/"candidates.json", {}).get("operational_coverage", {})
+    if coverage.get("publication_allowed") is False:
+        raise RuntimeError("Incomplete-coverage operational continuation cannot publish a finalized campaign")
+    return export_reconciled_assets(run, engine, RUN_NAME)
+
+
+def export_reconciled_assets(run, engine, namespace):
+    """Build isolated assets from a sealed packet; callers enforce coverage policy."""
+    if not re.fullmatch(r'[a-z0-9_\-]+', namespace):
+        raise ValueError('Invalid isolated asset namespace')
     from nonmalignant_disease_config import NEW_DISEASES
     from scripts import reconcile_screening_tracks as display
     from scripts import key_comparison_policy as policy
@@ -662,7 +672,7 @@ def publish(run, engine):
                        **{'Primary Estimate': quantitative}, ui_display_only=not quantitative, display_only=not quantitative)
             row['reconciliation'] = record.get('reconciliation')
             groups[(record['exposure'], disease)].append(row)
-    destination = ROOT/'combined'/RUN_NAME
+    destination = ROOT/'combined'/namespace
     totals = Counter(); scopes = []
     from scripts import monthly_evidence_update as monthly
     hierarchy = monthly.exposure_hierarchy()
@@ -681,8 +691,8 @@ def publish(run, engine):
             numeric = pooling_rows(selected)
             result = {}
             if numeric:
-                plot_root = ROOT/'static'/RUN_NAME/view
-                plot_prefix = 'static/' + RUN_NAME + '/' + view
+                plot_root = ROOT/'static'/namespace/view
+                plot_prefix = 'static/' + namespace + '/' + view
                 is_gut = hasattr(engine, 'candidate_context_map')
                 plot_options = ({'plot_output_root': str(plot_root), 'plot_url_prefix': plot_prefix}
                                 if is_gut else {'plot_root': str(plot_root)})

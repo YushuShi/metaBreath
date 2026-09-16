@@ -83,6 +83,52 @@ PLOT_DIR = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', 'yes', 'Plot')
 SUMMARY_MANIFEST_FILE = os.path.join(PLOT_DIR, 'summary_manifest.json')
 
 
+def nonmalignant_interim_view():
+    """Activate only an atomically published, checksum-bound interim view."""
+    pointer_path = os.path.join(BASE_DIR, 'combined', 'nonmalignant_active_view.json')
+    if not os.path.isfile(pointer_path):
+        return None
+    pointer = load_json(pointer_path, {})
+    namespace = pointer.get('namespace', '')
+    if not re.fullmatch(re.escape(CAMPAIGN_DIRECTORY) + r'_interim_[a-z0-9_\-]+', namespace):
+        raise RuntimeError('Invalid interim evidence view namespace')
+    root = os.path.join(BASE_DIR, 'combined', namespace)
+    with open(os.path.join(root, 'interim_manifest.json'), 'rb') as handle:
+        content = handle.read()
+    if hashlib.sha256(content).hexdigest() != pointer.get('manifest_sha256'):
+        raise RuntimeError('Interim evidence manifest checksum differs')
+    manifest = json.loads(content)
+    if manifest.get('screening_complete') is not False or manifest.get('native_subset_validated') is not True:
+        raise RuntimeError('Interim evidence lacks explicit validated coverage')
+    return {**manifest, 'root': root}
+
+
+def active_nonmalignant_dir():
+    interim = nonmalignant_interim_view()
+    return interim['root'] if interim else NONMALIGNANT_UI_DIR
+
+
+@app.context_processor
+def interim_evidence_context():
+    return {'nonmalignant_interim': nonmalignant_interim_view()}
+
+
+@app.route('/nonmalignant-review/<filename>')
+def nonmalignant_review_download(filename):
+    view = nonmalignant_interim_view()
+    if not view or filename not in view.get('review_files', []):
+        return jsonify({'error': 'Review report not found.'}), 404
+    return send_from_directory(os.path.join(view['root'], 'review'), filename, as_attachment=True)
+
+
+@app.route('/nonmalignant-assets/<mode>/<path:filename>')
+def nonmalignant_interactive_assets(mode, filename):
+    view=nonmalignant_interim_view()
+    if not view or mode not in {'yes','no'}:
+        return jsonify({'error':'Plot not found.'}),404
+    return send_from_directory(os.path.join(view['root'],'interactive','static',mode),filename)
+
+
 def subexposure_mode():
     from scripts.subexposure_policy import include_mode
     if not has_request_context(): return 'yes'
@@ -160,13 +206,13 @@ def smoking_summary_bundle(disease):
     """Keep All on existing assets; derive other views from saved matching rows."""
     selection = smoking_selection()
     if is_new_disease(disease):
-        mode_root = os.path.join(NONMALIGNANT_UI_DIR, 'subexposure_views', subexposure_mode())
+        mode_root = os.path.join(active_nonmalignant_dir(), 'subexposure_views', subexposure_mode())
         plot_root = os.path.join(mode_root, 'Plot')
         if selection == 'all':
             return plot_root, load_json(os.path.join(plot_root, 'summary_manifest.json'), {})
         from scripts.smoking_status_summary import ensure_view
         return ensure_view(os.path.join(mode_root, 'Cached_results'),
-                           os.path.join(NONMALIGNANT_UI_DIR, 'Plot', 'smoking_status'),
+                           os.path.join(active_nonmalignant_dir(), 'Plot', 'smoking_status'),
                            disease, selection, subexposure_mode())
     if selection == 'all':
         return active_plot_dir(), load_summary_manifest()
@@ -216,6 +262,7 @@ os.makedirs(active_cache_dir(), exist_ok=True)
 DEFAULT_DISEASE = disease_incidence_catalog()[0]['canonical_name']
 
 SUMMARY_PLOT_NAMES = {
+    'evidence-coverage',
     'forest-protective',
     'forest-harmful',
     'forest-protective-dietary',
@@ -561,10 +608,10 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
     cache_root = active_cache_dir()
     if is_new_disease(disease):
         # The additive campaign never shares or regenerates the old manifests.
-        cache_root = os.path.join(NONMALIGNANT_UI_DIR, 'subexposure_views',
+        cache_root = os.path.join(active_nonmalignant_dir(), 'subexposure_views',
                                   subexposure_mode(), 'Cached_results')
         scoped = os.path.join(cache_root, safe_exposure, f"{safe_analysis}.json")
-        fallback = os.path.join(NONMALIGNANT_UI_DIR, 'Cached_results',
+        fallback = os.path.join(active_nonmalignant_dir(), 'Cached_results',
                                  safe_exposure, f"{safe_analysis}.json")
         if not os.path.isfile(scoped) and os.path.isfile(fallback):
             return fallback
@@ -785,13 +832,13 @@ def about():
 
 @app.route('/summary')
 def summary():
-    """Show the current cross-exposure respiratory-cancer evidence summary."""
+    """Show saved respiratory evidence and eligible cross-exposure summaries."""
     scopes = get_scope_config()
     requested_scope = request.args.get('scope', '').strip()
     if requested_scope:
         selected_scope_key = get_major_scope_key(requested_scope, scopes)
         if not selected_scope_key:
-            return jsonify({"error": "Unknown respiratory system cancer scope."}), 400
+            return jsonify({"error": "Unknown respiratory disease scope."}), 400
     else:
         selected_scope_key = get_major_scope_key(DEFAULT_DISEASE, scopes)
     selected_scope_label = scopes[selected_scope_key]['disease']
@@ -819,12 +866,16 @@ def summary():
                                 for key in smoking_policy.SUMMARY_SELECTIONS],
         smoking_status_label=smoking_policy.SELECTION_LABELS[selection],
         smoking_status_note=NOTE,
+        nonmalignant_scope=is_new_disease(selected_scope_label),
     )
 
 
 @app.route('/summary/plots/<scope_key>/<plot_name>')
 def summary_plot(scope_key, plot_name):
-    """Serve only generated PDF plots declared in the summary manifest."""
+    """Serve declared PDFs and the coverage plot's generated PNG preview."""
+    output_format = request.args.get('format', 'pdf')
+    if output_format not in {'pdf', 'png'} or (output_format == 'png' and plot_name != 'evidence-coverage'):
+        return jsonify({'error': 'Summary plot format not found.'}), 404
     if plot_name not in SUMMARY_PLOT_NAMES:
         return jsonify({"error": "Summary plot not found."}), 404
     scopes = get_scope_config()
@@ -852,9 +903,13 @@ def summary_plot(scope_key, plot_name):
         if localized_is_declared and os.path.isfile(os.path.join(plot_root, localized_filename))
         else english_filename
     )
+    if output_format == 'png':
+        if not plot.get('preview'):
+            return jsonify({'error': 'Summary preview not found.'}), 404
+        filename = os.path.splitext(filename)[0] + '.png'
     if not os.path.isfile(os.path.join(plot_root, filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
-    response = send_from_directory(plot_root, filename, mimetype='application/pdf')
+    response = send_from_directory(plot_root, filename, mimetype='image/png' if output_format == 'png' else 'application/pdf')
     response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     return response
@@ -1420,8 +1475,8 @@ def saved_results_inventory():
     exposure_entries = []
     for cache_root, new_scope in (
         (active_cache_dir(), False),
-        (os.path.join(NONMALIGNANT_UI_DIR, 'subexposure_views', subexposure_mode(), 'Cached_results'), True),
-        (os.path.join(NONMALIGNANT_UI_DIR, 'Cached_results'), True),
+        (os.path.join(active_nonmalignant_dir(), 'subexposure_views', subexposure_mode(), 'Cached_results'), True),
+        (os.path.join(active_nonmalignant_dir(), 'Cached_results'), True),
     ):
         try:
             exposure_entries.extend((entry, new_scope) for entry in

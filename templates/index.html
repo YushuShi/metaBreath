@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MetaBreath: Respiratory System Cancers &amp; Nutrition</title>
-    <link rel="stylesheet" href="/static/style.css?v=plot-layout-20260907">
+    <title>MetaBreath: Respiratory Diseases &amp; Nutrition</title>
+    <link rel="stylesheet" href="/static/style.css?v=nonmalignant-20260916">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="/static/i18n.js?v=smoking-status-20260908" defer></script>
+    <script src="/static/i18n.js?v=nonmalignant-20260916" defer></script>
 <script src="/static/subexposures.js" defer></script>
 </head>
 
@@ -36,11 +36,12 @@
     </header>
 
     <main>
+        {% include '_interim_notice.html' %}
         <!-- Main Content -->
         <div id="tab-meta" class="active">
             <section class="hero">
-            <h1>Synthesize Evidence on Respiratory System Cancers &amp; Nutrition</h1>
-            <p>Explore associations between nutritional exposures and the incidence of respiratory system cancers</p>
+            <h1>Synthesize Evidence on Respiratory Diseases &amp; Nutrition</h1>
+            <p>Explore associations between nutritional exposures and respiratory disease incidence</p>
 
             <div class="search-box">
                 <div class="input-group">
@@ -86,7 +87,7 @@
         <!-- Loading State -->
         <div id="loading" class="hidden">
             <div class="spinner"></div>
-            <p>Scanning PubMed & Extracting Data...</p>
+            <p>Loading saved evidence and calculating plots…</p>
         </div>
 
         <!-- Error State -->
@@ -386,7 +387,7 @@
     <footer id="analysis-baseline-citation" class="analysis-baseline-citation" aria-live="polite">Loading baseline source…</footer>
 
     <script src="/static/smoking_status.js?v=20260908"></script>
-    <script src="/static/script.js?v=moderate-default-20260908"></script>
+    <script src="/static/script.js?v=nonmalignant-20260916"></script>
     <script src="/static/plot_controls.js?v=smoking-status-20260907"></script>
 </body>
 
