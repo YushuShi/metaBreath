@@ -14,6 +14,7 @@ import io
 import json
 import math
 import re
+from case_counts import project_cases, project_frame, filter_frame, minimum_cases
 
 _ACTIVE = ContextVar('seer_analysis_settings', default=None)
 
@@ -296,13 +297,7 @@ def _study_conversion(study, p0, target, normalizer=None, converter=None, *, all
                    'Conversion Baseline Risk': p0,
                    'Conversion Baseline Risk Percent': None if p0 is None else p0 * 100,
                    'Conversion Identity Approximation': p0 is None})
-    # Estimated case counts are a projection, never a replacement for reported cases.
-    if not allow_case_estimation:
-        result['Estimated Cases'] = None
-    elif _number(study.get('Cases')) is None:
-        size = _number(str(study.get('Sample Size', '')).replace(',', ''))
-        result['Estimated Cases'] = round(size * p0) if size and p0 is not None else None
-    return result
+    return project_cases(result, p0 if allow_case_estimation else None)
 
 
 def _study_label(study, compact=False):
@@ -497,6 +492,7 @@ def _project(result, context):
     settings, baseline = context['settings'], context['baseline']
     result['analysis_settings'] = settings
     result['baseline_risk'] = baseline
+    result['min_cases'] = context.get('min_cases', 0)
     result['_analysis_settings_applied'] = True
     headline = result.get('headline') or {}
     canonical = headline.get('canonical_rr') or {key: headline.get(key) for key in ('pooled_es', 'ci_low', 'ci_upp', 'pi_low', 'pi_upp')}
@@ -521,6 +517,7 @@ def _project(result, context):
     result['studies'] = [_study_conversion(row, baseline['p0'], settings['effect_measure'],
                         context.get('normalizer'), context.get('converter'),
                         allow_case_estimation=allow_case_estimation) for row in result.get('studies', [])]
+    result['studies'] = [project_cases(row, {**baseline, 'p0': baseline['p0'] if allow_case_estimation else None}) for row in result['studies']]
     if 'pooled_study_keys' in context:
         for row in result['studies']:
             row['Settings Pooling Selected'] = _study_key(row) in context['pooled_study_keys']
@@ -588,12 +585,16 @@ def configure_meta_analysis(namespace):
             active['converter'] = lambda value, kind: namespace['convert_effect_to_rr'](value, kind, disease)
         all_frame = kwargs.get('df_all')
         all_frame = frame.copy(deep=True) if all_frame is None else all_frame.copy(deep=True)
-        # Keep reported effects and case counts; discard stale derived case estimates.
+        # Refresh request-local estimates before the user's optional cutoff.
+        case_baseline = active['baseline']
+        if active.get('smoking_status', 'all') != 'all' and active['settings']['baseline_source'] != 'manual':
+            case_baseline = {**case_baseline, 'p0': None}
+        frame = project_frame(frame, case_baseline)
+        all_frame = project_frame(all_frame, case_baseline)
         for current in (frame, all_frame):
-            if 'Estimated Cases' in current.columns:
-                current['Estimated Cases'] = None
             if 'Settings Pooling Selected' not in current.columns:
                 current['Settings Pooling Selected'] = True
+        frame = filter_frame(frame, active.get('min_cases', 0))
         if active['quality_filter'] == 'Moderate+':
             quality = frame.get('Quality Score')
             mask = quality.astype(str).str.strip().str.casefold().isin({'moderate', 'good'}) if quality is not None else frame.index.to_series().map(lambda _: False)
@@ -630,7 +631,7 @@ def install_app(app, meta_analysis, app_file):
 
     @app.before_request
     def baseline_settings_before_request():
-        if request.path not in {'/analyze', '/reanalyze'} or request.method != 'POST':
+        if request.path not in {'/analyze', '/reanalyze', '/chatgpt/analyze', '/chatgpt/reanalyze'} or request.method != 'POST':
             return None
         data = request.get_json(silent=True) or {}
         catalog_path = repo / 'static' / 'seer-baseline.json'
@@ -640,6 +641,7 @@ def install_app(app, meta_analysis, app_file):
             catalog = {'defaults': {'sex': 'male' if repo.name == 'MetaVir' else 'female' if repo.name == 'metaFemina' else 'both'}}
         try:
             settings = normalize_settings(data.get('analysis_settings'), catalog)
+            min_cases = minimum_cases(data.get('min_cases', 0))
             smoking_status = 'all'
             requested_smoking_status = data.get('smoking_status', request.args.get('smoking_status'))
             if requested_smoking_status is not None:
@@ -651,7 +653,7 @@ def install_app(app, meta_analysis, app_file):
         context = {'settings': settings, 'baseline': resolve_baseline(catalog, disease, data.get('subcategory'), settings),
                    'disease': disease, 'exposure': data.get('exposure', ''), 'repository': repo.name,
                    'smoking_status': smoking_status,
-                   'quality_filter': data.get('quality_filter', 'Moderate+')}
+                   'quality_filter': data.get('quality_filter', 'Moderate+'), 'min_cases': min_cases}
         g.seer_settings_token = _ACTIVE.set(context)
         g.seer_settings_context = context
         return None
