@@ -170,7 +170,7 @@
     }
 
     function updateLocalizedPlotElement(element, language, reloadSequence) {
-        const attribute = element.localName === 'object' ? 'data' : 'href';
+        const attribute = element.localName === 'object' ? 'data' : element.localName === 'img' ? 'src' : 'href';
         let source = localizedPlotSources.get(element);
         if (!source) {
             source = element.getAttribute(attribute);

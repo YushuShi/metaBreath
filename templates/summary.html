@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evidence Summary | MetaBreath</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=nonmalignant-20260916">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=smoking-status-20260907" defer></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=nonmalignant-20260916" defer></script>
 <script src="/static/subexposures.js" defer></script>
 </head>
 
@@ -33,13 +33,12 @@
     </header>
 
     <main class="summary-main">
-        {% include '_interim_notice.html' %}
         <a href="/?include_subexposures={{ include_subexposures }}&amp;smoking_status={{ smoking_status|default('all') }}" class="summary-back-link">← Back to evidence tool</a>
 
         <section class="summary-intro" aria-labelledby="summary-title">
             <p class="summary-eyebrow">Cross-exposure overview</p>
             <h1 id="summary-title"><span>{{ selected_scope_label }}</span> <span>Evidence Summary</span></h1>
-            <p>Compare pooled incidence estimates across nutritional exposure categories.</p>
+            <p>Explore reviewed evidence and compare eligible incidence estimates across nutritional exposures.</p>
             <form class="summary-scope-form" method="get" action="/summary">
             <input type="hidden" name="include_subexposures" value="{{ include_subexposures }}">
                 <label for="summary-scope">Disease Scope</label>
@@ -167,7 +166,7 @@
         {% else %}
         <section class="summary-empty-state">
             <h2>Summary plots are not available yet</h2>
-            <p>Run the audited summary-plot build after the evidence caches are populated.</p>
+            <p>No eligible summary estimates are available for this selection. Choose another disease or smoking-status group to explore saved evidence.</p>
         </section>
         {% endif %}
     </main>

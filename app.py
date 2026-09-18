@@ -262,6 +262,7 @@ os.makedirs(active_cache_dir(), exist_ok=True)
 DEFAULT_DISEASE = disease_incidence_catalog()[0]['canonical_name']
 
 SUMMARY_PLOT_NAMES = {
+    'evidence-coverage',
     'forest-protective',
     'forest-harmful',
     'forest-protective-dietary',
@@ -831,13 +832,13 @@ def about():
 
 @app.route('/summary')
 def summary():
-    """Show the current cross-exposure respiratory-cancer evidence summary."""
+    """Show saved respiratory evidence and eligible cross-exposure summaries."""
     scopes = get_scope_config()
     requested_scope = request.args.get('scope', '').strip()
     if requested_scope:
         selected_scope_key = get_major_scope_key(requested_scope, scopes)
         if not selected_scope_key:
-            return jsonify({"error": "Unknown respiratory system cancer scope."}), 400
+            return jsonify({"error": "Unknown respiratory disease scope."}), 400
     else:
         selected_scope_key = get_major_scope_key(DEFAULT_DISEASE, scopes)
     selected_scope_label = scopes[selected_scope_key]['disease']
@@ -870,7 +871,10 @@ def summary():
 
 @app.route('/summary/plots/<scope_key>/<plot_name>')
 def summary_plot(scope_key, plot_name):
-    """Serve only generated PDF plots declared in the summary manifest."""
+    """Serve declared PDFs and the coverage plot's generated PNG preview."""
+    output_format = request.args.get('format', 'pdf')
+    if output_format not in {'pdf', 'png'} or (output_format == 'png' and plot_name != 'evidence-coverage'):
+        return jsonify({'error': 'Summary plot format not found.'}), 404
     if plot_name not in SUMMARY_PLOT_NAMES:
         return jsonify({"error": "Summary plot not found."}), 404
     scopes = get_scope_config()
@@ -898,9 +902,13 @@ def summary_plot(scope_key, plot_name):
         if localized_is_declared and os.path.isfile(os.path.join(plot_root, localized_filename))
         else english_filename
     )
+    if output_format == 'png':
+        if not plot.get('preview'):
+            return jsonify({'error': 'Summary preview not found.'}), 404
+        filename = os.path.splitext(filename)[0] + '.png'
     if not os.path.isfile(os.path.join(plot_root, filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
-    response = send_from_directory(plot_root, filename, mimetype='application/pdf')
+    response = send_from_directory(plot_root, filename, mimetype='image/png' if output_format == 'png' else 'application/pdf')
     response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     return response

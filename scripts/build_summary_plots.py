@@ -137,6 +137,13 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, smok
     frame = meta_analysis.human_pooling_rows(frame)
     if frame.empty:
         return None
+    if meta_analysis.is_new_disease(disease):
+        # Count the rows the existing nonmalignant analysis can actually use.
+        frame = meta_analysis.nonmalignant_evidence_rows(frame, for_pooling=True)
+        if meta_analysis.baseline_risk_for_disease(disease) is None and 'Effect Type' in frame:
+            frame = frame.loc[frame['Effect Type'].map(meta_analysis.normalize_effect_type).eq('RR')].copy()
+        if frame.empty:
+            return None
 
     for column in (
         "Effect Size", "Lower CI", "Upper CI", "Cases", "Sample Size", "Estimated Cases"

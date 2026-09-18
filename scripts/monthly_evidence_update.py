@@ -4105,6 +4105,10 @@ def _apply_to_saved_results_nontransactional(output_dir: Path) -> dict[str, Any]
             "records": subtype_review,
         },
     )
+    # Monthly review holds affect application only; raw screening lineage stays intact.
+    from automation.monthly_pipeline import filter_application_records
+    included = filter_application_records(included, output_dir)
+
     changes = []
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for item in included:

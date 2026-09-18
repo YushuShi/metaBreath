@@ -33,7 +33,7 @@ def test_activation_rejects_invalid_counts_paths_or_bytes(tmp_path,monkeypatch,p
     assert not (tmp_path/'combined/nonmalignant_active_view.json').exists()
 
 
-def test_main_and_summary_show_original_denominator_and_review_links(tmp_path,monkeypatch):
+def test_main_and_summary_hide_screening_notice_and_keep_review_downloads(tmp_path,monkeypatch):
     import app as web
     monkeypatch.setattr(exporter.campaign,'ROOT',tmp_path)
     path,_=bundle(tmp_path);exporter.activate(path)
@@ -46,9 +46,9 @@ def test_main_and_summary_show_original_denominator_and_review_links(tmp_path,mo
             response=client.get(url)
             assert response.status_code==200
             text=response.get_data(as_text=True)
-            assert 'Screening incomplete' in text
-            assert '98 / 100' in text
-            assert 'Unresolved records remain outside pooled estimates.' in text
-            assert '/nonmalignant-review/human_review.csv' in text
+            assert 'Screening incomplete' not in text
+            assert '98 / 100' not in text
+            assert 'Unresolved records remain outside pooled estimates.' not in text
+            assert 'COPD and IPF results are an interim analysis' not in text
         assert client.get('/nonmalignant-review/operational_errors.csv').status_code==200
         assert client.get('/nonmalignant-review/unknown.csv').status_code==404
