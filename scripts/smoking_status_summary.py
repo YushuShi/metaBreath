@@ -60,6 +60,7 @@ def ensure_view(cache_root, output_root, disease, selection, mode):
         [_hash(path) for path in [Path(plots.__file__), Path(smoking.__file__), Path(__file__),
          plots.REPO_ROOT / 'meta_analysis.py', plots.REPO_ROOT / 'effect_measure.py',
          plots.REPO_ROOT / 'scripts/subexposure_policy.py', plots.REPO_ROOT / 'scripts/plot_localization.py',
+         plots.REPO_ROOT / 'scripts/diagnostic_style.py',
          plots.REPO_ROOT / 'static/i18n-translations.json']],
         [(str(path.relative_to(cache_root)), _hash(path)) for path, _ in caches],
     ], sort_keys=True).encode()).hexdigest()[:24]
@@ -140,8 +141,11 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
             if count != entry['exposure_count'] or not temporary.is_file():
                 raise RuntimeError('Smoking-filtered plot did not match its saved summary statistics.')
             os.replace(temporary, target)
+            if plot_name in DIAGNOSTICS and temporary.with_suffix('.png').exists():
+                os.replace(temporary.with_suffix('.png'), target.with_suffix('.png'))
         finally:
             temporary.unlink(missing_ok=True)
+            temporary.with_suffix('.png').unlink(missing_ok=True)
     return target
 
 

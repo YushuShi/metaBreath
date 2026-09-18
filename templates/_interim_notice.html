@@ -1,0 +1,12 @@
+{% if nonmalignant_interim %}
+<section role="status" style="margin:1rem auto;padding:1rem 1.25rem;max-width:1120px;border:1px solid #bed4ee;border-radius:12px;background:#f2f7ff;color:#17375b;">
+    <strong>Screening incomplete</strong>
+    <p style="margin:.4rem 0;">COPD and IPF results are an interim analysis of fully reviewed evidence.</p>
+    <p style="margin:.4rem 0;"><span>Completed screening records</span>:
+        {{ nonmalignant_interim.covered_contexts }} / {{ nonmalignant_interim.original_contexts }}.
+        <span>Unresolved records remain outside pooled estimates.</span></p>
+    <a href="{{ url_for('nonmalignant_review_download', filename='operational_errors.csv') }}">Screening errors</a>
+    <span aria-hidden="true"> · </span>
+    <a href="{{ url_for('nonmalignant_review_download', filename='human_review.csv') }}">Human review</a>
+</section>
+{% endif %}

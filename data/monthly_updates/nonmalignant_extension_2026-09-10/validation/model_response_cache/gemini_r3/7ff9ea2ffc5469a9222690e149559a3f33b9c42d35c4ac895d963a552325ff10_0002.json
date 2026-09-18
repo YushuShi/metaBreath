@@ -1,0 +1,1422 @@
+{
+  "schema_version": 1,
+  "receipt_id": "9adbf4bbe9c44b10830e271c8f3468e5e24fe9b0ed06b3b7498e5ae3d110b41e",
+  "requested_at": "2026-09-14T01:10:13.473670-04:00",
+  "received_at": "2026-09-14T01:10:54.131073-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "7ff9ea2ffc5469a9222690e149559a3f33b9c42d35c4ac895d963a552325ff10",
+  "attempt": 2,
+  "context_ids": [
+    "39944568|Antioxidants|Chronic obstructive pulmonary disease (COPD)",
+    "39944568|Selenium|Chronic obstructive pulmonary disease (COPD)",
+    "39944568|Zinc|Chronic obstructive pulmonary disease (COPD)"
+  ],
+  "exposure_weights": {
+    "Antioxidants": 1,
+    "Selenium": 1,
+    "Zinc": 1
+  },
+  "input_digest": "387cd6683dad2f9cb5be61f7d65edea774c21b3f066dc1845caf8c566e8484bb",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 17105,
+    "cached_input_tokens": 0,
+    "output_tokens": 8082,
+    "reasoning_tokens": 2015
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.04313625",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "ab2ec5c0-fec1-4fa3-a379-1b41ab44d306",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.100.0",
+    "x-litellm-response-cost": "0.04313625"
+  },
+  "output_sha256": "0da4838d77d0d09fb3251bfb584dbd990ccef17ce7c963735e97493d0ad52f5f",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"39944568|Antioxidants|Chronic obstructive pulmonary disease (COPD)\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Nationally representative cross-sectional study evaluating the association between dietary antioxidant intake (CDAI) and COPD.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.47,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.22,\n        \"ci_upper\": 0.97,\n        \"p_value\": \"<0.05\",\n        \"total_n\": 5411,\n        \"cases\": 272,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q4\",\n        \"reference_group\": \"Q1\",\n        \"unit\": null,\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"cross_sectional\",\n        \"timing\": \"cross_sectional\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NHANES 2013-2018 participants aged 40 years and older\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Q4 vs Q1\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Finally, a total of 5,411 individuals met the inclusion criteria for this study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Results/General characteristics of the study population/Paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"0.47(0.22, 0.97) *\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/CDAI/Model3/Q4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.47(0.22, 0.97) *\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/CDAI/Model3/Q4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"* p < 0.05\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Footnote\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"compared to the lowest quartile of CDAI, the highest quartile (Q4) was associated with a reduced risk of COPD (OR: 0.47, 95% CI: 0.22–0.97; Table 2)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Results/Association between CDAI(including vitamin A, vitamin C, vitamin E, zinc, selenium, and carotenoids) and COPD/Paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"assess the health and nutritional status of both adults and children in the United States.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Covariates definition/Paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 2,664 (50%), Male 2,747 (50%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 1/Sex\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoker 2,509 (46%), Never smoker 2,902 (54%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 1/Smoking status\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"We calculated the CDAI by subtracting the mean from the intake of each antioxidant and dividing the result by the standard deviation (SD), and finally adding the standardized intake of these dietary antioxidants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Exposure variable/Paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Exposure variable/Paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cross_sectional\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"No\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"No\",\n          \"q8\": \"Yes\",\n          \"q9\": \"NA\",\n          \"q10\": \"NA\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"39944568|Selenium|Chronic obstructive pulmonary disease (COPD)\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Cross-sectional analysis examining dietary selenium intake in relation to COPD risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.47,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.23,\n        \"ci_upper\": 0.95,\n        \"p_value\": \"<0.05\",\n        \"total_n\": 5411,\n        \"cases\": 272,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q4\",\n        \"reference_group\": \"Q1\",\n        \"unit\": \"ug/day\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"cross_sectional\",\n        \"timing\": \"cross_sectional\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NHANES 2013-2018 participants aged 40 years and older\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Q4 vs Q1\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Finally, a total of 5,411 individuals met the inclusion criteria for this study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Results/General characteristics of the study population/Paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"0.47(0.23, 0.95) *\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Selenium/Model3/Q4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.47(0.23, 0.95) *\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Selenium/Model3/Q4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"* p < 0.05\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Footnote\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Q4, Reference Q1\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Selenium\"\n          },\n          \"design\": {\n            \"excerpt\": \"For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"assess the health and nutritional status of both adults and children in the United States.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Covariates definition/Paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 2,664 (50%), Male 2,747 (50%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 1/Sex\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoker 2,509 (46%), Never smoker 2,902 (54%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 1/Smoking status\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Selenium (ug/day)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 1/Selenium (ug/day)\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Exposure variable/Paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cross_sectional\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"No\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"No\",\n          \"q8\": \"Yes\",\n          \"q9\": \"NA\",\n          \"q10\": \"NA\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"39944568|Zinc|Chronic obstructive pulmonary disease (COPD)\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Cross-sectional analysis assessing dietary zinc intake in relation to COPD risk.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.57,\n        \"effect_type\": \"OR\",\n        \"ci_lower\": 0.31,\n        \"ci_upper\": 1.03,\n        \"p_value\": null,\n        \"total_n\": 5411,\n        \"cases\": 272,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q4\",\n        \"reference_group\": \"Q1\",\n        \"unit\": \"mg/day\",\n        \"scale\": \"quartiles\",\n        \"adjusted_model\": \"Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"cross_sectional\",\n        \"timing\": \"cross_sectional\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"NHANES 2013-2018 participants aged 40 years and older\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Q4 vs Q1\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"Finally, a total of 5,411 individuals met the inclusion criteria for this study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 2\"\n          },\n          \"cases\": {\n            \"excerpt\": \"The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Results/General characteristics of the study population/Paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"0.57(0.31, 1.03)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Zinc/Model3/Q4\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.57(0.31, 1.03)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Zinc/Model3/Q4\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"0.57(0.31, 1.03)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Zinc/Model3/Q4\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"Q4, Reference Q1\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 2/Zinc\"\n          },\n          \"design\": {\n            \"excerpt\": \"For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"assess the health and nutritional status of both adults and children in the United States.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Study population/Paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Covariates definition/Paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Female 2,664 (50%), Male 2,747 (50%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 1/Sex\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoker 2,509 (46%), Never smoker 2,902 (54%)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 1/Smoking status\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Zinc (mg/day)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Table 1/Zinc (mg/day)\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/\",\n            \"location\": \"Methods/Exposure variable/Paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cross_sectional\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"No\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"No\",\n          \"q8\": \"Yes\",\n          \"q9\": \"NA\",\n          \"q10\": \"NA\",\n          \"q11\": \"NA\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "39944568|Antioxidants|Chronic obstructive pulmonary disease (COPD)",
+      "pmid": "39944568",
+      "pmcid": "PMC11813870",
+      "published_date": "2024",
+      "title": "The independent and joint relationships between dietary antioxidant intake with risk of chronic obstructive pulmonary disease and all-cause mortality: insights from NHANES.",
+      "authors": [
+        "Xu Y",
+        "Yan Z",
+        "Li K",
+        "Liu L",
+        "Xu L"
+      ],
+      "journal": "Frontiers in public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+      "exposure": "Antioxidants",
+      "cancer": "Chronic obstructive pulmonary disease (COPD)",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nationally representative cross-sectional study evaluating the association between dietary antioxidant intake (CDAI) and COPD.",
+      "missing_key_fields": [
+        "total_n"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.47,
+        "effect_type": "OR",
+        "ci_lower": 0.22,
+        "ci_upper": 0.97,
+        "p_value": 0.04606380229452876,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "quartile comparison of CDAI",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quartile of CDAI",
+        "reference_group": "lowest quartile of CDAI",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "multivariable weighted logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.3784938235722839,
+        "design": "cross-sectional",
+        "timing": "2013 to 2018",
+        "continent": "North America",
+        "country": "United States",
+        "population": "NHANES participants",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Comprehensive Dietary Antioxidant Index (CDAI) quartiles",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "reported_effect_type": "OR",
+        "effect_is_adjusted": true,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In this study, compared to the lowest quartile, the highest quartile of CDAI levels was significantly negatively associated with the risk of COPD (Odds Ratio [OR]: 0.47; 95% Confidence Interval [CI]: 0.22-0.97), exhibiting a non-linear relationship.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In this study, compared to the lowest quartile, the highest quartile of CDAI levels was significantly negatively associated with the risk of COPD (Odds Ratio [OR]: 0.47; 95% Confidence Interval [CI]: 0.22-0.97), exhibiting a non-linear relationship.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "compared to the lowest quartile, the highest quartile of CDAI levels was significantly negatively associated with the risk of COPD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Multivariable weighted logistic and Cox regression models were employed to evaluate the correlations of CDAI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "data from the National Health and Nutrition Examination Survey (NHANES) spanning from 2013 to 2018",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "National Health and Nutrition Examination Survey (NHANES)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "The Comprehensive Dietary Antioxidant Index (CDAI) is a composite score of various dietary antioxidants, including vitamins A, C, E, zinc, selenium, and carotenoids.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, background"
+          },
+          "exposure_measurement": {
+            "excerpt": "the relationship between combined dietary antioxidant intake and the risk of COPD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, background"
+          }
+        },
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "ci_confidence_level": 95.0,
+        "ci_confidence_level_source": "Explicit confidence interval evidence",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "direction_imputed": false,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "5c42d05008275f57628e4a9a73fde4eb808355d95347874e2e79f37d6691c79b",
+        "inversion_applied": false,
+        "estimate_identity_digest": "5c42d05008275f57628e4a9a73fde4eb808355d95347874e2e79f37d6691c79b",
+        "estimate_bundle_digest": "9a1700b91f0e87edb1b9a849d263babcef0b37d85b1bcf49dd84100a49acbc42",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "4f99770d12d1744f6ca8269efea7a7beee2d8577e78ed7dcea2d6790937cc2dd",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.47,
+            "effect_type": "OR",
+            "ci_lower": 0.22,
+            "ci_upper": 0.97,
+            "p_value": 0.04606380229452876,
+            "total_n": 5411,
+            "cases": 272,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q4",
+            "reference_group": "Q1",
+            "unit": null,
+            "scale": "quartiles",
+            "adjusted_model": "Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.3784938235722839,
+            "design": "cross_sectional",
+            "timing": "cross_sectional",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NHANES 2013-2018 participants aged 40 years and older",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Q4 vs Q1",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "OR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD (154 males [weighted proportion 49%], 118 females [weighted proportion 51%]).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 2"
+              },
+              "cases": {
+                "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD (154 males [weighted proportion 49%], 118 females [weighted proportion 51%]).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Results/General characteristics of the study population/Paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "The results showed that in the fully adjusted model (Model 3), compared to the lowest quartile of CDAI, the highest quartile (Q4) was associated with a reduced risk of COPD (OR: 0.47, 95% CI: 0.22–0.97; Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/CDAI/Model3/Q4"
+              },
+              "confidence_interval": {
+                "excerpt": "The results showed that in the fully adjusted model (Model 3), compared to the lowest quartile of CDAI, the highest quartile (Q4) was associated with a reduced risk of COPD (OR: 0.47, 95% CI: 0.22–0.97; Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/CDAI/Model3/Q4"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Results/Association between CDAI(including vitamin A, vitamin C, vitamin E, zinc, selenium, and carotenoids) and COPD/Paragraph 1"
+              },
+              "design": {
+                "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Covariates definition/Paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 1/Sex"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 1/Smoking status"
+              },
+              "exposure_quantification": {
+                "excerpt": "We calculated the CDAI by subtracting the mean from the intake of each antioxidant and dividing the result by the standard deviation (SD), and finally adding the standardized intake of these dietary antioxidants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Exposure variable/Paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Exposure variable/Paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_confidence_level_source": "Explicit confidence interval evidence",
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "322b6b1cabeabb5886a22059c4f77582a060c5a42cc2c89324ecef5a5ed6fbdf",
+            "inversion_applied": false,
+            "estimate_identity_digest": "322b6b1cabeabb5886a22059c4f77582a060c5a42cc2c89324ecef5a5ed6fbdf",
+            "estimate_bundle_digest": "8784f14a3ed722025aaf493da5d16ce83cfb92f7c6cc151d9c7360d6c4e52ef8",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cross_sectional",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "No",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "No",
+          "q8": "Yes",
+          "q9": "NA",
+          "q10": "NA",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 75.0,
+        "grade": "Moderate"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "5c42d05008275f57628e4a9a73fde4eb808355d95347874e2e79f37d6691c79b",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "39944568|Antioxidants|Chronic obstructive pulmonary disease (COPD)",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Nationally representative cross-sectional study evaluating the association between dietary antioxidant intake (CDAI) and COPD.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.47,
+          "effect_type": "OR",
+          "ci_lower": 0.22,
+          "ci_upper": 0.97,
+          "p_value": "<0.05",
+          "total_n": 5411,
+          "cases": 272,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q4",
+          "reference_group": "Q1",
+          "unit": null,
+          "scale": "quartiles",
+          "adjusted_model": "Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "cross_sectional",
+          "timing": "cross_sectional",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NHANES 2013-2018 participants aged 40 years and older",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Q4 vs Q1",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Finally, a total of 5,411 individuals met the inclusion criteria for this study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 2"
+            },
+            "cases": {
+              "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Results/General characteristics of the study population/Paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "0.47(0.22, 0.97) *",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/CDAI/Model3/Q4"
+            },
+            "confidence_interval": {
+              "excerpt": "0.47(0.22, 0.97) *",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/CDAI/Model3/Q4"
+            },
+            "p_value": {
+              "excerpt": "* p < 0.05",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Footnote"
+            },
+            "comparison": {
+              "excerpt": "compared to the lowest quartile of CDAI, the highest quartile (Q4) was associated with a reduced risk of COPD (OR: 0.47, 95% CI: 0.22–0.97; Table 2)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Results/Association between CDAI(including vitamin A, vitamin C, vitamin E, zinc, selenium, and carotenoids) and COPD/Paragraph 1"
+            },
+            "design": {
+              "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "timing": {
+              "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "continent": {
+              "excerpt": "assess the health and nutritional status of both adults and children in the United States.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Covariates definition/Paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Female 2,664 (50%), Male 2,747 (50%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 1/Sex"
+            },
+            "smoking_status": {
+              "excerpt": "Smoker 2,509 (46%), Never smoker 2,902 (54%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 1/Smoking status"
+            },
+            "exposure_quantification": {
+              "excerpt": "We calculated the CDAI by subtracting the mean from the intake of each antioxidant and dividing the result by the standard deviation (SD), and finally adding the standardized intake of these dietary antioxidants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Exposure variable/Paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Exposure variable/Paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cross_sectional",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "No",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "No",
+            "q8": "Yes",
+            "q9": "NA",
+            "q10": "NA",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 40894,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "5cc1a6910d80c9a35040eca49971750aefa660875df0588bfa5d9d051a5233f8",
+      "pmc_source_receipt_digest": "a352e00c6270ddbf1e8ddb9cf462c5c25672fb9023ffa7c6051588ff13c50dc7",
+      "pmc_source_raw_sha256": "3bdd32ab730f4a720ba24ade4cbd1fca9bd8910dbf63a1728bc5a68576e19ef5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "fe6205266f1de2843bc60f3435de68bf8b6621c8388396366db82fd7abc48dc7"
+    },
+    {
+      "context_id": "39944568|Selenium|Chronic obstructive pulmonary disease (COPD)",
+      "pmid": "39944568",
+      "pmcid": "PMC11813870",
+      "published_date": "2024",
+      "title": "The independent and joint relationships between dietary antioxidant intake with risk of chronic obstructive pulmonary disease and all-cause mortality: insights from NHANES.",
+      "authors": [
+        "Xu Y",
+        "Yan Z",
+        "Li K",
+        "Liu L",
+        "Xu L"
+      ],
+      "journal": "Frontiers in public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+      "exposure": "Selenium",
+      "cancer": "Chronic obstructive pulmonary disease (COPD)",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cross-sectional analysis examining dietary selenium intake in relation to COPD risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "quartiles of dietary selenium intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher dietary selenium intake",
+        "reference_group": "lower dietary selenium intake",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "multivariable weighted logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "cross-sectional",
+        "timing": "2013 to 2018",
+        "continent": "North America",
+        "country": "United States",
+        "population": "NHANES participants",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "dietary selenium intake component of CDAI",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "vitamins A, C, E, zinc, selenium, and carotenoids were also negatively associated with the risk of COPD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Multivariable weighted logistic and Cox regression models were employed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "NHANES) spanning from 2013 to 2018",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "National Health and Nutrition Examination Survey (NHANES)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "a composite score of various dietary antioxidants, including vitamins A, C, E, zinc, selenium, and carotenoids",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, background"
+          },
+          "exposure_measurement": {
+            "excerpt": "combined dietary antioxidant intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, background"
+          }
+        },
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "dbcc417bb6ad7f8e3d6c7fb933b31a7f21755f02dc47ec245aa9e2d2b8bc1c8d",
+        "estimate_bundle_digest": "604d5a0301b9283fce26a3384cfaed52aa46907b9ce81c9d730097284bfffcac",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "baf9f3cd18a9f1ffc9b68680445774b45dfdb3e51d03dd41ac36bcdde5c0fc26",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.47,
+            "effect_type": "OR",
+            "ci_lower": 0.23,
+            "ci_upper": 0.95,
+            "p_value": 0.03692195665663392,
+            "total_n": 5411,
+            "cases": 272,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q4",
+            "reference_group": "Q1",
+            "unit": "ug/day",
+            "scale": "quartiles",
+            "adjusted_model": "Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.36183896409817046,
+            "design": "cross_sectional",
+            "timing": "cross_sectional",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NHANES 2013-2018 participants aged 40 years and older",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Q4 vs Q1",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "OR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD (154 males [weighted proportion 49%], 118 females [weighted proportion 51%]).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 2"
+              },
+              "cases": {
+                "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD (154 males [weighted proportion 49%], 118 females [weighted proportion 51%]).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Results/General characteristics of the study population/Paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "The results showed that in the fully adjusted model (Model 3), compared to the lowest quartile of CDAI, the highest quartile (Q4) was associated with a reduced risk of COPD (OR: 0.47, 95% CI: 0.22–0.97; Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/Selenium/Model3/Q4"
+              },
+              "confidence_interval": {
+                "excerpt": "0.47(0.23, 0.95) *",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/Selenium/Model3/Q4"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/Selenium"
+              },
+              "design": {
+                "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Covariates definition/Paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 1/Sex"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 1/Smoking status"
+              },
+              "exposure_quantification": {
+                "excerpt": "Selenium (ug/day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 1/Selenium (ug/day)"
+              },
+              "exposure_measurement": {
+                "excerpt": "In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Exposure variable/Paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_level_assumed": true,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "c1fb52f817d4613b1afc45b225a7d61ccc4b36d4325030c6b144c303471f8180",
+            "inversion_applied": false,
+            "estimate_identity_digest": "c1fb52f817d4613b1afc45b225a7d61ccc4b36d4325030c6b144c303471f8180",
+            "estimate_bundle_digest": "cdb383ccf3152695a4fc8d1756fbacc8dc0c31e772feb4811d7412b5bd7d827d",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cross_sectional",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "No",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "No",
+          "q8": "Yes",
+          "q9": "NA",
+          "q10": "NA",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 75.0,
+        "grade": "Moderate"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "dbcc417bb6ad7f8e3d6c7fb933b31a7f21755f02dc47ec245aa9e2d2b8bc1c8d",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "39944568|Selenium|Chronic obstructive pulmonary disease (COPD)",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Cross-sectional analysis examining dietary selenium intake in relation to COPD risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.47,
+          "effect_type": "OR",
+          "ci_lower": 0.23,
+          "ci_upper": 0.95,
+          "p_value": "<0.05",
+          "total_n": 5411,
+          "cases": 272,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q4",
+          "reference_group": "Q1",
+          "unit": "ug/day",
+          "scale": "quartiles",
+          "adjusted_model": "Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "cross_sectional",
+          "timing": "cross_sectional",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NHANES 2013-2018 participants aged 40 years and older",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Q4 vs Q1",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Finally, a total of 5,411 individuals met the inclusion criteria for this study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 2"
+            },
+            "cases": {
+              "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Results/General characteristics of the study population/Paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "0.47(0.23, 0.95) *",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Selenium/Model3/Q4"
+            },
+            "confidence_interval": {
+              "excerpt": "0.47(0.23, 0.95) *",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Selenium/Model3/Q4"
+            },
+            "p_value": {
+              "excerpt": "* p < 0.05",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Footnote"
+            },
+            "comparison": {
+              "excerpt": "Q4, Reference Q1",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Selenium"
+            },
+            "design": {
+              "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "timing": {
+              "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "continent": {
+              "excerpt": "assess the health and nutritional status of both adults and children in the United States.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Covariates definition/Paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Female 2,664 (50%), Male 2,747 (50%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 1/Sex"
+            },
+            "smoking_status": {
+              "excerpt": "Smoker 2,509 (46%), Never smoker 2,902 (54%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 1/Smoking status"
+            },
+            "exposure_quantification": {
+              "excerpt": "Selenium (ug/day)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 1/Selenium (ug/day)"
+            },
+            "exposure_measurement": {
+              "excerpt": "In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Exposure variable/Paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cross_sectional",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "No",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "No",
+            "q8": "Yes",
+            "q9": "NA",
+            "q10": "NA",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 40894,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "5cc1a6910d80c9a35040eca49971750aefa660875df0588bfa5d9d051a5233f8",
+      "pmc_source_receipt_digest": "a352e00c6270ddbf1e8ddb9cf462c5c25672fb9023ffa7c6051588ff13c50dc7",
+      "pmc_source_raw_sha256": "3bdd32ab730f4a720ba24ade4cbd1fca9bd8910dbf63a1728bc5a68576e19ef5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "8793d56c11a6e80d447235423251250cb201c3ddcb308248c3a5296e885c9adf"
+    },
+    {
+      "context_id": "39944568|Zinc|Chronic obstructive pulmonary disease (COPD)",
+      "pmid": "39944568",
+      "pmcid": "PMC11813870",
+      "published_date": "2024",
+      "title": "The independent and joint relationships between dietary antioxidant intake with risk of chronic obstructive pulmonary disease and all-cause mortality: insights from NHANES.",
+      "authors": [
+        "Xu Y",
+        "Yan Z",
+        "Li K",
+        "Liu L",
+        "Xu L"
+      ],
+      "journal": "Frontiers in public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+      "exposure": "Zinc",
+      "cancer": "Chronic obstructive pulmonary disease (COPD)",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cross-sectional analysis assessing dietary zinc intake in relation to COPD risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "quartiles of dietary zinc intake",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher dietary zinc intake",
+        "reference_group": "lower dietary zinc intake",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "multivariable weighted logistic regression",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "cross-sectional",
+        "timing": "2013 to 2018",
+        "continent": "North America",
+        "country": "United States",
+        "population": "NHANES participants",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "dietary zinc intake component of CDAI",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "vitamins A, C, E, zinc, selenium, and carotenoids were also negatively associated with the risk of COPD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Multivariable weighted logistic and Cox regression models were employed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "NHANES) spanning from 2013 to 2018",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "National Health and Nutrition Examination Survey (NHANES)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "gender": null,
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "a composite score of various dietary antioxidants, including vitamins A, C, E, zinc, selenium, and carotenoids",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, background"
+          },
+          "exposure_measurement": {
+            "excerpt": "combined dietary antioxidant intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39944568/",
+            "location": "abstract, background"
+          }
+        },
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "4a0978623fd3c05e05cbeb4d10916c7a729ac6f2b55814f3a932445879fde99a",
+        "estimate_bundle_digest": "71f3c20964594c3388737db654f6eb2e8ecfbaccb96460aec4936cca2eba8328",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "a5e476afb3e9abd652c622aa6440cdfa42581c42c434d36568851671c9fc60aa",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.57,
+            "effect_type": "OR",
+            "ci_lower": 0.31,
+            "ci_upper": 1.03,
+            "p_value": 0.06649279592170868,
+            "total_n": 5411,
+            "cases": 272,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q4",
+            "reference_group": "Q1",
+            "unit": "mg/day",
+            "scale": "quartiles",
+            "adjusted_model": "Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.30631730817907576,
+            "design": "cross_sectional",
+            "timing": "cross_sectional",
+            "continent": "North America",
+            "country": "United States",
+            "population": "NHANES 2013-2018 participants aged 40 years and older",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Q4 vs Q1",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "OR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD (154 males [weighted proportion 49%], 118 females [weighted proportion 51%]).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 2"
+              },
+              "cases": {
+                "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD (154 males [weighted proportion 49%], 118 females [weighted proportion 51%]).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Results/General characteristics of the study population/Paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.57(0.31, 1.03)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/Zinc/Model3/Q4"
+              },
+              "confidence_interval": {
+                "excerpt": "0.57(0.31, 1.03)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/Zinc/Model3/Q4"
+              },
+              "p_value": {
+                "excerpt": "0.57(0.31, 1.03)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/Zinc/Model3/Q4"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 2/Zinc"
+              },
+              "design": {
+                "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "timing": {
+                "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Study population/Paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Covariates definition/Paragraph 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 1/Sex"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 1/Smoking status"
+              },
+              "exposure_quantification": {
+                "excerpt": "Zinc (mg/day)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Table 1/Zinc (mg/day)"
+              },
+              "exposure_measurement": {
+                "excerpt": "In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+                "location": "Methods/Exposure variable/Paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_level_assumed": true,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "26e31cc68754eb0f4b62d60d3aa86c0a6cd659d9d3be988bff4498e4aa622835",
+            "inversion_applied": false,
+            "estimate_identity_digest": "26e31cc68754eb0f4b62d60d3aa86c0a6cd659d9d3be988bff4498e4aa622835",
+            "estimate_bundle_digest": "30255470ae91932a3b2303146e8c8b0536816851f583c999fd4459986221508c",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cross_sectional",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "No",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "No",
+          "q8": "Yes",
+          "q9": "NA",
+          "q10": "NA",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 75.0,
+        "grade": "Moderate"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2",
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type, total_n"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "4a0978623fd3c05e05cbeb4d10916c7a729ac6f2b55814f3a932445879fde99a",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "39944568|Zinc|Chronic obstructive pulmonary disease (COPD)",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Cross-sectional analysis assessing dietary zinc intake in relation to COPD risk.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.57,
+          "effect_type": "OR",
+          "ci_lower": 0.31,
+          "ci_upper": 1.03,
+          "p_value": null,
+          "total_n": 5411,
+          "cases": 272,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q4",
+          "reference_group": "Q1",
+          "unit": "mg/day",
+          "scale": "quartiles",
+          "adjusted_model": "Model 3: adjusted for age, sex, ethnicity, PIR, BMI, education level, smoking status, physical activity, total calories, cardiovascular disease, hypertension and diabetes",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "cross_sectional",
+          "timing": "cross_sectional",
+          "continent": "North America",
+          "country": "United States",
+          "population": "NHANES 2013-2018 participants aged 40 years and older",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Q4 vs Q1",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "Finally, a total of 5,411 individuals met the inclusion criteria for this study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 2"
+            },
+            "cases": {
+              "excerpt": "The study included a total of 5,411 participants (mean [SD] age of 58 [11] years), among whom 272 were diagnosed with COPD",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Results/General characteristics of the study population/Paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "0.57(0.31, 1.03)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Zinc/Model3/Q4"
+            },
+            "confidence_interval": {
+              "excerpt": "0.57(0.31, 1.03)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Zinc/Model3/Q4"
+            },
+            "p_value": {
+              "excerpt": "0.57(0.31, 1.03)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Zinc/Model3/Q4"
+            },
+            "comparison": {
+              "excerpt": "Q4, Reference Q1",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 2/Zinc"
+            },
+            "design": {
+              "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "timing": {
+              "excerpt": "For this cross-sectional study, we obtained data from three NHANES cycles (2013–2014, 2015–2016, 2017–2018) as the basis for analysis.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "continent": {
+              "excerpt": "assess the health and nutritional status of both adults and children in the United States.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Study population/Paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "Non-Hispanic White, Non-Hispanic Black, Mexican American, Other race",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Covariates definition/Paragraph 1"
+            },
+            "gender": {
+              "excerpt": "Female 2,664 (50%), Male 2,747 (50%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 1/Sex"
+            },
+            "smoking_status": {
+              "excerpt": "Smoker 2,509 (46%), Never smoker 2,902 (54%)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 1/Smoking status"
+            },
+            "exposure_quantification": {
+              "excerpt": "Zinc (mg/day)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Table 1/Zinc (mg/day)"
+            },
+            "exposure_measurement": {
+              "excerpt": "In the NHANES survey, information on dietary antioxidant intake and other food components was obtained through two separate 24-h dietary recall interviews",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11813870/",
+              "location": "Methods/Exposure variable/Paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cross_sectional",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "No",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "No",
+            "q8": "Yes",
+            "q9": "NA",
+            "q10": "NA",
+            "q11": "NA",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 40894,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "5cc1a6910d80c9a35040eca49971750aefa660875df0588bfa5d9d051a5233f8",
+      "pmc_source_receipt_digest": "a352e00c6270ddbf1e8ddb9cf462c5c25672fb9023ffa7c6051588ff13c50dc7",
+      "pmc_source_raw_sha256": "3bdd32ab730f4a720ba24ade4cbd1fca9bd8910dbf63a1728bc5a68576e19ef5",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "07c392dde1b7afe7d5cb77b209de4c78c975d1432c2eca16f0c15cdf6e437989"
+    }
+  ]
+}

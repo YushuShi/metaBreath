@@ -17,7 +17,7 @@ const nodes={disease:node('disease',{value:option.value,selectedOptions:[option]
     'analysis-settings-dialog':node('dialog',{dataset:{repository:'metaBreath'}})};
 for(const id of ['settings-race','settings-sex','settings-age','settings-years','settings-risk-value',
     'settings-risk-context','settings-disease-name','settings-disease-definition','settings-baseline-note',
-    'pooled-incidence'])nodes[id]=node(id);
+    'pooled-incidence','analysis-baseline-citation','settings-source-citation','settings-summary-help'])nodes[id]=node(id);
 const document={readyState:'complete',getElementById:id=>nodes[id] || null,
     createElement:()=>node('created'),addEventListener(){}};
 const window={addEventListener(){},dispatchEvent(event){events.push(event);}};
@@ -56,5 +56,19 @@ const sandbox={window,document,location:{pathname:'/'},
     assert.equal(nodes['pooled-incidence'].value,'');
     assert.equal(nodes['settings-risk-value'].textContent,'Unavailable');
     assert.match(nodes['settings-baseline-note'].textContent,/No exact site\/histology endpoint/);
+    nodes.disease.value=option.value=option.textContent='Chronic obstructive pulmonary disease (COPD)';
+    settings.sync();
+    assert.equal(settings.baseline().available,false);
+    assert.equal(settings.convert(2,'HR','RR'),2);
+    assert.match(nodes['settings-baseline-note'].textContent,/non-RR estimates held.*stay display-only/);
+    assert.match(nodes['analysis-baseline-citation'].children[0].textContent,/Published cancer baselines are not used/);
+    delete nodes.disease;
+    nodes['summary-scope']=node('summary-scope',{value:'idiopathic_pulmonary_fibrosis_ipf',selectedOptions:[{
+        value:'idiopathic_pulmonary_fibrosis_ipf',textContent:'Idiopathic pulmonary fibrosis (IPF)',dataset:{disease:'Idiopathic pulmonary fibrosis (IPF)'}}]});
+    settings.sync();
+    assert.equal(nodes['settings-disease-name'].textContent,'Idiopathic pulmonary fibrosis (IPF)');
+    assert.equal(settings.baseline().available,false);
+    assert.equal(nodes['settings-summary-help'].hidden,false);
+    assert.match(nodes['settings-source-citation'].children[0].textContent,/No validated baseline is installed/);
     console.log('metaBreath: ethnicity selector, risk, conversion, planning, persistence and unavailable subtype passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});

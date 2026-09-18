@@ -592,8 +592,10 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
 
     def test_catalog_union_and_cost_file_have_exactly_one_row_per_exposure(self):
         exposures = review.catalog_exposures()
-        self.assertEqual(len(exposures), 449)
-        self.assertEqual(len(set(exposures)), 449)
+        expected = {name.strip() for path in review.CATALOG_PATHS
+                    for name in json.loads(path.read_text())}
+        self.assertEqual(set(exposures), expected)
+        self.assertEqual(len(exposures), len(expected))
         self.assertNotIn("Diet pills", exposures)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -601,10 +603,27 @@ class ClaudeGeminiParallelReviewTests(unittest.TestCase):
             with patch.object(review, "COST_PATH", cost_path):
                 review._write_cost_files(root / "output")
             rows = cost_path.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(rows), 449)
+        self.assertEqual(len(rows), len(expected))
         self.assertEqual([row.split("\t", 1)[0] for row in rows], exposures)
         self.assertTrue(all("claude_r2_calls=0" in row for row in rows))
         self.assertTrue(all("gemini_r3_calls=0" in row for row in rows))
+
+    def test_accounting_tracks_new_catalog_entries_without_a_fixed_count(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            catalog = root / "catalog.json"
+            catalog.write_text(json.dumps({"Coffee": {}, "Tea": {}}))
+            cost_path = root / "cost.txt"
+            with patch.object(review, "CATALOG_PATHS", [catalog]), patch.object(review, "COST_PATH", cost_path):
+                review._write_cost_files(root / "output")
+                self.assertEqual(len(cost_path.read_text().splitlines()), 2)
+                catalog.write_text(json.dumps({"Coffee": {}, "Tea": {}, "New exposure": {}}))
+                review._write_cost_files(root / "output")
+                self.assertEqual(len(cost_path.read_text().splitlines()), 3)
+                self.assertIn("New exposure\t", cost_path.read_text())
+                catalog.write_text("{}")
+                with self.assertRaisesRegex(RuntimeError, "empty"):
+                    review.catalog_exposures()
 
     def test_prepare_resolves_all_four_decision_conflicts_by_precedence(self):
         with tempfile.TemporaryDirectory() as temporary:

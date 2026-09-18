@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "receipt_id": "feb47e0c6b71f598e5f94f79aeedbc970cb09f0bdc23172178c9d6f3245eda38",
+  "requested_at": "2026-09-14T01:11:25.060474-04:00",
+  "received_at": "2026-09-14T01:11:42.789165-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "a155068674fc3b818e50f12a5c4b907a8091d3ba75b85990d64c067b2c0af036",
+  "attempt": 2,
+  "context_ids": [
+    "40573139|Plant-based diet|Chronic obstructive pulmonary disease (COPD)"
+  ],
+  "exposure_weights": {
+    "Plant-based diet": 1
+  },
+  "input_digest": "4d386bde57568c6d4067c6a2d246c1c8e2b511a5bbd3c9722270b73b7cfc2e8f",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 20337,
+    "cached_input_tokens": 0,
+    "output_tokens": 3216,
+    "reasoning_tokens": 1096
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.027312750000000004",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "51ddf5eb-4b5b-4636-b420-a665939ec3f1",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.100.0",
+    "x-litellm-response-cost": "0.027312750000000004"
+  },
+  "output_sha256": "f035b1d12278a5f9f3b70a2b9edf31bec8285b210599475d553abce0e833ae40",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"40573139|Plant-based diet|Chronic obstructive pulmonary disease (COPD)\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating adherence to plant-based diet indices and the risk of incident COPD in 206,463 UK Biobank participants.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"cbba76ae95bda0fb52086b24f9620837c745613e3d8cbc4b804f9a1b3464f6f2\",\n      \"extraction\": {\n        \"effect_size\": 0.86,\n        \"effect_type\": \"aHR\",\n        \"ci_lower\": 0.75,\n        \"ci_upper\": 0.98,\n        \"p_value\": null,\n        \"total_n\": 206463,\n        \"cases\": 2450,\n        \"comparison_type\": \"quantile\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quintile 5\",\n        \"reference_group\": \"Quintile 1\",\n        \"unit\": null,\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"Model 3: adjusted for age, sex, ethnicity, Townsend index, education, BMI, physical activity, smoking, alcohol, total energy intake, CVD, T2DM, hypertension, other respiratory diseases, occupation-related respiratory risks, and air pollutants\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"United Kingdom\",\n        \"population\": \"UK Biobank participants free of COPD at baseline\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Quintile 5 vs Quintile 1\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"After exclusions, 206,463 participants were included in the final analytical sample (Figure 1).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 2.1, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"A total of 2450 incident COPD cases were identified during follow-up.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 3.2, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"Overall PDI score Quintile 5 ... 0.86 (0.75, 0.98)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Table 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"Overall PDI score Quintile 5 ... 0.86 (0.75, 0.98)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Table 2\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"Overall PDI score ... p Value <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Table 2\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"As shown in Table 2, compared with participants in the lowest quintile (Q1) of dietary pattern scores, those in the highest quintile (Q5) exhibited significantly lower risks of total COPD\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 3.2, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"We conducted a prospective study including 206,463 participants from the UK Biobank free of COPD at baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"timing\": {\n            \"excerpt\": \"We conducted a prospective study including 206,463 participants from the UK Biobank free of COPD at baseline.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"continent\": {\n            \"excerpt\": \"This study utilized data from the UK Biobank, a large-scale, population-based study that recruited 502,493 participants aged 40–69 years between 2006 and 2010.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 2.1, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"The cohort had a median age of 57 years (IQR: 50–63), was predominantly White (95.54%), and included 44.81% male participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 3.1, paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"The cohort had a median age of 57 years (IQR: 50–63), was predominantly White (95.54%), and included 44.81% male participants.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 3.1, paragraph 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"smoking status, classified as never, previous, or current;\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 2.4, paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"For analytical purposes, dietary pattern scores were categorized into sex-specific quintiles.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 2.2, paragraph 2\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"dietary intake was assessed using a validated online 24 h dietary recall tool developed specifically for large population-based studies\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/\",\n            \"location\": \"Section 2.2, paragraph 1\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "40573139|Plant-based diet|Chronic obstructive pulmonary disease (COPD)",
+      "pmid": "40573139",
+      "pmcid": "PMC12196275",
+      "published_date": "2025-06-18",
+      "title": "Dietary Habits, Residential Air Pollution, and Chronic Obstructive Pulmonary Disease.",
+      "authors": [
+        "Liu D",
+        "Ma J",
+        "Cui XL",
+        "Zhang Y",
+        "Liu T",
+        "Chen LH"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+      "exposure": "Plant-based diet",
+      "cancer": "Chronic obstructive pulmonary disease (COPD)",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating adherence to plant-based diet indices and the risk of incident COPD in 206,463 UK Biobank participants.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.34,
+        "effect_type": "HR",
+        "ci_lower": 1.16,
+        "ci_upper": 1.54,
+        "p_value": 5.1507251744589435e-05,
+        "total_n": 206463,
+        "cases": null,
+        "comparison_type": "highest versus lowest quintile of the Unhealthful plant-based diet index",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest quintile of Unhealthful plant-based diet index (PDI)",
+        "reference_group": "lowest quintile of Unhealthful plant-based diet index (PDI)",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "Cox proportional hazards models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": 0.07228765771779258,
+        "design": "prospective cohort",
+        "timing": "dietary assessment at baseline in participants free of COPD, with follow-up for incident COPD",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "population": "UK Biobank participants free of COPD at baseline",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Nine dietary indices derived from 24 h dietary recalls; highest vs. lowest quintile",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "reported_effect_type": "HR",
+        "effect_is_adjusted": true,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "<b>Methods:</b> We conducted a prospective study including 206,463 participants from the UK Biobank free of COPD at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In contrast, high adherence to the Unhealthful plant-based diet index (PDI) was associated with a 34% increased risk (HR = 1.34, 95% CI: 1.16-1.54).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In contrast, high adherence to the Unhealthful plant-based diet index (PDI) was associated with a 34% increased risk (HR = 1.34, 95% CI: 1.16-1.54).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "reduced risk of COPD (highest vs. lowest quintile)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We conducted a prospective study including 206,463 participants from the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "participants from the UK Biobank free of COPD at baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "participants from the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "MeSH terms (Male, Female)"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Nine dietary indices were derived from 24 h dietary recalls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Nine dietary indices were derived from 24 h dietary recalls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40573139/",
+            "location": "Methods"
+          }
+        },
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "ci_confidence_level": 95.0,
+        "ci_confidence_level_source": "Explicit confidence interval evidence",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "direction_imputed": false,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_wald_source_estimate_identity_digest": "cbba76ae95bda0fb52086b24f9620837c745613e3d8cbc4b804f9a1b3464f6f2",
+        "inversion_applied": false,
+        "estimate_identity_digest": "cbba76ae95bda0fb52086b24f9620837c745613e3d8cbc4b804f9a1b3464f6f2",
+        "estimate_bundle_digest": "f15d2c5ab088445bdccb8bbaf7d083a1460f44d13de05ab4dcdb8646e7ee9ca9",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "f350ddebdcc9af7a90b40e8746c3b41c51aea2c4b0604afe097e1650891b94b9",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.86,
+            "effect_type": "HR",
+            "ci_lower": 0.75,
+            "ci_upper": 0.98,
+            "p_value": 0.027082994341524114,
+            "total_n": 206463,
+            "cases": 2450,
+            "comparison_type": "quantile",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quintile 5",
+            "reference_group": "Quintile 1",
+            "unit": null,
+            "scale": "quintiles",
+            "adjusted_model": "Model 3: adjusted for age, sex, ethnicity, Townsend index, education, BMI, physical activity, smoking, alcohol, total energy intake, CVD, T2DM, hypertension, other respiratory diseases, occupation-related respiratory risks, and air pollutants",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.06823578577058168,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "United Kingdom",
+            "population": "UK Biobank participants free of COPD at baseline",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Quintile 5 vs Quintile 1",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "aHR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After exclusions, 206,463 participants were included in the final analytical sample ( Figure 1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "A total of 2450 incident COPD cases were identified during follow-up.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 3.2, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.86 (0.75, 0.98)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Table 2"
+              },
+              "confidence_interval": {
+                "excerpt": "0.86 (0.75, 0.98)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Table 2"
+              },
+              "p_value": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Table 2"
+              },
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 3.2, paragraph 1"
+              },
+              "design": {
+                "excerpt": "We conducted a prospective study including 206,463 participants from the UK Biobank free of COPD at baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Abstract, Methods"
+              },
+              "timing": {
+                "excerpt": "We conducted a prospective study including 206,463 participants from the UK Biobank free of COPD at baseline.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Abstract, Methods"
+              },
+              "continent": {
+                "excerpt": "This study utilized data from the UK Biobank, a large-scale, population-based study that recruited 502,493 participants aged 40–69 years between 2006 and 2010.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 2.1, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "The cohort had a median age of 57 years (IQR: 50–63), was predominantly White (95.54%), and included 44.81% male participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 3.1, paragraph 1"
+              },
+              "gender": {
+                "excerpt": "The cohort had a median age of 57 years (IQR: 50–63), was predominantly White (95.54%), and included 44.81% male participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 3.1, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "smoking status, classified as never, previous, or current;",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 2.4, paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "For analytical purposes, dietary pattern scores were categorized into sex-specific quintiles.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 2.2, paragraph 2"
+              },
+              "exposure_measurement": {
+                "excerpt": "dietary intake was assessed using a validated online 24 h dietary recall tool developed specifically for large population-based studies",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+                "location": "Section 2.2, paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_level_assumed": true,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "77042c3d37004c84eb10fec83ffbc6edc6f20a252de91d5f460988077436a4a6",
+            "inversion_applied": false,
+            "estimate_identity_digest": "77042c3d37004c84eb10fec83ffbc6edc6f20a252de91d5f460988077436a4a6",
+            "estimate_bundle_digest": "1ddcf4d600aa4084a99fac3f4583bf855648e83c0db7da3c8457d2cae35dcbbf",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "The cohort had a median age of 57 years (IQR: 50–63), was predominantly White (95.54%), and included 44.81% male participants.",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "JBI remains Fair after Claude R2"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "cbba76ae95bda0fb52086b24f9620837c745613e3d8cbc4b804f9a1b3464f6f2",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "40573139|Plant-based diet|Chronic obstructive pulmonary disease (COPD)",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating adherence to plant-based diet indices and the risk of incident COPD in 206,463 UK Biobank participants.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "cbba76ae95bda0fb52086b24f9620837c745613e3d8cbc4b804f9a1b3464f6f2",
+        "extraction": {
+          "effect_size": 0.86,
+          "effect_type": "aHR",
+          "ci_lower": 0.75,
+          "ci_upper": 0.98,
+          "p_value": null,
+          "total_n": 206463,
+          "cases": 2450,
+          "comparison_type": "quantile",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quintile 5",
+          "reference_group": "Quintile 1",
+          "unit": null,
+          "scale": "quintiles",
+          "adjusted_model": "Model 3: adjusted for age, sex, ethnicity, Townsend index, education, BMI, physical activity, smoking, alcohol, total energy intake, CVD, T2DM, hypertension, other respiratory diseases, occupation-related respiratory risks, and air pollutants",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "United Kingdom",
+          "population": "UK Biobank participants free of COPD at baseline",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Quintile 5 vs Quintile 1",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "After exclusions, 206,463 participants were included in the final analytical sample (Figure 1).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 2.1, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "A total of 2450 incident COPD cases were identified during follow-up.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 3.2, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "Overall PDI score Quintile 5 ... 0.86 (0.75, 0.98)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Table 2"
+            },
+            "confidence_interval": {
+              "excerpt": "Overall PDI score Quintile 5 ... 0.86 (0.75, 0.98)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Table 2"
+            },
+            "p_value": {
+              "excerpt": "Overall PDI score ... p Value <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Table 2"
+            },
+            "comparison": {
+              "excerpt": "As shown in Table 2, compared with participants in the lowest quintile (Q1) of dietary pattern scores, those in the highest quintile (Q5) exhibited significantly lower risks of total COPD",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 3.2, paragraph 1"
+            },
+            "design": {
+              "excerpt": "We conducted a prospective study including 206,463 participants from the UK Biobank free of COPD at baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Abstract, Methods"
+            },
+            "timing": {
+              "excerpt": "We conducted a prospective study including 206,463 participants from the UK Biobank free of COPD at baseline.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Abstract, Methods"
+            },
+            "continent": {
+              "excerpt": "This study utilized data from the UK Biobank, a large-scale, population-based study that recruited 502,493 participants aged 40–69 years between 2006 and 2010.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 2.1, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "The cohort had a median age of 57 years (IQR: 50–63), was predominantly White (95.54%), and included 44.81% male participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 3.1, paragraph 1"
+            },
+            "gender": {
+              "excerpt": "The cohort had a median age of 57 years (IQR: 50–63), was predominantly White (95.54%), and included 44.81% male participants.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 3.1, paragraph 1"
+            },
+            "smoking_status": {
+              "excerpt": "smoking status, classified as never, previous, or current;",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 2.4, paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "For analytical purposes, dietary pattern scores were categorized into sex-specific quintiles.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 2.2, paragraph 2"
+            },
+            "exposure_measurement": {
+              "excerpt": "dietary intake was assessed using a validated online 24 h dietary recall tool developed specifically for large population-based studies",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196275/",
+              "location": "Section 2.2, paragraph 1"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 48858,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "41441a7295eb483283647b71dd8dcbceaca9949ed8a2c7b3c76345f4b4496224",
+      "pmc_source_receipt_digest": "72622de24437948a524d75202f5ae91169efb1ca7d4c2ed7f52caf2f27c4212e",
+      "pmc_source_raw_sha256": "39c654f5367ae452e20ab0e6cde36a46cbec14a123df1038bbe2a4ab565b4352",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "0e15085b09afed79ee8e518d1c91a529d202a29aeed7fb462d06f361c8fcffe9"
+    }
+  ]
+}

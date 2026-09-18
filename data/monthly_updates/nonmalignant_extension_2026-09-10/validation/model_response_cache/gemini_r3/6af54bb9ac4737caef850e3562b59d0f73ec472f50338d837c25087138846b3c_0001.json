@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "receipt_id": "996612fea1f3e4f02cf2d511cd970faa401e45acb6928124338c72042c4ce9c9",
+  "requested_at": "2026-09-14T01:13:13.379533-04:00",
+  "received_at": "2026-09-14T01:13:32.288810-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "6af54bb9ac4737caef850e3562b59d0f73ec472f50338d837c25087138846b3c",
+  "attempt": 1,
+  "context_ids": [
+    "36771471|Plant-based diet|Chronic obstructive pulmonary disease (COPD)"
+  ],
+  "exposure_weights": {
+    "Plant-based diet": 1
+  },
+  "input_digest": "4bd30997d15acf2433eb7d6d13cf15e8e4bcad270f5c1c6796db537f4e6dbbde",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 25136,
+    "cached_input_tokens": 0,
+    "output_tokens": 3453,
+    "reasoning_tokens": 1203
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.03180075",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "e316f2af-a752-499e-bd01-531c759cd519",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.100.0",
+    "x-litellm-response-cost": "0.03180075"
+  },
+  "output_sha256": "f374f957c90bd74d0717a65d5f06c22e21ca767b22759b08d68f794f3d1bd9c6",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"36771471|Plant-based diet|Chronic obstructive pulmonary disease (COPD)\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study investigating the association between healthful plant-based diet index (hPDI) and incidence of COPD in three large US cohorts.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"9c7d79e0de90a0d2484367af08a37631d2788c77d2f4fb1292c2da4945c98261\",\n      \"extraction\": {\n        \"effect_size\": 0.54,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.47,\n        \"ci_upper\": 0.62,\n        \"p_value\": \"<0.001\",\n        \"total_n\": 206055,\n        \"cases\": 2605,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Quintile 5\",\n        \"reference_group\": \"Quintile 1\",\n        \"unit\": \"diet index score\",\n        \"scale\": \"quintiles\",\n        \"adjusted_model\": \"Multivariable-adjusted model 3 (age, smoking status, pack-years, pack-years squared, physical activity, total caloric intake, US region, race, census tract median family income, and census tract median family home value)\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"Prospective cohort study\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Health Professionals Follow-up Study (HPFS), Nurses' Health Study (NHS), and Nurses' Health Study II (NHSII)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"Cumulative average healthful Plant-based Diet Index (hPDI) score quintiles\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses’ Health Study, and 85,515 women from the Nurses’ Health Study II\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Methods, Abstract / Section 3.1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Among 5,661,994 person-years of follow-up between 1984 and 2018, we documented 2605 cases of COPD (n = 701 in HPFS, n = 1310 in NHS, and n = 594 in NHSII).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Section 3.2, Paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"pooled multivariable-adjusted HR (95% CI) for the highest compared with lowest score of hPDI was 0.54 (0.47–0.62)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Section 3.2, Paragraph 2\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"0.54 (0.47–0.62)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Table 3, Multivariable-adjusted model 3, Quintile 5 POOLED\"\n          },\n          \"p_value\": {\n            \"excerpt\": \"p for trend <0.001\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Table 3, Multivariable-adjusted model 3, p for trend\"\n          },\n          \"comparison\": {\n            \"excerpt\": \"for the highest compared with lowest score of hPDI\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Section 3.2, Paragraph 2\"\n          },\n          \"design\": {\n            \"excerpt\": \"We analyzed data from the Health Professionals Follow-up Study (HPFS; 51,529 male US health professionals aged 40–75 years followed since 1986), the Nurses’ Health Study (NHS; 121,701 female registered nurses aged 30–55 years followed since 1976), and the Nurses’ Health Study II (NHSII; 116,429 female registered nurses aged 25–44 years followed since 1989).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Section 2.1, Paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Follow-up questionnaires are sent every 2 years. Complete information on diet was collected for the first time in 1986 for HPFS, 1984 for NHS and 1991 for NHSII and were the baseline for current analyses.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Section 2.1, Paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"in three cohorts of U.S. adults\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Table 3 Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"Race was categorized in two groups (white, non-white).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Section 2.4, Paragraph 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses’ Health Study, and 85,515 women from the Nurses’ Health Study II\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Smoking status was categorized as never, former, or current smoker.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Section 2.4, Paragraph 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"For each cohort, we used cumulative average divided into quintiles.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Section 2.2, Paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"We derived diet scores from repeated validated food frequency questionnaires.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/\",\n            \"location\": \"Abstract, Methods\"\n          }\n        },\n        \"additional_records\": []\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "36771471|Plant-based diet|Chronic obstructive pulmonary disease (COPD)",
+      "pmid": "36771471",
+      "pmcid": "PMC9921620",
+      "published_date": "2023-02-02",
+      "title": "Healthful and Unhealthful Plant-Based Diets and Chronic Obstructive Pulmonary Disease in U.S. Adults: Prospective Study.",
+      "authors": [
+        "Varraso R",
+        "Dumas O",
+        "Tabung FK",
+        "Boggs KM",
+        "Fung TT",
+        "Hu F",
+        "Giovannucci E",
+        "Speizer FE",
+        "Willett WC",
+        "Camargo CA"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+      "exposure": "Plant-based diet",
+      "cancer": "Chronic obstructive pulmonary disease (COPD)",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study investigating the association between healthful plant-based diet index (hPDI) and incidence of COPD in three large US cohorts.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": true,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.54,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 206055,
+        "cases": 2605,
+        "comparison_type": "highest versus lowest healthful Plant-based Diet Index (hPDI) score",
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "highest hPDI score",
+        "reference_group": "lowest hPDI score",
+        "unit": null,
+        "scale": "ratio",
+        "adjusted_model": "adjusted for smoking and other potential confounders",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "biennial questionnaires from 1984-2018; COPD cases documented between 1984-2018",
+        "continent": "North America",
+        "country": "United States",
+        "population": "men from the Health Professionals Follow-up Study, women from the Nurses' Health Study and Nurses' Health Study II",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "healthful Plant-based Diet Index (hPDI) score, highest vs lowest",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "reported_effect_type": "RR",
+        "effect_is_adjusted": true,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses' Health Study, and 85,515 women from the Nurses' Health Study II who completed biennial questionnaires from 1984-2018.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "abstract, methods; total_n derived from reported group counts 46948 + 73592 + 85515 = 206055"
+          },
+          "cases": {
+            "excerpt": "Among 5,661,994 person-years of follow-up, we documented 2605 validated COPD cases between 1984-2018.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "After tight control for smoking and other potential confounders, COPD risk was 46% lower among participants with the highest hPDI score compared to those with the lowest score.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "participants with the highest hPDI score compared to those with the lowest score",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Healthful and Unhealthful Plant-Based Diets and Chronic Obstructive Pulmonary Disease in U.S. Adults: Prospective Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "completed biennial questionnaires from 1984-2018",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Chronic Obstructive Pulmonary Disease in U.S. Adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses' Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "adherence to the healthful version of a plant-based diet (healthful Plant-based Diet Index (hPDI))",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "We derived diet scores from repeated validated food frequency questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+            "location": "abstract, methods"
+          }
+        },
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "direction_imputed": false,
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "9c7d79e0de90a0d2484367af08a37631d2788c77d2f4fb1292c2da4945c98261",
+        "estimate_bundle_digest": "09c443375cbf55698167f926162f1d5f765ec15888fdea8c0dd6ad6c30499a08",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "c22bdbebcf77fcf467a7dab9483456abaed9b405d0006854de2867935fa30d04",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.39,
+            "effect_type": "RR",
+            "ci_lower": null,
+            "ci_upper": null,
+            "p_value": null,
+            "total_n": 206055,
+            "cases": 2605,
+            "comparison_type": "highest versus lowest unhealthful Plant-based Diet Index (uPDI) score",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "highest uPDI score",
+            "reference_group": "lowest uPDI score",
+            "unit": null,
+            "scale": "ratio",
+            "adjusted_model": "adjusted for smoking and other potential confounders",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": null,
+            "design": "prospective cohort",
+            "timing": "biennial questionnaires from 1984-2018; COPD cases documented between 1984-2018",
+            "continent": "North America",
+            "country": "United States",
+            "population": "men from the Health Professionals Follow-up Study, women from the Nurses' Health Study and Nurses' Health Study II",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "unhealthful Plant-based Diet Index (uPDI) score, highest vs lowest",
+            "exposure_subtype": "mixed_or_unclear",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "RR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses' Health Study, and 85,515 women from the Nurses' Health Study II who completed biennial questionnaires from 1984-2018.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "abstract, methods; total_n derived from reported group counts 46948 + 73592 + 85515 = 206055"
+              },
+              "cases": {
+                "excerpt": "Among 5,661,994 person-years of follow-up, we documented 2605 validated COPD cases between 1984-2018.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "abstract, results"
+              },
+              "effect_size": {
+                "excerpt": "Conversely, COPD risk was 39% higher among participants with the highest uPDI.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "abstract, results"
+              },
+              "confidence_interval": null,
+              "p_value": null,
+              "comparison": {
+                "excerpt": "COPD risk was 39% higher among participants with the highest uPDI",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "abstract, results"
+              },
+              "design": {
+                "excerpt": "Prospective Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "title"
+              },
+              "timing": {
+                "excerpt": "completed biennial questionnaires from 1984-2018",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "abstract, methods"
+              },
+              "continent": {
+                "excerpt": "Chronic Obstructive Pulmonary Disease in U.S. Adults",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "title"
+              },
+              "ethnicity": null,
+              "gender": {
+                "excerpt": "46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses' Health Study",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "abstract, methods"
+              },
+              "smoking_status": null,
+              "exposure_quantification": {
+                "excerpt": "adherence to the unhealthful version (unhealthful Plant-based Diet Index (uPDI))",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "abstract, objective"
+              },
+              "exposure_measurement": {
+                "excerpt": "We derived diet scores from repeated validated food frequency questionnaires.",
+                "source": "abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36771471/",
+                "location": "abstract, methods"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_method": null,
+            "p_source_ci_role": null,
+            "p_value_wald_source_estimate_identity_digest": null,
+            "inversion_applied": false,
+            "estimate_identity_digest": "2e45f75c798755115bcca9e0121794454f1cfd0f0f97384674ccc838b2037586",
+            "estimate_bundle_digest": "64d0448824cf1323856b7ed8a49fd41a9e93ccf7b84533f8f30556f62bd606f2",
+            "smoking_status_source_stage": "second",
+            "smoking_status_source_identity_digest": "ea34c471bfbaa78638a7174cd77b0aaad5733cf3ca61a0e20d29f5ba6dad36ac",
+            "ethnicity": "NA",
+            "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+            "ethnicity_supporting_text": "NA",
+            "r3_estimate_source": "r2_no_r3_estimate"
+          },
+          {
+            "effect_size": 0.54,
+            "effect_type": "HR",
+            "ci_lower": 0.47,
+            "ci_upper": 0.62,
+            "p_value": 2.7748833426405782e-18,
+            "total_n": 206055,
+            "cases": 2605,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Quintile 5",
+            "reference_group": "Quintile 1",
+            "unit": "diet index score",
+            "scale": "quintiles",
+            "adjusted_model": "Multivariable-adjusted model 3 (age, smoking status, pack-years, pack-years squared, physical activity, total caloric intake, US region, race, census tract median family income, and census tract median family home value)",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.07066119212390369,
+            "design": "Prospective cohort study",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Health Professionals Follow-up Study (HPFS), Nurses' Health Study (NHS), and Nurses' Health Study II (NHSII)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "Cumulative average healthful Plant-based Diet Index (hPDI) score quintiles",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After the exclusion of participants with missing or implausible dietary data, and those who reported a physician diagnosis of COPD or of asthma at baseline, the final baseline population included 46,948 men from HPFS, 73,592 women from NHS, and 85,515 women from NHSII ( Table S4 , Figure S1 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Methods, Abstract / Section 3.1; total_n derived from reported group counts 46948 + 73592 + 85515 = 206055"
+              },
+              "cases": {
+                "excerpt": "Among 5,661,994 person-years of follow-up, we documented 2605 validated COPD cases between 1984–2018.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Section 3.2, Paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "In the pooled model, and after adjustment for several potential confounders (model 3), hPDI was inversely associated with COPD risk: pooled multivariable-adjusted HR (95% CI) for the highest compared with lowest score of hPDI was 0.54 (0.47–0.62), p for trend <0.001 ( Table 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Section 3.2, Paragraph 2"
+              },
+              "confidence_interval": {
+                "excerpt": "In the pooled model, and after adjustment for several potential confounders (model 3), hPDI was inversely associated with COPD risk: pooled multivariable-adjusted HR (95% CI) for the highest compared with lowest score of hPDI was 0.54 (0.47–0.62), p for trend <0.001 ( Table 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Table 3, Multivariable-adjusted model 3, Quintile 5 POOLED"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "for the highest compared with lowest score of hPDI",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Section 3.2, Paragraph 2"
+              },
+              "design": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Section 2.1, Paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Follow-up questionnaires are sent every 2 years. Complete information on diet was collected for the first time in 1986 for HPFS, 1984 for NHS and 1991 for NHSII and were the baseline for current analyses.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Section 2.1, Paragraph 1"
+              },
+              "continent": {
+                "excerpt": "in three cohorts of U.S. adults",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Table 3 Title"
+              },
+              "ethnicity": {
+                "excerpt": "Race was categorized in two groups (white, non-white).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Section 2.4, Paragraph 1"
+              },
+              "gender": {
+                "excerpt": "46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses’ Health Study, and 85,515 women from the Nurses’ Health Study II",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Abstract, Methods"
+              },
+              "smoking_status": {
+                "excerpt": "Smoking status was categorized as never, former, or current smoker.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Section 2.4, Paragraph 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "For each cohort, we used cumulative average divided into quintiles.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Section 2.2, Paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "We derived diet scores from repeated validated food frequency questionnaires.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+                "location": "Abstract, Methods"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_confidence_level_source": "Explicit confidence interval evidence",
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "054ff68736995cc92a74d1149a10b2d91c88ec8110dcaedabf23836a3ae1acfe",
+            "inversion_applied": false,
+            "estimate_identity_digest": "054ff68736995cc92a74d1149a10b2d91c88ec8110dcaedabf23836a3ae1acfe",
+            "estimate_bundle_digest": "3b1dcf4b78e222cab56c62e1d06fc5ed3486ff4657731a691dfee5b662058226",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "Race was categorized in two groups (white, non-white).",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "9c7d79e0de90a0d2484367af08a37631d2788c77d2f4fb1292c2da4945c98261",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "36771471|Plant-based diet|Chronic obstructive pulmonary disease (COPD)",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study investigating the association between healthful plant-based diet index (hPDI) and incidence of COPD in three large US cohorts.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "9c7d79e0de90a0d2484367af08a37631d2788c77d2f4fb1292c2da4945c98261",
+        "extraction": {
+          "effect_size": 0.54,
+          "effect_type": "HR",
+          "ci_lower": 0.47,
+          "ci_upper": 0.62,
+          "p_value": "<0.001",
+          "total_n": 206055,
+          "cases": 2605,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Quintile 5",
+          "reference_group": "Quintile 1",
+          "unit": "diet index score",
+          "scale": "quintiles",
+          "adjusted_model": "Multivariable-adjusted model 3 (age, smoking status, pack-years, pack-years squared, physical activity, total caloric intake, US region, race, census tract median family income, and census tract median family home value)",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "Prospective cohort study",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Health Professionals Follow-up Study (HPFS), Nurses' Health Study (NHS), and Nurses' Health Study II (NHSII)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "Cumulative average healthful Plant-based Diet Index (hPDI) score quintiles",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses’ Health Study, and 85,515 women from the Nurses’ Health Study II",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Methods, Abstract / Section 3.1"
+            },
+            "cases": {
+              "excerpt": "Among 5,661,994 person-years of follow-up between 1984 and 2018, we documented 2605 cases of COPD (n = 701 in HPFS, n = 1310 in NHS, and n = 594 in NHSII).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Section 3.2, Paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "pooled multivariable-adjusted HR (95% CI) for the highest compared with lowest score of hPDI was 0.54 (0.47–0.62)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Section 3.2, Paragraph 2"
+            },
+            "confidence_interval": {
+              "excerpt": "0.54 (0.47–0.62)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Table 3, Multivariable-adjusted model 3, Quintile 5 POOLED"
+            },
+            "p_value": {
+              "excerpt": "p for trend <0.001",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Table 3, Multivariable-adjusted model 3, p for trend"
+            },
+            "comparison": {
+              "excerpt": "for the highest compared with lowest score of hPDI",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Section 3.2, Paragraph 2"
+            },
+            "design": {
+              "excerpt": "We analyzed data from the Health Professionals Follow-up Study (HPFS; 51,529 male US health professionals aged 40–75 years followed since 1986), the Nurses’ Health Study (NHS; 121,701 female registered nurses aged 30–55 years followed since 1976), and the Nurses’ Health Study II (NHSII; 116,429 female registered nurses aged 25–44 years followed since 1989).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Section 2.1, Paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Follow-up questionnaires are sent every 2 years. Complete information on diet was collected for the first time in 1986 for HPFS, 1984 for NHS and 1991 for NHSII and were the baseline for current analyses.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Section 2.1, Paragraph 1"
+            },
+            "continent": {
+              "excerpt": "in three cohorts of U.S. adults",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Table 3 Title"
+            },
+            "ethnicity": {
+              "excerpt": "Race was categorized in two groups (white, non-white).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Section 2.4, Paragraph 1"
+            },
+            "gender": {
+              "excerpt": "46,948 men from the Health Professionals Follow-up Study, 73,592 women from the Nurses’ Health Study, and 85,515 women from the Nurses’ Health Study II",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Abstract, Methods"
+            },
+            "smoking_status": {
+              "excerpt": "Smoking status was categorized as never, former, or current smoker.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Section 2.4, Paragraph 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "For each cohort, we used cumulative average divided into quintiles.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Section 2.2, Paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "We derived diet scores from repeated validated food frequency questionnaires.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9921620/",
+              "location": "Abstract, Methods"
+            }
+          },
+          "additional_records": []
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 53754,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "f5f59232bb94f25aa2868244ac3152b5e9d318e4d482e5f30599b11d967fa698",
+      "pmc_source_receipt_digest": "09dfa1acccf59a2b71dd3ec8ca9c0ae9b709cf5f0ff5fb2bc61adfb7545d4ea8",
+      "pmc_source_raw_sha256": "70c0f41afec0a5d47159584cce6da21a0b6f70fff6c20117d8f7124a33446d7f",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "7a8dcdbb5bddaba70dac13b8d5e761f4b1a79cc08a7479166a14b020e7e9d3cb"
+    }
+  ]
+}

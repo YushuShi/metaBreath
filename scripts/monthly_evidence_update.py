@@ -3003,9 +3003,11 @@ def jats_to_text(xml_bytes: bytes) -> str:
     return "\n".join(blocks)
 
 
-def fetch_pmc_full_text(pmcid: str) -> bytes:
+def fetch_pmc_full_text(pmcid: str, *, max_attempts: int = 4) -> bytes:
     last_error: Exception | None = None
-    for attempt in range(4):
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be positive")
+    for attempt in range(max_attempts):
         attempted_api_key = str(Entrez.api_key or "") or None
         try:
             wait_for_ncbi_request_slot()
@@ -3017,7 +3019,7 @@ def fetch_pmc_full_text(pmcid: str) -> bytes:
                 continue
             if not _retryable_ncbi_request_failure(exc):
                 break
-            if attempt < 3:
+            if attempt + 1 < max_attempts:
                 time.sleep(2 ** attempt)
     raise RuntimeError(f"PMC EFetch failed for {pmcid}: {last_error}")
 
@@ -3125,6 +3127,7 @@ def first_screen(
     force: bool = False,
     *,
     runtimes: dict[str, dual_screening.TrackRuntime] | None = None,
+    revisit_deferred: bool = True,
 ) -> dict[str, Any]:
     candidates = load_json(output_dir / "candidates.json", {})
     track_names = _screening_track_names(output_dir, runtimes)
@@ -3134,7 +3137,8 @@ def first_screen(
     dual_screening.write_validation_status(output_dir, candidates, track_names)
     packets = {
         name: dual_screening.run_first_track(
-            output_dir, candidates, configured[name], batch_size=batch_size, force=force
+            output_dir, candidates, configured[name], batch_size=batch_size, force=force,
+            revisit_deferred=revisit_deferred
         )
         for name in track_names
     }

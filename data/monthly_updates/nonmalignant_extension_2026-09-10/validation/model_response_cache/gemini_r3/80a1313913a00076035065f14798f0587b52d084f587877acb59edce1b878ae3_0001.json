@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "receipt_id": "f840dd249f9ba1854a387e74bbb553f8e1cff903bcaf4bc4dab0033abc3bc4fa",
+  "requested_at": "2026-09-14T01:11:43.398106-04:00",
+  "received_at": "2026-09-14T01:12:16.744237-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "80a1313913a00076035065f14798f0587b52d084f587877acb59edce1b878ae3",
+  "attempt": 1,
+  "context_ids": [
+    "42025963|Vitamin K2|Chronic obstructive pulmonary disease (COPD)"
+  ],
+  "exposure_weights": {
+    "Vitamin K2": 1
+  },
+  "input_digest": "643f6c5d59f4ed7d39d6a728748083fbf6b3d53033434b3454ee28bdc5e6511e",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 28832,
+    "cached_input_tokens": 0,
+    "output_tokens": 6906,
+    "reasoning_tokens": 1140
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.0475215",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "8b35cdbc-3b06-4132-b1c8-b28501009eb9",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.100.0",
+    "x-litellm-response-cost": "0.0475215"
+  },
+  "output_sha256": "a4efee96dd75152811be8198d862aef87c8d0fb0848f6225975f94a00ede29b7",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"42025963|Vitamin K2|Chronic obstructive pulmonary disease (COPD)\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study examining the association between dietary vitamin K2 intake and incident COPD in UK Biobank participants.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": \"ed5fbf875b05f25aef17b4499a24ec6604ea7937a7f709d4ea8809c853eece0d\",\n      \"extraction\": {\n        \"effect_size\": 1.08,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.98,\n        \"ci_upper\": 1.2,\n        \"p_value\": null,\n        \"total_n\": 179062,\n        \"cases\": 3135,\n        \"comparison_type\": \"quintiles\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"Q5 (56 μg PKeq/d)\",\n        \"reference_group\": \"Q1 (12 μg PKeq/d)\",\n        \"unit\": \"μg PKeq/d\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Model 3b: adjusted for age, sex, region, BMI, education level, Townsend deprivation index, household income, ethnicity, physical activity, combined smoking status, passive smoking, occupation, alcohol intake, fruits, vegetables, whole grains, refined grains, potatoes, tea and coffee, discretionary foods, and number of completed plausible dietary recalls\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"Europe\",\n        \"country\": \"United Kingdom\",\n        \"population\": \"UK Biobank participants aged 40-69 years without COPD or asthma at baseline\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"dietary intake\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"We analyzed data from 179,062 UK Biobank participants without COPD or asthma.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Abstract, Methods\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"HR Q5 compared with Q1 for COPD: 1.08 (0.98, 1.20)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"HR Q5 compared with Q1 for COPD: 1.08 (0.98, 1.20)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1\"\n          },\n          \"p_value\": null,\n          \"comparison\": {\n            \"excerpt\": \"HR Q5 compared with Q1 for COPD: 1.08 (0.98, 1.20); HR Q5 compared with Q1 asthma: 0.95 (0.87, 1.03), Model 3b] ( Table 2 )\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1\"\n          },\n          \"design\": {\n            \"excerpt\": \"The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"timing\": {\n            \"excerpt\": \"Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Methods, Study population, paragraph 1\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White 171,162 (95.6) Others 7900 (4.4)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Results, Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"Sex (female) 98,848 (55.2)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Results, Table 1\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Never smokers 102,034 (57.0) Former smoker 63,059 (35.2) Current smoker 13,969 (7.8)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Results, Table 1\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Methods, Dietary assessment, paragraph 1\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n            \"location\": \"Methods, Dietary assessment, paragraph 1\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 1.14,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 1.0,\n            \"ci_upper\": 1.3,\n            \"p_value\": null,\n            \"total_n\": 80214,\n            \"cases\": null,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5\",\n            \"reference_group\": \"Q1\",\n            \"unit\": \"μg PKeq/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariable Cox proportional hazards model adjusted for demographic, lifestyle, and dietary covariates\",\n            \"subgroup\": \"Males\",\n            \"stratum\": \"Male\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"United Kingdom\",\n            \"population\": \"UK Biobank male participants\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"dietary intake\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Sex (female) 98,848 (55.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Table 1\"\n              },\n              \"cases\": null,\n              \"effect_size\": {\n                \"excerpt\": \"whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Stratified analyses, paragraph 1\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Stratified analyses, paragraph 1\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Stratified analyses, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White 171,162 (95.6) Others 7900 (4.4)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)]\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Stratified analyses, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Never smokers 102,034 (57.0) Former smoker 63,059 (35.2) Current smoker 13,969 (7.8)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Methods, Dietary assessment, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Methods, Dietary assessment, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 1.02,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.88,\n            \"ci_upper\": 1.18,\n            \"p_value\": null,\n            \"total_n\": 98848,\n            \"cases\": null,\n            \"comparison_type\": \"quintiles\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"Q5\",\n            \"reference_group\": \"Q1\",\n            \"unit\": \"μg PKeq/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariable Cox proportional hazards model adjusted for demographic, lifestyle, and dietary covariates\",\n            \"subgroup\": \"Females\",\n            \"stratum\": \"Female\",\n            \"standard_error\": null,\n            \"design\": \"prospective cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"Europe\",\n            \"country\": \"United Kingdom\",\n            \"population\": \"UK Biobank female participants\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"dietary intake\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"Sex (female) 98,848 (55.2)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Table 1\"\n              },\n              \"cases\": null,\n              \"effect_size\": {\n                \"excerpt\": \"whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Stratified analyses, paragraph 1\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Stratified analyses, paragraph 1\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)]\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Stratified analyses, paragraph 1\"\n              },\n              \"design\": {\n                \"excerpt\": \"The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Methods, Study population, paragraph 1\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White 171,162 (95.6) Others 7900 (4.4)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)]\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Stratified analyses, paragraph 1\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Never smokers 102,034 (57.0) Former smoker 63,059 (35.2) Current smoker 13,969 (7.8)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Results, Table 1\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Methods, Dietary assessment, paragraph 1\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/\",\n                \"location\": \"Methods, Dietary assessment, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "42025963|Vitamin K2|Chronic obstructive pulmonary disease (COPD)",
+      "pmid": "42025963",
+      "pmcid": "PMC13269342",
+      "published_date": "2026-06-01",
+      "title": "Dietary vitamin K intakes, chronic obstructive pulmonary disease, adult asthma, and lung function: a prospective cohort study in the UK Biobank.",
+      "authors": [
+        "Li C",
+        "Pokharel P",
+        "Sim M",
+        "Murray K",
+        "Bondonno CP",
+        "Parmenter BH",
+        "Zhong L",
+        "Dupuy M",
+        "Meteran H",
+        "Jakobsen J",
+        "Linneberg A",
+        "Kühn T",
+        "Cassidy A",
+        "Bondonno NP"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+      "exposure": "Vitamin K2",
+      "cancer": "Chronic obstructive pulmonary disease (COPD)",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study examining the association between dietary vitamin K2 intake and incident COPD in UK Biobank participants.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 179062,
+        "cases": null,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": "Cox proportional hazards models",
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "prospective cohort",
+        "timing": "10.5-y follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "population": "UK Biobank participants without COPD or asthma at baseline",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "dietary vitamin K2 intake estimated using the Oxford WebQ 24-h recall",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We analyzed data from 179,062 UK Biobank participants without COPD or asthma.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+            "location": "Methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+            "location": "Results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "a prospective cohort study in the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "Over 10.5-y follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "UK Biobank participants",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "Stratified analyses were performed by sex, smoking status, and occupation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+            "location": "Methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "estimated using the Oxford WebQ 24-h recall",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42025963/",
+            "location": "Methods"
+          }
+        },
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "ed5fbf875b05f25aef17b4499a24ec6604ea7937a7f709d4ea8809c853eece0d",
+        "estimate_bundle_digest": "f860ee1fda9ec28c6b94f1d7f693905a166fd5eb4a96537f697d8508c5a08f65",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "ae19bd006d7d521edc70dc6db9f496cd93ace673647360d5f7faf378717e927b",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 1.08,
+            "effect_type": "HR",
+            "ci_lower": 0.98,
+            "ci_upper": 1.2,
+            "p_value": 0.13632737149796376,
+            "total_n": 179062,
+            "cases": 3135,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5 (56 μg PKeq/d)",
+            "reference_group": "Q1 (12 μg PKeq/d)",
+            "unit": "μg PKeq/d",
+            "scale": "categorical",
+            "adjusted_model": "Model 3b: adjusted for age, sex, region, BMI, education level, Townsend deprivation index, household income, ethnicity, physical activity, combined smoking status, passive smoking, occupation, alcohol intake, fruits, vegetables, whole grains, refined grains, potatoes, tea and coffee, discretionary foods, and number of completed plausible dietary recalls",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.05166530245171842,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "United Kingdom",
+            "population": "UK Biobank participants aged 40-69 years without COPD or asthma at baseline",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "dietary intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "For prospective analyses, we excluded participants with a prior diagnosis of COPD or asthma before their last 24-h dietary recall ( n = 26,869), those using warfarin at baseline ( n = 1585), and individuals with missing data for outcomes or covariates that only had ≤5% missing data ( n = 1218), yielding a final sample of 179,062 participants.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Abstract, Methods"
+              },
+              "cases": {
+                "excerpt": "Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "No significant associations were observed between vitamin K 1 intake and asthma [HR Q5 compared with Q1 (95% CI): 0.99 (0.91, 1.09), Model 3a] nor between vitamin K 2 intakes and either COPD or asthma [HR Q5 compared with Q1 for COPD: 1.08 (0.98, 1.20); HR Q5 compared with Q1 asthma: 0.95 (0.87, 1.03), Model 3b] ( Table 2 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "1.01 (0.93, 1.08) 1.03 (0.94, 1.12) 1.06 (0.97, 1.16) 1.08 (0.98, 1.20) Incident asthma Cases/ n 916/35,813 835/35,813 790/35,812 880/35,812 848/35,812 HR (95% CI) Model 1 ref.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "HR Q5 compared with Q1 for COPD: 1.08 (0.98, 1.20); HR Q5 compared with Q1 asthma: 0.95 (0.87, 1.03), Model 3b] ( Table 2 )",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1"
+              },
+              "gender": {
+                "excerpt": "Sex (female) 98,848 (55.2)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Dietary assessment, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Dietary assessment, paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_confidence_level_source": "Explicit confidence interval evidence",
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "420ebbd125907e6250de5405bb6bf33c51227c9930e371380ca9be23cfe22534",
+            "inversion_applied": false,
+            "estimate_identity_digest": "420ebbd125907e6250de5405bb6bf33c51227c9930e371380ca9be23cfe22534",
+            "estimate_bundle_digest": "9d5140a20f0644c99cc1575fa1913b7b87973fa316d4e9c21d742844e998b127",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "United Kingdom",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.14,
+            "effect_type": "HR",
+            "ci_lower": 1.0,
+            "ci_upper": 1.3,
+            "p_value": 0.05026932902723265,
+            "total_n": 80214,
+            "cases": null,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5",
+            "reference_group": "Q1",
+            "unit": "μg PKeq/d",
+            "scale": "categorical",
+            "adjusted_model": "Multivariable Cox proportional hazards model adjusted for demographic, lifestyle, and dietary covariates",
+            "subgroup": "Males",
+            "stratum": "Male",
+            "standard_error": 0.0669308891737264,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "United Kingdom",
+            "population": "UK Biobank male participants",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "dietary intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Compared with participants in the lowest vitamin K 2 intake Q, a higher proportion of participants in the highest Q were male and smokers, and they tended to have a higher BMI and higher energy intake, consuming more white meat, processed meat, eggs, potatoes, discretionary foods, refined grains, and alcohol ( Table 1 and Supplementary Table 2 ). TABLE 1 Baseline characteristics of the study population TABLE 1 Total population N = 179,062 Vitamin K 1 intake Qs Vitamin K 2 intake Qs Q1 n = 35,813 Q5 n = 35,812 Q1 n = 35,813 Q5 n = 35,812 Vitamin K 1 , μ g/d 104 (58, 183) 34 (24, 42) 287 (238, 371) 86 (45, 166) 115 (63, 203) Vitamin K 2 , μ g PKeq/d 1 30 (20, 42) 26 (16, 40) 32 (21, 45) 12 (9, 15) 56 (50, 68) Sex (female) 98,848 (55.2) 16,920 (47.2) 22,083 (61.7) 21,602 (60.3) 17,422 (48.6) Age (years) 60 (52, 65) 57 (50, 63) 61 (54, 66) 59 (52, 64) 59 (51, 65) Ethnicity White 171,162 (95.6) 33,623 (93.9) 34,223 (95.6) 33,626 (93.9) 33,851 (94.5) Others 7900 (4.4) 2190 (6.1) 1589 (4.4) 2187 (6.1) 1961 (5.5) Region London 37,170 (20.8) 7121 (19.9) 8170 (22.8) 7822 (21.8) 7616 (21.3) Wales 5082 (2.8) 953 (2.7) 980 (2.7) 982 (2.7) 1041 (2.9) North-West England 22,959 (12.8) 5198 (14.5) 4017 (11.2) 4584 (12.8) 4810 (13.4) North-East England 17,038 (9.5) 3768 (10.5) 3321 (9.3) 3353 (9.4) 3463 (9.7) Yorkshire 28,950 (16.2) 6134 (17.1) 5727 (16.0) 5950 (16.6) 5771 (16.1) West Midlands 15,260 (8.5) 3630 (10.1) 2828 (7.9) 3267 (9.1) 3075 (8.6) East Midlands 10,219 (5.7) 1757 (4.9) 2170 (6.1) 1939 (5.4) 1933 (5.4) South-East England 14,894 (8.3) 2233 (6.2) 3208 (9.0) 2684 (7.5) 2882 (8.0) South-West England 18,579 (10.4) 3262 (9.1) 4006 (11.2) 3645 (10.2) 3452 (9.6) Scotland 8911 (5.0) 1757 (4.9) 1385 (3.9) 1587 (4.4) 1769 (4.9) Education Low 27,292 (15.2) 6693 (18.7) 5191 (14.5) 5838 (16.3) 5494 (15.3) Medium 32,068 (17.9) 7576 (21.2) 5954 (16.6) 6311 (17.6) 6807 (19.0) High 103,919 (58.0) 17,164 (47.9) 21,580 (60.3) 19,889 (55.5) 20,415 (57.0) Unknown 15,783 (8.8) 4380 (12.2) 3087 (8.6) 3775 (10.5) 3096 (8.6) Townsend deprivation index ‒2.4 (‒3.7, 0.0) ‒2.1 (‒3.6, 0.5) ‒2.4 (‒3.7, ‒0.0) ‒2.8 (‒3.7, 0.3) ‒2.2 (‒3.7, 0.2) Income <£18,000 24,215 (13.5) 5504 (15.4) 5118 (14.3) 5442 (15.2) 4756 (13.3) £18,000–£30,999 39,233 (21.9) 7731 (21.6) 8115 (22.7) 8033 (22.4) 7525 (21.0) £31,000–£51,999 46,044 (25.7) 9164 (25.6) 8870 (24.8) 8931 (24.9) 9209 (25.7) £52,000–£100,000 39,377 (22.0) 7505 (21.0) 7420 (20.7) 7357 (20.5) 8179 (22.8) >£100,000 11,698 (6.5) 1999 (5.6) 2373 (6.6) 1981 (5.5) 2611 (7.3) Unknown 18,495 (10.3) 3910 (10.9) 3916 (10.9) 4069 (11.4) 3532 (9.9) BMI (kg/m 2 ) 26.2 (23.7, 29.2) 26.9 (24.3, 30.0) 25.8 (23.4, 28.8) 25.8 (23.3, 28.7) 26.9 (24.4, 30.2) Physical activity, MET (h/wk) 20.1 (8.7, 40.4) 17.9 (7.0, 38.5) 23.0 (10.5, 45.3) 20.7 (8.9, 41.7) 20.3 (8.6, 41.6) Occupation Nonhigh risk 127,214 (71.0) 26,768 (74.7) 24,404 (68.1) 25,678 (71.7) 25,855 (72.2) High-risk 2032 (1.1) 627 (1.8) 374 (1.0) 476 (1.3) 461 (1.3) Unknown 49,816 (27.8) 8418 (23.5) 11,034 (30.8) 9659 (27.0) 9496 (26.5) PM 2.5 9.86 (9.23, 10.47) 9.93 (9.31, 10.51) 9.85 (9.19, 10.46) 9.91 (9.28, 10.52) 9.88 (9.24, 10.50) History of lung diseases 2434 (1.4) 450 (1.3) 527 (1.5) 525 (1.5) 453 (1.3) Smoking status Never smokers 102,034 (57.0) 19,697 (55.0) 20,088 (56.1) 20,947 (58.5) 19,512 (54.5) Former smoker 63,059 (35.2) 11,989 (33.5) 13,275 (37.1) 12,065 (33.7) 13,086 (36.5) Current smoker 13,969 (7.8) 4127 (11.5) 2449 (6.8) 2801 (7.8) 3214 (9.0) Pack years of smoking 16 (8, 28) 19 (10, 31) 15 (8, 26) 16 (8, 27) 18 (9, 30) Current smoking intensity, cigarettes 15 (9, 20) 15 (10, 20) 12 (7, 20) 14 (8, 20) 15 (10, 20) Passive smoker 27,681 (15.5) 6256 (17.5) 5377 (15.0) 5491 (15.3) 6192 (17.3) Data expressed as median (IQR) or n (%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1; total_n derived from reported group counts 3630 + 26768 + 49816 = 80214"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "By contrast, vitamin K 2 intake showed no clear or consistent pattern across stratified analyses. For incident COPD, a statistically significant positive association was observed only among smokers [HR Q5 compared with Q1 (95% CI): 1.13 (1.02, 1.27)] but not never-smokers [HR Q5 compared with Q1 (95% CI): 1.08 (0.86, 1.36)], whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Stratified analyses, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "For incident COPD, a statistically significant positive association was observed only among smokers [HR Q5 compared with Q1 (95% CI): 1.13 (1.02, 1.27)] but not never-smokers [HR Q5 compared with Q1 (95% CI): 1.08 (0.86, 1.36)], whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Stratified analyses, paragraph 1"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Stratified analyses, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1"
+              },
+              "gender": {
+                "excerpt": "whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)]",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Stratified analyses, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Dietary assessment, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Dietary assessment, paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_confidence_level_source": "Explicit confidence interval evidence",
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "7361a1f49e8a256ac419667248ba04a7992575dabc785da82dd184d6a327c8ed",
+            "inversion_applied": false,
+            "estimate_identity_digest": "7361a1f49e8a256ac419667248ba04a7992575dabc785da82dd184d6a327c8ed",
+            "estimate_bundle_digest": "85d0901e78c7826a87dfb06edc464e8146d938874ff6afd9df3e59f3017ee42c",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "United Kingdom",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 1.02,
+            "effect_type": "HR",
+            "ci_lower": 0.88,
+            "ci_upper": 1.18,
+            "p_value": 0.7913043778596724,
+            "total_n": 98848,
+            "cases": null,
+            "comparison_type": "quintiles",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "Q5",
+            "reference_group": "Q1",
+            "unit": "μg PKeq/d",
+            "scale": "categorical",
+            "adjusted_model": "Multivariable Cox proportional hazards model adjusted for demographic, lifestyle, and dietary covariates",
+            "subgroup": "Females",
+            "stratum": "Female",
+            "standard_error": 0.07483500010748882,
+            "design": "prospective cohort",
+            "timing": "prospective",
+            "continent": "Europe",
+            "country": "United Kingdom",
+            "population": "UK Biobank female participants",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "dietary intake",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Compared with participants in the lowest vitamin K 2 intake Q, a higher proportion of participants in the highest Q were male and smokers, and they tended to have a higher BMI and higher energy intake, consuming more white meat, processed meat, eggs, potatoes, discretionary foods, refined grains, and alcohol ( Table 1 and Supplementary Table 2 ). TABLE 1 Baseline characteristics of the study population TABLE 1 Total population N = 179,062 Vitamin K 1 intake Qs Vitamin K 2 intake Qs Q1 n = 35,813 Q5 n = 35,812 Q1 n = 35,813 Q5 n = 35,812 Vitamin K 1 , μ g/d 104 (58, 183) 34 (24, 42) 287 (238, 371) 86 (45, 166) 115 (63, 203) Vitamin K 2 , μ g PKeq/d 1 30 (20, 42) 26 (16, 40) 32 (21, 45) 12 (9, 15) 56 (50, 68) Sex (female) 98,848 (55.2) 16,920 (47.2) 22,083 (61.7) 21,602 (60.3) 17,422 (48.6) Age (years) 60 (52, 65) 57 (50, 63) 61 (54, 66) 59 (52, 64) 59 (51, 65) Ethnicity White 171,162 (95.6) 33,623 (93.9) 34,223 (95.6) 33,626 (93.9) 33,851 (94.5) Others 7900 (4.4) 2190 (6.1) 1589 (4.4) 2187 (6.1) 1961 (5.5) Region London 37,170 (20.8) 7121 (19.9) 8170 (22.8) 7822 (21.8) 7616 (21.3) Wales 5082 (2.8) 953 (2.7) 980 (2.7) 982 (2.7) 1041 (2.9) North-West England 22,959 (12.8) 5198 (14.5) 4017 (11.2) 4584 (12.8) 4810 (13.4) North-East England 17,038 (9.5) 3768 (10.5) 3321 (9.3) 3353 (9.4) 3463 (9.7) Yorkshire 28,950 (16.2) 6134 (17.1) 5727 (16.0) 5950 (16.6) 5771 (16.1) West Midlands 15,260 (8.5) 3630 (10.1) 2828 (7.9) 3267 (9.1) 3075 (8.6) East Midlands 10,219 (5.7) 1757 (4.9) 2170 (6.1) 1939 (5.4) 1933 (5.4) South-East England 14,894 (8.3) 2233 (6.2) 3208 (9.0) 2684 (7.5) 2882 (8.0) South-West England 18,579 (10.4) 3262 (9.1) 4006 (11.2) 3645 (10.2) 3452 (9.6) Scotland 8911 (5.0) 1757 (4.9) 1385 (3.9) 1587 (4.4) 1769 (4.9) Education Low 27,292 (15.2) 6693 (18.7) 5191 (14.5) 5838 (16.3) 5494 (15.3) Medium 32,068 (17.9) 7576 (21.2) 5954 (16.6) 6311 (17.6) 6807 (19.0) High 103,919 (58.0) 17,164 (47.9) 21,580 (60.3) 19,889 (55.5) 20,415 (57.0) Unknown 15,783 (8.8) 4380 (12.2) 3087 (8.6) 3775 (10.5) 3096 (8.6) Townsend deprivation index ‒2.4 (‒3.7, 0.0) ‒2.1 (‒3.6, 0.5) ‒2.4 (‒3.7, ‒0.0) ‒2.8 (‒3.7, 0.3) ‒2.2 (‒3.7, 0.2) Income <£18,000 24,215 (13.5) 5504 (15.4) 5118 (14.3) 5442 (15.2) 4756 (13.3) £18,000–£30,999 39,233 (21.9) 7731 (21.6) 8115 (22.7) 8033 (22.4) 7525 (21.0) £31,000–£51,999 46,044 (25.7) 9164 (25.6) 8870 (24.8) 8931 (24.9) 9209 (25.7) £52,000–£100,000 39,377 (22.0) 7505 (21.0) 7420 (20.7) 7357 (20.5) 8179 (22.8) >£100,000 11,698 (6.5) 1999 (5.6) 2373 (6.6) 1981 (5.5) 2611 (7.3) Unknown 18,495 (10.3) 3910 (10.9) 3916 (10.9) 4069 (11.4) 3532 (9.9) BMI (kg/m 2 ) 26.2 (23.7, 29.2) 26.9 (24.3, 30.0) 25.8 (23.4, 28.8) 25.8 (23.3, 28.7) 26.9 (24.4, 30.2) Physical activity, MET (h/wk) 20.1 (8.7, 40.4) 17.9 (7.0, 38.5) 23.0 (10.5, 45.3) 20.7 (8.9, 41.7) 20.3 (8.6, 41.6) Occupation Nonhigh risk 127,214 (71.0) 26,768 (74.7) 24,404 (68.1) 25,678 (71.7) 25,855 (72.2) High-risk 2032 (1.1) 627 (1.8) 374 (1.0) 476 (1.3) 461 (1.3) Unknown 49,816 (27.8) 8418 (23.5) 11,034 (30.8) 9659 (27.0) 9496 (26.5) PM 2.5 9.86 (9.23, 10.47) 9.93 (9.31, 10.51) 9.85 (9.19, 10.46) 9.91 (9.28, 10.52) 9.88 (9.24, 10.50) History of lung diseases 2434 (1.4) 450 (1.3) 527 (1.5) 525 (1.5) 453 (1.3) Smoking status Never smokers 102,034 (57.0) 19,697 (55.0) 20,088 (56.1) 20,947 (58.5) 19,512 (54.5) Former smoker 63,059 (35.2) 11,989 (33.5) 13,275 (37.1) 12,065 (33.7) 13,086 (36.5) Current smoker 13,969 (7.8) 4127 (11.5) 2449 (6.8) 2801 (7.8) 3214 (9.0) Pack years of smoking 16 (8, 28) 19 (10, 31) 15 (8, 26) 16 (8, 27) 18 (9, 30) Current smoking intensity, cigarettes 15 (9, 20) 15 (10, 20) 12 (7, 20) 14 (8, 20) 15 (10, 20) Passive smoker 27,681 (15.5) 6256 (17.5) 5377 (15.0) 5491 (15.3) 6192 (17.3) Data expressed as median (IQR) or n (%).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1"
+              },
+              "cases": null,
+              "effect_size": {
+                "excerpt": "By contrast, vitamin K 2 intake showed no clear or consistent pattern across stratified analyses. For incident COPD, a statistically significant positive association was observed only among smokers [HR Q5 compared with Q1 (95% CI): 1.13 (1.02, 1.27)] but not never-smokers [HR Q5 compared with Q1 (95% CI): 1.08 (0.86, 1.36)], whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Stratified analyses, paragraph 1"
+              },
+              "confidence_interval": {
+                "excerpt": "For incident COPD, a statistically significant positive association was observed only among smokers [HR Q5 compared with Q1 (95% CI): 1.13 (1.02, 1.27)] but not never-smokers [HR Q5 compared with Q1 (95% CI): 1.08 (0.86, 1.36)], whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Stratified analyses, paragraph 1"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)]",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Stratified analyses, paragraph 1"
+              },
+              "design": {
+                "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Study population, paragraph 1"
+              },
+              "ethnicity": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1"
+              },
+              "gender": {
+                "excerpt": "females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)]",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Stratified analyses, paragraph 1"
+              },
+              "smoking_status": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Results, Table 1"
+              },
+              "exposure_quantification": {
+                "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Dietary assessment, paragraph 1"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                "location": "Methods, Dietary assessment, paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_confidence_level_source": "Explicit confidence interval evidence",
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "e3de9866c9328996d2a18ff366facd37598cfb2559c05854e3dfe585e68b9e9e",
+            "inversion_applied": false,
+            "estimate_identity_digest": "e3de9866c9328996d2a18ff366facd37598cfb2559c05854e3dfe585e68b9e9e",
+            "estimate_bundle_digest": "92632d000715d0c6e74f42fb612d6527e0420574927880c93291d1d27367d050",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "United Kingdom",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "ed5fbf875b05f25aef17b4499a24ec6604ea7937a7f709d4ea8809c853eece0d",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "42025963|Vitamin K2|Chronic obstructive pulmonary disease (COPD)",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study examining the association between dietary vitamin K2 intake and incident COPD in UK Biobank participants.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": "ed5fbf875b05f25aef17b4499a24ec6604ea7937a7f709d4ea8809c853eece0d",
+        "extraction": {
+          "effect_size": 1.08,
+          "effect_type": "HR",
+          "ci_lower": 0.98,
+          "ci_upper": 1.2,
+          "p_value": null,
+          "total_n": 179062,
+          "cases": 3135,
+          "comparison_type": "quintiles",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "Q5 (56 μg PKeq/d)",
+          "reference_group": "Q1 (12 μg PKeq/d)",
+          "unit": "μg PKeq/d",
+          "scale": "categorical",
+          "adjusted_model": "Model 3b: adjusted for age, sex, region, BMI, education level, Townsend deprivation index, household income, ethnicity, physical activity, combined smoking status, passive smoking, occupation, alcohol intake, fruits, vegetables, whole grains, refined grains, potatoes, tea and coffee, discretionary foods, and number of completed plausible dietary recalls",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective cohort",
+          "timing": "prospective",
+          "continent": "Europe",
+          "country": "United Kingdom",
+          "population": "UK Biobank participants aged 40-69 years without COPD or asthma at baseline",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "dietary intake",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "We analyzed data from 179,062 UK Biobank participants without COPD or asthma.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Abstract, Methods"
+            },
+            "cases": {
+              "excerpt": "Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+            },
+            "effect_size": {
+              "excerpt": "HR Q5 compared with Q1 for COPD: 1.08 (0.98, 1.20)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+            },
+            "confidence_interval": {
+              "excerpt": "HR Q5 compared with Q1 for COPD: 1.08 (0.98, 1.20)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+            },
+            "p_value": null,
+            "comparison": {
+              "excerpt": "HR Q5 compared with Q1 for COPD: 1.08 (0.98, 1.20); HR Q5 compared with Q1 asthma: 0.95 (0.87, 1.03), Model 3b] ( Table 2 )",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+            },
+            "design": {
+              "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "timing": {
+              "excerpt": "Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Methods, Study population, paragraph 1"
+            },
+            "ethnicity": {
+              "excerpt": "White 171,162 (95.6) Others 7900 (4.4)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Results, Table 1"
+            },
+            "gender": {
+              "excerpt": "Sex (female) 98,848 (55.2)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Results, Table 1"
+            },
+            "smoking_status": {
+              "excerpt": "Never smokers 102,034 (57.0) Former smoker 63,059 (35.2) Current smoker 13,969 (7.8)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Results, Table 1"
+            },
+            "exposure_quantification": {
+              "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Methods, Dietary assessment, paragraph 1"
+            },
+            "exposure_measurement": {
+              "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+              "location": "Methods, Dietary assessment, paragraph 1"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 1.14,
+              "effect_type": "HR",
+              "ci_lower": 1.0,
+              "ci_upper": 1.3,
+              "p_value": null,
+              "total_n": 80214,
+              "cases": null,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5",
+              "reference_group": "Q1",
+              "unit": "μg PKeq/d",
+              "scale": "categorical",
+              "adjusted_model": "Multivariable Cox proportional hazards model adjusted for demographic, lifestyle, and dietary covariates",
+              "subgroup": "Males",
+              "stratum": "Male",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Europe",
+              "country": "United Kingdom",
+              "population": "UK Biobank male participants",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "dietary intake",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Sex (female) 98,848 (55.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Table 1"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Stratified analyses, paragraph 1"
+                },
+                "confidence_interval": {
+                  "excerpt": "whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Stratified analyses, paragraph 1"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Stratified analyses, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "White 171,162 (95.6) Others 7900 (4.4)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Table 1"
+                },
+                "gender": {
+                  "excerpt": "whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)]",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Stratified analyses, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Never smokers 102,034 (57.0) Former smoker 63,059 (35.2) Current smoker 13,969 (7.8)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Methods, Dietary assessment, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Methods, Dietary assessment, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 1.02,
+              "effect_type": "HR",
+              "ci_lower": 0.88,
+              "ci_upper": 1.18,
+              "p_value": null,
+              "total_n": 98848,
+              "cases": null,
+              "comparison_type": "quintiles",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "Q5",
+              "reference_group": "Q1",
+              "unit": "μg PKeq/d",
+              "scale": "categorical",
+              "adjusted_model": "Multivariable Cox proportional hazards model adjusted for demographic, lifestyle, and dietary covariates",
+              "subgroup": "Females",
+              "stratum": "Female",
+              "standard_error": null,
+              "design": "prospective cohort",
+              "timing": "prospective",
+              "continent": "Europe",
+              "country": "United Kingdom",
+              "population": "UK Biobank female participants",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "dietary intake",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Sex (female) 98,848 (55.2)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Table 1"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Stratified analyses, paragraph 1"
+                },
+                "confidence_interval": {
+                  "excerpt": "whereas the estimate in males [HR Q5 compared with Q1 (95% CI): 1.14 (1.00, 1.30)] and females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)] were similar in direction and magnitude ( Figure 3 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Stratified analyses, paragraph 1"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)]",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Stratified analyses, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "Over a median follow-up of 10.5 y, 3135 and 4269 participants developed COPD and asthma, respectively.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Associations of dietary vitamin K intake with the risk of incident COPD and asthma, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "The UK Biobank is a large, population-based, prospective cohort with >500,000 participants aged 40‒69 y at recruitment between 2006 and 2010 [ 18 ]. The study included 22 assessment centers spread across England, Scotland, and Wales.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "ethnicity": {
+                  "excerpt": "White 171,162 (95.6) Others 7900 (4.4)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Table 1"
+                },
+                "gender": {
+                  "excerpt": "females [HR Q5 compared with Q1 (95% CI): 1.02 (0.88, 1.18)]",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Stratified analyses, paragraph 1"
+                },
+                "smoking_status": {
+                  "excerpt": "Never smokers 102,034 (57.0) Former smoker 63,059 (35.2) Current smoker 13,969 (7.8)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Results, Table 1"
+                },
+                "exposure_quantification": {
+                  "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Methods, Dietary assessment, paragraph 1"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Dietary intake was assessed using the Oxford WebQ, a self-administered, web-based 24-h dietary questionnaire developed for use in large population studies such as UK Biobank",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269342/",
+                  "location": "Methods, Dietary assessment, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 76232,
+      "pmc_source_format": "jats_xml",
+      "pmc_source_sha256": "9e95c05bdb8dc5ec40627250587edc7d1cd1461291fb02a682b3f713fb827cbe",
+      "pmc_source_receipt_digest": "a03dc351bd3d559243bd5615ff4e8df501660682acef26d15664fbf4982e81c1",
+      "pmc_source_raw_sha256": "d7246f7ed61fec29488d7fdd441505d1e79c04da1c3c2ac90fe3d1ec9b45d622",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "aca1354abed99b7d5ffdfe25f49d58fbcd6a82e0a2670b56a203e45d8627ea77"
+    }
+  ]
+}

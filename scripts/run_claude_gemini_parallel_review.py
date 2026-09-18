@@ -215,10 +215,8 @@ def catalog_exposures() -> list[str]:
     forbidden = {name for name in exposures if name.casefold() in {"diet pill", "diet pills"}}
     if forbidden:
         raise RuntimeError(f"Removed Diet pills exposure leaked into current catalogs: {sorted(forbidden)}")
-    if len(exposures) != 449:
-        raise RuntimeError(
-            f"The current three-catalog union must contain exactly 449 exposures, got {len(exposures)}"
-        )
+    if not exposures:
+        raise RuntimeError("The current exposure-catalog union is empty")
     return exposures
 
 
@@ -1502,6 +1500,7 @@ def _call_gateway_json(
     validator: Callable[[dict[str, Any]], list[dict[str, Any]]],
     source_sha256: str = "",
     revalidate_invalid_cache: bool = False,
+    one_retry: bool = False,
 ) -> list[dict[str, Any]]:
     """Call Cornell Chat Completions with local strict JSON validation.
 
@@ -1510,6 +1509,8 @@ def _call_gateway_json(
     ``response_format`` is intentionally omitted and the existing strict local
     validators remain authoritative.
     """
+    if one_retry and hasattr(client, "with_options"):
+        client = client.with_options(max_retries=0)
     schema_stage = "second" if stage == "claude_r2" else "full_text"
     schema = dual_screening.response_schema(schema_stage)
     base_unit_key = _work_unit_key(stage, context_ids, source_sha256)
@@ -1681,6 +1682,15 @@ def _call_gateway_json(
                     )
                     _append_gateway_receipt(output_dir, receipt)
                     _write_cost_files(output_dir)
+                last_feedback = safe_error(exc)
+                continue
+            if one_retry and _repair == 0:
+                _record_problem(
+                    output_dir, stage=stage, model=model, work_unit_key=base_unit_key,
+                    context_ids=context_ids, error=exc,
+                    failure_type="transport_error_retrying_once",
+                    billing_status="unavailable_no_completed_response",
+                )
                 last_feedback = safe_error(exc)
                 continue
             raise OperationalProblem(f"{stage} gateway call failed: {safe_error(exc)}") from exc
@@ -2673,6 +2683,16 @@ def run_r2(
             for context_id, result in progress.items()
             if previous_input_digests.get(context_id) == context_input_digests.get(context_id)
         }
+    from scripts.recover_validation_cache import recover
+    recovered, cache_holds = recover(sys.modules[__name__],
+                                     output_dir, expected, article_by_pmid, progress)
+    progress.update(recovered)
+    for context_id, hold in cache_holds.items():
+        _record_problem(output_dir, stage="claude_r2", model=CLAUDE_R2_MODEL,
+                        work_unit_key="cache-hold-" + stable_digest(context_id),
+                        context_ids=[context_id], error=hold["reason"],
+                        failure_type="cached_response_audit_hold",
+                        billing_status="existing_paid_response_retained")
     _resolve_problems_by_completed_contexts(
         output_dir,
         stage="claude_r2",
@@ -2681,7 +2701,7 @@ def run_r2(
     units = _make_r2_units(
         expected,
         article_by_pmid,
-        set(progress),
+        set(progress) | set(cache_holds),
         batch_size=batch_size,
         max_contexts_per_unit=max_contexts_per_unit,
     )

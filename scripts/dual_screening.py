@@ -1507,6 +1507,7 @@ def call_json(
     *,
     exposure_weights: dict[str, int] | None = None,
     on_usage: Callable[[], None] | None = None,
+    max_attempts: int = 3,
 ) -> dict[str, Any]:
     """Call Responses for ChatGPT and an isolated compatible client for DeepSeek."""
     model = runtime.model_for(stage)
@@ -1518,7 +1519,9 @@ def call_json(
         + json.dumps(schema["schema"], ensure_ascii=False, separators=(",", ":"))
     )
     last_error: Exception | None = None
-    for attempt in range(3):
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be positive")
+    for attempt in range(max_attempts):
         try:
             if runtime.api_style == "responses":
                 response = runtime.client.responses.create(
@@ -1555,7 +1558,7 @@ def call_json(
                 raise ScreeningGatewayError(
                     f"{runtime.name} {stage} gateway call failed: {exc}"
                 ) from exc
-            if attempt < 2:
+            if attempt + 1 < max_attempts:
                 time.sleep(2**attempt)
     message = f"{runtime.name} {stage} call failed after retries: {last_error}"
     if _is_transient_gateway_error(last_error):
@@ -1994,6 +1997,19 @@ def _normalise_evidence(
         if not entry["url"].startswith("https://"):
             raise ScreeningValidationError(f"Evidence URL for {field} must be HTTPS")
         parsed = urlparse(entry["url"])
+        # Canonicalize only the official legacy route for this exact PMC article.
+        legacy_pmc = re.fullmatch(r"/pmc/articles/(PMC[0-9]+)/?", parsed.path, flags=re.IGNORECASE)
+        if (
+            entry["source"] == "full_text"
+            and parsed.netloc in {"www.ncbi.nlm.nih.gov", "ncbi.nlm.nih.gov"}
+            and legacy_pmc and source_identifier
+            and legacy_pmc.group(1).casefold() == source_identifier.casefold()
+            and not parsed.query
+        ):
+            entry["url"] = f"https://pmc.ncbi.nlm.nih.gov/articles/{source_identifier.upper()}/"
+            if parsed.fragment:
+                entry["url"] += "#" + parsed.fragment
+            parsed = urlparse(entry["url"])
         if entry["source"] == "full_text" and source_url:
             if entry["url"] != source_url:
                 raise ScreeningValidationError(
@@ -2717,6 +2733,72 @@ def validate_smoking_status_lineage(
 
 
 
+def _replay_extraction_input(raw: Any) -> Any:
+    """Recover policy inputs from a sealed R2 result without editing that result.
+
+    Derived p values and inverted estimates are outputs, not newly reported
+    source values. Reconstruct their recorded inputs and run the same scientific
+    normalization again; the packet validator still requires exact equality.
+    This helper is used only after the durable packet seal has been checked.
+    """
+    if not isinstance(raw, dict):
+        return raw
+    restored = copy.deepcopy(raw)
+    if not restored.get("estimate_identity_digest") or not restored.get("estimate_bundle_digest"):
+        return restored
+    if (
+        restored["estimate_identity_digest"] != estimate_identity_digest(restored)
+        or restored["estimate_bundle_digest"] != estimate_bundle_digest(restored)
+    ):
+        raise ScreeningValidationError("Saved estimate digest does not match its fields")
+    if restored.get("inversion_applied") is True:
+        # Validate both the transformed bundle and its independently replayed
+        # reciprocal before quoting numbers from the original source again.
+        normalize_and_apply_inversion(restored)
+        restored.update(restored["inversion_provenance"]["original"])
+        restored["needs_inversion"] = True
+    for field in (
+        "inversion_applied", "inversion_provenance", "needs_inversion_original",
+        "estimate_identity_digest", "estimate_bundle_digest",
+    ):
+        restored.pop(field, None)
+    if restored.get("reported_effect_type"):
+        restored["effect_type"] = restored["reported_effect_type"]
+    if restored.get("p_value_imputed"):
+        restored["p_value"] = None
+        for field in (
+            "p_value_method", "p_source_ci_role", "p_value_wald_source_estimate_identity_digest",
+        ):
+            restored.pop(field, None)
+    if restored.get("direction_imputed"):
+        restored["comparison_type"] = restored.get("direction_original_comparison")
+        restored["comparison_direction"] = restored.get("direction_original_value")
+        restored["needs_inversion"] = False
+    if restored.get("comparison_labels_imputed"):
+        for field in ("comparison_group", "reference_group"):
+            # The flag can describe only one absent label. Retain any label
+            # actually reported in the source instead of clearing both.
+            if restored.get(field) in {"higher", "lower"}:
+                restored[field] = None
+    superseded = restored.pop("superseded_unadjusted_estimates", [])
+    additional = restored.pop("additional_records", [])
+    original_primary = next(
+        (record for record in superseded if "additional_records" not in record), None
+    )
+    if original_primary is not None:
+        # A superseded primary has no nested-record field; additional estimates
+        # do. Preserve that original shape when rerunning adjusted preference.
+        restored["additional_records"] = []
+        original = copy.deepcopy(original_primary)
+        original["additional_records"] = [
+            *(record for record in superseded if record is not original_primary),
+            restored, *additional,
+        ]
+        return _replay_extraction_input(original)
+    restored["additional_records"] = [*additional, *superseded]
+    return restored
+
+
 def _normalise_extraction(
     raw: Any,
     *,
@@ -2725,9 +2807,12 @@ def _normalise_extraction(
     source_identifier: str | None = None,
     source_url: str | None = None,
     allow_additional_records: bool = True,
+    replay: bool = False,
 ) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ScreeningValidationError("Included records require an extraction object")
+    if replay:
+        raw = _replay_extraction_input(raw)
     # Signed log-ratio bounds must be converted before positive-ratio parsing.
     # Keep the complete original evidence and raw p syntax available to the policy.
     if isinstance(raw, dict) and any(str(raw.get(k) or "").lower() in {"log", "ln", "log_ratio", "log scale", "log-ratio"} for k in ("ci_scale", "confidence_interval_scale", "effect_scale")):
@@ -2968,6 +3053,7 @@ def _normalise_extraction(
                         source_identifier=source_identifier,
                         source_url=source_url,
                         allow_additional_records=False,
+                        replay=replay,
                     )
                 )
             except ScreeningValidationError as exc:
@@ -3199,7 +3285,9 @@ def validate_first(payload: dict[str, Any], expected: dict[str, dict[str, Any]])
     return sorted(results, key=lambda item: item["context_id"])
 
 
-def validate_second(payload: dict[str, Any], expected: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+def validate_second(
+    payload: dict[str, Any], expected: dict[str, dict[str, Any]], *, replay: bool = False,
+) -> list[dict[str, Any]]:
     returned = _exact_results(payload, expected)
     results = []
     for cid, base in expected.items():
@@ -3248,6 +3336,7 @@ def validate_second(payload: dict[str, Any], expected: dict[str, dict[str, Any]]
                     required_source="abstract",
                     source_text=base.get("_abstract_text") or "",
                     source_identifier=base["pmid"],
+                    replay=replay,
                 )
             except ScreeningValidationError as exc:
                 fallback_reason = _unrepresentable_extraction_reason(exc)
@@ -3384,7 +3473,7 @@ def validate_second_stage_packet(
         progress=progress,
     )
     subset = {item["context_id"]: expected[item["context_id"]] for item in results}
-    canonical = validate_second({"results": results}, subset)
+    canonical = validate_second({"results": results}, subset, replay=True)
     if sorted(results, key=lambda item: item["context_id"]) != canonical:
         raise ScreeningValidationError("second packet results are not canonical")
     validate_packet_disease_scope(
@@ -3572,8 +3661,10 @@ def _run_units_with_problem_deferral(
     label_for: Callable[[Any], str],
     deferred_by_key: dict[str, dict[str, Any]],
     persist_progress: Callable[[], None],
+    *,
+    revisit_deferred: bool = True,
 ) -> None:
-    """Finish ordinary work first, then revisit recoverable problem units."""
+    """Finish ordinary work, optionally revisiting recoverable problem units."""
 
     def metadata(unit: Any) -> tuple[str, list[str], str]:
         context_ids = sorted(context_ids_for(unit))
@@ -3639,15 +3730,15 @@ def _run_units_with_problem_deferral(
         else:
             resolve(unit)
 
-    if deferred_this_pass:
+    if deferred_this_pass and revisit_deferred:
         print(
             f"{runtime.name} {stage}: retrying {len(deferred_this_pass)} deferred "
             "screening-problem work unit(s) after the main pass",
             flush=True,
         )
 
-    unresolved: list[Any] = []
-    for unit in deferred_this_pass:
+    unresolved: list[Any] = [] if revisit_deferred else list(deferred_this_pass)
+    for unit in deferred_this_pass if revisit_deferred else []:
         try:
             process_unit(unit)
         except RECOVERABLE_SCREENING_PROBLEMS as exc:
@@ -3776,6 +3867,8 @@ def run_first_track(
     runtime: TrackRuntime,
     batch_size: int = 20,
     force: bool = False,
+    *,
+    revisit_deferred: bool = True,
 ) -> dict[str, Any]:
     output_path = output_dir / f"{runtime.name}_first_screen.json"
     progress_path = output_dir / f"{runtime.name}_first_screen_progress.json"
@@ -3890,6 +3983,7 @@ def run_first_track(
         label_for,
         deferred_by_key,
         persist_progress,
+        revisit_deferred=revisit_deferred,
     )
 
     results = sorted(progress.values(), key=lambda item: item["context_id"])

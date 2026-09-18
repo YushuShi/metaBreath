@@ -33,18 +33,19 @@
     </header>
 
     <main class="summary-main">
+        {% include '_interim_notice.html' %}
         <a href="/?include_subexposures={{ include_subexposures }}&amp;smoking_status={{ smoking_status|default('all') }}" class="summary-back-link">← Back to evidence tool</a>
 
         <section class="summary-intro" aria-labelledby="summary-title">
             <p class="summary-eyebrow">Cross-exposure overview</p>
-            <h1 id="summary-title">Respiratory System Cancers Evidence Summary</h1>
+            <h1 id="summary-title"><span>{{ selected_scope_label }}</span> <span>Evidence Summary</span></h1>
             <p>Compare pooled incidence estimates across nutritional exposure categories.</p>
             <form class="summary-scope-form" method="get" action="/summary">
             <input type="hidden" name="include_subexposures" value="{{ include_subexposures }}">
                 <label for="summary-scope">Disease Scope</label>
                 <select id="summary-scope" name="scope" onchange="this.form.submit()">
                     {% for scope in summary_scope_options %}
-                    <option value="{{ scope.key }}" data-parent-key="{{ scope.parent_key or '' }}" data-hierarchy-depth="{{ scope.hierarchy_depth }}"{% if scope.key == selected_scope_key %} selected{% endif %}>{{ ('\u00a0\u00a0' * scope.hierarchy_depth) }}{{ scope.label }}</option>
+                    <option value="{{ scope.key }}" data-disease="{{ scope.disease }}" data-parent-key="{{ scope.parent_key or '' }}" data-hierarchy-depth="{{ scope.hierarchy_depth }}"{% if scope.key == selected_scope_key %} selected{% endif %}>{{ ('\u00a0\u00a0' * scope.hierarchy_depth) }}{{ scope.label }}</option>
                     {% endfor %}
                 </select>
                 <label for="summary-smoking-status">Smoking status</label>

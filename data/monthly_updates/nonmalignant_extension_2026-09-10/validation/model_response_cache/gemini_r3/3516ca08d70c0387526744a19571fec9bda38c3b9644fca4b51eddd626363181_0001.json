@@ -1,0 +1,1943 @@
+{
+  "schema_version": 1,
+  "receipt_id": "ad542313f932f7b5af5fc2b41df73eb211b8d0c65ba6717ee6aa39446616f459",
+  "requested_at": "2026-09-14T01:11:59.411670-04:00",
+  "received_at": "2026-09-14T01:13:05.134309-04:00",
+  "stage": "gemini_r3",
+  "api_style": "chat_completions",
+  "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+  "response_format_omitted": true,
+  "model_requested": "gemini-3.7-flash",
+  "model_reported": "gemini-3.7-flash",
+  "work_unit_key": "3516ca08d70c0387526744a19571fec9bda38c3b9644fca4b51eddd626363181",
+  "attempt": 1,
+  "context_ids": [
+    "25646333|Docosahexaenoic acid|Chronic obstructive pulmonary disease (COPD)",
+    "25646333|Eicosapentaenoic acid|Chronic obstructive pulmonary disease (COPD)"
+  ],
+  "exposure_weights": {
+    "Docosahexaenoic acid": 1,
+    "Eicosapentaenoic acid": 1
+  },
+  "input_digest": "24186d7da4043de9ab87b914e639e5d5cef49f50c916b6a1473e99bbcf6bb8b4",
+  "request_id": "",
+  "usage": {
+    "input_tokens": 18451,
+    "cached_input_tokens": 0,
+    "output_tokens": 13853,
+    "reasoning_tokens": 3055
+  },
+  "token_provenance": "provider_reported_via_cornell_gateway_response_usage",
+  "response_cost_usd": "0.065787",
+  "cost_header_status": "validated_finite_nonnegative_gateway_header",
+  "cost_provenance": "cornell_gateway_x-litellm-response-cost",
+  "safe_gateway_headers": {
+    "x-litellm-call-id": "de784dc2-1136-41ae-ae0a-d9b6019a6a4a",
+    "x-litellm-model-id": "497ec2fc730f0fab9077325579ae92dc4d86f22a8b3cc310e2093b8f644588ce",
+    "x-litellm-version": "1.100.0",
+    "x-litellm-response-cost": "0.065787"
+  },
+  "output_sha256": "841fb827d47ba2bfffd09cfbfb1967d2df1412d0ca886854c06c570a3d7ec26b",
+  "validation_status": "valid",
+  "scientific_result_accepted": true,
+  "validation_error": "",
+  "output_text": "```json\n{\n  \"results\": [\n    {\n      \"context_id\": \"25646333|Docosahexaenoic acid|Chronic obstructive pulmonary disease (COPD)\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for cumulative dietary intake of EPA and DHA with incident COPD in women and men.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.97,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.77,\n        \"ci_upper\": 1.23,\n        \"p_value\": null,\n        \"total_n\": 120175,\n        \"cases\": 889,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥0.35 g/d\",\n        \"reference_group\": \"<0.15 g/d\",\n        \"unit\": \"g/d\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in NHS), menopausal status (only in NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective_cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Nurses' Health Study (NHS) and Health Professionals Follow-Up Study (HPFS)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"cumulative average intake ≥0.35 vs <0.15 g/d\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"the final baseline population included 73,228 women and 46,947 men (combined n = 120,175).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Over the study period (1984–2000), there were 889 cases of newly diagnosed COPD.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.97 (0.77, 1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.97 (0.77, 1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5\"\n          },\n          \"p_value\": null,\n          \"comparison\": {\n            \"excerpt\": \"EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.97 (0.77, 1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5\"\n          },\n          \"design\": {\n            \"excerpt\": \"We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"timing\": {\n            \"excerpt\": \"In both cohorts, follow-up questionnaires were sent every 2 y thereafter.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White race-ethnicity, %\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5 footnote\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"EPA and DHA (g/d) <0.15 ... 0.15–0.24 ... 0.25–0.34 ... ≥0.35\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Cumulative average intakes of fish, eicosapentaenoic acid, docosahexaenoic acid, n–3 PUFAs, n–6 PUFAs, and the n–3:n–6 ratio were calculated from repeated food-frequency questionnaires.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Abstract, Design\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.96,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.73,\n            \"ci_upper\": 1.26,\n            \"p_value\": null,\n            \"total_n\": 73228,\n            \"cases\": 723,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥0.35 g/d\",\n            \"reference_group\": \"<0.15 g/d\",\n            \"unit\": \"g/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure, race-ethnicity, physician visit, US region, spouse's highest educational attainment, menopausal status, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns\",\n            \"subgroup\": \"Women (Nurses' Health Study)\",\n            \"stratum\": \"Women\",\n            \"standard_error\": null,\n            \"design\": \"prospective_cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Nurses' Health Study (NHS)\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"cumulative average intake ≥0.35 vs <0.15 g/d\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"the final baseline population included 73,228 women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Female nurses reported 723 cases of newly diagnosed COPD between 1984 and 2000\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.96 (0.73, 1.26)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.96 (0.73, 1.26)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.96 (0.73, 1.26)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"design\": {\n                \"excerpt\": \"The Nurses’ Health Study (NHS) began in 1976\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"In both cohorts, follow-up questionnaires were sent every 2 y thereafter.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Title\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White race-ethnicity, %\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Women (n = 73,228)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"EPA and DHA (g/d) <0.15 ... ≥0.35\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Dietary assessments, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.99,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.62,\n            \"ci_upper\": 1.58,\n            \"p_value\": null,\n            \"total_n\": 46947,\n            \"cases\": 166,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥0.35 g/d\",\n            \"reference_group\": \"<0.15 g/d\",\n            \"unit\": \"g/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, race-ethnicity, physician visit, US region, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns\",\n            \"subgroup\": \"Men (Health Professionals Follow-Up Study)\",\n            \"stratum\": \"Men\",\n            \"standard_error\": null,\n            \"design\": \"prospective_cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Health Professionals Follow-Up Study (HPFS)\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"cumulative average intake ≥0.35 vs <0.15 g/d\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"the final baseline population included 73,228 women and 46,947 men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"whereas male health professionals reported 166 cases between 1986 and 1998.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.99 (0.62, 1.58)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.99 (0.62, 1.58)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.99 (0.62, 1.58)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"design\": {\n                \"excerpt\": \"The Health Professionals Follow-Up Study (HPFS) began in 1986\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"In both cohorts, follow-up questionnaires were sent every 2 y thereafter.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Title\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White race-ethnicity, %\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Men (n = 46,947)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"EPA and DHA (g/d) <0.15 ... ≥0.35\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Dietary assessments, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    },\n    {\n      \"context_id\": \"25646333|Eicosapentaenoic acid|Chronic obstructive pulmonary disease (COPD)\",\n      \"status\": \"INCLUDE\",\n      \"exclusion_code\": null,\n      \"reason\": \"Prospective cohort study reporting multivariable-adjusted hazard ratios for cumulative dietary intake of EPA and DHA with incident COPD in women and men.\",\n      \"reaffirms_r2_estimate\": false,\n      \"r2_estimate_identity_digest\": null,\n      \"extraction\": {\n        \"effect_size\": 0.97,\n        \"effect_type\": \"HR\",\n        \"ci_lower\": 0.77,\n        \"ci_upper\": 1.23,\n        \"p_value\": null,\n        \"total_n\": 120175,\n        \"cases\": 889,\n        \"comparison_type\": \"categorical\",\n        \"comparison_direction\": \"higher_vs_lower\",\n        \"comparison_group\": \"≥0.35 g/d\",\n        \"reference_group\": \"<0.15 g/d\",\n        \"unit\": \"g/d\",\n        \"scale\": \"categorical\",\n        \"adjusted_model\": \"Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in NHS), menopausal status (only in NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns\",\n        \"subgroup\": null,\n        \"stratum\": null,\n        \"standard_error\": null,\n        \"design\": \"prospective_cohort\",\n        \"timing\": \"prospective\",\n        \"continent\": \"North America\",\n        \"country\": \"United States\",\n        \"population\": \"Nurses' Health Study (NHS) and Health Professionals Follow-Up Study (HPFS)\",\n        \"gender\": \"Mixed\",\n        \"smoking_status\": \"NA\",\n        \"exposure_quantification\": \"cumulative average intake ≥0.35 vs <0.15 g/d\",\n        \"exposure_subtype\": \"dietary_component\",\n        \"exposure_measurement_type\": \"dietary_intake\",\n        \"needs_inversion\": false,\n        \"evidence\": {\n          \"sample_size\": {\n            \"excerpt\": \"the final baseline population included 73,228 women and 46,947 men (combined n = 120,175).\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n          },\n          \"cases\": {\n            \"excerpt\": \"Over the study period (1984–2000), there were 889 cases of newly diagnosed COPD.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"effect_size\": {\n            \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.97 (0.77, 1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5\"\n          },\n          \"confidence_interval\": {\n            \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.97 (0.77, 1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5\"\n          },\n          \"p_value\": null,\n          \"comparison\": {\n            \"excerpt\": \"EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.97 (0.77, 1.23)\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5\"\n          },\n          \"design\": {\n            \"excerpt\": \"We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"timing\": {\n            \"excerpt\": \"In both cohorts, follow-up questionnaires were sent every 2 y thereafter.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n          },\n          \"continent\": {\n            \"excerpt\": \"Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Title\"\n          },\n          \"ethnicity\": {\n            \"excerpt\": \"White race-ethnicity, %\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 1\"\n          },\n          \"gender\": {\n            \"excerpt\": \"We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Abstract, Design\"\n          },\n          \"smoking_status\": {\n            \"excerpt\": \"Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5 footnote\"\n          },\n          \"exposure_quantification\": {\n            \"excerpt\": \"EPA and DHA (g/d) <0.15 ... 0.15–0.24 ... 0.25–0.34 ... ≥0.35\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Table 5\"\n          },\n          \"exposure_measurement\": {\n            \"excerpt\": \"Cumulative average intakes of fish, eicosapentaenoic acid, docosahexaenoic acid, n–3 PUFAs, n–6 PUFAs, and the n–3:n–6 ratio were calculated from repeated food-frequency questionnaires.\",\n            \"source\": \"full_text\",\n            \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n            \"location\": \"Abstract, Design\"\n          }\n        },\n        \"additional_records\": [\n          {\n            \"effect_size\": 0.96,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.73,\n            \"ci_upper\": 1.26,\n            \"p_value\": null,\n            \"total_n\": 73228,\n            \"cases\": 723,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥0.35 g/d\",\n            \"reference_group\": \"<0.15 g/d\",\n            \"unit\": \"g/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure, race-ethnicity, physician visit, US region, spouse's highest educational attainment, menopausal status, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns\",\n            \"subgroup\": \"Women (Nurses' Health Study)\",\n            \"stratum\": \"Women\",\n            \"standard_error\": null,\n            \"design\": \"prospective_cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Nurses' Health Study (NHS)\",\n            \"gender\": \"Female\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"cumulative average intake ≥0.35 vs <0.15 g/d\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"the final baseline population included 73,228 women\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"Female nurses reported 723 cases of newly diagnosed COPD between 1984 and 2000\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.96 (0.73, 1.26)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.96 (0.73, 1.26)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.96 (0.73, 1.26)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"design\": {\n                \"excerpt\": \"The Nurses’ Health Study (NHS) began in 1976\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"In both cohorts, follow-up questionnaires were sent every 2 y thereafter.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Title\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White race-ethnicity, %\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Women (n = 73,228)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"EPA and DHA (g/d) <0.15 ... ≥0.35\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Dietary assessments, paragraph 1\"\n              }\n            }\n          },\n          {\n            \"effect_size\": 0.99,\n            \"effect_type\": \"HR\",\n            \"ci_lower\": 0.62,\n            \"ci_upper\": 1.58,\n            \"p_value\": null,\n            \"total_n\": 46947,\n            \"cases\": 166,\n            \"comparison_type\": \"categorical\",\n            \"comparison_direction\": \"higher_vs_lower\",\n            \"comparison_group\": \"≥0.35 g/d\",\n            \"reference_group\": \"<0.15 g/d\",\n            \"unit\": \"g/d\",\n            \"scale\": \"categorical\",\n            \"adjusted_model\": \"Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, race-ethnicity, physician visit, US region, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns\",\n            \"subgroup\": \"Men (Health Professionals Follow-Up Study)\",\n            \"stratum\": \"Men\",\n            \"standard_error\": null,\n            \"design\": \"prospective_cohort\",\n            \"timing\": \"prospective\",\n            \"continent\": \"North America\",\n            \"country\": \"United States\",\n            \"population\": \"Health Professionals Follow-Up Study (HPFS)\",\n            \"gender\": \"Male\",\n            \"smoking_status\": \"NA\",\n            \"exposure_quantification\": \"cumulative average intake ≥0.35 vs <0.15 g/d\",\n            \"exposure_subtype\": \"dietary_component\",\n            \"exposure_measurement_type\": \"dietary_intake\",\n            \"needs_inversion\": false,\n            \"evidence\": {\n              \"sample_size\": {\n                \"excerpt\": \"the final baseline population included 73,228 women and 46,947 men\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"cases\": {\n                \"excerpt\": \"whereas male health professionals reported 166 cases between 1986 and 1998.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1\"\n              },\n              \"effect_size\": {\n                \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.99 (0.62, 1.58)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"confidence_interval\": {\n                \"excerpt\": \"EPA and DHA (g/d) ... ≥0.35 ... 0.99 (0.62, 1.58)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"p_value\": null,\n              \"comparison\": {\n                \"excerpt\": \"EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.99 (0.62, 1.58)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"design\": {\n                \"excerpt\": \"The Health Professionals Follow-Up Study (HPFS) began in 1986\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"timing\": {\n                \"excerpt\": \"In both cohorts, follow-up questionnaires were sent every 2 y thereafter.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Overview, paragraph 1\"\n              },\n              \"continent\": {\n                \"excerpt\": \"Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Title\"\n              },\n              \"ethnicity\": {\n                \"excerpt\": \"White race-ethnicity, %\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 1\"\n              },\n              \"gender\": {\n                \"excerpt\": \"Men (n = 46,947)\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"smoking_status\": {\n                \"excerpt\": \"Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5 footnote\"\n              },\n              \"exposure_quantification\": {\n                \"excerpt\": \"EPA and DHA (g/d) <0.15 ... ≥0.35\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Table 5\"\n              },\n              \"exposure_measurement\": {\n                \"excerpt\": \"Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.\",\n                \"source\": \"full_text\",\n                \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/\",\n                \"location\": \"Subjects and Methods, Dietary assessments, paragraph 1\"\n              }\n            }\n          }\n        ]\n      },\n      \"jbi\": {\n        \"checklist_type\": \"cohort\",\n        \"answers\": {\n          \"q1\": \"Yes\",\n          \"q2\": \"Yes\",\n          \"q3\": \"Yes\",\n          \"q4\": \"Yes\",\n          \"q5\": \"Yes\",\n          \"q6\": \"Yes\",\n          \"q7\": \"Yes\",\n          \"q8\": \"Yes\",\n          \"q9\": \"Yes\",\n          \"q10\": \"Yes\",\n          \"q11\": \"Yes\",\n          \"q12\": \"NA\",\n          \"q13\": \"NA\"\n        }\n      }\n    }\n  ]\n}\n```",
+  "validated_results": [
+    {
+      "context_id": "25646333|Docosahexaenoic acid|Chronic obstructive pulmonary disease (COPD)",
+      "pmid": "25646333",
+      "pmcid": "PMC4307205",
+      "published_date": "2015-02-01",
+      "title": "Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.",
+      "authors": [
+        "Varraso R",
+        "Barr RG",
+        "Willett WC",
+        "Speizer FE",
+        "Camargo CA"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Chronic obstructive pulmonary disease (COPD)",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for cumulative dietary intake of EPA and DHA with incident COPD in women and men.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 120175,
+        "cases": 889,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "1984-2000",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Women and men from the Nurses' Health Study and Health Professionals Follow-Up Study",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Cumulative average intake of docosahexaenoic acid from repeated food-frequency questionnaires",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We investigated the objective in 120,175 women and men from the Nurses' Health Study and Health Professionals Follow-Up Study. Over the study period (1984-2000), there were 889 cases of newly diagnosed COPD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Over the study period (1984-2000), there were 889 cases of newly diagnosed COPD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We performed multivariable Cox proportional hazards models.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Over the study period (1984-2000)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "2 large US cohorts",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "120,175 women and men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Cumulative average intakes of fish, eicosapentaenoic acid, docosahexaenoic acid, n-3 PUFAs, n-6 PUFAs, and the n-3:n-6 ratio were calculated from repeated food-frequency questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "were calculated from repeated food-frequency questionnaires",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          }
+        },
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "251cd794b2b3aaeafc3d2b27243cdc7041ad3e398d3f162a249f5c8e544cd3a2",
+        "estimate_bundle_digest": "fb9c776c77123dd5ad69bee27b37b0fa396b6b3b2103d8cbdf12469d8d5b2880",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "a87c56a0df8971fededd81b06dd61b20cdda7c5ed0ff6c7deec4eb22a42de2a0",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.97,
+            "effect_type": "HR",
+            "ci_lower": 0.77,
+            "ci_upper": 1.23,
+            "p_value": 0.7987869638523813,
+            "total_n": 120175,
+            "cases": 889,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥0.35 g/d",
+            "reference_group": "<0.15 g/d",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in NHS), menopausal status (only in NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.11948661741063792,
+            "design": "prospective_cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Nurses' Health Study (NHS) and Health Professionals Follow-Up Study (HPFS)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Design: We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study. Over the study period (1984–2000), there were 889 cases of newly diagnosed COPD.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Over the study period (1984–2000), there were 889 cases of newly diagnosed COPD.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Abstract, Design"
+              },
+              "effect_size": {
+                "excerpt": "0.97 (0.77, 1.23)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "After adjustments for potential confounders and dietary patterns, no significant association was reported between fish intake and adult-onset asthma (aHR for high compared with low intake: 1.05; 95% CI: 0.89, 1.24) or intakes of EPA and DHA (aHR: 1.06; 95% CI: 0.92, 1.23).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Abstract, Design"
+              },
+              "timing": {
+                "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Title"
+              },
+              "ethnicity": {
+                "excerpt": "White race-ethnicity, %",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Abstract, Design"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "Cumulative average intakes of fish, eicosapentaenoic acid, docosahexaenoic acid, n–3 PUFAs, n–6 PUFAs, and the n–3:n–6 ratio were calculated from repeated food-frequency questionnaires.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Abstract, Design"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_confidence_level_source": "Explicit confidence interval evidence",
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "527eba1167bc8ff0637f222b31d61f41e4fe77d941a40a53d668f88aac949b20",
+            "inversion_applied": false,
+            "estimate_identity_digest": "527eba1167bc8ff0637f222b31d61f41e4fe77d941a40a53d668f88aac949b20",
+            "estimate_bundle_digest": "10dda33dab4e029ffdb85af671dc6f80f535760ffb982fa663a553ad86beb7b6",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White race-ethnicity, %",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.96,
+            "effect_type": "HR",
+            "ci_lower": 0.73,
+            "ci_upper": 1.26,
+            "p_value": 0.7693915054163165,
+            "total_n": 73228,
+            "cases": 723,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥0.35 g/d",
+            "reference_group": "<0.15 g/d",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure, race-ethnicity, physician visit, US region, spouse's highest educational attainment, menopausal status, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+            "subgroup": "Women (Nurses' Health Study)",
+            "stratum": "Women",
+            "standard_error": 0.1392429835722659,
+            "design": "prospective_cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Nurses' Health Study (NHS)",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After the exclusion of participants with missing or unreasonable information on diet ( Supplemental Materials and Methods ) or who reported a diagnosed asthma or COPD at baseline, the final baseline population included 73,228 women and 46,947 men (combined n = 120,175).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Female nurses reported 723 cases of newly diagnosed COPD between 1984 and 2000, whereas male health professionals reported 166 cases between 1986 and 1998.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.96 (0.73, 1.26)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.96 (0.73, 1.26)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "The Nurses’ Health Study (NHS) began in 1976",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Title"
+              },
+              "ethnicity": {
+                "excerpt": "White race-ethnicity, %",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Dietary assessments, paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_level_assumed": true,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "fef0954b4177f111709c2d50393082f6425789b45ff4993e1b14c7375caed7f6",
+            "inversion_applied": false,
+            "estimate_identity_digest": "fef0954b4177f111709c2d50393082f6425789b45ff4993e1b14c7375caed7f6",
+            "estimate_bundle_digest": "3b5d0cf32ac39b2578e527813efbd92ad9a2981ab24fab5e238c098cf89ec2ef",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White race-ethnicity, %",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.99,
+            "effect_type": "HR",
+            "ci_lower": 0.62,
+            "ci_upper": 1.58,
+            "p_value": 0.9664073059252053,
+            "total_n": 46947,
+            "cases": 166,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥0.35 g/d",
+            "reference_group": "<0.15 g/d",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, race-ethnicity, physician visit, US region, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+            "subgroup": "Men (Health Professionals Follow-Up Study)",
+            "stratum": "Men",
+            "standard_error": 0.23864230551190477,
+            "design": "prospective_cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Health Professionals Follow-Up Study (HPFS)",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After the exclusion of participants with missing or unreasonable information on diet ( Supplemental Materials and Methods ) or who reported a diagnosed asthma or COPD at baseline, the final baseline population included 73,228 women and 46,947 men (combined n = 120,175).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Female nurses reported 723 cases of newly diagnosed COPD between 1984 and 2000, whereas male health professionals reported 166 cases between 1986 and 1998.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.99 (0.62, 1.58)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.99 (0.62, 1.58)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "The Health Professionals Follow-Up Study (HPFS) began in 1986",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Title"
+              },
+              "ethnicity": {
+                "excerpt": "White race-ethnicity, %",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Dietary assessments, paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_level_assumed": true,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "a27718970a7eccf75b423a2773956ca7c400eff61f89de860ddc3149e47c7cd6",
+            "inversion_applied": false,
+            "estimate_identity_digest": "a27718970a7eccf75b423a2773956ca7c400eff61f89de860ddc3149e47c7cd6",
+            "estimate_bundle_digest": "4fae08e9a38a59f047dad99d8c4a8c92f3aa4229cd0455f45ecb2709998cee80",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White race-ethnicity, %",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "251cd794b2b3aaeafc3d2b27243cdc7041ad3e398d3f162a249f5c8e544cd3a2",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25646333|Docosahexaenoic acid|Chronic obstructive pulmonary disease (COPD)",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for cumulative dietary intake of EPA and DHA with incident COPD in women and men.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.97,
+          "effect_type": "HR",
+          "ci_lower": 0.77,
+          "ci_upper": 1.23,
+          "p_value": null,
+          "total_n": 120175,
+          "cases": 889,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "≥0.35 g/d",
+          "reference_group": "<0.15 g/d",
+          "unit": "g/d",
+          "scale": "categorical",
+          "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in NHS), menopausal status (only in NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective_cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Nurses' Health Study (NHS) and Health Professionals Follow-Up Study (HPFS)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "the final baseline population included 73,228 women and 46,947 men (combined n = 120,175).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Subjects and Methods, Overview, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Over the study period (1984–2000), there were 889 cases of newly diagnosed COPD.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Abstract, Design"
+            },
+            "effect_size": {
+              "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.97 (0.77, 1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5"
+            },
+            "confidence_interval": {
+              "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.97 (0.77, 1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5"
+            },
+            "p_value": null,
+            "comparison": {
+              "excerpt": "EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.97 (0.77, 1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5"
+            },
+            "design": {
+              "excerpt": "We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Abstract, Design"
+            },
+            "timing": {
+              "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Subjects and Methods, Overview, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Title"
+            },
+            "ethnicity": {
+              "excerpt": "White race-ethnicity, %",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Abstract, Design"
+            },
+            "smoking_status": {
+              "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5 footnote"
+            },
+            "exposure_quantification": {
+              "excerpt": "EPA and DHA (g/d) <0.15 ... 0.15–0.24 ... 0.25–0.34 ... ≥0.35",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5"
+            },
+            "exposure_measurement": {
+              "excerpt": "Cumulative average intakes of fish, eicosapentaenoic acid, docosahexaenoic acid, n–3 PUFAs, n–6 PUFAs, and the n–3:n–6 ratio were calculated from repeated food-frequency questionnaires.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Abstract, Design"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.96,
+              "effect_type": "HR",
+              "ci_lower": 0.73,
+              "ci_upper": 1.26,
+              "p_value": null,
+              "total_n": 73228,
+              "cases": 723,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥0.35 g/d",
+              "reference_group": "<0.15 g/d",
+              "unit": "g/d",
+              "scale": "categorical",
+              "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure, race-ethnicity, physician visit, US region, spouse's highest educational attainment, menopausal status, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+              "subgroup": "Women (Nurses' Health Study)",
+              "stratum": "Women",
+              "standard_error": null,
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Nurses' Health Study (NHS)",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "the final baseline population included 73,228 women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Female nurses reported 723 cases of newly diagnosed COPD between 1984 and 2000",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.96 (0.73, 1.26)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.96 (0.73, 1.26)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.96 (0.73, 1.26)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "design": {
+                  "excerpt": "The Nurses’ Health Study (NHS) began in 1976",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Title"
+                },
+                "ethnicity": {
+                  "excerpt": "White race-ethnicity, %",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "Women (n = 73,228)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "smoking_status": {
+                  "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "EPA and DHA (g/d) <0.15 ... ≥0.35",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Dietary assessments, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.99,
+              "effect_type": "HR",
+              "ci_lower": 0.62,
+              "ci_upper": 1.58,
+              "p_value": null,
+              "total_n": 46947,
+              "cases": 166,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥0.35 g/d",
+              "reference_group": "<0.15 g/d",
+              "unit": "g/d",
+              "scale": "categorical",
+              "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, race-ethnicity, physician visit, US region, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+              "subgroup": "Men (Health Professionals Follow-Up Study)",
+              "stratum": "Men",
+              "standard_error": null,
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Health Professionals Follow-Up Study (HPFS)",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "the final baseline population included 73,228 women and 46,947 men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "whereas male health professionals reported 166 cases between 1986 and 1998.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.99 (0.62, 1.58)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.99 (0.62, 1.58)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.99 (0.62, 1.58)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "design": {
+                  "excerpt": "The Health Professionals Follow-Up Study (HPFS) began in 1986",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Title"
+                },
+                "ethnicity": {
+                  "excerpt": "White race-ethnicity, %",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "Men (n = 46,947)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "smoking_status": {
+                  "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "EPA and DHA (g/d) <0.15 ... ≥0.35",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Dietary assessments, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 37013,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "11d862f8e9037eddda9ab7fcf76f8f3630f9513667a8a77c9e55b81b17a1b83f",
+      "pmc_source_receipt_digest": "832bc5585edb8d079f611047c804402117f38624bf1c2ac7c1dbd784c1ba5c4a",
+      "pmc_source_raw_sha256": "3b9faa2398bb788d33889dbb4de755280147f4e5026195e80aa7631640de5069",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "38c93226076d52149bee123d7a2d0a9a3b08e740adaf53bec0dfb77db0d24170"
+    },
+    {
+      "context_id": "25646333|Eicosapentaenoic acid|Chronic obstructive pulmonary disease (COPD)",
+      "pmid": "25646333",
+      "pmcid": "PMC4307205",
+      "published_date": "2015-02-01",
+      "title": "Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.",
+      "authors": [
+        "Varraso R",
+        "Barr RG",
+        "Willett WC",
+        "Speizer FE",
+        "Camargo CA"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Chronic obstructive pulmonary disease (COPD)",
+      "outcome": "Incidence",
+      "reclassification_roles": [],
+      "approved_target_for_sources": [],
+      "classification_instruction": "",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for cumulative dietary intake of EPA and DHA with incident COPD in women and men.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "exposure_classification_ambiguous": false,
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "total_n": 120175,
+        "cases": 889,
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
+        "design": "cohort",
+        "timing": "1984-2000",
+        "continent": "North America",
+        "country": "United States",
+        "population": "Women and men from the Nurses' Health Study and Health Professionals Follow-Up Study",
+        "gender": "Mixed",
+        "smoking_status": "NA",
+        "exposure_quantification": "Cumulative average intake of eicosapentaenoic acid from repeated food-frequency questionnaires",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "needs_inversion": false,
+        "p_value_relation": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We investigated the objective in 120,175 women and men from the Nurses' Health Study and Health Professionals Follow-Up Study. Over the study period (1984-2000), there were 889 cases of newly diagnosed COPD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Over the study period (1984-2000), there were 889 cases of newly diagnosed COPD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We performed multivariable Cox proportional hazards models.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Over the study period (1984-2000)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "2 large US cohorts",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "gender": {
+            "excerpt": "120,175 women and men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          },
+          "smoking_status": null,
+          "exposure_quantification": {
+            "excerpt": "Cumulative average intakes of fish, eicosapentaenoic acid, docosahexaenoic acid, n-3 PUFAs, n-6 PUFAs, and the n-3:n-6 ratio were calculated from repeated food-frequency questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "were calculated from repeated food-frequency questionnaires",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25646333/",
+            "location": "abstract, methods"
+          }
+        },
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "ci_source_p_value": null,
+        "ci_method": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
+        "p_value_method": null,
+        "p_source_ci_role": null,
+        "p_value_wald_source_estimate_identity_digest": null,
+        "inversion_applied": false,
+        "estimate_identity_digest": "251cd794b2b3aaeafc3d2b27243cdc7041ad3e398d3f162a249f5c8e544cd3a2",
+        "estimate_bundle_digest": "fb9c776c77123dd5ad69bee27b37b0fa396b6b3b2103d8cbdf12469d8d5b2880",
+        "smoking_status_source_stage": "second",
+        "smoking_status_source_identity_digest": "21aca4563a512dfc530d79cd0cf1bb60175505080827d28684c2a530c74be128",
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "r3_estimate_source": "r2_no_r3_estimate",
+        "additional_records": [
+          {
+            "effect_size": 0.97,
+            "effect_type": "HR",
+            "ci_lower": 0.77,
+            "ci_upper": 1.23,
+            "p_value": 0.7987869638523813,
+            "total_n": 120175,
+            "cases": 889,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥0.35 g/d",
+            "reference_group": "<0.15 g/d",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in NHS), menopausal status (only in NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+            "subgroup": null,
+            "stratum": null,
+            "standard_error": 0.11948661741063792,
+            "design": "prospective_cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Nurses' Health Study (NHS) and Health Professionals Follow-Up Study (HPFS)",
+            "gender": "Mixed",
+            "smoking_status": "NA",
+            "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "Design: We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study. Over the study period (1984–2000), there were 889 cases of newly diagnosed COPD.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Over the study period (1984–2000), there were 889 cases of newly diagnosed COPD.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Abstract, Design"
+              },
+              "effect_size": {
+                "excerpt": "0.97 (0.77, 1.23)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "After adjustments for potential confounders and dietary patterns, no significant association was reported between fish intake and adult-onset asthma (aHR for high compared with low intake: 1.05; 95% CI: 0.89, 1.24) or intakes of EPA and DHA (aHR: 1.06; 95% CI: 0.92, 1.23).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Abstract, Design"
+              },
+              "timing": {
+                "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Title"
+              },
+              "ethnicity": {
+                "excerpt": "White race-ethnicity, %",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Abstract, Design"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "Cumulative average intakes of fish, eicosapentaenoic acid, docosahexaenoic acid, n–3 PUFAs, n–6 PUFAs, and the n–3:n–6 ratio were calculated from repeated food-frequency questionnaires.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Abstract, Design"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_confidence_level_source": "Explicit confidence interval evidence",
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "527eba1167bc8ff0637f222b31d61f41e4fe77d941a40a53d668f88aac949b20",
+            "inversion_applied": false,
+            "estimate_identity_digest": "527eba1167bc8ff0637f222b31d61f41e4fe77d941a40a53d668f88aac949b20",
+            "estimate_bundle_digest": "10dda33dab4e029ffdb85af671dc6f80f535760ffb982fa663a553ad86beb7b6",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White race-ethnicity, %",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.96,
+            "effect_type": "HR",
+            "ci_lower": 0.73,
+            "ci_upper": 1.26,
+            "p_value": 0.7693915054163165,
+            "total_n": 73228,
+            "cases": 723,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥0.35 g/d",
+            "reference_group": "<0.15 g/d",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure, race-ethnicity, physician visit, US region, spouse's highest educational attainment, menopausal status, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+            "subgroup": "Women (Nurses' Health Study)",
+            "stratum": "Women",
+            "standard_error": 0.1392429835722659,
+            "design": "prospective_cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Nurses' Health Study (NHS)",
+            "gender": "Female",
+            "smoking_status": "NA",
+            "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After the exclusion of participants with missing or unreasonable information on diet ( Supplemental Materials and Methods ) or who reported a diagnosed asthma or COPD at baseline, the final baseline population included 73,228 women and 46,947 men (combined n = 120,175).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Female nurses reported 723 cases of newly diagnosed COPD between 1984 and 2000, whereas male health professionals reported 166 cases between 1986 and 1998.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.96 (0.73, 1.26)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.96 (0.73, 1.26)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "The Nurses’ Health Study (NHS) began in 1976",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Title"
+              },
+              "ethnicity": {
+                "excerpt": "White race-ethnicity, %",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Dietary assessments, paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_level_assumed": true,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "fef0954b4177f111709c2d50393082f6425789b45ff4993e1b14c7375caed7f6",
+            "inversion_applied": false,
+            "estimate_identity_digest": "fef0954b4177f111709c2d50393082f6425789b45ff4993e1b14c7375caed7f6",
+            "estimate_bundle_digest": "3b5d0cf32ac39b2578e527813efbd92ad9a2981ab24fab5e238c098cf89ec2ef",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White race-ethnicity, %",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          },
+          {
+            "effect_size": 0.99,
+            "effect_type": "HR",
+            "ci_lower": 0.62,
+            "ci_upper": 1.58,
+            "p_value": 0.9664073059252053,
+            "total_n": 46947,
+            "cases": 166,
+            "comparison_type": "categorical",
+            "comparison_direction": "higher_vs_lower",
+            "comparison_group": "≥0.35 g/d",
+            "reference_group": "<0.15 g/d",
+            "unit": "g/d",
+            "scale": "categorical",
+            "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, race-ethnicity, physician visit, US region, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+            "subgroup": "Men (Health Professionals Follow-Up Study)",
+            "stratum": "Men",
+            "standard_error": 0.23864230551190477,
+            "design": "prospective_cohort",
+            "timing": "prospective",
+            "continent": "North America",
+            "country": "United States",
+            "population": "Health Professionals Follow-Up Study (HPFS)",
+            "gender": "Male",
+            "smoking_status": "NA",
+            "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+            "exposure_subtype": "dietary_component",
+            "exposure_measurement_type": "dietary_intake",
+            "needs_inversion": false,
+            "p_value_relation": null,
+            "reported_effect_type": "HR",
+            "effect_is_adjusted": true,
+            "evidence": {
+              "sample_size": {
+                "excerpt": "After the exclusion of participants with missing or unreasonable information on diet ( Supplemental Materials and Methods ) or who reported a diagnosed asthma or COPD at baseline, the final baseline population included 73,228 women and 46,947 men (combined n = 120,175).",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "cases": {
+                "excerpt": "Female nurses reported 723 cases of newly diagnosed COPD between 1984 and 2000, whereas male health professionals reported 166 cases between 1986 and 1998.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1"
+              },
+              "effect_size": {
+                "excerpt": "0.99 (0.62, 1.58)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "confidence_interval": {
+                "excerpt": "0.99 (0.62, 1.58)",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "p_value": null,
+              "comparison": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "design": {
+                "excerpt": "The Health Professionals Follow-Up Study (HPFS) began in 1986",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "timing": {
+                "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Overview, paragraph 1"
+              },
+              "continent": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Title"
+              },
+              "ethnicity": {
+                "excerpt": "White race-ethnicity, %",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 1"
+              },
+              "gender": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "smoking_status": {
+                "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5 footnote"
+              },
+              "exposure_quantification": {
+                "excerpt": "",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Table 5"
+              },
+              "exposure_measurement": {
+                "excerpt": "Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.",
+                "source": "full_text",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                "location": "Subjects and Methods, Dietary assessments, paragraph 1"
+              }
+            },
+            "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+            "ci_confidence_level": 95.0,
+            "ci_level_assumed": true,
+            "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+            "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+            "p_value_imputed": true,
+            "direction_imputed": false,
+            "ci_source_p_value": null,
+            "ci_method": null,
+            "ci_source_p_value_role": null,
+            "ci_wald_source_estimate_identity_digest": null,
+            "p_value_wald_source_estimate_identity_digest": "a27718970a7eccf75b423a2773956ca7c400eff61f89de860ddc3149e47c7cd6",
+            "inversion_applied": false,
+            "estimate_identity_digest": "a27718970a7eccf75b423a2773956ca7c400eff61f89de860ddc3149e47c7cd6",
+            "estimate_bundle_digest": "4fae08e9a38a59f047dad99d8c4a8c92f3aa4229cd0455f45ecb2709998cee80",
+            "smoking_status_source_stage": "NA_no_exact_sol_identity",
+            "smoking_status_source_identity_digest": null,
+            "ethnicity": "Mixed",
+            "ethnicity_basis": "Default: no protocol-mapped specific country or population was established",
+            "ethnicity_supporting_text": "White race-ethnicity, %",
+            "r3_estimate_source": "r3_new_estimate_unmatched"
+          }
+        ]
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      },
+      "dual_screening_gate_before_parallel_policy": true,
+      "parallel_r3_gate_reasons": [
+        "important quantitative evidence remains missing or invalid: ci_lower, ci_upper, effect_size, effect_type"
+      ],
+      "wald_completed_before_parallel_r3_gate": true,
+      "final_status": "INCLUDE_META",
+      "full_text_status": "INCLUDE_META",
+      "reaffirms_r2_estimate": false,
+      "r2_estimate_identity_digest": "251cd794b2b3aaeafc3d2b27243cdc7041ad3e398d3f162a249f5c8e544cd3a2",
+      "r3_estimate_source": "r2_no_r3_estimate",
+      "r3_model_result": {
+        "context_id": "25646333|Eicosapentaenoic acid|Chronic obstructive pulmonary disease (COPD)",
+        "status": "INCLUDE",
+        "exclusion_code": null,
+        "reason": "Prospective cohort study reporting multivariable-adjusted hazard ratios for cumulative dietary intake of EPA and DHA with incident COPD in women and men.",
+        "reaffirms_r2_estimate": false,
+        "r2_estimate_identity_digest": null,
+        "extraction": {
+          "effect_size": 0.97,
+          "effect_type": "HR",
+          "ci_lower": 0.77,
+          "ci_upper": 1.23,
+          "p_value": null,
+          "total_n": 120175,
+          "cases": 889,
+          "comparison_type": "categorical",
+          "comparison_direction": "higher_vs_lower",
+          "comparison_group": "≥0.35 g/d",
+          "reference_group": "<0.15 g/d",
+          "unit": "g/d",
+          "scale": "categorical",
+          "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in NHS), menopausal status (only in NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+          "subgroup": null,
+          "stratum": null,
+          "standard_error": null,
+          "design": "prospective_cohort",
+          "timing": "prospective",
+          "continent": "North America",
+          "country": "United States",
+          "population": "Nurses' Health Study (NHS) and Health Professionals Follow-Up Study (HPFS)",
+          "gender": "Mixed",
+          "smoking_status": "NA",
+          "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+          "exposure_subtype": "dietary_component",
+          "exposure_measurement_type": "dietary_intake",
+          "needs_inversion": false,
+          "evidence": {
+            "sample_size": {
+              "excerpt": "the final baseline population included 73,228 women and 46,947 men (combined n = 120,175).",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Subjects and Methods, Overview, paragraph 1"
+            },
+            "cases": {
+              "excerpt": "Over the study period (1984–2000), there were 889 cases of newly diagnosed COPD.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Abstract, Design"
+            },
+            "effect_size": {
+              "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.97 (0.77, 1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5"
+            },
+            "confidence_interval": {
+              "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.97 (0.77, 1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5"
+            },
+            "p_value": null,
+            "comparison": {
+              "excerpt": "EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.97 (0.77, 1.23)",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5"
+            },
+            "design": {
+              "excerpt": "We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Abstract, Design"
+            },
+            "timing": {
+              "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Subjects and Methods, Overview, paragraph 1"
+            },
+            "continent": {
+              "excerpt": "Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Title"
+            },
+            "ethnicity": {
+              "excerpt": "White race-ethnicity, %",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 1"
+            },
+            "gender": {
+              "excerpt": "We investigated the objective in 120,175 women and men from the Nurses’ Health Study and Health Professionals Follow-Up Study.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Abstract, Design"
+            },
+            "smoking_status": {
+              "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5 footnote"
+            },
+            "exposure_quantification": {
+              "excerpt": "EPA and DHA (g/d) <0.15 ... 0.15–0.24 ... 0.25–0.34 ... ≥0.35",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Table 5"
+            },
+            "exposure_measurement": {
+              "excerpt": "Cumulative average intakes of fish, eicosapentaenoic acid, docosahexaenoic acid, n–3 PUFAs, n–6 PUFAs, and the n–3:n–6 ratio were calculated from repeated food-frequency questionnaires.",
+              "source": "full_text",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+              "location": "Abstract, Design"
+            }
+          },
+          "additional_records": [
+            {
+              "effect_size": 0.96,
+              "effect_type": "HR",
+              "ci_lower": 0.73,
+              "ci_upper": 1.26,
+              "p_value": null,
+              "total_n": 73228,
+              "cases": 723,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥0.35 g/d",
+              "reference_group": "<0.15 g/d",
+              "unit": "g/d",
+              "scale": "categorical",
+              "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure, race-ethnicity, physician visit, US region, spouse's highest educational attainment, menopausal status, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+              "subgroup": "Women (Nurses' Health Study)",
+              "stratum": "Women",
+              "standard_error": null,
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Nurses' Health Study (NHS)",
+              "gender": "Female",
+              "smoking_status": "NA",
+              "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "the final baseline population included 73,228 women",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Female nurses reported 723 cases of newly diagnosed COPD between 1984 and 2000",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.96 (0.73, 1.26)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.96 (0.73, 1.26)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.96 (0.73, 1.26)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "design": {
+                  "excerpt": "The Nurses’ Health Study (NHS) began in 1976",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Title"
+                },
+                "ethnicity": {
+                  "excerpt": "White race-ethnicity, %",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "Women (n = 73,228)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "smoking_status": {
+                  "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "EPA and DHA (g/d) <0.15 ... ≥0.35",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Dietary assessments, paragraph 1"
+                }
+              }
+            },
+            {
+              "effect_size": 0.99,
+              "effect_type": "HR",
+              "ci_lower": 0.62,
+              "ci_upper": 1.58,
+              "p_value": null,
+              "total_n": 46947,
+              "cases": 166,
+              "comparison_type": "categorical",
+              "comparison_direction": "higher_vs_lower",
+              "comparison_group": "≥0.35 g/d",
+              "reference_group": "<0.15 g/d",
+              "unit": "g/d",
+              "scale": "categorical",
+              "adjusted_model": "Multivariate Model 3: adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, race-ethnicity, physician visit, US region, BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns",
+              "subgroup": "Men (Health Professionals Follow-Up Study)",
+              "stratum": "Men",
+              "standard_error": null,
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "population": "Health Professionals Follow-Up Study (HPFS)",
+              "gender": "Male",
+              "smoking_status": "NA",
+              "exposure_quantification": "cumulative average intake ≥0.35 vs <0.15 g/d",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "needs_inversion": false,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "the final baseline population included 73,228 women and 46,947 men",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "whereas male health professionals reported 166 cases between 1986 and 1998.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Assessment of respiratory phenotypes, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.99 (0.62, 1.58)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "confidence_interval": {
+                  "excerpt": "EPA and DHA (g/d) ... ≥0.35 ... 0.99 (0.62, 1.58)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "EPA and DHA (g/d) <0.15 ... 1.00 (referent) ... ≥0.35 ... 0.99 (0.62, 1.58)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "design": {
+                  "excerpt": "The Health Professionals Follow-Up Study (HPFS) began in 1986",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "In both cohorts, follow-up questionnaires were sent every 2 y thereafter.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Overview, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "Fish intake and risk of chronic obstructive pulmonary disease in 2 large US cohorts.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Title"
+                },
+                "ethnicity": {
+                  "excerpt": "White race-ethnicity, %",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 1"
+                },
+                "gender": {
+                  "excerpt": "Men (n = 46,947)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "smoking_status": {
+                  "excerpt": "Multivariate HRs were adjusted for age, smoking, pack-years of smoking, pack-years squared of smoking, secondhand tobacco exposure (only in the NHS), race-ethnicity, physician visit, US region, spouse's highest educational attainment (only in the NHS), menopausal status (only in the NHS), BMI, physical activity, multivitamin use, energy intake, and modified prudent and Western dietary patterns.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5 footnote"
+                },
+                "exposure_quantification": {
+                  "excerpt": "EPA and DHA (g/d) <0.15 ... ≥0.35",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Table 5"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Dietary intake information was collected by using a semiquantitative FFQ designed to assess average food intake over the previous 12 mo.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4307205/",
+                  "location": "Subjects and Methods, Dietary assessments, paragraph 1"
+                }
+              }
+            }
+          ]
+        },
+        "jbi": {
+          "checklist_type": "cohort",
+          "answers": {
+            "q1": "Yes",
+            "q2": "Yes",
+            "q3": "Yes",
+            "q4": "Yes",
+            "q5": "Yes",
+            "q6": "Yes",
+            "q7": "Yes",
+            "q8": "Yes",
+            "q9": "Yes",
+            "q10": "Yes",
+            "q11": "Yes",
+            "q12": "NA",
+            "q13": "NA"
+          }
+        }
+      },
+      "pmc_source_status": "verified_full_text",
+      "full_text_validation_fallback": false,
+      "full_text_pooling_block": null,
+      "full_text_characters_reviewed": 37013,
+      "pmc_source_format": "pmc_html",
+      "pmc_source_sha256": "11d862f8e9037eddda9ab7fcf76f8f3630f9513667a8a77c9e55b81b17a1b83f",
+      "pmc_source_receipt_digest": "832bc5585edb8d079f611047c804402117f38624bf1c2ac7c1dbd784c1ba5c4a",
+      "pmc_source_raw_sha256": "3b9faa2398bb788d33889dbb4de755280147f4e5026195e80aa7631640de5069",
+      "third_round_status": "COMPLETED",
+      "third_round_model": "gemini-3.7-flash",
+      "source_claude_r2_context_digest": "7c053771b8cadf35b653611401635875780b86f339a58a959492bfd2fd7d230f"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-09-14T01:13:52.450973-04:00",
+  "protocol_version": "metabreath-claude-gemini-parallel-v1",
+  "publication_date_end": "2026-08-29",
+  "models": {
+    "r2": "claude-opus-5",
+    "r3": "gemini-3.7-flash"
+  },
+  "model_transport": {
+    "api_style": "chat_completions",
+    "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
+    "response_format_omitted": true,
+    "r2_max_contexts_per_unit": 12,
+    "r3_default_max_contexts_per_unit": 8
+  },
+  "catalog_exposures": 450,
+  "r1_pass_contexts": 634,
+  "claude_r2_ready_contexts": 634,
+  "claude_r2_decision_free_source_deferrals": 0,
+  "claude_r2_decision_free_source_deferral_pmids": 0,
+  "claude_r2_source_deferrals_with_title_abstract_mesh_all_absent": 0,
+  "claude_r2_source_deferrals_missing_title": 0,
+  "claude_r2_metadata_preflight_blocking_contexts": 0,
+  "pubmed_metadata_resolution": {
+    "verified_usable_pmids": 0,
+    "verified_no_usable_record_pmids": 0,
+    "unresolved_operational_error_pmids": 0,
+    "source": "official NCBI PubMed EFetch",
+    "receipts_file": "pubmed_metadata_resolution_receipts.json"
+  },
+  "claude_r2_completed_contexts": 634,
+  "claude_r2_exclusions": 567,
+  "gemini_r3_science_gate_contexts": 31,
+  "gemini_r3_pmc_eligible_contexts": 15,
+  "gemini_r3_completed_contexts": 15,
+  "gemini_r3_verified_source_manifest_entries": 9,
+  "gemini_r3_source_manifest_digest": "03949eff40d1d08e5bc96b81633b20cb1cffe18fda352b5549a75403bffc2cfa",
+  "gemini_r3_exclusions": 0,
+  "gemini_r3_decision_free_no_pmcid_deferrals": 16,
+  "gemini_r3_decision_free_source_failure_deferrals": 0,
+  "interrupted_gateway_attempts_with_unknown_usage_and_billing": 6,
+  "unresolved_operational_problems": 0,
+  "model_cache_receipt_acceptance_consistency": {
+    "cache_files": 88,
+    "matched_receipts": 88,
+    "unmatched_receipts": 6
+  },
+  "status": "complete_with_decision_free_source_deferrals",
+  "stopped_reason": "r3_complete",
+  "budget_restart_required": false,
+  "budget_blocked_stages": [],
+  "budget_restart_guard": "No new model work is dispatched for a blocked stage until the operator confirms that the Cornell budget was reset with --resume-after-budget-reset.",
+  "resume_command": "python scripts/run_claude_gemini_parallel_review.py --stage all --batch-size 8 --workers 1",
+  "canonical_chatgpt_artifacts_modified": false,
+  "provider_route": {
+    "cornell_credential_source": "authorized_sibling:MetaVir/mykey.env",
+    "credential_handling": "Authorized sibling file is read in place; credential material is never copied into MetaBreath or persisted in review artifacts.",
+    "r2": {
+      "requested_provider_model": "claude-opus-5",
+      "route": "Cornell gateway Chat Completions API",
+      "direct_provider_credential": "absent",
+      "direct_provider_note": "No usable direct Anthropic credential is available."
+    },
+    "r3": {
+      "requested_provider_model": "gemini-3.7-flash",
+      "route": "Cornell gateway Chat Completions API",
+      "direct_provider_credential": "invalid",
+      "direct_provider_note": "The available direct Gemini credential failed prior validation and is not used."
+    },
+    "authorization": "User approved Cornell gateway credentials for Claude R2 and Gemini R3.",
+    "token_accounting": "Provider-reported response usage through Cornell is retained when present; missing usage is unavailable and never approximated."
+  }
+}
