@@ -13,6 +13,19 @@ function uiText(source, variables = {}) {
         Object.prototype.hasOwnProperty.call(variables, key) ? String(variables[key]) : match
     ));
 }
+
+const EXPOSURE_DISPLAY_ALIASES = Object.freeze({
+    'olive oil intake': 'Olive oil'
+});
+
+function exposureDisplayName(value) {
+    const canonical = String(value || '').trim();
+    return EXPOSURE_DISPLAY_ALIASES[canonical.toLowerCase().replace(/_/g, ' ')] || canonical;
+}
+
+function exposureDisplayText(value) {
+    return uiText(exposureDisplayName(value));
+}
 function directionIsImputed(study) {
     return ['direction_imputed', 'effect_direction_imputed', 'Effect Direction Imputed']
         .some(field => study[field] === true || String(study[field] || '').toLowerCase() === 'true');
@@ -255,7 +268,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const visibleValue = elements.exposure.value.trim();
         const resolved = exposures.find((exposure) => (
             exposure.toLowerCase() === visibleValue.toLowerCase()
-            || uiText(exposure).toLowerCase() === visibleValue.toLowerCase()
+            || exposureDisplayText(exposure).toLowerCase() === visibleValue.toLowerCase()
         ));
         return resolved || visibleValue;
     }
@@ -269,7 +282,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
         elements.exposure.dataset.canonicalExposure = canonical;
-        elements.exposure.value = uiText(canonical);
+        elements.exposure.value = exposureDisplayText(canonical);
     }
 
     function localizedAnalysisLabel(value) {
@@ -279,7 +292,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const exposureMatch = exposures.find((exposure) => (
             exposure.toLowerCase() === normalized.toLowerCase()
         ));
-        if (exposureMatch) return uiText(exposureMatch);
+        if (exposureMatch) return exposureDisplayText(exposureMatch);
 
         const candidates = [raw, normalized];
         if (normalized) {
@@ -719,9 +732,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             const primaryVal = val.trim();
+            const primaryDisplay = exposureDisplayText(primaryVal).trim();
             const rawSynonyms = entry && entry.core ? entry.core.split(',') : [];
-            const cleanedSynonyms = cleanAndNormalizeTerms(rawSynonyms, primaryVal);
-            const coreTerms = [primaryVal].concat(cleanedSynonyms);
+            const excludedPrimaryTerms = new Set([
+                exposureDisplayName(primaryVal).toLowerCase(),
+                primaryDisplay.toLowerCase()
+            ]);
+            const cleanedSynonyms = cleanAndNormalizeTerms(rawSynonyms, primaryVal)
+                .filter(term => !excludedPrimaryTerms.has(term.toLowerCase()));
+            const coreTerms = [primaryDisplay].concat(cleanedSynonyms);
 
             const rawDownstream = entry && entry.downstream ? entry.downstream.split(',') : [];
             const downstreamTerms = cleanAndNormalizeTerms(rawDownstream, primaryVal);
@@ -754,7 +773,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const seen = new Set();
 
             exposures.forEach(exp => {
-                if (exp.toLowerCase().includes(lc) || uiText(exp).toLowerCase().includes(lc)) {
+                if (exp.toLowerCase().includes(lc) || exposureDisplayText(exp).toLowerCase().includes(lc)) {
                     results.push({ label: exp, value: exp, hint: null });
                     seen.add(exp.toLowerCase());
                 }
@@ -784,7 +803,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const val = elements.exposure.value;
             const stored = elements.exposure.dataset.canonicalExposure;
             if (stored && val.trim().toLowerCase() !== stored.toLowerCase()
-                && val.trim().toLowerCase() !== uiText(stored).toLowerCase()) {
+                && val.trim().toLowerCase() !== exposureDisplayText(stored).toLowerCase()) {
                 delete elements.exposure.dataset.canonicalExposure;
             }
             updateSynonymsBox(selectedExposureValue());
@@ -796,9 +815,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                     matches.forEach(match => {
                         const div = document.createElement('div');
                         if (match.hint) {
-                            div.innerHTML = `${uiText(match.label)} <span style="font-size:0.8em; opacity:0.65; font-style:italic;">— ${match.hint}</span>`;
+                            div.innerHTML = `${exposureDisplayText(match.label)} <span style="font-size:0.8em; opacity:0.65; font-style:italic;">— ${match.hint}</span>`;
                         } else {
-                            div.textContent = uiText(match.label);
+                            div.textContent = exposureDisplayText(match.label);
                         }
                         div.addEventListener('click', () => {
                             setSelectedExposure(match.value);

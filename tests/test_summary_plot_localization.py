@@ -76,6 +76,35 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
         self.assertNotIn('textcoords="axes fraction"', source)
         self.assertNotIn('label=f"{number}.', source)
 
+    def test_olive_oil_label_category_and_dot_color_are_presentation_only(self):
+        self.assertEqual(
+            build_summary_plots.exposure_category("olive_oil_intake"),
+            "Fatty Acids & Lipids",
+        )
+        self.assertEqual(
+            build_summary_plots.exposure_category("olive_oil"),
+            "Fatty Acids & Lipids",
+        )
+        expected = {
+            "en": "Olive oil",
+            "zh-CN": "橄榄油",
+            "zh-TW": "橄欖油",
+            "nl": "Olijfolie",
+            "ko": "올리브유",
+        }
+        for locale, label in expected.items():
+            self.assertEqual(
+                exposure_label(REPO_ROOT, "olive_oil_intake", locale), label
+            )
+
+        source = inspect.getsource(build_summary_plots.heterogeneity_plot)
+        self.assertIn('CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])', source)
+        self.assertNotIn("exposure_color(", source)
+        self.assertIn(
+            "colors identify exposure categories",
+            plot_text("effect_diagnostic_caption", "en"),
+        )
+
     def test_close_label_placement_keeps_every_label_beside_its_marker(self):
         import math
         from matplotlib.backends.backend_agg import FigureCanvasAgg

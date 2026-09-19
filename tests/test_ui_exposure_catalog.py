@@ -93,6 +93,19 @@ class UiExposureCatalogTests(unittest.TestCase):
                 current_name,
             )
 
+    def test_olive_oil_display_alias_preserves_the_canonical_catalog_value(self):
+        catalog = self.client.get("/api/exposures").get_json()
+        self.assertIn("Olive oil intake", catalog)
+        self.assertNotIn("Olive oil", catalog)
+        self.assertIn("Olive oil intake", self.additional)
+        self.assertNotIn("Olive oil", self.additional)
+
+        script = (ROOT / "static" / "script.js").read_text(encoding="utf-8")
+        self.assertIn("'olive oil intake': 'Olive oil'", script)
+        self.assertIn("elements.exposure.dataset.canonicalExposure = canonical", script)
+        self.assertIn("elements.exposure.value = exposureDisplayText(canonical)", script)
+        self.assertIn("const coreTerms = [primaryDisplay]", script)
+
 
 if __name__ == "__main__":
     unittest.main()

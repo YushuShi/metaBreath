@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Iterable
 
 from matplotlib import font_manager
+from scripts.exposure_taxonomy import exposure_display_name
 
 
 SITE_LANGUAGES = {
@@ -250,6 +251,8 @@ def category_label(category: str, locale: str = "en") -> str:
 
 
 def display_exposure(slug: str) -> str:
+    if normalize_key(slug) == "olive_oil_intake":
+        return exposure_display_name(slug)
     label = slug.replace("_", " ").title()
     replacements = {
         "Plp": "PLP", "Mufa": "MUFA", "Pufa": "PUFA", "Dash Diet": "DASH Diet",
