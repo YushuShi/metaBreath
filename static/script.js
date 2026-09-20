@@ -920,7 +920,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             'Row', 'Record ID', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'P Value', 'P Value Relation', 'Primary Estimate',
             'Sample Size', 'Cases', 'Estimated Cases', 'Estimated Cases Method', 'Case Estimation Baseline', 'Minimum Cases',
-            'Quality Score', 'Verified', 'Exclusion Flags', 'Article', 'Comparison',
+            'Quality Score', 'VERIFY', 'Exclusion Flags', 'Article', 'Comparison',
             'Design', 'Timing', 'Continent', 'Ethnicity', 'Gender', 'Smoking Status',
             'Exposure Quantification', 'Exposure Measurement', 'Journal', 'Year', 'Link'
         ].map(column => uiText(column));
