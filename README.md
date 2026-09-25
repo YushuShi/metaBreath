@@ -141,12 +141,35 @@ following added synonym groups. The machine-readable catalog is
 
 ## Cross-exposure summary
 
+**Ethnicity** in Extracted Studies defaults to All, including Unknown. Selecting
+a category reloads the matching studies and pooled analysis. Recorded ethnicity
+and explicit population descriptions take precedence; otherwise mapped study
+countries provide a labeled proxy (for example, Korea → Asian and Denmark →
+White). Unmapped or ambiguous populations remain Unknown. Legacy Mixed defaults
+are not treated as evidence of a mixed population. The classification basis and
+supporting text appear in study details and CSV exports. These annotations are
+computed from saved metadata at read time without rewriting published evidence.
+This study filter is separate from the reference-risk population in Settings.
+
+**Gender** in Extracted Studies offers All (default), Male, and Female. All
+includes mixed and unknown populations. Male and Female use only explicit saved
+gender labels, including equivalent labels such as men and women; missing or
+ambiguous labels are not inferred. Changing the selection reloads the matching
+studies and pooled analysis, together with the ethnicity and smoking filters.
+Study details show the normalized group, while CSV exports preserve the recorded
+gender and identify the selected scope. Published evidence remains unchanged.
+
 **Smoking status** in Extracted Studies offers All (default), Never, Never or
 past, Past smoker, Past or current smoker, and Current smoker, in that order.
 The combined options include studies recorded in either named group. Changing
 the selection reloads the matching saved estimates and analysis. The Summary
-selector supports the same six groups. Navigation, plot, and workbook links
-preserve the selected smoking status and subexposure setting.
+selector supports the same six groups alongside Ethnicity and Gender selectors.
+All three default to All, including unknown and mixed populations. Summary
+estimates use studies matching all three selections together, with the same
+ethnicity classification and recorded gender groups as Extracted Studies.
+Navigation, plot, and workbook links preserve the selected population filters
+and subexposure setting. PDFs and workbook metadata identify the combination;
+combinations without eligible evidence display an unavailable panel.
 
 These filters use recorded smoking strata; previous/former smoker is displayed
 as Past smoker. Mixed, ambiguous, or unreported status appears only in All.
@@ -160,8 +183,21 @@ manual risk. Ratio conversions retain the selected reference risk.
 Filtered summary statistics are calculated from the installed saved evidence
 and cached separately in `Plot/smoking_status/`. Requested PDFs and workbooks are
 generated from those statistics. Cache identities include source evidence,
-selection, subexposure mode, and calculation code; All uses the existing saved
-summary without changing its evidence selection.
+all three selections, subexposure mode, classification policies, and calculation
+code. When all three filters are All, the existing saved summary is used without
+changing its evidence selection.
+
+**Study selection** offers the same smoking status, ethnicity, and gender
+choices. Its population branch starts from the current saved direct-exposure
+pool: the box on the right counts reports without a matching eligible estimate,
+and the box below counts reports pooled for the selected combination. Both
+counts use unique PMIDs and add up to the original pool. Smoking-specific
+selections can use eligible saved alternative estimates within those reports.
+All three filters default to All, including mixed and unknown values. The
+screening and eligibility counts above the population branch stay unchanged.
+If the optional local R1 overlay is absent, the screening counts are reconstructed
+read-only from the released precedence manifest and checksum-verified source
+ledgers. The diagram records the source files actually used in its provenance.
 
 The header's **Summary** link opens `/summary`, between the language selector
 and About. It presents protective and harmful forest plots across nutritional

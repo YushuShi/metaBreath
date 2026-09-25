@@ -27,7 +27,10 @@ for (const risk of [null, .1]) for (const minimum of ['0', null, '50']) {
         currentStudies:studies,
         elements:{studiesTbody:{innerHTML:'',appendChild:row=>rendered.push(row)},
             filterMinCases:control,disease:{value:'Example disease',dataset:{}}},
-        document:{createElement:()=>({style:{},querySelector:selector=>selector==='[data-pooling-selection-notice]'?{}:null}),getElementById:()=>null},
+        document:{createElement:()=>({style:{},querySelector:selector=>[
+            '[data-pooling-selection-notice]', '[data-study-ethnicity]', '[data-study-gender]',
+            '[data-ethnicity-basis]', '[data-ethnicity-support]'
+        ].includes(selector)?{}:null}),getElementById:()=>null},
         window:{CaseCounts,AnalysisSettings:{measure:value=>value}},
         selectedCaseBaseline:baseline,
         qualitySelectionRow:row=>row,

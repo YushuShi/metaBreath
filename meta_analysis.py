@@ -7,6 +7,7 @@ pipeline.  This module intentionally contains no network or model clients.
 from __future__ import annotations
 
 from scripts import dietary_only_policy as dietary_policy
+from scripts import study_ethnicity_policy as ethnicity_policy
 from nonmalignant_disease_config import is_new_disease
 
 import json
@@ -38,7 +39,12 @@ SYNONYMS_CACHE = os.path.join(DATA_DIR, "synonyms_cache.json")
 
 EGGERS_MIN_STUDIES = 10
 EGGERS_FEWER_THAN_TEN_MESSAGE = (
-    "Egger’s test is generally not recommended when fewer than 10 studies are available."
+    "Egger’s test was not performed because fewer than 10 studies were available. "
+    "With a small number of studies, the test generally has insufficient power to "
+    "reliably detect funnel plot asymmetry."
+)
+EGGERS_UNAVAILABLE_MESSAGE = (
+    "Egger’s test could not be reliably estimated for this meta-analysis."
 )
 
 MENDELIAN_RANDOMIZATION_PATTERN = re.compile(
@@ -301,14 +307,28 @@ def get_funnel_interpretation(disease, exposure, n_studies, eggers_p, intercept)
     """
     if n_studies < EGGERS_MIN_STUDIES:
         return EGGERS_FEWER_THAN_TEN_MESSAGE
+    try:
+        eggers_p = float(eggers_p)
+        if not np.isfinite(eggers_p):
+            eggers_p = None
+    except (TypeError, ValueError):
+        eggers_p = None
     if eggers_p is None:
-        interpretation = "Insufficient studies to perform formal publication bias testing."
-    elif eggers_p < 0.05:
-        interpretation = f"The significant funnel plot asymmetry (Egger's p={eggers_p:.4f}) indicates substantial publication bias in this meta-analysis on {exposure} and {disease}. This specific pattern suggests that smaller studies with smaller or null effects may be underrepresented, compromising the reliability of the pooled estimate and potentially leading to an overestimation of the true association."
-    else:
-        interpretation = f"Egger's test indicates no significant funnel plot asymmetry (p={eggers_p:.4f}). The distribution of studies appears symmetric, suggesting a lower risk of publication bias."
-
-    return capitalize_sentences(interpretation)
+        return EGGERS_UNAVAILABLE_MESSAGE
+    if eggers_p < 0.05:
+        return (
+            f"Egger’s test indicates significant funnel plot asymmetry (p={eggers_p:.4f}) "
+            f"for the meta-analysis of {exposure} and {disease}. This finding suggests the "
+            "presence of small-study effects, which may arise from publication bias or other "
+            "sources of heterogeneity related to study size. The pooled estimate should "
+            "therefore be interpreted with appropriate caution."
+        )
+    return (
+        f"Egger’s test does not indicate significant funnel plot asymmetry (p={eggers_p:.4f}) "
+        f"for the meta-analysis of {exposure} and {disease}. There is no statistical evidence "
+        "of small-study effects based on this test, although the absence of significance does "
+        "not rule out publication bias."
+    )
 
 
 def get_results_interpretation(disease, exposure, outcome, n_studies, pooled_es, ci_low, ci_upp, i2, stat_interpretation):
@@ -964,7 +984,7 @@ def perform_meta_analysis(
         cols_to_keep = [
             'Record ID', 'Study', 'PMID', 'PMCID', 'Effect Size', 'Lower CI',
             'Upper CI', 'P Value', 'P Value Relation', 'Primary Estimate',
-            'Population', 'Ethnicity', 'Ethnicity Basis',
+            'Country', 'Population', 'Ethnicity', 'Ethnicity Basis',
             'Ethnicity Supporting Text', 'Gender', 'Smoking Status',
             'Exposure Quantification', 'Reference', 'Authors', 'Journal',
             'Year', 'Link', 'Effect Type', 'SE', 'Sample Size', 'Cases',
@@ -985,10 +1005,11 @@ def perform_meta_analysis(
                 'chatgpt_final_status', 'comparison_final_status',
             ) if field in df_all)
 
-        # The screening pipeline stores extraction keys in lower-case while the
-        # public study table keeps its long-standing title-cased column names.
-        if 'Ethnicity' not in df_all.columns and 'ethnicity' in df_all.columns:
-            df_all['Ethnicity'] = df_all['ethnicity']
+        # Derive display strata from source metadata before filling legacy fields.
+        df_all = pd.DataFrame(ethnicity_policy.annotate_rows(df_all.to_dict(orient='records')))
+        cols_to_keep.extend(field for field in (
+            'Original Ethnicity', 'Original Ethnicity Basis', 'Original Ethnicity Supporting Text',
+        ) if field in df_all)
 
         cols_to_keep = [col for col in dict.fromkeys(cols_to_keep) if col not in dietary_policy.AUDIT_FIELDS or col in df_all.columns]
 
@@ -1002,7 +1023,7 @@ def perform_meta_analysis(
                 elif col == 'extraction_supporting_text':
                     df_all[col] = None
                 elif col == 'Ethnicity':
-                    df_all[col] = 'Mixed'
+                    df_all[col] = 'Unknown'
                 elif col == 'Primary Estimate':
                     # Legacy caches contain one estimate per study and remain
                     # primary unless the audited multi-record workflow says
@@ -1010,12 +1031,6 @@ def perform_meta_analysis(
                     df_all[col] = True
                 else:
                     df_all[col] = "-"
-
-        # Older caches predate ethnicity extraction.  Keep the public table and
-        # exports complete while allowing newly extracted values to pass through.
-        df_all['Ethnicity'] = df_all['Ethnicity'].replace(
-            {None: 'Mixed', '': 'Mixed', '-': 'Mixed'}
-        ).fillna('Mixed')
 
         studies_data = df_all[cols_to_keep].to_dict(orient='records')
 

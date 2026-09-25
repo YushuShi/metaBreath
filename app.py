@@ -1,5 +1,7 @@
 from scripts import dietary_only_policy as dietary_policy
 from scripts import smoking_status_policy as smoking_policy
+from scripts import study_ethnicity_policy as ethnicity_policy
+from scripts import study_gender_policy as gender_policy
 from flask import has_request_context, Flask, render_template, request, jsonify, send_from_directory
 from contextlib import contextmanager
 import meta_analysis
@@ -202,28 +204,55 @@ def smoking_selection(summary=True):
     )
 
 
+def ethnicity_selection():
+    payload = request.get_json(silent=True) or {}
+    return ethnicity_policy.normalize_selection(payload.get('ethnicity', request.args.get('ethnicity')))
+
+
+def gender_selection():
+    payload = request.get_json(silent=True) or {}
+    return gender_policy.normalize_selection(payload.get('gender', request.args.get('gender')))
+
+
+def population_summary_filtered():
+    return (smoking_selection() != 'all' or ethnicity_selection() != 'all'
+            or gender_selection() != 'all')
+
+
+@app.before_request
+def validate_study_population_selection():
+    if request.path in {'/', '/analyze', '/reanalyze', '/study-selection'} or request.path.startswith('/summary'):
+        try:
+            ethnicity_selection()
+            gender_selection()
+        except ValueError as exc:
+            return jsonify({'error': str(exc)}), 400
+
+
 def smoking_summary_bundle(disease):
-    """Keep All on existing assets; derive other views from saved matching rows."""
+    """Reuse the unfiltered release; derive each joint population selection."""
     selection = smoking_selection()
+    ethnicity, gender = ethnicity_selection(), gender_selection()
+    unfiltered = selection == ethnicity == gender == 'all'
     if is_new_disease(disease):
         mode_root = os.path.join(active_nonmalignant_dir(), 'subexposure_views', subexposure_mode())
         plot_root = os.path.join(mode_root, 'Plot')
-        if selection == 'all':
+        if unfiltered:
             return plot_root, load_json(os.path.join(plot_root, 'summary_manifest.json'), {})
         from scripts.smoking_status_summary import ensure_view
         return ensure_view(os.path.join(mode_root, 'Cached_results'),
                            os.path.join(active_nonmalignant_dir(), 'Plot', 'smoking_status'),
-                           disease, selection, subexposure_mode())
-    if selection == 'all':
+                           disease, selection, subexposure_mode(), ethnicity=ethnicity, gender=gender)
+    if unfiltered:
         return active_plot_dir(), load_summary_manifest()
     from scripts.smoking_status_summary import ensure_view
     return ensure_view(active_cache_dir(), os.path.join(BASE_DIR, 'Plot', 'smoking_status'),
-                       disease, selection, subexposure_mode())
+                       disease, selection, subexposure_mode(), ethnicity=ethnicity, gender=gender)
 
 
 @app.before_request
 def validate_smoking_selection():
-    if request.path in {'/', '/analyze', '/reanalyze'} or request.path.startswith('/summary'):
+    if request.path in {'/', '/analyze', '/reanalyze', '/study-selection'} or request.path.startswith('/summary'):
         try:
             smoking_selection(summary=request.path.startswith('/summary'))
         except ValueError as exc:
@@ -806,7 +835,8 @@ def sanitize_data(data):
 def index():
     response = app.make_response(
         render_template('index.html', scope_config=get_scope_config(),
-                        smoking_status=smoking_selection(summary=False))
+                        smoking_status=smoking_selection(summary=False),
+                        ethnicity=ethnicity_selection(), gender=gender_selection())
     )
     if _decode_reporter_cookie() is None:
         _, signed_value = _new_reporter_cookie()
@@ -824,6 +854,17 @@ def review_readiness():
         "smtp_configured": bool(os.environ.get("SMTP_HOST") and smtp_from),
         "review_recipient_count": len(DEVELOPER_NOTIFICATION_EMAILS),
     })
+
+@app.route('/study-selection')
+def study_selection():
+    from study_selection import build_selection_flow
+    flow = build_selection_flow(request.args.get('disease'), request.args.get('exposure'),
+                                request.args.get('outcome'), smoking_status=smoking_selection(),
+                                ethnicity=ethnicity_selection(), gender=gender_selection())
+    return render_template('study_selection.html', flow=flow, site_name='MetaBreath',
+                           flow_scope_key=get_major_scope_key(flow.get('disease'), get_scope_config())
+                           if flow.get('disease') else None)
+
 
 @app.route('/about')
 def about():
@@ -866,6 +907,14 @@ def summary():
                                 for key in smoking_policy.SUMMARY_SELECTIONS],
         smoking_status_label=smoking_policy.SELECTION_LABELS[selection],
         smoking_status_note=NOTE,
+        ethnicity=ethnicity_selection(),
+        ethnicity_label='All' if ethnicity_selection() == 'all' else ethnicity_selection(),
+        ethnicity_options=[{'key': 'all', 'label': 'All'}] + [
+            {'key': key, 'label': key} for key in ethnicity_policy.CATEGORIES],
+        gender=gender_selection(),
+        gender_label=gender_policy.SELECTION_LABELS[gender_selection()],
+        gender_options=[{'key': key, 'label': label} for key, label in gender_policy.SELECTION_LABELS.items()],
+        summary_language=request.args.get('lang', '').strip(),
     )
 
 
@@ -888,7 +937,7 @@ def summary_plot(scope_key, plot_name):
     if not plot.get('available') or not english_filename:
         return jsonify({"error": "Summary plot is not available yet."}), 404
     language = request.args.get('lang', '').strip()
-    if smoking_selection() != 'all':
+    if population_summary_filtered():
         from scripts.smoking_status_summary import ensure_plot
         ensure_plot(plot_root, manifest, scope_key, plot_name, language or 'en')
     localized_filename = _localized_summary_plot_path(english_filename, language)
@@ -925,7 +974,7 @@ def summary_workbook(scope_key, dataset):
         return jsonify({'error': 'Summary workbook not found.'}), 404
     plot_root, manifest = smoking_summary_bundle(scopes[major_key]['disease'])
     scope = manifest.get('scopes', {}).get(scope_key, {})
-    if smoking_selection() != 'all':
+    if population_summary_filtered():
         from scripts.smoking_status_summary import ensure_workbook
         ensure_workbook(plot_root, manifest, scope_key, dataset)
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
@@ -937,7 +986,9 @@ def summary_workbook(scope_key, dataset):
         filename,
         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         as_attachment=True,
-        download_name="subexposures-" + subexposure_mode() + "_smoking-" + smoking_selection() + "_" + filename,
+        download_name=("subexposures-" + subexposure_mode() + "_smoking-" + smoking_selection()
+                       + "_ethnicity-" + safe_path_component(ethnicity_selection())
+                       + "_gender-" + gender_selection() + "_" + filename),
     )
 
 @app.route('/analyze', methods=['POST'])
@@ -1040,8 +1091,6 @@ def analyze():
     if "studies" in result:
         saved_quality_by_pmid = {}
         for study in result['studies']:
-            if study.get('Ethnicity') in (None, '', '-'):
-                study['Ethnicity'] = study.get('ethnicity') or 'Mixed'
             if 'exposure_measurement_type' not in study or study['exposure_measurement_type'] in [None, '', '-']:
                 study['exposure_measurement_type'] = 'unclear'
             if 'exposure_measurement_supporting_text' not in study or study['exposure_measurement_supporting_text'] is None:
@@ -1100,9 +1149,18 @@ def analyze():
             else:
                 study['verification_status'] = 'unverified'
 
-        # Apply current Egger guidance to every saved cache at read time.
-        if result.get("headline") and len(result["studies"]) < meta_analysis.EGGERS_MIN_STUDIES:
-            result["headline"]["funnel_interpretation"] = meta_analysis.EGGERS_FEWER_THAN_TEN_MESSAGE
+        # Rebuild the narrative at read time so every legacy cache uses the
+        # current guidance without modifying the saved analysis artifact.
+        if result.get("headline"):
+            result["headline"]["funnel_interpretation"] = (
+                meta_analysis.get_funnel_interpretation(
+                    disease,
+                    exposure,
+                    len(result["studies"]),
+                    result["headline"].get("eggers_p"),
+                    None,
+                )
+            )
 
     log_event(
         f"[MetaBreath] Analyze complete in {time.time() - started_at:.1f}s: "
@@ -1112,13 +1170,21 @@ def analyze():
     if isinstance(result, dict) and isinstance(result.get("studies"), list):
         result["studies"] = [dietary_policy.apply_row(row, exposure) for row in result["studies"]]
     result = provisional_ui_runtime.identify_rows(result, BASE_DIR, subexposure_mode())
+    ethnicity = ethnicity_selection()
+    result['studies'] = [row for row in ethnicity_policy.annotate_rows(result.get('studies', []))
+                         if ethnicity_policy.matches(row, ethnicity)]
+    result['ethnicity'] = ethnicity
+    gender = gender_selection()
+    result['studies'] = [row for row in gender_policy.annotate_rows(result['studies'])
+                         if gender_policy.matches(row, gender)]
+    result['gender'] = gender
     selection = smoking_selection(summary=False)
     result['studies'] = smoking_policy.project_rows(result.get('studies', []), selection, exposure)
     for study in result['studies']:
         study['smoking_status_group'] = smoking_policy.status_for_row(study)
     result['smoking_status'] = selection
     result['smoking_status_label'] = smoking_policy.SELECTION_LABELS[selection]
-    if selection != 'all':
+    if selection != 'all' or ethnicity != 'all' or gender != 'all':
         result.update(headline=None, plot_url=None, funnel_plot_url=None, baujat_plot_url=None,
                       summary_html='<p>No matching studies meet the selected pooling criteria.</p>')
     result = provisional_ui_runtime.ensure_plots(result, BASE_DIR, subexposure_mode(), data, meta_analysis)
@@ -1388,7 +1454,9 @@ def reanalyze():
     saved['studies'] = adapt_trusted_source_rows(saved.get('studies', []), BASE_DIR, exposure)
     try:
         studies = provisional_ui_runtime.bind_submitted_rows(
-            studies, saved, BASE_DIR, subexposure_mode(), smoking_status=smoking_selection(summary=False))
+            studies, saved, BASE_DIR, subexposure_mode(), smoking_status=smoking_selection(summary=False),
+            ethnicity=ethnicity_selection(), gender=gender_selection())
+        studies = gender_policy.annotate_rows(ethnicity_policy.annotate_rows(studies))
     except ValueError as exc:
         return jsonify({'error': str(exc)}), 409
 
@@ -1439,6 +1507,8 @@ def reanalyze():
             study['smoking_status_group'] = smoking_policy.status_for_row(study)
     result['smoking_status'] = smoking_selection(summary=False)
     result['smoking_status_label'] = smoking_policy.SELECTION_LABELS[result['smoking_status']]
+    result['ethnicity'] = ethnicity_selection()
+    result['gender'] = gender_selection()
     return jsonify(sanitize_data(result))
 
 def get_last_updated_time():

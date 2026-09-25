@@ -7,7 +7,7 @@
     <title>Evidence Summary | MetaBreath</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=nonmalignant-20260916">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=nonmalignant-20260916" defer></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=population-summary-20260925" defer></script>
 <script src="/static/subexposures.js" defer></script>
 </head>
 
@@ -18,7 +18,7 @@
         <nav class="header-actions" aria-label="Site navigation">
             {% include '_language_picker.html' %}
             {% include '_subexposure_toggle.html' %}
-            <a href="/summary?include_subexposures={{ include_subexposures }}&amp;smoking_status={{ smoking_status|default('all') }}" class="header-action" aria-current="page">Summary</a>
+            <a href="{{ url_for('summary', scope=selected_scope_key, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}" class="header-action" aria-current="page">Summary</a>
             <a href="/about" class="header-action header-action--primary">
                 <svg class="header-action-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -33,28 +33,50 @@
     </header>
 
     <main class="summary-main">
-        <a href="/?include_subexposures={{ include_subexposures }}&amp;smoking_status={{ smoking_status|default('all') }}" class="summary-back-link">← Back to evidence tool</a>
+        <a href="{{ url_for('index', scope=selected_scope_key, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}" class="summary-back-link">← Back to evidence tool</a>
 
         <section class="summary-intro" aria-labelledby="summary-title">
             <p class="summary-eyebrow">Cross-exposure overview</p>
             <h1 id="summary-title"><span>{{ selected_scope_label }}</span> <span>Evidence Summary</span></h1>
             <p>Explore reviewed evidence and compare eligible incidence estimates across nutritional exposures.</p>
-            <form class="summary-scope-form" method="get" action="/summary">
-            <input type="hidden" name="include_subexposures" value="{{ include_subexposures }}">
-                <label for="summary-scope">Disease Scope</label>
-                <select id="summary-scope" name="scope" onchange="this.form.submit()">
-                    {% for scope in summary_scope_options %}
-                    <option value="{{ scope.key }}" data-disease="{{ scope.disease }}" data-parent-key="{{ scope.parent_key or '' }}" data-hierarchy-depth="{{ scope.hierarchy_depth }}"{% if scope.key == selected_scope_key %} selected{% endif %}>{{ ('\u00a0\u00a0' * scope.hierarchy_depth) }}{{ scope.label }}</option>
-                    {% endfor %}
-                </select>
-                <label for="summary-smoking-status">Smoking status</label>
-                <select id="summary-smoking-status" name="smoking_status" onchange="this.form.submit()">
-                    {% for option in smoking_status_options %}
-                    <option value="{{ option.key }}"{% if option.key == smoking_status %} selected{% endif %}>{{ option.label }}</option>
-                    {% endfor %}
-                </select>
+            <form class="summary-scope-form" method="get" action="{{ url_for('summary') }}" aria-describedby="summary-population-note">
+                <input type="hidden" name="include_subexposures" value="{{ include_subexposures }}">
+                {% if summary_language %}<input type="hidden" name="lang" value="{{ summary_language }}">{% endif %}
+                <div class="summary-scope-field" style="display: grid; gap: 0.45rem;">
+                    <label for="summary-scope">Disease Scope</label>
+                    <select id="summary-scope" name="scope" onchange="this.form.submit()">
+                        {% for scope in summary_scope_options %}
+                        <option value="{{ scope.key }}" data-disease="{{ scope.disease }}" data-parent-key="{{ scope.parent_key or '' }}" data-hierarchy-depth="{{ scope.hierarchy_depth }}"{% if scope.key == selected_scope_key %} selected{% endif %}>{{ ('\u00a0\u00a0' * scope.hierarchy_depth) }}{{ scope.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="summary-scope-field" style="display: grid; gap: 0.45rem;">
+                    <label for="summary-smoking-status">Smoking status</label>
+                    <select id="summary-smoking-status" name="smoking_status" onchange="this.form.submit()">
+                        {% for option in smoking_status_options %}
+                        <option value="{{ option.key }}"{% if option.key == smoking_status|default('all') %} selected{% endif %}>{{ option.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="summary-scope-field" style="display: grid; gap: 0.45rem;">
+                    <label for="summary-ethnicity">Ethnicity</label>
+                    <select id="summary-ethnicity" name="ethnicity" onchange="this.form.submit()">
+                        {% for option in ethnicity_options %}
+                        <option value="{{ option.key }}"{% if option.key == ethnicity|default('all') %} selected{% endif %}>{{ option.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="summary-scope-field" style="display: grid; gap: 0.45rem;">
+                    <label for="summary-gender">Gender</label>
+                    <select id="summary-gender" name="gender" onchange="this.form.submit()">
+                        {% for option in gender_options %}
+                        <option value="{{ option.key }}"{% if option.key == gender|default('all') %} selected{% endif %}>{{ option.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
                 <noscript><button type="submit">Summary</button></noscript>
             </form>
+            <p class="summary-method-note" id="summary-population-note">Summary estimates include studies matching all three selections. All includes mixed or unknown values. Ethnicity uses reported values or a labeled country proxy; gender and smoking status use recorded groups.</p>
             {% if smoking_status_note %}<p class="summary-method-note" id="summary-smoking-status-note">{{ smoking_status_note }}</p>{% endif %}
         </section>
 
@@ -64,7 +86,7 @@
                 <div>
                     <p class="summary-eyebrow">Current scope</p>
                     <h2>{{ selected_scope_label }}</h2>
-                    <p><span>Smoking status:</span> <span>{{ smoking_status_label|default('All') }}</span></p>
+                    <p><span>Smoking status:</span> <span>{{ smoking_status_label|default('All') }}</span> · <span>Ethnicity:</span> <span>{{ ethnicity_label|default('All') }}</span> · <span>Gender:</span> <span>{{ gender_label|default('All') }}</span></p>
                 </div>
                 <div class="summary-counts">
                     <span>{{ summary_scope.workbooks.combined.exposure_count }} combined exposure estimates</span>
@@ -79,7 +101,7 @@
                         <p>Random-effects estimates grouped by nutritional exposure category.</p>
                     </div>
                     {% if summary_scope.workbooks.combined.available %}
-                    <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='combined', include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}">Download workbook</a>
+                    <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='combined', include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}">Download workbook</a>
                     {% endif %}
                 </div>
                 <div class="summary-plot-grid summary-plot-grid--forest">
@@ -89,11 +111,11 @@
                         <h3>{{ plot_title }}</h3>
                         {% if plot.available %}
                         <object class="summary-pdf summary-pdf--forest" data-localized-plot
-                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}#view=FitH"
+                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}#view=FitH"
                             type="application/pdf" aria-label="{{ plot_title }} for {{ selected_scope_label }}">
-                            <p>PDF preview is unavailable. <a data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}">Open the plot</a>.</p>
+                            <p>PDF preview is unavailable. <a data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}">Open the plot</a>.</p>
                         </object>
-                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}" target="_blank" rel="noopener">Open full-size plot ↗</a>
+                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}" target="_blank" rel="noopener">Open full-size plot ↗</a>
                         {% else %}
                         <p class="summary-plot-unavailable">At least two eligible studies per exposure are required for this panel.</p>
                         {% endif %}
@@ -109,7 +131,7 @@
                         <p>Estimates restricted to studies measuring dietary intake.</p>
                     </div>
                     {% if summary_scope.workbooks.dietary.available %}
-                    <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='dietary', include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}">Download workbook</a>
+                    <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='dietary', include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}">Download workbook</a>
                     {% endif %}
                 </div>
                 <div class="summary-plot-grid summary-plot-grid--forest">
@@ -119,11 +141,11 @@
                         <h3>{{ plot_title }}</h3>
                         {% if plot.available %}
                         <object class="summary-pdf summary-pdf--forest" data-localized-plot
-                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}#view=FitH"
+                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}#view=FitH"
                             type="application/pdf" aria-label="Dietary {{ plot_title|lower }} for {{ selected_scope_label }}">
-                            <p>PDF preview is unavailable. <a data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}">Open the plot</a>.</p>
+                            <p>PDF preview is unavailable. <a data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}">Open the plot</a>.</p>
                         </object>
-                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}" target="_blank" rel="noopener">Open full-size plot ↗</a>
+                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}" target="_blank" rel="noopener">Open full-size plot ↗</a>
                         {% else %}
                         <p class="summary-plot-unavailable">Insufficient dietary-intake evidence is available for this panel.</p>
                         {% endif %}
@@ -146,11 +168,11 @@
                         <h3>{{ plot_title }}</h3>
                         {% if plot.available %}
                         <object class="summary-pdf" data-localized-plot
-                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}#view=FitH"
+                            data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}#view=FitH"
                             type="application/pdf" aria-label="{{ plot_title }} for {{ selected_scope_label }}">
-                            <p>PDF preview is unavailable. <a data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}">Open the plot</a>.</p>
+                            <p>PDF preview is unavailable. <a data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}">Open the plot</a>.</p>
                         </object>
-                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all')) }}" target="_blank" rel="noopener">Open full-size plot ↗</a>
+                        <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}" target="_blank" rel="noopener">Open full-size plot ↗</a>
                         {% else %}
                         <p class="summary-plot-unavailable">Insufficient multi-study exposure estimates are available for this diagnostic.</p>
                         {% endif %}
@@ -166,7 +188,7 @@
         {% else %}
         <section class="summary-empty-state">
             <h2>Summary plots are not available yet</h2>
-            <p>No eligible summary estimates are available for this selection. Choose another disease or smoking-status group to explore saved evidence.</p>
+            <p>No eligible summary estimates are available for this selection. Choose another disease or combination of filters to explore saved evidence.</p>
         </section>
         {% endif %}
     </main>

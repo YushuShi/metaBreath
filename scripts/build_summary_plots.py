@@ -113,14 +113,35 @@ def eligible_effect_type(value: Any) -> bool:
     return str(normalized or "").upper() in {"OR", "RR", "IRR", "HR"}
 
 
-def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, smoking_status: str = "all") -> dict[str, Any] | None:
+def summarize_cache(
+    path: Path, disease: str, exposure: str, dietary: bool,
+    smoking_status: str = "all", ethnicity: str = "all", gender: str = "all",
+) -> dict[str, Any] | None:
+    from scripts import smoking_status_policy as smoking_policy
+    from scripts import study_ethnicity_policy as ethnicity_policy
+    from scripts import study_gender_policy as gender_policy
+
+    smoking_status = smoking_policy.normalize_selection(smoking_status)
+    ethnicity = ethnicity_policy.normalize_selection(ethnicity)
+    gender = gender_policy.normalize_selection(gender)
+    population_filtered = any(value != "all" for value in (smoking_status, ethnicity, gender))
     payload = json.loads(path.read_text(encoding="utf-8"))
     rows = payload.get("studies", [])
+    # Match the extracted-study scope before electing smoking-specific estimates.
+    # The classifiers read saved evidence without modifying the release caches.
+    if ethnicity != "all":
+        rows = [row for row in rows if ethnicity_policy.matches(row, ethnicity)]
+    if gender != "all":
+        rows = [row for row in rows if gender_policy.matches(row, gender)]
     if smoking_status != "all":
-        from scripts.smoking_status_policy import project_rows
         if dietary:
             rows = [row for row in rows if str(row.get('exposure_measurement_type') or '').strip().lower() == 'dietary_intake']
-        rows = project_rows(rows, smoking_status, exposure)
+        rows = smoking_policy.project_rows(rows, smoking_status, exposure)
+    if population_filtered:
+        from scripts.subexposure_policy import pooling_rows
+        # Use the same clinical/manual gates as extracted-study reanalysis so
+        # display-only candidates cannot inflate the exported study totals.
+        rows = pooling_rows(rows)
     frame = pd.DataFrame(rows)
     if 'subexposure_pooling_selected' in frame.columns:
         frame = frame.loc[~frame['subexposure_pooling_selected'].eq(False)].copy()
@@ -135,6 +156,8 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, smok
         return None
 
     frame = meta_analysis.human_pooling_rows(frame)
+    if population_filtered:
+        frame = meta_analysis.filter_curated_meta_analysis_exclusions(frame, disease, exposure)
     if frame.empty:
         return None
     if meta_analysis.is_new_disease(disease):
@@ -149,8 +172,8 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, smok
         "Effect Size", "Lower CI", "Upper CI", "Cases", "Sample Size", "Estimated Cases"
     ):
         frame[column] = _numeric(frame, column)
-    # A general-population risk cannot supply missing smoking-stratum cases.
-    cases = analysis_cases(frame, disease) if smoking_status == "all" else _numeric(frame, "Cases")
+    # A general-population risk cannot supply missing population-subgroup cases.
+    cases = _numeric(frame, "Cases") if population_filtered else analysis_cases(frame, disease)
     quality = frame.get("Quality Score", pd.Series("", index=frame.index)).fillna("").astype(str).str.strip().str.lower()
     effects = frame.get("Effect Type", pd.Series("", index=frame.index)).map(eligible_effect_type)
     primary_values = frame.get(
@@ -203,7 +226,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, smok
         "I^2 (%)": round(float(headline.get("i2") or 0), 1),
         "eggers p-value": headline.get("eggers_p"),
         "total N": int(sample_sizes.sum()),
-        "total Cases": (None if smoking_status != "all" and case_counts.isna().any() else int(case_counts.fillna(0).sum())),
+        "total Cases": (None if population_filtered and case_counts.isna().any() else int(case_counts.fillna(0).sum())),
         "category": exposure_category(exposure),
     }
 

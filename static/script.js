@@ -86,6 +86,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         errorMsg: document.getElementById('error-message'),
         filterTiming: document.getElementById('filter-timing'),
         filterSmokingStatus: document.getElementById('filter-smoking-status'),
+        filterEthnicity: document.getElementById('filter-ethnicity'),
+        filterGender: document.getElementById('filter-gender'),
         filterMinCases: document.getElementById('filter-min-cases'),
         filterStage: document.getElementById('filter-stage'),
         filterQuality: document.getElementById('filter-quality'),
@@ -441,6 +443,42 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
+        const hasStudyCount = lastHeadlineStudyCount !== null
+            && Number.isFinite(Number(lastHeadlineStudyCount));
+        const studyCount = Number(lastHeadlineStudyCount);
+        const hasEggerP = lastHeadlineData.eggers_p !== null
+            && lastHeadlineData.eggers_p !== undefined
+            && String(lastHeadlineData.eggers_p).trim() !== ''
+            && Number.isFinite(Number(lastHeadlineData.eggers_p));
+        const exposure = localizedAnalysisLabel(
+            lastAnalysisContext ? lastAnalysisContext.exposure : selectedExposureValue()
+        );
+        const disease = localizedAnalysisLabel(
+            lastAnalysisContext ? lastAnalysisContext.disease : selectedDiseaseValue()
+        );
+        if (hasStudyCount && studyCount < 10) {
+            elements.funnelInterpretation.textContent = uiText(
+                'Egger’s test was not performed because fewer than 10 studies were available. With a small number of studies, the test generally has insufficient power to reliably detect funnel plot asymmetry.'
+            );
+            return;
+        }
+        if (hasStudyCount && !hasEggerP) {
+            elements.funnelInterpretation.textContent = uiText(
+                'Egger’s test could not be reliably estimated for this meta-analysis.'
+            );
+            return;
+        }
+        if (hasStudyCount && hasEggerP) {
+            const p = Number(lastHeadlineData.eggers_p).toFixed(4);
+            const template = Number(lastHeadlineData.eggers_p) < 0.05
+                ? 'Egger’s test indicates significant funnel plot asymmetry (p={p}) for the meta-analysis of {exposure} and {disease}. This finding suggests the presence of small-study effects, which may arise from publication bias or other sources of heterogeneity related to study size. The pooled estimate should therefore be interpreted with appropriate caution.'
+                : 'Egger’s test does not indicate significant funnel plot asymmetry (p={p}) for the meta-analysis of {exposure} and {disease}. There is no statistical evidence of small-study effects based on this test, although the absence of significance does not rule out publication bias.';
+            elements.funnelInterpretation.textContent = uiText(template, {
+                p, exposure, disease
+            });
+            return;
+        }
+
         let match = original.match(
             /^Egger's test indicates no significant funnel plot asymmetry \(p=([^)]*)\)\. The distribution of studies appears symmetric, suggesting a lower risk of publication bias\.$/i
         );
@@ -642,8 +680,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             if (elements.scopeSummaryLink) {
-                elements.scopeSummaryLink.href = `/summary?scope=${encodeURIComponent(scopeKey)}&smoking_status=${encodeURIComponent(selectedSmokingStatus())}&include_subexposures=${window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes'}`;
+                const summaryUrl = new URL('/summary', location.href);
+                summaryUrl.searchParams.set('scope', scopeKey);
+                summaryUrl.searchParams.set('include_subexposures', window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes');
+                const language = new URL(location.href).searchParams.get('lang');
+                if (language) summaryUrl.searchParams.set('lang', language);
+                elements.scopeSummaryLink.href = summaryUrl.pathname + summaryUrl.search;
             }
+            syncSmokingScopeLinks();
             updateSynonymsBox(selectedExposureValue());
         };
 
@@ -916,12 +960,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         const canEstimateCases = !elements.filterSmokingStatus || elements.filterSmokingStatus.value === 'all'
             || window.AnalysisSettings.get().baseline_source === 'manual';
         const columns = [
-            'Include subexposures', 'Smoking status scope', 'Source exposure',
+            'Include subexposures', 'Smoking status scope', 'Ethnicity scope', 'Gender scope', 'Source exposure',
             'Row', 'Record ID', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'P Value', 'P Value Relation', 'Primary Estimate',
             'Sample Size', 'Cases', 'Estimated Cases', 'Estimated Cases Method', 'Case Estimation Baseline', 'Minimum Cases',
             'Quality Score', 'VERIFY', 'Exclusion Flags', 'Article', 'Comparison',
-            'Design', 'Timing', 'Continent', 'Ethnicity', 'Gender', 'Smoking Status',
+            'Design', 'Timing', 'Continent', 'Ethnicity', 'Ethnicity Basis', 'Ethnicity Supporting Text', 'Gender', 'Smoking Status',
             'Exposure Quantification', 'Exposure Measurement', 'Journal', 'Year', 'Link'
         ].map(column => uiText(column));
         const rows = currentStudies.map((study, index) => {
@@ -929,6 +973,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             return [
                 window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes',
                 selectedSmokingStatus(),
+                elements.filterEthnicity?.value || 'all',
+                elements.filterGender?.value || 'all',
                 study['Direct Exposure'] || study.subexposure_source || '',
                 index + 1,
                 study['Record ID'] || '',
@@ -957,8 +1003,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 study.Design,
                 study.Timing,
                 study.Continent,
-                study.Ethnicity || study.ethnicity || 'Mixed',
-                study.Gender || 'NA',
+                study.Ethnicity || 'Unknown',
+                study['Ethnicity Basis'] || '',
+                study['Ethnicity Supporting Text'] || '',
+                study.Gender || study.gender || 'Unknown',
                 study['Smoking Status'] || 'NA',
                 study['Exposure Quantification'] || 'NA',
                 study.exposure_measurement_type || 'unclear',
@@ -978,7 +1026,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         const downloadUrl = URL.createObjectURL(blob);
         const anchor = document.createElement('a');
         anchor.href = downloadUrl;
-        anchor.download = `metabreath_extracted_studies_smoking-${selectedSmokingStatus()}_subexposures-${window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes'}${scope ? `_${scope}` : ''}.csv`;
+        const ethnicityScope = (elements.filterEthnicity?.value || 'all').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const genderScope = elements.filterGender?.value || 'all';
+        anchor.download = `metabreath_extracted_studies_smoking-${selectedSmokingStatus()}_ethnicity-${ethnicityScope}_gender-${genderScope}_subexposures-${window.includeSubexposuresMode ? window.includeSubexposuresMode() : 'yes'}${scope ? `_${scope}` : ''}.csv`;
         anchor.style.display = 'none';
         document.body.appendChild(anchor);
         anchor.click();
@@ -1016,14 +1066,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function syncSmokingScopeLinks() {
-        const status = selectedSmokingStatus();
+        const selections = {
+            smoking_status: selectedSmokingStatus(),
+            ethnicity: elements.filterEthnicity?.value || 'all',
+            gender: elements.filterGender?.value || 'all'
+        };
         const pageUrl = new URL(location.href);
-        pageUrl.searchParams.set('smoking_status', status);
+        for (const [key, value] of Object.entries(selections)) pageUrl.searchParams.set(key, value);
         history.replaceState(null, '', pageUrl);
         for (const link of document.querySelectorAll('a[href]')) {
             const url = new URL(link.getAttribute('href'), location.href);
-            if (url.origin === location.origin && url.pathname === '/summary') {
-                url.searchParams.set('smoking_status', status);
+            if (url.origin === location.origin && ['/summary', '/study-selection'].includes(url.pathname)) {
+                for (const [key, value] of Object.entries(selections)) url.searchParams.set(key, value);
                 link.setAttribute('href', url.pathname + url.search + url.hash);
             }
         }
@@ -1040,6 +1094,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Filtering
+    if (elements.filterEthnicity) {
+        elements.filterEthnicity.addEventListener('change', () => {
+            syncSmokingScopeLinks();
+            applyFilters();
+            if (lastAnalysisContext || allStudies.length || !elements.loading.classList.contains('hidden')) {
+                runAnalysis();
+            }
+        });
+    }
+    if (elements.filterGender) {
+        elements.filterGender.addEventListener('change', () => {
+            syncSmokingScopeLinks();
+            applyFilters();
+            if (lastAnalysisContext || allStudies.length || !elements.loading.classList.contains('hidden')) {
+                runAnalysis();
+            }
+        });
+    }
     if (elements.filterTiming) elements.filterTiming.addEventListener('change', applyFilters);
     if (elements.filterMinCases) elements.filterMinCases.addEventListener('input', refreshCaseSelection);
     if (elements.filterStage) elements.filterStage.addEventListener('change', applyFilters);
@@ -1081,9 +1153,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         const stage = elements.filterStage ? elements.filterStage.value : 'All';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
         const exposureType = elements.filterExposureType ? elements.filterExposureType.value : 'Anything';
+        const ethnicity = elements.filterEthnicity?.value || 'all';
+        const gender = elements.filterGender?.value || 'all';
 
         currentStudies = allStudies.filter(study => {
             if (!window.MetaBreathSmoking.matches(study, selectedSmokingStatus())) return false;
+            if (ethnicity !== 'all' && (study.Ethnicity || 'Unknown') !== ethnicity) return false;
+            if (gender !== 'all' && (study.gender_group || 'unknown') !== gender) return false;
             if (timing !== 'All') {
                 if (timing === 'Clinical Trials') {
                     if (study.Design !== 'Clinical Trials') return false;
@@ -1164,6 +1240,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 disease: context.disease,
                 exposure: context.exposure,
                 smoking_status: context.smoking_status || selectedSmokingStatus(),
+                ethnicity: context.ethnicity || elements.filterEthnicity?.value || 'all',
+                gender: context.gender || elements.filterGender?.value || 'all',
                 outcome: elements.outcome ? elements.outcome.value : 'Incidence',
                 exclude_meta: true,
                 quality_filter: selectedQualityFilter(),
@@ -1187,6 +1265,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const exposure = selectedExposureValue();
         const outcome = elements.outcome.value;
         const smokingStatus = selectedSmokingStatus();
+        const ethnicity = elements.filterEthnicity?.value || 'all';
+        const gender = elements.filterGender?.value || 'all';
         const excludeMeta = true;
 
         if (!disease || !exposure) {
@@ -1210,6 +1290,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     exposure,
                     outcome,
                     smoking_status: smokingStatus,
+                    ethnicity,
+                    gender,
                     exclude_meta: excludeMeta
                 })
             });
@@ -1237,7 +1319,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
                 allStudies = Array.isArray(data.studies) ? data.studies : [];
                 applyFilters();
-                const analysisContext = { disease, exposure, smoking_status: smokingStatus };
+                const analysisContext = { disease, exposure, smoking_status: smokingStatus, ethnicity, gender };
                 let displayedAnalysis = data;
 
                 // Do not expose the cached all-quality result while waiting for
@@ -1480,6 +1562,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <b>Context:</b> ${study.comparison_type || '-'}<br>
                     <b>Design:</b> ${study.Design || '-'}<br>
                     <b>Location:</b> ${study.Continent || '-'}<br>
+                    <b>Ethnicity:</b> <span data-study-ethnicity></span><br>
+                    <b>Gender:</b> <span data-study-gender></span><br>
                     <b>Smoking status:</b> ${study['Smoking Status'] || 'NA'}<br>
                     <b>Exposure quantification:</b> ${study['Exposure Quantification'] || 'NA'}<br>
                     <b>Exposure measurement:</b><br>
@@ -1561,9 +1645,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 "exposure_definition": ""
             };
 
+            const ethnicityLabel = tr.querySelector('[data-study-ethnicity]');
+            ethnicityLabel.textContent = uiText(study.Ethnicity || 'Unknown');
+            ethnicityLabel.title = study['Ethnicity Basis'] || '';
+            tr.querySelector('[data-study-gender]').textContent = uiText({
+                male: 'Male', female: 'Female', mixed: 'Mixed', unknown: 'Unknown'
+            }[study.gender_group] || 'Unknown');
+
             detailsTr.innerHTML = `
                 <td colspan="14" style="padding: 1.25rem 2rem; border-bottom: 1px solid var(--border);">
                     <div class="snippets-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; border-left: 4px solid var(--primary); padding-left: 1.25rem; margin-left: 0.5rem;">
+                        <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Ethnicity classification</span>
+                            <span data-ethnicity-basis class="notranslate" translate="no" style="font-size: 0.88rem;"></span>
+                            <span data-ethnicity-support class="notranslate" translate="no" style="font-size: 0.88rem; font-style: italic;"></span>
+                        </div>
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
                             <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Exposure Measurement Explanation</span>
                             <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${policyMarkers ? '<strong class="poolability-assumptions">' + policyMarkers.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</strong><br>' : ''}${study.exposure_measurement_supporting_text ? `<span class="notranslate" translate="no">"${study.exposure_measurement_supporting_text}"</span>` : '<i>Not available</i>'}</span>
@@ -1601,6 +1697,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </td>
             `;
 
+            detailsTr.querySelector('[data-ethnicity-basis]').textContent = study['Ethnicity Basis'] || 'Unknown';
+            detailsTr.querySelector('[data-ethnicity-support]').textContent = study['Ethnicity Supporting Text'] || '';
             appendDirectionImputationNotice(detailsTr.querySelector('[data-direction-imputation]'), study, true);
 
             elements.studiesTbody.appendChild(tr);
@@ -1808,17 +1906,29 @@ document.addEventListener('DOMContentLoaded', async () => {
             lastAnalysisContext = {
                 disease: analysisContext.disease,
                 exposure: analysisContext.exposure,
-                smoking_status: analysisContext.smoking_status || 'all'
+                smoking_status: analysisContext.smoking_status || 'all',
+                ethnicity: analysisContext.ethnicity || 'all',
+                gender: analysisContext.gender || 'all'
             };
         }
         for (const plot of [elements.forestPlot, elements.funnelPlot, elements.baujatPlot]) {
             if (plot) plot.dataset.smokingStatus = data.smoking_status || lastAnalysisContext?.smoking_status || 'all';
+            if (plot) plot.dataset.ethnicity = data.ethnicity || lastAnalysisContext?.ethnicity || 'all';
+            if (plot) plot.dataset.gender = data.gender || lastAnalysisContext?.gender || 'all';
         }
         const smokingScopeNotice = document.getElementById('analysis-smoking-status');
         if (smokingScopeNotice) {
             const scope = data.smoking_status || lastAnalysisContext?.smoking_status || 'all';
             smokingScopeNotice.textContent = uiText('Smoking status: {status}', {
                 status: uiText(window.MetaBreathSmoking.label(scope))
+            });
+            const ethnicity = data.ethnicity || lastAnalysisContext?.ethnicity || elements.filterEthnicity?.value || 'all';
+            smokingScopeNotice.textContent += ' · ' + uiText('Study ethnicity: {ethnicity}', {
+                ethnicity: uiText(ethnicity === 'all' ? 'All' : ethnicity)
+            });
+            const gender = data.gender || lastAnalysisContext?.gender || elements.filterGender?.value || 'all';
+            smokingScopeNotice.textContent += ' · ' + uiText('Study gender: {gender}', {
+                gender: uiText({all: 'All', male: 'Male', female: 'Female'}[gender] || 'All')
             });
             const caseNote = data.effect_size_conversion?.case_estimation_note;
             if (caseNote) smokingScopeNotice.textContent += ' · ' + uiText(caseNote);

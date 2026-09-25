@@ -4,6 +4,7 @@ const vm = require('vm');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
 const smoking = require(path.join(root, 'static/smoking_status.js'));
+const caseCounts = require(path.join(root, 'static/case-counts.js'));
 for (const value of ['Past', 'Former smokers', 'Previous smoker', 'ex-smokers']) {
     assert(smoking.matches({'Smoking Status': value}, 'past'), value);
     assert(!smoking.matches({'Smoking Status': value}, 'current'), value);
@@ -58,45 +59,61 @@ for (const [selection, expected] of [['never_past', ['past-1', 'never']], ['past
 }
 
 const link = {raw:'/summary?scope=lung&lang=nl&include_subexposures=no',getAttribute(){return this.raw;},setAttribute(key,value){this.raw=value;}};
+const selectionLink = {raw:'/study-selection?disease=Lung&exposure=Tea',getAttribute(){return this.raw;},setAttribute(key,value){this.raw=value;}};
 context.location={href:'https://example.test/?include_subexposures=no&lang=nl',origin:'https://example.test'};
 context.URL=URL;
 context.history={replaceState(a,b,value){context.location.href=String(value);}};
-context.document={querySelectorAll(){return [link];}};
+context.document={querySelectorAll(){return [link, selectionLink];}};
 const syncLinks=source.slice(source.indexOf('    function syncSmokingScopeLinks() {'), source.indexOf('    if (elements.filterSmokingStatus) {'));
 vm.runInContext(syncLinks,context);
 context.elements.filterSmokingStatus.value='past_current';
-vm.runInContext('syncSmokingScopeLinks();',context);
-for(const value of [link.raw, context.location.href]) {
-    const query=new URL(value,'https://example.test').searchParams;
-    assert.equal(query.get('smoking_status'),'past_current');
-    assert.equal(query.get('include_subexposures'),'no');
-    assert.equal(query.get('lang'),'nl');
+for (const [ethnicity, gender] of [['all', 'all'], ['Asian', 'male'], ['Middle Eastern/North African', 'female'], ['Unknown', 'all']]) {
+    context.elements.filterEthnicity = {value: ethnicity};
+    context.elements.filterGender = {value: gender};
+    vm.runInContext('syncSmokingScopeLinks();',context);
+    for(const value of [link.raw, context.location.href]) {
+        const query=new URL(value,'https://example.test').searchParams;
+        assert.equal(query.get('smoking_status'),'past_current');
+        assert.equal(query.get('ethnicity'),ethnicity);
+        assert.equal(query.get('gender'),gender);
+        assert.equal(query.get('include_subexposures'),'no');
+        assert.equal(query.get('lang'),'nl');
+    }
+    const selectionQuery = new URL(selectionLink.raw, 'https://example.test').searchParams;
+    assert.equal(selectionQuery.get('smoking_status'), 'past_current');
+    assert.equal(selectionQuery.get('ethnicity'), ethnicity);
+    assert.equal(selectionQuery.get('gender'), gender);
+    assert.equal(selectionQuery.get('disease'), 'Lung');
+    assert.equal(selectionQuery.get('exposure'), 'Tea');
 }
+context.elements.filterEthnicity.value = 'all';
+context.elements.filterGender.value = 'all';
 assert.equal(new URL(link.raw,'https://example.test').searchParams.get('scope'),'lung');
 
 // Published all-population risk cannot fill smoking-stratum case counts.
-const caseStart=source.indexOf('            const rawCases =');
+const baselineHelper = source.slice(source.indexOf('    function selectedCaseBaseline(study) {'), source.indexOf('    function refreshCaseSelection()'));
+const caseStart=source.indexOf('            const caseCounts = window.CaseCounts.refresh(');
 const caseEnd=source.indexOf('            const eligibleEffectMeasurement =', caseStart);
+assert(caseStart >= 0 && caseEnd > caseStart);
 const caseLogic=source.slice(caseStart,caseEnd);
 for(const [scope, baselineSource, expected] of [
-    ['all','seer',20], ['past','seer',undefined], ['current','seer',undefined],
-    ['never','seer',undefined], ['never_past','seer',undefined], ['past_current','seer',undefined],
+    ['all','seer',20], ['past','seer',null], ['current','seer',null],
+    ['never','seer',null], ['never_past','seer',null], ['past_current','seer',null],
     ['past','manual',20]
 ]) {
     const study={'Sample Size':1000,Cases:7,'Estimated Cases':900};
-    const fixture={study,elements:{filterSmokingStatus:{value:scope}},
-        window:{AnalysisSettings:{get:()=>({baseline_source:baselineSource})}},
-        selectedBaselineRisk:()=>.02};
+    const fixture={study,sourceStudy:study,elements:{filterSmokingStatus:{value:scope}},
+        window:{CaseCounts:caseCounts,AnalysisSettings:{get:()=>({baseline_source:baselineSource}),baseline:()=>({p0:.02})}}};
     vm.createContext(fixture);
-    vm.runInContext(caseLogic + '\nthis.finalCases = finalCasesVal;', fixture);
-    assert.equal(study['Estimated Cases'],expected,scope+' '+baselineSource);
+    vm.runInContext(baselineHelper + '\nfunction refreshFixture() {' + caseLogic + '\nreturn finalCasesVal;}', fixture);
+    assert.equal(vm.runInContext('refreshFixture();', fixture),7);
+    assert.equal(study['Estimated Cases'],null,'Reported cases must clear stale estimates.');
     assert.equal(study.Cases,7);
-    assert.equal(fixture.finalCases,7);
     study.Cases=null;
-    vm.runInContext('{'+caseLogic+'\nthis.finalCases = finalCasesVal;}', fixture);
-    assert.equal(study['Estimated Cases'],expected);
-    if(expected===undefined) assert(Number.isNaN(fixture.finalCases));
-    else assert.equal(fixture.finalCases,expected);
+    const finalCases=vm.runInContext('refreshFixture();', fixture);
+    assert.equal(study['Estimated Cases'],expected,scope+' '+baselineSource);
+    if(expected===null) assert(Number.isNaN(finalCases));
+    else assert.equal(finalCases,expected);
 }
 const exportStart=source.indexOf('    function exportStudiesToCsv() {');
 const exportEnd=source.indexOf('    // Select All / Export', exportStart);
@@ -109,7 +126,7 @@ for(const [scope, baselineSource, expected] of [['all','seer',900],['past','seer
     const anchor={style:{},click(){},remove(){}};
     const fixture={currentStudies:[{Cases:7,'Estimated Cases':900}],
         elements:{filterSmokingStatus:{value:scope}},
-        window:{AnalysisSettings:{get:()=>({baseline_source:baselineSource})}},
+        window:{CaseCounts:caseCounts,AnalysisSettings:{get:()=>({baseline_source:baselineSource})}},
         document:{querySelector:()=>null,createElement:()=>anchor,body:{appendChild(){}}},
         Blob:class {constructor(parts){csv=parts.join('');}},
         URL:{createObjectURL:()=>'',revokeObjectURL(){}},setTimeout(){},
@@ -131,6 +148,7 @@ Object.assign(context, {selectedQualityFilter:()=>'Moderate+',fairQualityRequest
     fetch:async (url, options)=>{calls.push({url,body:JSON.parse(options.body)});return {ok:true,json:async()=>({headline:{n_studies:1}})}},
 });
 context.window.AnalysisSettings={get:()=>({effect_measure:'RR'})};
+context.window.CaseCounts=caseCounts;
 vm.runInContext(reanalysis,context);
 (async()=>{
     for (const scope of ['past', 'never_past', 'past_current']) {

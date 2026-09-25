@@ -1,4 +1,4 @@
-"""Cache smoking-filtered summary statistics and render requested saved-data plots."""
+"""Cache population-filtered summary statistics and render saved-data plots."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,14 +11,19 @@ import threading
 
 from scripts import build_summary_plots as plots
 from scripts import smoking_status_policy as smoking
+from scripts import study_ethnicity_policy as ethnicity_policy
+from scripts import study_gender_policy as gender_policy
 
-VERSION = 1
+VERSION = 2
 LOCK = threading.RLock()
 NOTE = ('Only explicitly recorded matching smoking strata are included. '
         'Mixed or unreported smoking status is included only in All. '
         'One estimate per study is pooled unless independent populations are documented.')
 BASELINE_NOTE = ('Risk conversions retain the general-population reference risk. '
-                 'Missing smoking-stratum case counts are not estimated.')
+                 'Missing case counts for a selected smoking, ethnicity, or gender subgroup are not estimated.')
+POPULATION_NOTE = ('Ethnicity uses reported ethnicity first, then the configured study-country proxy, '
+                   'with Unknown as fallback. Gender uses explicitly recorded matching labels only. '
+                   'All includes unknown and mixed populations. All selected filters apply together.')
 FORESTS = {
     'forest-protective': ('combined', 'protective', False),
     'forest-harmful': ('combined', 'harmful', False),
@@ -48,16 +53,19 @@ def _translated(value, locale):
     return catalog.get(value, {}).get(locale, value)
 
 
-def ensure_view(cache_root, output_root, disease, selection, mode):
+def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='all', gender='all'):
     """Read source caches only; default All continues using existing summaries."""
     selection = smoking.normalize_selection(selection)
-    if selection == 'all':
-        raise ValueError('All smoking statuses use the existing summary.')
+    ethnicity = ethnicity_policy.normalize_selection(ethnicity)
+    gender = gender_policy.normalize_selection(gender)
+    if selection == ethnicity == gender == 'all':
+        raise ValueError('All population filters use the existing summary.')
     cache_root, output_root = Path(cache_root), Path(output_root)
     caches = plots.inventory(cache_root).get(disease, [])
     digest = hashlib.sha256(json.dumps([
-        VERSION, selection, mode, disease, str(cache_root.resolve()),
+        VERSION, selection, ethnicity, gender, mode, disease, str(cache_root.resolve()),
         [_hash(path) for path in [Path(plots.__file__), Path(smoking.__file__), Path(__file__),
+         Path(ethnicity_policy.__file__), Path(gender_policy.__file__),
          plots.REPO_ROOT / 'meta_analysis.py', plots.REPO_ROOT / 'effect_measure.py',
          plots.REPO_ROOT / 'scripts/subexposure_policy.py', plots.REPO_ROOT / 'scripts/plot_localization.py',
          plots.REPO_ROOT / 'scripts/diagnostic_style.py',
@@ -72,7 +80,7 @@ def ensure_view(cache_root, output_root, disease, selection, mode):
         datasets = {}
         workbooks = {}
         for dataset, dietary in [('combined', False), ('dietary', True)]:
-            rows = [plots.summarize_cache(path, disease, exposure, dietary, selection)
+            rows = [plots.summarize_cache(path, disease, exposure, dietary, selection, ethnicity, gender)
                     for path, exposure in caches]
             rows = sorted((row for row in rows if row), key=lambda row: row['Pooled RR'])
             datasets[dataset] = rows
@@ -97,10 +105,13 @@ def ensure_view(cache_root, output_root, disease, selection, mode):
             'schema_version': 2, 'canonical_track': 'combined',
             'generated_at': datetime.now(timezone.utc).isoformat(),
             'smoking_status': selection, 'smoking_status_label': smoking.SELECTION_LABELS[selection],
+            'ethnicity': ethnicity, 'ethnicity_label': ethnicity_policy.SELECTION_LABELS[ethnicity],
+            'gender': gender, 'gender_label': gender_policy.SELECTION_LABELS[gender],
             'smoking_status_note': NOTE, 'baseline_note': BASELINE_NOTE,
+            'population_filter_note': POPULATION_NOTE,
             'include_subexposures': mode, 'source_digest': digest,
             'eligibility_note': ('Good or Moderate JBI, eligible ratio effect, and reported total sample size. '
-                                 + NOTE + ' ' + BASELINE_NOTE),
+                                 + NOTE + ' ' + POPULATION_NOTE + ' ' + BASELINE_NOTE),
             'languages': list(languages), 'scopes': {plots.safe_component(disease): scope},
         }
         _write_json(folder / 'summary_rows.json', datasets)
@@ -127,7 +138,12 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
             return target
         data = json.loads((Path(folder) / 'summary_rows.json').read_text())
         target.parent.mkdir(parents=True, exist_ok=True)
-        label = _translated('Smoking status', locale) + ': ' + _translated(manifest['smoking_status_label'], locale)
+        label = '\n'.join(
+            _translated(title, locale) + ': ' + _translated(manifest[field], locale)
+            for title, field in [('Smoking status', 'smoking_status_label'),
+                                 ('Ethnicity', 'ethnicity_label'), ('Gender', 'gender_label')]
+            if field in manifest
+        )
         with tempfile.NamedTemporaryFile(dir=target.parent, suffix='.pdf', delete=False) as handle:
             temporary = Path(handle.name)
         try:
@@ -139,7 +155,7 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
                 count = plots.heterogeneity_plot(temporary, data['combined'], scope['label'], DIAGNOSTICS[plot_name], locale,
                                                 smoking_status_label=label, subexposure_mode=manifest['include_subexposures'])
             if count != entry['exposure_count'] or not temporary.is_file():
-                raise RuntimeError('Smoking-filtered plot did not match its saved summary statistics.')
+                raise RuntimeError('Population-filtered plot did not match its saved summary statistics.')
             os.replace(temporary, target)
             if plot_name in DIAGNOSTICS and temporary.with_suffix('.png').exists():
                 os.replace(temporary.with_suffix('.png'), target.with_suffix('.png'))
@@ -164,8 +180,12 @@ def ensure_workbook(folder, manifest, scope_key, dataset):
                 plots.workbook(temporary, data[dataset], subexposure_mode=manifest['include_subexposures'])
                 book = load_workbook(temporary)
                 info = book.create_sheet('Smoking status')
-                for row in [('Smoking status', manifest['smoking_status_label']),
-                            ('Eligibility', NOTE), ('Reference risk', BASELINE_NOTE),
+                scope_rows = [('Smoking status', manifest['smoking_status_label'])]
+                scope_rows += [(title, manifest[field]) for title, field in [
+                    ('Ethnicity', 'ethnicity_label'), ('Gender', 'gender_label')] if field in manifest]
+                for row in [*scope_rows,
+                            ('Eligibility', manifest.get('eligibility_note', NOTE)),
+                            ('Reference risk', manifest.get('baseline_note', BASELINE_NOTE)),
                             ('Source digest', manifest['source_digest'])]:
                     info.append(row)
                 info.column_dimensions['A'].width = 22

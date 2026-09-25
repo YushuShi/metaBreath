@@ -9,7 +9,7 @@
         href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.4">
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=1.6" defer></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=egger-20260921" defer></script>
     <style>
         .about-container {
             max-width: 800px;
@@ -93,7 +93,7 @@
                 ⚠️ CAUTION: AI-Generated Results
             </div>
             <p>
-                <strong>This tool uses automated algorithms to extract data from article titles, abstracts, MeSH terms, and conditionally available PMC full text.</strong>
+                <strong>This tool uses automated algorithms to extract data from scientific abstracts.</strong>
                 While we strive for accuracy, the extraction process may occasionally misinterpret extraction values,
                 sample sizes, or study designs.
             </p>
@@ -106,14 +106,15 @@
 
         <h2>How It Works</h2>
         <p>
-            MetaBreath uses large language models to facilitate rapid synthesis of evidence regarding food supplements (nutrition) and <strong>respiratory system cancers</strong>. The public web app reads saved, audited results. During each scheduled monthly update, the pipeline:
+            MetaBreath uses large language models to facilitate rapid synthesis of evidence regarding food supplements
+            (nutrition) and <strong>respiratory system cancers</strong>. When you enter a nutritional exposure (e.g.,
+            "Coffee", "Vitamin D", "Soy"), the tool:
         </p>
         <ol>
             <li><strong>Searches PubMed</strong> for relevant clinical trials and observational studies linking the
                 exposure to the selected cancer outcome.</li>
             <li><strong>Finds Key Studies</strong> on PubMed using natural language processing to extract effect sizes (odds ratios, hazard
                 ratios) and confidence intervals.</li>
-            <li><strong>Reviews Full Text When Needed</strong> through PMCID when JBI is Fair or key evidence is missing.</li>
             <li><strong>Synthesizes Evidence</strong> by pooling the results using a Random-Effects Meta-Analysis model.
             </li>
             <li><strong>Visualizes Results</strong> in a Forest Plot to show the overall trend.</li>
@@ -157,7 +158,7 @@
                 <strong>Human Biospecimen:</strong> The exposure is quantified objectively using biological samples collected from study participants. This involves measuring levels of the nutrient, compound, or its metabolites in biospecimens like blood (serum/plasma), urine, adipose tissue, or other body fluids.
             </li>
             <li style="margin-bottom: 8px;">
-                <strong>Unclear:</strong> If the available article evidence does not specify how the exposure was measured or if there is insufficient detail to categorize it, the exposure quantification type is marked as unclear.
+                <strong>Unclear:</strong> If the study abstract does not specify how the exposure was measured or if there is insufficient detail to categorize it, the exposure quantification type is marked as unclear.
             </li>
         </ul>
 

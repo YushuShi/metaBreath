@@ -902,3 +902,29 @@ header { background: linear-gradient(115deg, #ffffff 18%, #edf4f9 62%, #dfe9f0 1
 .download-baujat-png{display:inline-flex;align-items:center;padding:.45rem .65rem;border-radius:6px;background:var(--primary,#2855b9);color:#fff!important;font-size:.75rem;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
 .download-baujat-png[aria-disabled="true"]{pointer-events:none;opacity:.5}
 .loo-significance-note[hidden]{display:none!important}
+
+/* Keep the expanded home navigation at the top right without covering the logo. */
+header:has([data-study-selection-link]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem 2rem 2rem;
+}
+header:has([data-study-selection-link]) .header-actions {
+    position: static;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 100%;
+    width: auto;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+header:has([data-study-selection-link]) .logo { margin-top: 1rem; }
+@media (max-width: 600px) {
+    header:has([data-study-selection-link]) { padding: 1.25rem 1rem 1.5rem; }
+    header:has([data-study-selection-link]) .header-actions {
+        justify-self: stretch;
+        justify-content: center;
+        gap: .45rem;
+    }
+}

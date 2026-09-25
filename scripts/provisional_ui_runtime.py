@@ -155,11 +155,19 @@ def identify_rows(result, repo_root, mode):
     return result
 
 
-def bind_submitted_rows(submitted, saved_result, repo_root, mode, smoking_status='all'):
+def bind_submitted_rows(submitted, saved_result, repo_root, mode, smoking_status='all', ethnicity='all', gender='all'):
     """Use saved identity, quality and scientific gates for interactive edits."""
     if saved_result.get('canonical_track') != 'combined':
         raise ValueError('Reload the saved evidence before recalculating.')
     saved = identify_rows(saved_result, repo_root, mode)
+    if ethnicity != 'all':
+        from scripts import study_ethnicity_policy
+        saved['studies'] = [row for row in study_ethnicity_policy.annotate_rows(saved.get('studies', []))
+                            if study_ethnicity_policy.matches(row, ethnicity)]
+    if gender != 'all':
+        from scripts import study_gender_policy
+        saved['studies'] = [row for row in study_gender_policy.annotate_rows(saved.get('studies', []))
+                            if study_gender_policy.matches(row, gender)]
     if smoking_status != 'all':
         from scripts.smoking_status_policy import project_rows
         saved['studies'] = project_rows(saved.get('studies', []), smoking_status, saved_result.get('exposure'))

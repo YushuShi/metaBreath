@@ -103,7 +103,12 @@
         let note=info.available ? 'The selected reference risk is used for effect-measure conversion, missing-case estimation and prospective planning. Case-control planning uses OR and exposure prevalence.' : `${info.reason} HR ≈ RR ≈ OR is used as an identity approximation. Prospective sample size requires a baseline; case-control planning can use the approximate OR and control exposure percentage.`;
         if(nonmalignant)note += ' Saved pooling eligibility remains unchanged: non-RR estimates held for an unsupported conversion stay display-only. Display conversion does not make a held estimate eligible.';
         if ($('settings-baseline-note')) $('settings-baseline-note').textContent=note;
-        if ($('analysis-baseline-notice')) {$('analysis-baseline-notice').textContent=note;$('analysis-baseline-notice').classList.toggle('baseline-unavailable',!info.available);}
+        const notice=$('analysis-baseline-notice');
+        if (notice) {
+            notice.textContent=info.available ? '' : note;
+            notice.hidden=info.available;
+            notice.classList.toggle('baseline-unavailable',!info.available);
+        }
         for (const container of [$('analysis-baseline-citation'),$('settings-source-citation')].filter(Boolean)) {
             container.replaceChildren();
             const text=document.createElement('span');
@@ -153,7 +158,6 @@
             funnel.download=`${disease()?.id || normalize($('disease')?.selectedOptions?.[0]?.textContent || $('disease')?.value) || 'analysis'}-${normalize($('exposure')?.value) || 'exposure'}${smokingSuffix}-funnel.png`;
             funnel.setAttribute('aria-disabled',funnelUrl ? 'false' : 'true');
         }
-        if ($('forest-scale-label')) $('forest-scale-label').textContent=`${state.effect_measure} · logarithmic axis · ${scale==='both' ? 'original and natural-log' : scale==='log' ? 'natural-log' : 'original'} effect and CI labels`;
     }
     function receive(data) {
         if (!data.headline) data={...data,forest_plots:{},plot_url:null,forest_plot:null,funnel_plot_url:null,baujat_plot_url:null};
@@ -179,7 +183,10 @@
             ctx.drawImage(images[0],0,0);
             const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG encoding failed');
             const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=button.download;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-        } catch(error) {if($('analysis-baseline-notice'))$('analysis-baseline-notice').textContent=`PNG download is unavailable: ${error.message}`;}
+        } catch(error) {
+            const notice=$('analysis-baseline-notice');
+            if (notice) {notice.textContent=`PNG download is unavailable: ${error.message}`;notice.hidden=false;}
+        }
     }
     function zQuantile(p) {
         // Acklam rational approximation, checked against NormalDist.inv_cdf.

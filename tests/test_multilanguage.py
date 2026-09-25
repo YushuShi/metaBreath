@@ -42,6 +42,9 @@ class MultiLanguagePageTests(unittest.TestCase):
             'Explore associations between nutritional exposures and the incidence of respiratory system cancers',
             html,
         )
+        self.assertNotIn('Advanced Meta-Analysis & Evidence Synthesis', html)
+        self.assertNotIn('id="forest-scale-label"', html)
+        self.assertNotIn('<summary>Pooling requirements</summary>', html)
         self.assertNotIn('Public Cached Demonstration Mode', html)
         self.assertNotIn('Live PubMed searches and LLM extraction are locked.', html)
         self.assertNotIn('id="read-only-banner"', html)
@@ -262,8 +265,8 @@ class MultiLanguagePageTests(unittest.TestCase):
         self.assertIn('function renderFunnelInterpretation()', script)
         self.assertIn("uiText('Statistically significant ({direction})'", script)
         self.assertIn('I² = {i2}%', script)
-        self.assertIn("Egger's test indicates no significant funnel plot asymmetry", script)
-        self.assertIn("The significant funnel plot asymmetry (Egger's p={p})", script)
+        self.assertIn("Egger’s test does not indicate significant funnel plot asymmetry", script)
+        self.assertIn("Egger’s test indicates significant funnel plot asymmetry", script)
         self.assertIn('if (lastHeadlineData) applyResultMeasureTransformation();', script)
         self.assertIn('lastAnalysisContext ? lastAnalysisContext.exposure', script)
         self.assertIn('lastAnalysisContext ? lastAnalysisContext.disease', script)
