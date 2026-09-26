@@ -862,6 +862,8 @@ def study_selection():
                                 request.args.get('outcome'), smoking_status=smoking_selection(),
                                 ethnicity=ethnicity_selection(), gender=gender_selection())
     return render_template('study_selection.html', flow=flow, site_name='MetaBreath',
+                           flow_scope_keys={disease: get_major_scope_key(disease, get_scope_config())
+                                            for disease in flow.get('catalog', {})},
                            flow_scope_key=get_major_scope_key(flow.get('disease'), get_scope_config())
                            if flow.get('disease') else None)
 

@@ -59,7 +59,7 @@ def test_default_choices_include_unknown_and_show_a_zero_exclusion_branch(monkey
         assert field.select_one('option[value="all"]').text == 'All'
         assert form.select_one(f'label[for="{field["id"]}"]') is not None
     assert form.select_one('select[name="ethnicity"] option[value="Unknown"]')
-    assert 'All includes mixed and unknown values.' in form.get_text(' ', strip=True)
+    assert 'All includes mixed and unknown values.' not in form.get_text(' ', strip=True)
     assert calls[0]['smoking_status'] == calls[0]['ethnicity'] == calls[0]['gender'] == 'all'
     parent = page.select_one('.flow-stage--pooled')
     assert _count(parent.select_one('.flow-box--pool')) == '4'
@@ -76,9 +76,8 @@ def test_combined_choices_are_submitted_and_preserved_in_print_caption_and_links
         assert calls[0][name] == query[name]
     caption = page.select_one('figcaption .selection-population-caption').get_text(' ', strip=True)
     assert caption == 'Smoking status: Never smoker or past smoker · Ethnicity: Asian · Gender: Female'
-    links = [link for link in page.select('a')
-             if link.get_text(strip=True) in ('Analysis', 'Summary', 'Return to analysis')]
-    assert len(links) == 3
+    links = page.select('.site-header a[data-site-link]')
+    assert len(links) == 4
     for link in links:
         values = parse_qs(urlsplit(link['href']).query)
         assert values['scope'] == [web.get_major_scope_key(query['disease'], web.get_scope_config())]

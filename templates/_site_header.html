@@ -1,0 +1,22 @@
+{% set nav_scope = selected_scope_key|default(flow_scope_key|default(request.args.get('scope'))) %}
+{% set nav_disease = flow.disease if flow is defined else request.args.get('disease', selected_scope_label|default(None)) %}
+{% set nav_exposure = flow.exposure if flow is defined else request.args.get('exposure') %}
+{% set nav_smoking = smoking_status|default(flow.smoking_status if flow is defined else request.args.get('smoking_status', 'all')) %}
+{% set nav_ethnicity = ethnicity|default(flow.ethnicity if flow is defined else request.args.get('ethnicity', 'all')) %}
+{% set nav_gender = gender|default(flow.gender if flow is defined else request.args.get('gender', 'all')) %}
+{% set include_subexposures = include_subexposures|default(request.args.get('include_subexposures', 'yes')) %}
+{% set nav_language = summary_language|default(request.args.get('lang')) %}
+<link rel="stylesheet" href="/static/site-navigation.css?v=20260925-branding">
+<script src="/static/site-navigation.js?v=20260925-branding" defer></script>
+<header class="site-header">
+    <div class="site-brand">
+        <a class="logo notranslate" translate="no" data-site-link href="{{ url_for('index', scope=nav_scope, disease=nav_disease, exposure=nav_exposure, smoking_status=nav_smoking, ethnicity=nav_ethnicity, gender=nav_gender, include_subexposures=include_subexposures, lang=nav_language) }}">MetaBreath</a>
+    </div>
+    <nav class="header-actions" aria-label="Site navigation">
+        {% include '_language_picker.html' %}
+        {% include '_subexposure_toggle.html' %}
+        <a class="header-action" data-site-link data-study-selection-link href="{{ url_for('study_selection', scope=nav_scope, disease=nav_disease, exposure=nav_exposure, smoking_status=nav_smoking, ethnicity=nav_ethnicity, gender=nav_gender, include_subexposures=include_subexposures, lang=nav_language) }}"{% if request.endpoint == 'study_selection' %} aria-current="page"{% endif %}>Study selection</a>
+        <a class="header-action" data-site-link href="{{ url_for('summary', scope=nav_scope, disease=nav_disease, exposure=nav_exposure, smoking_status=nav_smoking, ethnicity=nav_ethnicity, gender=nav_gender, include_subexposures=include_subexposures, lang=nav_language) }}"{% if request.endpoint == 'summary' %} aria-current="page"{% endif %}>Summary</a>
+        <a class="header-action" data-site-link href="{{ url_for('about', scope=nav_scope, disease=nav_disease, exposure=nav_exposure, smoking_status=nav_smoking, ethnicity=nav_ethnicity, gender=nav_gender, include_subexposures=include_subexposures, lang=nav_language) }}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+</header>

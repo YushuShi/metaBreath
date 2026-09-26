@@ -288,7 +288,7 @@
 
     async function initialize() {
         try {
-            const response = await fetch('/static/i18n-translations.json?v=population-summary-20260925');
+            const response = await fetch('/static/i18n-translations.json?v=20260925-branding');
             if (!response.ok) throw new Error('Translation catalogue could not be loaded.');
             translations = await response.json();
             prepareTranslationTemplates();
@@ -302,7 +302,8 @@
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') closeMenus(true);
         });
-        setLanguage(storedLanguage(), { persist: false });
+        const requestedLanguage = new URL(window.location.href).searchParams.get('lang');
+        setLanguage(SUPPORTED_LANGUAGES.has(requestedLanguage) ? requestedLanguage : storedLanguage(), { persist: false });
         observeDynamicContent();
     }
 

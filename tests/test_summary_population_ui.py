@@ -86,8 +86,8 @@ def test_population_selectors_offer_canonical_choices_and_default_to_all():
         assert [row['value'] for row in select['options'] if 'selected' in row] == ['all']
         assert select['attrs']['onchange'] == 'this.form.submit()'
     assert 'Unknown' in [row['value'] for row in page.selects['ethnicity']['options']]
-    assert POPULATION_NOTE in html
-    assert 'population-summary-20260925' in html
+    assert POPULATION_NOTE not in html
+    assert '20260925-branding' in html
 
 
 @pytest.mark.parametrize('smoking,ethnicity,gender,language', [

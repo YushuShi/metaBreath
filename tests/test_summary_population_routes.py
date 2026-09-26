@@ -265,8 +265,8 @@ def test_main_query_preselects_population_controls_and_preserves_summary_links(p
         assert select is not None
         assert f'value="{selected}" selected' in select.group()
     anchors = re.findall(r'<a\b[^>]*href="/summary\?[^\"]*"[^>]*>', html)
-    assert len(anchors) == 2
-    assert any('id="scope-summary-link"' in anchor for anchor in anchors)
+    assert len(anchors) == 1
+    assert 'id="scope-summary-link"' not in html
     assert any('class="header-action"' in anchor for anchor in anchors)
     for anchor in anchors:
         link = unescape(re.search(r'href="([^\"]+)"', anchor).group(1))

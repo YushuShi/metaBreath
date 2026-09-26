@@ -258,11 +258,12 @@
     }
     async function setup() {
         const dialog=$('analysis-settings-dialog');
-        $('open-analysis-settings')?.addEventListener('click',()=>{sync();dialog.showModal();});
+        $('open-analysis-settings')?.addEventListener('click',()=>{sync();if(dialog.open)dialog.close();else dialog.show();});
         $('close-analysis-settings')?.addEventListener('click',()=>dialog.close());
         $('download-forest-png')?.addEventListener('click',event=>downloadPlot(event,'forest'));
         $('download-funnel-png')?.addEventListener('click',event=>downloadPlot(event,'funnel'));
-        dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+        document.addEventListener('keydown',event=>{if(event.key==='Escape' && dialog?.open){dialog.close();$('open-analysis-settings')?.focus();}});
+        document.addEventListener('click',event=>{if(dialog?.open && !dialog.contains(event.target) && !event.target.closest('#open-analysis-settings'))dialog.close();});
         for(const [key,id] of Object.entries(fields)) $(id)?.addEventListener('change',event=>setField(key,key==='exposure_rate' && event.target.value!=='' ? Number(event.target.value)/100 : event.target.value));
         $('power-study-design')?.addEventListener('change',event=>setField('study_design',event.target.value));
         $('power-exposure-percentage')?.addEventListener('change',event=>setField('exposure_rate',event.target.value==='' ? '' : Number(event.target.value)/100));

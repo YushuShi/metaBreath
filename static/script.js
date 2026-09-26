@@ -590,7 +590,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Exposure Input Handling
     if (elements.exposure) {
-        setSelectedExposure('Vitamin A'); // Default as requested
+        setSelectedExposure(new URL(location.href).searchParams.get('exposure') || 'Vitamin A');
 
         let synonymsMap = {}; // { "soy": {core: "...", downstream: "..."}, ... }
         let isReadOnly = false;
@@ -694,10 +694,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Summary links select only an installed disease and a saved exposure.
         const evidenceLink = new URLSearchParams(location.search);
         const linkedScope = evidenceLink.get('scope');
-        const linkedDisease = Array.from(elements.disease?.options || []).find(option => option.dataset.scopeKey === linkedScope);
+        const linkedDisease = Array.from(elements.disease?.options || []).find(option =>
+            option.dataset.scopeKey === linkedScope || option.value === evidenceLink.get('disease'));
         if (linkedDisease) elements.disease.value = linkedDisease.value;
         refreshAvailableExposures();
-        const linkedExposure = linkedDisease && exposures.find(value => safePathComponent(value) === safePathComponent(evidenceLink.get('exposure')));
+        const linkedExposure = exposures.find(value => safePathComponent(value) === safePathComponent(evidenceLink.get('exposure')));
         if (linkedExposure) {
             setSelectedExposure(linkedExposure);
             updateBaselineIncidence();
@@ -1856,30 +1857,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function updateLastUpdated(ts = null) {
-        if (!elements.lastUpdated) return;
-        let date;
-        if (ts) {
-            if (typeof ts === 'number' || !isNaN(Number(ts))) {
-                // It's a Unix timestamp (seconds since epoch)
-                date = new Date(Number(ts) * 1000);
-            } else if (typeof ts === 'string') {
-                // It's a string timestamp (e.g. YYYY-MM-DD HH:MM:SS)
-                // Split on non-digit characters to construct a local Date object
-                const parts = ts.split(/[- :T]/);
-                if (parts.length >= 6) {
-                    date = new Date(parts[0], parts[1] - 1, parts[2], parts[3], parts[4], parts[5]);
-                } else {
-                    const isoStr = ts.replace(' ', 'T');
-                    date = new Date(isoStr);
-                    if (isNaN(date.getTime())) {
-                        date = new Date(ts);
-                    }
-                }
-            }
-        } else {
-            return;
-        }
-        elements.lastUpdated.textContent = isNaN(date.getTime()) ? ts : date.toLocaleString();
+        if (!elements.lastUpdated || ts === null || ts === '') return;
+        const date = Number.isFinite(Number(ts))
+            ? new Date(Number(ts) * 1000)
+            : new Date(String(ts).replace(' ', 'T'));
+        if (Number.isNaN(date.getTime())) return;
+        elements.lastUpdated.textContent = date.toLocaleString();
+        elements.lastUpdated.setAttribute('datetime', date.toISOString());
     }
     function clearPreviousAnalysis(data) {
         lastHeadlineData = null;
@@ -2022,7 +2006,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
         }
-        updateLastUpdated(data.last_run);
+        // The app update date comes from the published inventory, not a rerun timestamp.
 
 
         // Update Table Head

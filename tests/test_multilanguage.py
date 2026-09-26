@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from app import app
+from bs4 import BeautifulSoup
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,11 +18,10 @@ class MultiLanguagePageTests(unittest.TestCase):
         response = self.client.get('/')
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
-        picker_position = html.index('data-language-picker')
-        summary_position = html.index('href="/summary"', picker_position)
-        about_position = html.index('href="/about"', picker_position)
-        self.assertLess(picker_position, summary_position)
-        self.assertLess(summary_position, about_position)
+        nav = BeautifulSoup(html, 'html.parser').select_one('.site-header .header-actions')
+        controls = nav.select(':scope > .language-picker, :scope > #open-analysis-settings, :scope > a')
+        self.assertEqual([item.get_text(' ', strip=True) if not item.has_attr('data-language-picker') else 'Language'
+                          for item in controls], ['Language', 'Settings', 'Study selection', 'Summary', 'About'])
 
     def test_picker_offers_requested_languages_and_english_reset(self):
         response = self.client.get('/')
@@ -38,10 +38,9 @@ class MultiLanguagePageTests(unittest.TestCase):
         response = self.client.get('/')
         html = response.get_data(as_text=True)
 
-        self.assertIn(
-            'Explore associations between nutritional exposures and the incidence of respiratory system cancers',
-            html,
-        )
+        self.assertNotIn('Explore associations between nutritional exposures', html)
+        self.assertNotIn('Saved combined evidence', html)
+        self.assertNotIn('id="saved-results-status"', html)
         self.assertNotIn('Advanced Meta-Analysis & Evidence Synthesis', html)
         self.assertNotIn('id="forest-scale-label"', html)
         self.assertNotIn('<summary>Pooling requirements</summary>', html)
@@ -50,7 +49,7 @@ class MultiLanguagePageTests(unittest.TestCase):
         self.assertNotIn('id="read-only-banner"', html)
 
     def test_language_picker_and_engine_are_available_on_all_pages(self):
-        for url in ('/', '/summary', '/about'):
+        for url in ('/', '/summary', '/about', '/study-selection'):
             response = self.client.get(url)
             self.assertEqual(response.status_code, 200)
             self.assertIn(b'data-language-picker', response.data)
@@ -306,7 +305,8 @@ class MultiLanguagePageTests(unittest.TestCase):
         engine = (ROOT / 'static' / 'i18n.js').read_text()
         index = (ROOT / 'templates' / 'index.html').read_text()
 
-        self.assertIn('<div class="logo">MetaBreath</div>', index)
+        self.assertIn("{% include '_site_header.html' %}", index)
+        self.assertIn('>MetaBreath</a>', (ROOT / 'templates' / '_site_header.html').read_text())
         self.assertIn("const STORAGE_KEY = 'metabreath.language';", engine)
         self.assertIn("window.localStorage.setItem(STORAGE_KEY, locale)", engine)
         self.assertIn("window.localStorage.getItem(STORAGE_KEY)", engine)
