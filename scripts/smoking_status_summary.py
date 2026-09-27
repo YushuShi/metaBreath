@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import ast
+import inspect
 import hashlib
 import json
 import os
@@ -53,6 +55,61 @@ def _translated(value, locale):
     return catalog.get(value, {}).get(locale, value)
 
 
+def _statistics_renderer_digest():
+    """Rendering/caption changes must not invalidate saved population statistics."""
+    functions = (plots._numeric, plots.analysis_cases, plots.eligible_effect_type,
+                 plots.summarize_cache, ensure_view)
+    sources = [ast.dump(ast.parse(inspect.getsource(function)), include_attributes=False)
+               for function in functions]
+    return hashlib.sha256(json.dumps(sources).encode()).hexdigest()
+
+
+# Compatibility with the verified pre-presentation recipe. This fallback is
+# allowed only while the numerical source signature below remains identical.
+LEGACY_PRESENTATION_RECIPE = {'scripts/build_summary_plots.py': '27fdf5370da2e4cb8ff7d2d5082d482082b9ac14ab59cc6e7a3600d1083c9483',
+ 'scripts/smoking_status_summary.py': 'd5f46d67e2c9828e557502a051e6df505e0e541829b2293977aa3c20696d707b',
+ 'scripts/plot_localization.py': '15d564ee454cb815ab03478e66198d00858640e9102afbe951cead1fd2fa0d97',
+ 'statistics_signature': '337db31f1cdbd067dfea0fe15352523a0cf4def93ab718fcdad88fe780d2e700',
+ 'numerical_dependencies': {'scripts/trend_ci_policy.py': '9d227c26d785d2613a226a7f086c6ee0eadc7904319fca96292cbbeb36c3a56c',
+                            'scripts/p_value_guard.py': '9073fdf0cf4bbadc3d07c696f99e4b485621d6452cb5e536a40851621c5a5e61',
+                            'scripts/trend_ci_projection.py': '166a5f0ee6fd3da5ae8ff43fa5f7fc93ab3b8bd52435e81a271437052fc3c73e',
+                            'scripts/dietary_only_policy.py': '15654458f0a00b11cc8b32e3e3afe09862b90d61b0209d353e6b06836e6727a4'}}
+
+
+def _numerical_dependency_hashes():
+    return {name: _hash(plots.REPO_ROOT / name) for name in (
+        'scripts/trend_ci_policy.py', 'scripts/p_value_guard.py',
+        'scripts/trend_ci_projection.py', 'scripts/dietary_only_policy.py')}
+
+
+def _legacy_source_digest(cache_root, caches, disease, selection, mode, ethnicity, gender):
+    if (VERSION != 2
+            or _statistics_renderer_digest() != LEGACY_PRESENTATION_RECIPE['statistics_signature']
+            or _numerical_dependency_hashes() != LEGACY_PRESENTATION_RECIPE['numerical_dependencies']):
+        return None
+    paths = [Path(plots.__file__), Path(smoking.__file__), Path(__file__),
+             Path(ethnicity_policy.__file__), Path(gender_policy.__file__),
+             plots.REPO_ROOT / 'meta_analysis.py', plots.REPO_ROOT / 'effect_measure.py',
+             plots.REPO_ROOT / 'scripts/subexposure_policy.py',
+             plots.REPO_ROOT / 'scripts/plot_localization.py',
+             plots.REPO_ROOT / 'scripts/diagnostic_style.py',
+             plots.REPO_ROOT / 'static/i18n-translations.json']
+    source_hashes = [LEGACY_PRESENTATION_RECIPE.get(str(path.relative_to(plots.REPO_ROOT)), _hash(path))
+                     for path in paths]
+    return hashlib.sha256(json.dumps([
+        VERSION, selection, ethnicity, gender, mode, disease, str(cache_root.resolve()),
+        source_hashes, [(str(path.relative_to(cache_root)), _hash(path)) for path, _ in caches],
+    ], sort_keys=True).encode()).hexdigest()[:24]
+
+
+def _presentation_digest():
+    paths = [Path(plots.__file__), plots.REPO_ROOT / 'scripts/plot_localization.py',
+             plots.REPO_ROOT / 'scripts/diagnostic_style.py',
+             plots.REPO_ROOT / 'scripts/exposure_taxonomy.py',
+             plots.REPO_ROOT / 'static/i18n-translations.json']
+    return hashlib.sha256(json.dumps([_hash(path) for path in paths]).encode()).hexdigest()
+
+
 def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='all', gender='all'):
     """Read source caches only; default All continues using existing summaries."""
     selection = smoking.normalize_selection(selection)
@@ -64,12 +121,11 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
     caches = plots.inventory(cache_root).get(disease, [])
     digest = hashlib.sha256(json.dumps([
         VERSION, selection, ethnicity, gender, mode, disease, str(cache_root.resolve()),
-        [_hash(path) for path in [Path(plots.__file__), Path(smoking.__file__), Path(__file__),
+        _statistics_renderer_digest(), _numerical_dependency_hashes(),
+        [_hash(path) for path in [Path(smoking.__file__),
          Path(ethnicity_policy.__file__), Path(gender_policy.__file__),
          plots.REPO_ROOT / 'meta_analysis.py', plots.REPO_ROOT / 'effect_measure.py',
-         plots.REPO_ROOT / 'scripts/subexposure_policy.py', plots.REPO_ROOT / 'scripts/plot_localization.py',
-         plots.REPO_ROOT / 'scripts/diagnostic_style.py',
-         plots.REPO_ROOT / 'static/i18n-translations.json']],
+         plots.REPO_ROOT / 'scripts/subexposure_policy.py']],
         [(str(path.relative_to(cache_root)), _hash(path)) for path, _ in caches],
     ], sort_keys=True).encode()).hexdigest()[:24]
     folder = output_root / mode / selection / plots.safe_component(disease) / digest
@@ -77,6 +133,13 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
     with LOCK:
         if manifest_path.is_file():
             return folder, json.loads(manifest_path.read_text())
+        legacy_digest = _legacy_source_digest(cache_root, caches, disease, selection, mode, ethnicity, gender)
+        legacy_folder = folder.parent / legacy_digest if legacy_digest else None
+        if legacy_folder is not None and (legacy_folder / 'summary_manifest.json').is_file():
+            legacy_manifest = json.loads((legacy_folder / 'summary_manifest.json').read_text())
+            if (legacy_manifest.get('source_digest') == legacy_digest
+                    and (legacy_folder / 'summary_rows.json').is_file()):
+                return legacy_folder, legacy_manifest
         datasets = {}
         workbooks = {}
         for dataset, dietary in [('combined', False), ('dietary', True)]:
@@ -110,6 +173,7 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
             'smoking_status_note': NOTE, 'baseline_note': BASELINE_NOTE,
             'population_filter_note': POPULATION_NOTE,
             'include_subexposures': mode, 'source_digest': digest,
+            'statistics_source_digest': digest,
             'eligibility_note': ('Good or Moderate JBI, eligible ratio effect, and reported total sample size. '
                                  + NOTE + ' ' + POPULATION_NOTE + ' ' + BASELINE_NOTE),
             'languages': list(languages), 'scopes': {plots.safe_component(disease): scope},
@@ -134,7 +198,10 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
     filename = entry['locales'][locale]
     target = Path(folder) / filename
     with LOCK:
-        if target.is_file():
+        presentation_path = Path(folder) / 'plot_presentation.json'
+        presentation = json.loads(presentation_path.read_text()) if presentation_path.is_file() else {}
+        signature = _presentation_digest()
+        if target.is_file() and (plot_name not in FORESTS or presentation.get(filename) == signature):
             return target
         data = json.loads((Path(folder) / 'summary_rows.json').read_text())
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -157,6 +224,8 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
             if count != entry['exposure_count'] or not temporary.is_file():
                 raise RuntimeError('Population-filtered plot did not match its saved summary statistics.')
             os.replace(temporary, target)
+            presentation[filename] = signature
+            _write_json(presentation_path, presentation)
             if plot_name in DIAGNOSTICS and temporary.with_suffix('.png').exists():
                 os.replace(temporary.with_suffix('.png'), target.with_suffix('.png'))
         finally:
