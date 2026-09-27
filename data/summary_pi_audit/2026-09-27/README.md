@@ -14,3 +14,5 @@ The targeted renderer reads existing summary workbook cells. Statistical recalcu
 Population-filtered summaries use a separate numerical recipe and figure signature. A source-hash-bound compatibility path reuses existing saved numerical rows when the numerical recipe is unchanged. Only stale forest figures are redrawn; existing diagnostic figures remain reusable.
 
 `integrity_link_repair.json` records three preexisting stale source checksums that caused the saved-view readiness check to return HTTP 503. Their targets exactly match the previously committed release audit and Git contents. Only those checksum links changed; the scientific files did not. `integrity_manifest_preimages.json` preserves the original integrity metadata for replay after commit.
+
+`preexisting_change_check.json` documents the initial unstaged tomato-cache change: executable permission only (100644 to 100755), with bytes identical to Git HEAD. Its mode remains untouched and unstaged. No active manifest references its path or hash, so the published integrity chain does not depend on an uncommitted cache representation.
