@@ -282893,7 +282893,7 @@
         },
         "inversion_applied": false,
         "estimate_identity_digest": "28e109550a470b20696adc5dbbe1a8100f70ab012057f19e09ddcc87cf61e0f3",
-        "estimate_bundle_digest": "0483f08256986ad8615e83d27f98ad19978876de57e74249c31b3c105b4821c7",
+        "estimate_bundle_digest": "253ab6935aa4562c62f50e252dceedd9f421d718520c759fbb4bd48830556674",
         "smoking_status_source_stage": "NA_no_exact_sol_identity",
         "smoking_status_source_identity_digest": null,
         "ethnicity": "Mixed",
@@ -282912,17 +282912,17 @@
         "stratum": null,
         "total_n": 149,
         "cases": 50,
-        "ci_lower": 0.7081406847732531,
-        "ci_upper": 0.9495288358065498,
-        "standard_error": 0.07482870101402582,
+        "ci_lower": null,
+        "ci_upper": null,
+        "standard_error": null,
         "p_value": 0.008,
         "p_value_relation": null,
         "ci_provenance": null,
         "p_value_provenance": null,
-        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-        "ci_source_p_value": 0.008,
-        "ci_source_p_value_role": "exact_two_sided_target_effect",
-        "ci_wald_source_estimate_identity_digest": "28e109550a470b20696adc5dbbe1a8100f70ab012057f19e09ddcc87cf61e0f3",
+        "ci_method": null,
+        "ci_source_p_value": null,
+        "ci_source_p_value_role": null,
+        "ci_wald_source_estimate_identity_digest": null,
         "p_value_method": null,
         "p_source_ci_role": null,
         "p_value_wald_source_estimate_identity_digest": null,
@@ -282935,7 +282935,30 @@
         "ci_confidence_level": 95.0,
         "ci_level_assumed": true,
         "direction_imputed": false,
-        "additional_records": []
+        "additional_records": [],
+        "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+        "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+        "p_value_ci_retraction": {
+          "version": "trend-p-ci-2026-09-27-v1",
+          "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "removed": {
+            "ci_lower": 0.7081406847732531,
+            "ci_upper": 0.9495288358065498,
+            "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+            "ci_source_p_value": 0.008,
+            "ci_source_p_value_role": "exact_two_sided_target_effect",
+            "ci_wald_source_estimate_identity_digest": "28e109550a470b20696adc5dbbe1a8100f70ab012057f19e09ddcc87cf61e0f3",
+            "standard_error": 0.07482870101402582
+          },
+          "source_evidence": [
+            {
+              "field": "study.evidence.p_value.excerpt",
+              "excerpt": "Test for trend: P=0.008.",
+              "matched_p_value": 0.008,
+              "basis": "trend-labelled number matches source p value"
+            }
+          ]
+        }
       },
       "jbi": {
         "checklist_type": "case_control",
@@ -282962,8 +282985,8 @@
         "important quantitative evidence remains missing or invalid: cases, ci_lower, ci_upper, comparison_type, effect_size, effect_type, p_value"
       ],
       "wald_completed_before_parallel_r3_gate": true,
-      "final_status": "INCLUDE_META",
-      "full_text_status": "INCLUDE_META",
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "full_text_status": "ELIGIBLE_NOT_POOLABLE",
       "reaffirms_r2_estimate": false,
       "r2_estimate_identity_digest": "492d50585754a29886649ae58d93605b912bfa3eee4fdff44446438d775fa4eb",
       "r3_estimate_source": "r3_new_estimate_unmatched",
@@ -283122,7 +283145,9 @@
       "third_round_model": "gemini-3.7-flash",
       "source_claude_r2_context_digest": "48fb64a303b04eda49079514308c2c86bbc51746e6a2fb22d57e998a5531628f",
       "poolability_original_status": "INCLUDE_META",
-      "poolability_policy_version": "relaxed-poolability-2026-09-05-v2"
+      "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+      "scientific_pooling_eligible": false,
+      "pooling_reason": "A p value for trend does not supply uncertainty for the selected contrast."
     },
     {
       "context_id": "33916252|Mediterranean diet|Lung and bronchus cancer",

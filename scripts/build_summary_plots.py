@@ -126,7 +126,8 @@ def summarize_cache(
     gender = gender_policy.normalize_selection(gender)
     population_filtered = any(value != "all" for value in (smoking_status, ethnicity, gender))
     payload = json.loads(path.read_text(encoding="utf-8"))
-    rows = payload.get("studies", [])
+    from scripts.trend_ci_policy import guard_row
+    rows = [guard_row(row) for row in payload.get("studies", [])]
     # Match the extracted-study scope before electing smoking-specific estimates.
     # The classifiers read saved evidence without modifying the release caches.
     if ethnicity != "all":

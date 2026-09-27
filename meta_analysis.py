@@ -488,6 +488,9 @@ def perform_meta_analysis(
     """
     Performs random-effects meta-analysis on the provided DataFrame.
     """
+    from scripts.trend_ci_policy import guard_frame, AUDIT_FIELDS as TREND_AUDIT_FIELDS
+    df_all = guard_frame(df_clean if df_all is None else df_all)
+    df_clean = guard_frame(df_clean)
     new_scope = is_new_disease(disease)
     if new_scope:
         df_all = nonmalignant_evidence_rows(df_clean if df_all is None else df_all)
@@ -998,6 +1001,7 @@ def perform_meta_analysis(
             'decision_origin', 'reported_outcome', 'sample_size_scope',
             'shared_outcome_estimate_id', 'broader_outcome_projection',
         ]
+        cols_to_keep.extend(field for field in TREND_AUDIT_FIELDS if field in df_all)
         if new_scope:
             cols_to_keep.extend(field for field in (
                 'final_status', 'final_classification', 'final_decision_source',

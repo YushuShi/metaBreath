@@ -13,6 +13,7 @@ from __future__ import annotations
 from scripts import dietary_only_policy as dietary_policy
 
 from scripts import relaxed_poolability as relaxed_policy
+from scripts import p_value_guard
 
 import copy
 import json
@@ -2803,6 +2804,7 @@ def _normalise_extraction(
     raw: Any,
     *,
     required_source: str | None = None,
+    context: dict[str, Any] | None = None,
     source_text: str | None = None,
     source_identifier: str | None = None,
     source_url: str | None = None,
@@ -2818,6 +2820,8 @@ def _normalise_extraction(
     if isinstance(raw, dict) and any(str(raw.get(k) or "").lower() in {"log", "ln", "log_ratio", "log scale", "log-ratio"} for k in ("ci_scale", "confidence_interval_scale", "effect_scale")):
         raw = dict(raw)
         relaxed_policy.complete(raw, direction=False)
+    raw = copy.deepcopy(raw)
+    p_value_guard.attach_context(raw, context)
     extraction: dict[str, Any] = {}
     numeric = {
         "effect_size",
@@ -3009,6 +3013,15 @@ def _normalise_extraction(
     ):
         if field in raw:
             extraction[field] = copy.deepcopy(raw[field])
+    for field in ("ci_method", "ci_imputed", "ci_source_p_value",
+                  "p_value_ci_retraction", "p_value_ci_ineligible_reason", "p_value_ci_guard_version"):
+        if field in raw:
+            extraction[field] = copy.deepcopy(raw[field])
+    # Field-specific evidence is retained and canonically normalized below.
+    # Carry separate parent/supporting excerpts without copying pre-normalized
+    # evidence fields into a second, diverging replay representation.
+    p_value_guard.attach_context(extraction, {key: value for key, value in raw.items()
+                                             if key not in {"evidence", "extraction_evidence"}})
     add_wald_derivations(extraction)
     try:
         extraction = normalize_and_apply_inversion(extraction)
@@ -3049,6 +3062,7 @@ def _normalise_extraction(
                     _normalise_extraction(
                         record,
                         required_source=required_source,
+                        context=context,
                         source_text=source_text,
                         source_identifier=source_identifier,
                         source_url=source_url,
@@ -3333,6 +3347,7 @@ def validate_second(
             try:
                 extraction = _normalise_extraction(
                     raw.get("extraction"),
+                    context=raw,
                     required_source="abstract",
                     source_text=base.get("_abstract_text") or "",
                     source_identifier=base["pmid"],
@@ -4572,6 +4587,7 @@ def validate_full_text(
                 try:
                     full_extraction = _normalise_extraction(
                         raw.get("extraction"),
+                        context=raw,
                         required_source="full_text",
                         source_text=source_text,
                         source_identifier=source_identifier,

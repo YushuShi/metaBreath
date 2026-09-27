@@ -71,6 +71,7 @@ def effective(item):
  result['poolability_original_status']=result.get('final_status') or result.get('full_text_status') or ('EXCLUDE' if result.get('eligibility')=='EXCLUDE' else 'R2_INCLUDE')
  result['poolability_policy_version']=policy.VERSION
  for e in extraction_list(result):
+  policy.p_value_guard.attach_context(e,result)
   ds.add_wald_derivations(e)
   if ROOT.name=='metaBreath':ds.apply_poolability_policy(e)
   else:policy.complete(e)
