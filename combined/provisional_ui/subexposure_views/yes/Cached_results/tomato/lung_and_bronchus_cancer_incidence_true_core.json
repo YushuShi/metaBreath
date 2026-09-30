@@ -1975,8 +1975,8 @@
         "extraction": {
           "effect_size": 0.3787878787878788,
           "effect_type": "OR",
-          "ci_lower": 0.14998395051334107,
-          "ci_upper": 0.9566374043725311,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.04,
           "total_n": 366,
           "cases": 183,
@@ -2069,8 +2069,8 @@
               "location": "Abstract, sentence 4"
             }
           },
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.04,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "ethnicity": "NA",
           "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
           "ethnicity_supporting_text": "NA",
@@ -2083,14 +2083,14 @@
           "comparison_group": "higher",
           "comparison_labels_imputed": true,
           "reference_group": "lower",
-          "ci_source_p_value_role": "exact_two_sided_target_effect",
-          "standard_error": 0.47268627247114203,
+          "ci_source_p_value_role": null,
+          "standard_error": null,
           "unit": null,
           "scale": null,
           "adjusted_model": null,
           "subgroup": null,
           "stratum": null,
-          "ci_wald_source_estimate_identity_digest": "3737a00189432ff9659292dd1c62ed461e3b474b202289c9a0e781b9bd33a5ad",
+          "ci_wald_source_estimate_identity_digest": null,
           "p_value_method": null,
           "p_source_ci_role": null,
           "p_value_wald_source_estimate_identity_digest": null,
@@ -2160,7 +2160,7 @@
             "p_value_invariant": true
           },
           "estimate_identity_digest": "3737a00189432ff9659292dd1c62ed461e3b474b202289c9a0e781b9bd33a5ad",
-          "estimate_bundle_digest": "182b83a6f1b895c473cfe6fd3711f078f6ce682d2902f6ca173c47e427158a26",
+          "estimate_bundle_digest": "4c9d2bf236a782b94e0203d344031f81dd13f56aad42bad71ea14c366215412f",
           "exposure_measurement_original_fields": {
             "exposure_measurement_type": "dietary_intake"
           },
@@ -2174,7 +2174,60 @@
             "label": "Dietary intake only",
             "reason": "User-approved classification for this exposure; original source classification is retained."
           },
-          "astra_fulltext_quantitative_complete": true
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.14998395051334107,
+              "ci_upper": 0.9566374043725311,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.04,
+              "ci_source_p_value_role": "exact_two_sided_target_effect",
+              "ci_wald_source_estimate_identity_digest": "3737a00189432ff9659292dd1c62ed461e3b474b202289c9a0e781b9bd33a5ad",
+              "standard_error": 0.47268627247114203
+            },
+            "source_evidence": [
+              {
+                "field": "study.evidence.p_value.excerpt",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "study.evidence.effect_size.excerpt",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.effect_size",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.p_value",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.p_value.excerpt",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.effect_size.excerpt",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "case_control",
@@ -2201,9 +2254,9 @@
           "metaBreath-0129"
         ],
         "source_fingerprint": "eca2f7e4a989f7ceb617395f700bcdd760d73c0c0a41e1cda0c87b42f09c8415",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
         "overrides_pending_astra_partial": false
       },
@@ -4635,8 +4688,8 @@
         "extraction": {
           "effect_size": 0.3236245954692557,
           "effect_type": "OR",
-          "ci_lower": 0.1102699328544595,
-          "ci_upper": 0.9497863658888026,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.04,
           "total_n": 366,
           "cases": 183,
@@ -4729,8 +4782,8 @@
               "location": "Abstract, sentence 4"
             }
           },
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.04,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "ethnicity": "NA",
           "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
           "ethnicity_supporting_text": "NA",
@@ -4743,14 +4796,14 @@
           "comparison_group": "higher",
           "comparison_labels_imputed": true,
           "reference_group": "lower",
-          "ci_source_p_value_role": "exact_two_sided_target_effect",
-          "standard_error": 0.5493227945584543,
+          "ci_source_p_value_role": null,
+          "standard_error": null,
           "unit": null,
           "scale": null,
           "adjusted_model": null,
           "subgroup": null,
           "stratum": null,
-          "ci_wald_source_estimate_identity_digest": "cc4f04c2e2c0290a8676dc2236c8b37c2a4664df35a9a9bd1a4481feb472bb72",
+          "ci_wald_source_estimate_identity_digest": null,
           "p_value_method": null,
           "p_source_ci_role": null,
           "p_value_wald_source_estimate_identity_digest": null,
@@ -4820,7 +4873,7 @@
             "p_value_invariant": true
           },
           "estimate_identity_digest": "cc4f04c2e2c0290a8676dc2236c8b37c2a4664df35a9a9bd1a4481feb472bb72",
-          "estimate_bundle_digest": "e12554b0409c095857f9ea8aabd1f7bbbaa479ad7bc406bd59c170216b1887b0",
+          "estimate_bundle_digest": "7ddf5f6174edd8cecd4b094b57bf9a04170a49c4dea21d340f3b276e4ec6ec4d",
           "exposure_measurement_original_fields": {
             "exposure_measurement_type": "dietary_intake"
           },
@@ -4834,7 +4887,60 @@
             "label": "Dietary intake only",
             "reason": "User-approved classification for this exposure; original source classification is retained."
           },
-          "astra_fulltext_quantitative_complete": true
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.1102699328544595,
+              "ci_upper": 0.9497863658888026,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.04,
+              "ci_source_p_value_role": "exact_two_sided_target_effect",
+              "ci_wald_source_estimate_identity_digest": "cc4f04c2e2c0290a8676dc2236c8b37c2a4664df35a9a9bd1a4481feb472bb72",
+              "standard_error": 0.5493227945584543
+            },
+            "source_evidence": [
+              {
+                "field": "study.evidence.p_value.excerpt",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "study.evidence.effect_size.excerpt",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.effect_size",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.p_value",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.p_value.excerpt",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.effect_size.excerpt",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "case_control",
@@ -4861,9 +4967,9 @@
           "metaBreath-0130"
         ],
         "source_fingerprint": "eca2f7e4a989f7ceb617395f700bcdd760d73c0c0a41e1cda0c87b42f09c8415",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
         "overrides_pending_astra_partial": false
       },
@@ -5631,8 +5737,8 @@
         "extraction": {
           "effect_size": 0.42372881355932207,
           "effect_type": "OR",
-          "ci_lower": 0.18672613511512162,
-          "ci_upper": 0.9615478161624015,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.04,
           "total_n": 366,
           "cases": 183,
@@ -5725,8 +5831,8 @@
               "location": "Abstract, sentence 4"
             }
           },
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.04,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "ethnicity": "NA",
           "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
           "ethnicity_supporting_text": "NA",
@@ -5739,14 +5845,14 @@
           "comparison_group": "higher",
           "comparison_labels_imputed": true,
           "reference_group": "lower",
-          "ci_source_p_value_role": "exact_two_sided_target_effect",
-          "standard_error": 0.4180947410817406,
+          "ci_source_p_value_role": null,
+          "standard_error": null,
           "unit": null,
           "scale": null,
           "adjusted_model": null,
           "subgroup": null,
           "stratum": null,
-          "ci_wald_source_estimate_identity_digest": "daf294c2080d0c72041a911b2d41de01d61cb4a0be5379240c1ee073f1c0885b",
+          "ci_wald_source_estimate_identity_digest": null,
           "p_value_method": null,
           "p_source_ci_role": null,
           "p_value_wald_source_estimate_identity_digest": null,
@@ -5816,7 +5922,7 @@
             "p_value_invariant": true
           },
           "estimate_identity_digest": "daf294c2080d0c72041a911b2d41de01d61cb4a0be5379240c1ee073f1c0885b",
-          "estimate_bundle_digest": "fe1908fc096904fb95673a8a6cad8a859eec5698d795e2d45c43eb9fdd35fdeb",
+          "estimate_bundle_digest": "ddca4154ff90df7a3e9f09fc7c07705c0a0a6f7885e7211d204c097ec7112345",
           "exposure_measurement_original_fields": {
             "exposure_measurement_type": "dietary_intake"
           },
@@ -5830,7 +5936,60 @@
             "label": "Dietary intake only",
             "reason": "User-approved classification for this exposure; original source classification is retained."
           },
-          "astra_fulltext_quantitative_complete": true
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.18672613511512162,
+              "ci_upper": 0.9615478161624015,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.04,
+              "ci_source_p_value_role": "exact_two_sided_target_effect",
+              "ci_wald_source_estimate_identity_digest": "daf294c2080d0c72041a911b2d41de01d61cb4a0be5379240c1ee073f1c0885b",
+              "standard_error": 0.4180947410817406
+            },
+            "source_evidence": [
+              {
+                "field": "study.evidence.p_value.excerpt",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "study.evidence.effect_size.excerpt",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.effect_size",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.p_value",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.p_value.excerpt",
+                "excerpt": "P value for trend = 0.04",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.effect_size.excerpt",
+                "excerpt": "Tin miners with reduced intake of tomatoes had statistically significant increased adjusted OR of lung cancer (OR = 2.64, OR = 3.09, OR = 2.36 for the three lowest quartiles of intake; P value for trend = 0.04). This is the first study to demonstrate a protective effect of vegetable intake versus the strong effects of smoking and occupational exposures on lung cancer risk.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "case_control",
@@ -5857,9 +6016,9 @@
           "metaBreath-0131"
         ],
         "source_fingerprint": "eca2f7e4a989f7ceb617395f700bcdd760d73c0c0a41e1cda0c87b42f09c8415",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
         "overrides_pending_astra_partial": false
       },

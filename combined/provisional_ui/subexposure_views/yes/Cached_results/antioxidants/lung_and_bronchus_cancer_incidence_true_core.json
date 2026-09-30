@@ -1538,8 +1538,8 @@
         "extraction": {
           "effect_size": 0.72,
           "effect_type": "RR",
-          "ci_lower": 0.056704408189529217,
-          "ci_upper": 9.142146378942819,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.8,
           "total_n": 728,
           "cases": 42,
@@ -1622,8 +1622,8 @@
               "location": "Abstract, sentence 4"
             }
           },
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.8,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "ethnicity": "NA",
           "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
           "ethnicity_supporting_text": "NA",
@@ -1636,21 +1636,74 @@
           "comparison_group": "higher",
           "comparison_labels_imputed": true,
           "reference_group": "lower",
-          "ci_source_p_value_role": "exact_two_sided_target_effect",
-          "standard_error": 1.2966561010802262,
+          "ci_source_p_value_role": null,
+          "standard_error": null,
           "unit": null,
           "scale": null,
           "adjusted_model": null,
           "subgroup": null,
           "stratum": null,
-          "ci_wald_source_estimate_identity_digest": "6de3b74795b4dfab06e3507ad5d6faa383190705ab8ff3148f64e5c0edd8beba",
+          "ci_wald_source_estimate_identity_digest": null,
           "p_value_method": null,
           "p_source_ci_role": null,
           "p_value_wald_source_estimate_identity_digest": null,
           "inversion_applied": false,
           "estimate_identity_digest": "6de3b74795b4dfab06e3507ad5d6faa383190705ab8ff3148f64e5c0edd8beba",
-          "estimate_bundle_digest": "e5a82936a1cc69f74b12c105773a5544d6d3c8bb0821131256ce528d72c1b6c0",
-          "astra_fulltext_quantitative_complete": true
+          "estimate_bundle_digest": "ae845973abce5ad4691861d749e80f642363e13254dc6fd4e0cfe64a9222568c",
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.056704408189529217,
+              "ci_upper": 9.142146378942819,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.8,
+              "ci_source_p_value_role": "exact_two_sided_target_effect",
+              "ci_wald_source_estimate_identity_digest": "6de3b74795b4dfab06e3507ad5d6faa383190705ab8ff3148f64e5c0edd8beba",
+              "standard_error": 1.2966561010802262
+            },
+            "source_evidence": [
+              {
+                "field": "study.evidence.p_value.excerpt",
+                "excerpt": "or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "study.evidence.effect_size.excerpt",
+                "excerpt": "After multivariate adjustment, catechin intake was not associated with epithelial cancer (risk ratio [RR] from lowest to highest tertile: 1.00, 0.75, 0.94; p for trend: 0.82), or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.effect_size",
+                "excerpt": "After multivariate adjustment, catechin intake was not associated with epithelial cancer (risk ratio [RR] from lowest to highest tertile: 1.00, 0.75, 0.94; p for trend: 0.82), or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.p_value",
+                "excerpt": "or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.p_value.excerpt",
+                "excerpt": "or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.effect_size.excerpt",
+                "excerpt": "After multivariate adjustment, catechin intake was not associated with epithelial cancer (risk ratio [RR] from lowest to highest tertile: 1.00, 0.75, 0.94; p for trend: 0.82), or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "cohort",
@@ -1677,9 +1730,9 @@
           "metaBreath-0020"
         ],
         "source_fingerprint": "ad190d9716487b026d0d0b0d169b92bae18b7144b1be99f5c38c5f96dd525f51",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
         "overrides_pending_astra_partial": false
       },
@@ -3961,8 +4014,8 @@
         "extraction": {
           "effect_size": 0.4,
           "effect_type": "RR",
-          "ci_lower": 0.16683685964395958,
-          "ci_upper": 0.9590206884824499,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.04,
           "total_n": 4538,
           "cases": 117,
@@ -4050,8 +4103,8 @@
               "location": "Abstract, sentence 1"
             }
           },
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.04,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "ethnicity": "NA",
           "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
           "ethnicity_supporting_text": "NA",
@@ -4064,14 +4117,14 @@
           "comparison_group": "higher",
           "comparison_labels_imputed": true,
           "reference_group": "lower",
-          "ci_source_p_value_role": "exact_two_sided_target_effect",
-          "standard_error": 0.4461551882660594,
+          "ci_source_p_value_role": null,
+          "standard_error": null,
           "unit": null,
           "scale": null,
           "adjusted_model": null,
           "subgroup": null,
           "stratum": null,
-          "ci_wald_source_estimate_identity_digest": "a3f50e5fb1f455f3ddaf19b664b8d3e845ce27dd09671fb6e98c3edee17ad23e",
+          "ci_wald_source_estimate_identity_digest": null,
           "p_value_method": null,
           "p_source_ci_role": null,
           "p_value_wald_source_estimate_identity_digest": null,
@@ -4141,8 +4194,61 @@
             "p_value_invariant": true
           },
           "estimate_identity_digest": "a3f50e5fb1f455f3ddaf19b664b8d3e845ce27dd09671fb6e98c3edee17ad23e",
-          "estimate_bundle_digest": "7e7bdf152351bc7e0730d212e335e4cf4814854a1db5efa6585c955ba839f172",
-          "astra_fulltext_quantitative_complete": true
+          "estimate_bundle_digest": "85c66a1b47e4fbb67b846ee776d5ec5eaaaea2bdd71faf2fe7f1048d7c9bb42d",
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.16683685964395958,
+              "ci_upper": 0.9590206884824499,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.04,
+              "ci_source_p_value_role": "exact_two_sided_target_effect",
+              "ci_wald_source_estimate_identity_digest": "a3f50e5fb1f455f3ddaf19b664b8d3e845ce27dd09671fb6e98c3edee17ad23e",
+              "standard_error": 0.4461551882660594
+            },
+            "source_evidence": [
+              {
+                "field": "study.evidence.p_value.excerpt",
+                "excerpt": "2.5 (p value for trend = 0.04)",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "study.evidence.effect_size.excerpt",
+                "excerpt": "Inverse gradients were observed between the intake of carotenoids, vitamin E, and vitamin C and the incidence of lung cancer among nonsmokers, for whom the age-adjusted relative risks of lung cancer in the lowest tertile of intake compared with that in the highest tertile were 2.5 (p value for trend = 0.04), 3.1 (p = 0.12), and 3.1 (p less than 0.01) for the three intakes, respectively.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.effect_size",
+                "excerpt": "Inverse gradients were observed between the intake of carotenoids, vitamin E, and vitamin C and the incidence of lung cancer among nonsmokers, for whom the age-adjusted relative risks of lung cancer in the lowest tertile of intake compared with that in the highest tertile were 2.5 (p value for trend = 0.04), 3.1 (p = 0.12), and 3.1 (p less than 0.01) for the three intakes, respectively.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.p_value",
+                "excerpt": "2.5 (p value for trend = 0.04)",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.p_value.excerpt",
+                "excerpt": "2.5 (p value for trend = 0.04)",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.effect_size.excerpt",
+                "excerpt": "Inverse gradients were observed between the intake of carotenoids, vitamin E, and vitamin C and the incidence of lung cancer among nonsmokers, for whom the age-adjusted relative risks of lung cancer in the lowest tertile of intake compared with that in the highest tertile were 2.5 (p value for trend = 0.04), 3.1 (p = 0.12), and 3.1 (p less than 0.01) for the three intakes, respectively.",
+                "matched_p_value": 0.04,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "cohort",
@@ -4169,9 +4275,9 @@
           "metaBreath-0196"
         ],
         "source_fingerprint": "60432eb416d059f6585a655e69c1cf19d351eb3bdd7bea5237368538c6a35b63",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
         "overrides_pending_astra_partial": false
       },
@@ -5896,8 +6002,8 @@
         "extraction": {
           "effect_size": 0.92,
           "effect_type": "RR",
-          "ci_lower": 0.4826589243039273,
-          "ci_upper": 1.7536192896891871,
+          "ci_lower": null,
+          "ci_upper": null,
           "p_value": 0.8,
           "total_n": 728,
           "cases": 42,
@@ -5980,8 +6086,8 @@
               "location": "Abstract, sentence 4"
             }
           },
-          "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
-          "ci_source_p_value": 0.8,
+          "ci_method": null,
+          "ci_source_p_value": null,
           "ethnicity": "NA",
           "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
           "ethnicity_supporting_text": "NA",
@@ -5994,21 +6100,74 @@
           "comparison_group": "higher",
           "comparison_labels_imputed": true,
           "reference_group": "lower",
-          "ci_source_p_value_role": "exact_two_sided_target_effect",
-          "standard_error": 0.3291200408727649,
+          "ci_source_p_value_role": null,
+          "standard_error": null,
           "unit": null,
           "scale": null,
           "adjusted_model": null,
           "subgroup": null,
           "stratum": null,
-          "ci_wald_source_estimate_identity_digest": "b31756a04b4cf904a47506b82e048565352359192325d5a83e265d67d5e9050c",
+          "ci_wald_source_estimate_identity_digest": null,
           "p_value_method": null,
           "p_source_ci_role": null,
           "p_value_wald_source_estimate_identity_digest": null,
           "inversion_applied": false,
           "estimate_identity_digest": "b31756a04b4cf904a47506b82e048565352359192325d5a83e265d67d5e9050c",
-          "estimate_bundle_digest": "ff57953881a3f01b28b6b181c2ec1244b7c80594ad52880e5a82b961d25aeebe",
-          "astra_fulltext_quantitative_complete": true
+          "estimate_bundle_digest": "2673ecdc6cedb7f2587972be74b713f41ebb69b376f1dfe09f8942416b6fe9ca",
+          "astra_fulltext_quantitative_complete": true,
+          "p_value_ci_ineligible_reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+          "p_value_ci_guard_version": "trend-p-ci-2026-09-27-v1",
+          "p_value_ci_retraction": {
+            "version": "trend-p-ci-2026-09-27-v1",
+            "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
+            "removed": {
+              "ci_lower": 0.4826589243039273,
+              "ci_upper": 1.7536192896891871,
+              "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+              "ci_source_p_value": 0.8,
+              "ci_source_p_value_role": "exact_two_sided_target_effect",
+              "ci_wald_source_estimate_identity_digest": "b31756a04b4cf904a47506b82e048565352359192325d5a83e265d67d5e9050c",
+              "standard_error": 0.3291200408727649
+            },
+            "source_evidence": [
+              {
+                "field": "study.evidence.p_value.excerpt",
+                "excerpt": "or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "study.evidence.effect_size.excerpt",
+                "excerpt": "After multivariate adjustment, catechin intake was not associated with epithelial cancer (risk ratio [RR] from lowest to highest tertile: 1.00, 0.75, 0.94; p for trend: 0.82), or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.effect_size",
+                "excerpt": "After multivariate adjustment, catechin intake was not associated with epithelial cancer (risk ratio [RR] from lowest to highest tertile: 1.00, 0.75, 0.94; p for trend: 0.82), or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_supporting_text.p_value",
+                "excerpt": "or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.p_value.excerpt",
+                "excerpt": "or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              },
+              {
+                "field": "context.extraction_evidence.effect_size.excerpt",
+                "excerpt": "After multivariate adjustment, catechin intake was not associated with epithelial cancer (risk ratio [RR] from lowest to highest tertile: 1.00, 0.75, 0.94; p for trend: 0.82), or lung cancer (RR from lowest to highest tertile: 1.00, 0.72, 0.92; p for trend: 0.80).",
+                "matched_p_value": 0.8,
+                "basis": "trend-labelled number matches source p value"
+              }
+            ]
+          }
         },
         "higher_jbi": {
           "checklist_type": "cohort",
@@ -6035,9 +6194,9 @@
           "metaBreath-0021"
         ],
         "source_fingerprint": "ad190d9716487b026d0d0b0d169b92bae18b7144b1be99f5c38c5f96dd525f51",
-        "selection_poolable_candidate": true,
+        "selection_poolable_candidate": false,
         "protect_adjudicated_quantities": false,
-        "reason": "Use the complete eligible pipeline estimate while the other is excluded or quantitatively incomplete.",
+        "reason": "A p value for trend does not supply uncertainty for the selected contrast.",
         "metadata_fills": [],
         "overrides_pending_astra_partial": false
       },
