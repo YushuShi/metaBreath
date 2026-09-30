@@ -73,6 +73,8 @@ def prepare():
 
 def figures():
  payload=json.loads((AUDIT/'summary_payload.json').read_text());audit=[];reused={}
+ release=json.loads((AUDIT/'refresh.json').read_text())
+ guard_version=release.get('version','trend-p-ci-2026-09-27-v1')
  for scope in payload['scopes']:
   root=ROOT/scope['plot_root'];mp=root/'summary_manifest.json';manifest=json.loads(mp.read_text())
   entry=manifest['scopes'][scope['scope_key']];plots.SUBEXPOSURE_MODE=scope['mode']
@@ -107,11 +109,13 @@ def figures():
     after={str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in (target,target.with_suffix('.png')) if p.exists()}
     audit.append({'scope':scope['scope_key'],'kind':name,'locale':locale,'exposure_count':count,'before':before,'after':after})
    old.update(available=counts.get('en',0)>0,exposure_count=counts.get('en',0),locales=newlocales)
-  manifest['trend_ci_guard_version']='trend-p-ci-2026-09-27-v1'
+  manifest['trend_ci_guard_version']=guard_version
+  manifest['trend_ci_audit']=str((AUDIT/'summary_figure_audit.json').relative_to(ROOT))
   write(mp,manifest)
   print('Updated summary figures:',scope['plot_root'],scope['scope_key'],flush=True)
  write(AUDIT/'summary_figure_audit.json',audit)
  print({'figure_jobs':len(audit),'unique_figure_jobs':len(reused)},flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--figures',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--figures',action='store_true');p.add_argument('--audit-dir',type=Path);a=p.parse_args()
+ if a.audit_dir:AUDIT=a.audit_dir.resolve()
  figures() if a.figures else prepare()

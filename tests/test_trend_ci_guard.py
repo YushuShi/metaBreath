@@ -44,6 +44,29 @@ def test_different_trend_p_does_not_remove_target_interval():
     assert row['ci_lower']==1.2683
 
 
+@pytest.mark.parametrize('excerpt', [
+    'trend test, P = 0.02',
+    'trend test: P = 0.02',
+    'trend test (P = 0.02)',
+    'trend-test, P-value = 0.02',
+])
+def test_punctuation_between_trend_test_and_matching_p_retracts_derived_ci(excerpt):
+    row = extracted(effect_size=.59, ci_lower=.3782624796721628,
+                    ci_upper=.9202604506312536, p_value=.02,
+                    supporting_text={'p_value': excerpt})
+    assert p_value_guard.retract_trend_ci(row)
+    assert row['ci_lower'] is None and row['ci_upper'] is None
+    assert row['p_value_ci_retraction']['source_evidence']
+
+
+def test_unrelated_p_after_trend_test_does_not_retract_derived_ci():
+    row = extracted(effect_size=.59, ci_lower=.3782624796721628,
+                    ci_upper=.9202604506312536, p_value=.02,
+                    supporting_text={'p_value': 'trend test, P = 0.03; selected contrast P = 0.02'})
+    assert not p_value_guard.retract_trend_ci(row)
+    assert row['ci_lower'] == .3782624796721628
+
+
 def test_serialized_wald_marker_without_method_and_reported_control():
     row={'PMID':'16201844','Effect Size':1.15,'Lower CI':.9642,'Upper CI':1.3716,'P Value':.12,'SE':.08989,
          'extraction_supporting_text':{'p_value':'P for trend =0.12','confidence_interval':'Computed from the reported ratio effect and two-sided p value using a95% Wald interval on the log scale.'}}

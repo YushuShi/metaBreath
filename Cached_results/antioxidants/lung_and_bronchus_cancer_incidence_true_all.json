@@ -1064,11 +1064,11 @@
       "reported_effect_type": "RR",
       "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
       "Effect Size": 0.3225806451612903,
-      "Lower CI": 0.07748588090920014,
-      "Upper CI": 1.3429320466087533,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 3.1,
-      "Original Lower CI": 0.7446393155374136,
-      "Original Upper CI": 12.905576967910122,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original P Value": 0.12,
       "P Value": 0.12,
       "P Value Relation": null,
@@ -1086,7 +1086,7 @@
       "Year": "1991",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/1897503/",
       "Effect Type": "RR",
-      "SE": 0.7276957335929475,
+      "SE": null,
       "Sample Size": 4538,
       "Cases": 117,
       "Estimated Cases": null,
@@ -1272,12 +1272,41 @@
         "smoking_status": "the incidence of lung cancer among nonsmokers",
         "exposure_quantification": "the intake of carotenoids, vitamin E, and vitamin C"
       },
-      "policy_poolable": true,
+      "policy_poolable": false,
       "decision_origin": "chatgpt",
       "reported_outcome": "Lung and bronchus cancer",
       "sample_size_scope": null,
       "context_id": "1897503|Antioxidants|Lung and bronchus cancer",
-      "policy_track": "chatgpt"
+      "policy_track": "chatgpt",
+      "p_value_ci_retraction": {
+        "version": "gradient-series-p-ci-2026-09-30-v1",
+        "reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+        "removed": {
+          "Lower CI": 0.07748588090920014,
+          "Upper CI": 1.3429320466087533,
+          "Original Lower CI": 0.7446393155374136,
+          "Original Upper CI": 12.905576967910122,
+          "SE": 0.7276957335929475
+        },
+        "source_evidence": [
+          {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1897503/",
+            "field": "effect_size",
+            "excerpt": "Inverse gradients were observed between the intake of carotenoids, vitamin E, and vitamin C and the incidence of lung cancer among nonsmokers, for whom the age-adjusted relative risks of lung cancer in the lowest tertile of intake compared with that in the highest tertile were 2.5 (p value for trend = 0.04), 3.1 (p = 0.12), and 3.1 (p less than 0.01) for the three intakes, respectively.",
+            "assessment": "The first P value is explicitly for trend. P=.12 occurs in the same three-gradient series, but the abstract does not label its own test. Neither a directly reported CI nor proof of an exact-contrast two-sided P value is present."
+          }
+        ]
+      },
+      "p_value_ci_ineligible_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+      "p_value_ci_guard_version": "gradient-series-p-ci-2026-09-30-v1",
+      "scientific_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "ui_display_only": true,
+      "pooling_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+      "subexposure_pooling_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+      "display_only_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+      "ui_display_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported."
     },
     {
       "Record ID": "29355932:d40b8d4c69d2f644",
@@ -3424,6 +3453,6 @@
     "raw_model_packets_unchanged": true,
     "new_gateway_calls": 0
   },
-  "trend_ci_guard_version": "trend-p-ci-2026-09-27-v1",
-  "trend_ci_audit": "data/trend_ci_audit/2026-09-27/source_evidence.json"
+  "trend_ci_guard_version": "gradient-series-p-ci-2026-09-30-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }

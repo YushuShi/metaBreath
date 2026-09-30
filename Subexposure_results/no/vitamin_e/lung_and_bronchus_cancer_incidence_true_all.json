@@ -3695,11 +3695,11 @@
       "reported_effect_type": "RR",
       "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
       "Effect Size": 0.3225806451612903,
-      "Lower CI": 0.07748588090920014,
-      "Upper CI": 1.3429320466087533,
+      "Lower CI": null,
+      "Upper CI": null,
       "Original Effect Size": 3.1,
-      "Original Lower CI": 0.7446393155374136,
-      "Original Upper CI": 12.905576967910122,
+      "Original Lower CI": null,
+      "Original Upper CI": null,
       "Original P Value": 0.12,
       "P Value": 0.12,
       "P Value Relation": null,
@@ -3717,7 +3717,7 @@
       "Year": "1991",
       "Link": "https://pubmed.ncbi.nlm.nih.gov/1897503/",
       "Effect Type": "RR",
-      "SE": 0.7276957335929475,
+      "SE": null,
       "Sample Size": 4538,
       "Cases": 117,
       "Estimated Cases": null,
@@ -3903,7 +3903,7 @@
         "smoking_status": "the incidence of lung cancer among nonsmokers",
         "exposure_quantification": "the lowest tertile of intake compared with that in the highest tertile"
       },
-      "policy_poolable": true,
+      "policy_poolable": false,
       "decision_origin": "chatgpt",
       "reported_outcome": "Lung and bronchus cancer",
       "sample_size_scope": null,
@@ -3914,8 +3914,36 @@
       "subexposure_inherited": false,
       "include_subexposures": "no",
       "subexposure_projection_id": "8855c84eddddf321d06d59e80606a4c4bb3c372f6cbe883859874cfa8c02828c",
-      "subexposure_pooling_selected": true,
-      "subexposure_original_pool_in_parent_meta_analysis": null
+      "subexposure_pooling_selected": false,
+      "subexposure_original_pool_in_parent_meta_analysis": null,
+      "p_value_ci_retraction": {
+        "version": "gradient-series-p-ci-2026-09-30-v1",
+        "reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+        "removed": {
+          "Lower CI": 0.07748588090920014,
+          "Upper CI": 1.3429320466087533,
+          "Original Lower CI": 0.7446393155374136,
+          "Original Upper CI": 12.905576967910122,
+          "SE": 0.7276957335929475
+        },
+        "source_evidence": [
+          {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1897503/",
+            "field": "effect_size",
+            "excerpt": "Inverse gradients were observed between the intake of carotenoids, vitamin E, and vitamin C and the incidence of lung cancer among nonsmokers, for whom the age-adjusted relative risks of lung cancer in the lowest tertile of intake compared with that in the highest tertile were 2.5 (p value for trend = 0.04), 3.1 (p = 0.12), and 3.1 (p less than 0.01) for the three intakes, respectively.",
+            "assessment": "The first P value is explicitly for trend. P=.12 occurs in the same three-gradient series, but the abstract does not label its own test. Neither a directly reported CI nor proof of an exact-contrast two-sided P value is present."
+          }
+        ]
+      },
+      "p_value_ci_ineligible_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+      "p_value_ci_guard_version": "gradient-series-p-ci-2026-09-30-v1",
+      "scientific_pooling_eligible": false,
+      "display_only": true,
+      "ui_display_only": true,
+      "pooling_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+      "subexposure_pooling_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+      "display_only_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported.",
+      "ui_display_reason": "The reported P value appears in an exposure-gradient series, but its test is not verified for this two-tertile contrast; no source CI was reported."
     },
     {
       "Record ID": "19531680:db89ef3b502ed7f1",
@@ -7737,107 +7765,107 @@
       "subexposure_original_pool_in_parent_meta_analysis": false
     }
   ],
-  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Knekt P et al. (1991) [PMID: 1897503] — Male, never smoker, lowest versus highest tertile of vitamin E intake</th>\n      <td>-1.1314</td>\n      <td>0.7277</td>\n      <td>-2.5576</td>\n      <td>0.2948</td>\n      <td>117.0</td>\n      <td>4538.0</td>\n    </tr>\n    <tr>\n      <th>Yong LC et al. (1997) [PMID: 9247007] — current smoker</th>\n      <td>-1.0217</td>\n      <td>0.4200</td>\n      <td>-1.8448</td>\n      <td>-0.1985</td>\n      <td>248.0</td>\n      <td>10068.0</td>\n    </tr>\n    <tr>\n      <th>Yoon HS et al. (2024) [PMID: 38284815] — Plasma total-tocopherol tertile, T3 versus T1</th>\n      <td>-0.6475</td>\n      <td>0.2721</td>\n      <td>-1.1809</td>\n      <td>-0.1142</td>\n      <td>209.0</td>\n      <td>615.0</td>\n    </tr>\n    <tr>\n      <th>Mahabir S et al. (2008) [PMID: 18546288] — dietary alpha-tocopherol intake, quartile 2 versus quartile 1</th>\n      <td>-0.4426</td>\n      <td>0.1128</td>\n      <td>-0.6636</td>\n      <td>-0.2216</td>\n      <td>1088.0</td>\n      <td>2502.0</td>\n    </tr>\n    <tr>\n      <th>Yang J et al. (2023) [PMID: 36829901] — Dietary vitamin E Q4 mean 13.531 mg/day</th>\n      <td>-0.3211</td>\n      <td>0.0749</td>\n      <td>-0.4679</td>\n      <td>-0.1742</td>\n      <td>1642.0</td>\n      <td>98451.0</td>\n    </tr>\n    <tr>\n      <th>Wu QJ et al. (2015) [PMID: 24916784] — Female, never smoker, 14 mg/day or more versus less than adequate intake</th>\n      <td>-0.2426</td>\n      <td>0.1251</td>\n      <td>-0.4878</td>\n      <td>0.0026</td>\n      <td>481.0</td>\n      <td>72829.0</td>\n    </tr>\n    <tr>\n      <th>Woodson K et al. (1999) [PMID: 10528024] — Male, current smoker, highest versus lowest quintile of serum alpha-tocopherol</th>\n      <td>-0.2107</td>\n      <td>0.0944</td>\n      <td>-0.3957</td>\n      <td>-0.0257</td>\n      <td>1144.0</td>\n      <td>29102.0</td>\n    </tr>\n    <tr>\n      <th>Cho E et al. (2006) [PMID: 16152626] — highest versus lowest quintile of intake from food-only</th>\n      <td>-0.1508</td>\n      <td>0.0674</td>\n      <td>-0.2830</td>\n      <td>-0.0186</td>\n      <td>3206.0</td>\n      <td>430281.0</td>\n    </tr>\n    <tr>\n      <th>Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group et al. (1994) [PMID: 8127329] — Male, current smoker, 50 mg per day</th>\n      <td>-0.0202</td>\n      <td>0.0674</td>\n      <td>-0.1523</td>\n      <td>0.1119</td>\n      <td>876.0</td>\n      <td>29133.0</td>\n    </tr>\n    <tr>\n      <th>Epplein M et al. (2009) [PMID: 19531680] — Male, Plasma alpha-tocopherol tertiles; median concentrations 9,135, 13,249, and 20,212 ng/mL</th>\n      <td>0.0000</td>\n      <td>0.2994</td>\n      <td>-0.5868</td>\n      <td>0.5868</td>\n      <td>116.0</td>\n      <td>229.0</td>\n    </tr>\n    <tr>\n      <th>Slatore CG et al. (2008) [PMID: 17989343] — every 100-mg/d increase in dose</th>\n      <td>0.0475</td>\n      <td>0.0214</td>\n      <td>0.0056</td>\n      <td>0.0894</td>\n      <td>521.0</td>\n      <td>77721.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Yong LC et al. (1997) [PMID: 9247007] — current smoker</th>\n      <td>-1.0217</td>\n      <td>0.4200</td>\n      <td>-1.8448</td>\n      <td>-0.1985</td>\n      <td>248.0</td>\n      <td>10068.0</td>\n    </tr>\n    <tr>\n      <th>Yoon HS et al. (2024) [PMID: 38284815] — Plasma total-tocopherol tertile, T3 versus T1</th>\n      <td>-0.6475</td>\n      <td>0.2721</td>\n      <td>-1.1809</td>\n      <td>-0.1142</td>\n      <td>209.0</td>\n      <td>615.0</td>\n    </tr>\n    <tr>\n      <th>Mahabir S et al. (2008) [PMID: 18546288] — dietary alpha-tocopherol intake, quartile 2 versus quartile 1</th>\n      <td>-0.4426</td>\n      <td>0.1128</td>\n      <td>-0.6636</td>\n      <td>-0.2216</td>\n      <td>1088.0</td>\n      <td>2502.0</td>\n    </tr>\n    <tr>\n      <th>Yang J et al. (2023) [PMID: 36829901] — Dietary vitamin E Q4 mean 13.531 mg/day</th>\n      <td>-0.3211</td>\n      <td>0.0749</td>\n      <td>-0.4679</td>\n      <td>-0.1742</td>\n      <td>1642.0</td>\n      <td>98451.0</td>\n    </tr>\n    <tr>\n      <th>Wu QJ et al. (2015) [PMID: 24916784] — Female, never smoker, 14 mg/day or more versus less than adequate intake</th>\n      <td>-0.2426</td>\n      <td>0.1251</td>\n      <td>-0.4878</td>\n      <td>0.0026</td>\n      <td>481.0</td>\n      <td>72829.0</td>\n    </tr>\n    <tr>\n      <th>Woodson K et al. (1999) [PMID: 10528024] — Male, current smoker, highest versus lowest quintile of serum alpha-tocopherol</th>\n      <td>-0.2107</td>\n      <td>0.0944</td>\n      <td>-0.3957</td>\n      <td>-0.0257</td>\n      <td>1144.0</td>\n      <td>29102.0</td>\n    </tr>\n    <tr>\n      <th>Cho E et al. (2006) [PMID: 16152626] — highest versus lowest quintile of intake from food-only</th>\n      <td>-0.1508</td>\n      <td>0.0674</td>\n      <td>-0.2830</td>\n      <td>-0.0186</td>\n      <td>3206.0</td>\n      <td>430281.0</td>\n    </tr>\n    <tr>\n      <th>Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group et al. (1994) [PMID: 8127329] — Male, current smoker, 50 mg per day</th>\n      <td>-0.0202</td>\n      <td>0.0674</td>\n      <td>-0.1523</td>\n      <td>0.1119</td>\n      <td>876.0</td>\n      <td>29133.0</td>\n    </tr>\n    <tr>\n      <th>Epplein M et al. (2009) [PMID: 19531680] — Male, Plasma alpha-tocopherol tertiles; median concentrations 9,135, 13,249, and 20,212 ng/mL</th>\n      <td>0.0000</td>\n      <td>0.2994</td>\n      <td>-0.5868</td>\n      <td>0.5868</td>\n      <td>116.0</td>\n      <td>229.0</td>\n    </tr>\n    <tr>\n      <th>Slatore CG et al. (2008) [PMID: 17989343] — every 100-mg/d increase in dose</th>\n      <td>0.0475</td>\n      <td>0.0214</td>\n      <td>0.0056</td>\n      <td>0.0894</td>\n      <td>521.0</td>\n      <td>77721.0</td>\n    </tr>\n  </tbody>\n</table>",
   "headline": {
-    "pooled_es": 0.8,
-    "ci_low": 0.69,
-    "ci_upp": 0.92,
-    "pi_low": 0.5,
-    "pi_upp": 1.27,
+    "canonical_rr": {
+      "pooled_es": 0.8064607900658819,
+      "ci_low": 0.6986537569695124,
+      "ci_upp": 0.9309031826219285,
+      "pi_low": 0.5058914873793497,
+      "pi_upp": 1.2856097051223767
+    },
+    "pooled_es": 0.81,
+    "ci_low": 0.7,
+    "ci_upp": 0.93,
+    "pi_low": 0.51,
+    "pi_upp": 1.29,
     "interpretation": "Statistically significant (decreased risk/odds)",
-    "i2": 84.47,
+    "i2": 85.5,
     "tau2": 0.04,
-    "eggers_p": 0.0020518626374598273,
-    "funnel_interpretation": "The significant funnel plot asymmetry (egger's p=0.0021) indicates substantial publication bias in this meta-analysis on Vitamin E and lung and bronchus cancer. This specific pattern suggests that smaller studies with smaller or null effects may be underrepresented, compromising the reliability of the pooled estimate and potentially leading to an overestimation of the true association.",
+    "eggers_p": 0.003313896493988768,
+    "funnel_interpretation": "Egger’s test indicates significant funnel plot asymmetry (p=0.0033) for the meta-analysis of Vitamin E and Lung and bronchus cancer. This finding suggests the presence of small-study effects, which may arise from publication bias or other sources of heterogeneity related to study size. The pooled estimate should therefore be interpreted with appropriate caution.",
     "loo_results": [
       {
-        "omitted": "Knekt P et al. (1991) [PMID: 1897503] — Male, never smoker, lowest versus highest tertile of vitamin E intake",
-        "pooled_es": 0.8064510539247564,
-        "ci_low": 0.6960561768532966,
-        "ci_upp": 0.9343546167731566,
-        "is_significant": true
-      },
-      {
         "omitted": "Yong LC et al. (1997) [PMID: 9247007] — current smoker",
-        "pooled_es": 0.8172760404662758,
-        "ci_low": 0.7145590766077605,
-        "ci_upp": 0.9347584380162913,
+        "pooled_es": 0.8247424044631804,
+        "ci_low": 0.725214042184383,
+        "ci_upp": 0.9379300374147608,
         "is_significant": true
       },
       {
         "omitted": "Yoon HS et al. (2024) [PMID: 38284815] — Plasma total-tocopherol tertile, T3 versus T1",
-        "pooled_es": 0.8179662496710021,
-        "ci_low": 0.7060302407949586,
-        "ci_upp": 0.9476489064370706,
+        "pooled_es": 0.825761190884639,
+        "ci_low": 0.7157909874980525,
+        "ci_upp": 0.9526266134680446,
         "is_significant": true
       },
       {
         "omitted": "Mahabir S et al. (2008) [PMID: 18546288] — dietary alpha-tocopherol intake, quartile 2 versus quartile 1",
-        "pooled_es": 0.8267365179586965,
-        "ci_low": 0.7091203132444867,
-        "ci_upp": 0.963860796765554,
+        "pooled_es": 0.8349400333186566,
+        "ci_low": 0.7187267857393083,
+        "ci_upp": 0.9699441749914354,
         "is_significant": true
       },
       {
         "omitted": "Yang J et al. (2023) [PMID: 36829901] — Dietary vitamin E Q4 mean 13.531 mg/day",
-        "pooled_es": 0.8151199625552664,
-        "ci_low": 0.6920029129027514,
-        "ci_upp": 0.9601412667022563,
+        "pooled_es": 0.8237416595484713,
+        "ci_low": 0.7009748811246606,
+        "ci_upp": 0.968009467881342,
         "is_significant": true
       },
       {
         "omitted": "Wu QJ et al. (2015) [PMID: 24916784] — Female, never smoker, 14 mg/day or more versus less than adequate intake",
-        "pooled_es": 0.7996975184098959,
-        "ci_low": 0.6763032264764814,
-        "ci_upp": 0.9456056039874371,
+        "pooled_es": 0.808340973314535,
+        "ci_low": 0.685072425441133,
+        "ci_upp": 0.9537898547271721,
         "is_significant": true
       },
       {
         "omitted": "Woodson K et al. (1999) [PMID: 10528024] — Male, current smoker, highest versus lowest quintile of serum alpha-tocopherol",
-        "pooled_es": 0.7953776620107762,
-        "ci_low": 0.6710946257271664,
-        "ci_upp": 0.9426772335425058,
+        "pooled_es": 0.8043018778913087,
+        "ci_low": 0.6800794305705034,
+        "ci_upp": 0.9512146400852243,
         "is_significant": true
       },
       {
         "omitted": "Cho E et al. (2006) [PMID: 16152626] — highest versus lowest quintile of intake from food-only",
-        "pooled_es": 0.783909589275364,
-        "ci_low": 0.6593790370237963,
-        "ci_upp": 0.9319590245567556,
+        "pooled_es": 0.7934532359431441,
+        "ci_low": 0.6691215969201639,
+        "ci_upp": 0.940887337258916,
         "is_significant": true
       },
       {
         "omitted": "Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group et al. (1994) [PMID: 8127329] — Male, current smoker, 50 mg per day",
-        "pooled_es": 0.7668812173852619,
-        "ci_low": 0.6492652854437642,
-        "ci_upp": 0.905803551742857,
+        "pooled_es": 0.7763199138380702,
+        "ci_low": 0.659546855003103,
+        "ci_upp": 0.9137676937580322,
         "is_significant": true
       },
       {
         "omitted": "Epplein M et al. (2009) [PMID: 19531680] — Male, Plasma alpha-tocopherol tertiles; median concentrations 9,135, 13,249, and 20,212 ng/mL",
-        "pooled_es": 0.7899230637215572,
-        "ci_low": 0.6737594180323372,
-        "ci_upp": 0.9261146188079011,
+        "pooled_es": 0.7978709149255334,
+        "ci_low": 0.6820177661894108,
+        "ci_upp": 0.9334038326317016,
         "is_significant": true
       },
       {
         "omitted": "Slatore CG et al. (2008) [PMID: 17989343] — every 100-mg/d increase in dose",
-        "pooled_es": 0.7751873627813556,
-        "ci_low": 0.6758146056559007,
-        "ci_upp": 0.8891720338489938,
+        "pooled_es": 0.7810248906367635,
+        "ci_low": 0.6821665012926972,
+        "ci_upp": 0.8942096667576407,
         "is_significant": true
       }
     ],
     "baseline_risk": 0.052,
     "baseline_risk_percent": 5.2,
-    "results_interpretation": "The pooled analysis of 11 studies yielded an overall effect size of 0.8 (95% CI: 0.69–0.92), suggesting that Vitamin E is associated with a lower risk of lung and bronchus cancer. However, this association should be interpreted with caution, as there was very high between-study heterogeneity (I² = 84.47%), reflecting highly inconsistent results across studies.",
-    "n_studies": 11,
-    "total_n": 755469
+    "results_interpretation": "The pooled analysis of 10 studies yielded an overall effect size of 0.81 (95% CI: 0.7–0.93), suggesting that Vitamin E is associated with a lower risk of lung and bronchus cancer. However, this association should be interpreted with caution, as there was very high between-study heterogeneity (I² = 85.50%), reflecting highly inconsistent results across studies.",
+    "n_studies": 10,
+    "total_n": 750931
   },
   "screening_stats": null,
-  "plot_url": "static/vitamin_e/forest_lung_and_bronchus_cancer_incidence_primary.png?t=2999",
-  "funnel_plot_url": "static/vitamin_e/funnel_lung_and_bronchus_cancer_incidence_primary.png?t=2723",
-  "baujat_plot_url": "static/vitamin_e/baujat_lung_and_bronchus_cancer_incidence_primary.png?t=678",
+  "plot_url": "static/gradient_ci_2026_09_30/98bdde662fb67f6c0066/vitamin_e/forest_lung_and_bronchus_cancer_incidence_primary.png?t=8936",
+  "funnel_plot_url": "static/gradient_ci_2026_09_30/98bdde662fb67f6c0066/vitamin_e/funnel_lung_and_bronchus_cancer_incidence_primary.png?t=1878",
+  "baujat_plot_url": "static/gradient_ci_2026_09_30/98bdde662fb67f6c0066/vitamin_e/baujat_lung_and_bronchus_cancer_incidence_primary.png?t=6093",
   "exposure": "Vitamin E",
   "cancer": "Lung and bronchus cancer",
   "outcome": "Incidence",
@@ -7885,5 +7913,7 @@
     "table_rows": 51,
     "pooling_rows": 11,
     "policy": "transitive-child-closure-distinct-populations-v1"
-  }
+  },
+  "trend_ci_guard_version": "gradient-series-p-ci-2026-09-30-v1",
+  "trend_ci_audit": "data/trend_ci_audit/2026-09-30/refresh.json"
 }
