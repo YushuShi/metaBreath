@@ -254,7 +254,8 @@ def app_row(item):
         row['manual_poolable']=False
         row['display_only_reason']=(item.get('provisional_ui_selection') or {}).get('reason') or 'Key numeric disagreement; both track candidates retained for manual review.'
     from scripts.human_evidence_additions import decorate_row
-    return dietary.apply_row(decorate_row(row, record),exposure)
+    from scripts import multicancer_revision
+    return dietary.apply_row(multicancer_revision.decorate_row(decorate_row(row, record), record),exposure)
 
 
 def materialize(groups):
@@ -348,6 +349,16 @@ def main():
         if entry['context_id'] not in known:
             row = merged[entry['context_id']]
             groups[scope(row)].extend(additions.candidates_for_record(row))
+    from scripts import multicancer_revision
+    merged, revision_audit = multicancer_revision.apply_records(merged, COMBINED)
+    revised_ids = {row['context_id'] for row in revision_audit}
+    for key in list(groups):
+        groups[key] = [item for item in groups[key]
+                       if item['source_record']['context_id'] not in revised_ids]
+    for cid in sorted(revised_ids):
+        row = merged[cid]
+        groups[scope(row)].extend(multicancer_revision.candidates_for_record(row))
+    write(AUDIT/'multicancer_revision_application.json', revision_audit)
     records = list(merged.values())
     write(AUDIT/'human_added_evidence_application.json', addition_audit)
     write(AUDIT/'discrepancies.json',differences)

@@ -92,13 +92,13 @@ def test_page_and_home_navigation():
     html = response.get_data(as_text=True)
     assert 'Disease scope' in html and 'Exposure' in html
     assert 'prisma-figure' in html and 'SHA-256' in html
-    assert 'unique publications identified by PMID' in html
+    assert 'Records screened' in html
     from bs4 import BeautifulSoup
     from urllib.parse import parse_qs, urlsplit
     home = BeautifulSoup(client.get('/').get_data(as_text=True), 'html.parser')
     navigation = urlsplit(home.select_one('[data-study-selection-link]')['href'])
     assert navigation.path == '/study-selection'
-    assert parse_qs(navigation.query) == {'smoking_status': ['all'], 'ethnicity': ['all'], 'gender': ['all']}
+    assert parse_qs(navigation.query) == {'smoking_status': ['all'], 'ethnicity': ['all'], 'gender': ['all'], 'include_subexposures': ['yes']}
     assert client.get('/static/study-selection.css').status_code == 200
     assert client.get('/static/study-selection.js').status_code == 200
 
