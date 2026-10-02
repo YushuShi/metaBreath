@@ -1891,10 +1891,8 @@
       "combined_source_estimate_index": 1,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -2020,53 +2018,34 @@
       "adjusted_model": "Smoking-stratified Cox proportional hazards analysis",
       "subgroup": "former smokers",
       "stratum": "former smokers",
-      "manual_review_pending": true,
+      "scientific_pooling_eligible": false,
       "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "cohort",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Unclear",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Unclear",
-            "q11": "Yes",
-            "q12": "NA",
-            "q13": "NA"
-          },
-          "score_percent": 72.7,
-          "grade": "Moderate"
-        },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaBreath-0425"
-        ],
-        "source_fingerprint": "ab508ad95eb7ca0ff01819ecc4aa3876727ff4c83095347569cf6a7c88bbc5d7",
+        "version": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3",
+        "pending": false,
+        "selected_track": "chatgpt",
+        "review_ids": [],
         "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "source_pair_poolability": {
+          "chatgpt": false,
+          "claude_gemini": false
+        },
+        "reason": "Neither pipeline supplies a poolable estimate; the ChatGPT extraction is display only."
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "resolution_kind": "pair_both_not_poolable"
+      },
+      "display_only_reason": "Neither pipeline supports pooling. The ChatGPT extraction is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "DASH diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "df6618307d8c2a71698df666d37071292d5d57c1df046e6b7a20b3e7736d9071",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "df6618307d8c2a71698df666d37071292d5d57c1df046e6b7a20b3e7736d9071"
     },
     {
-      "Record ID": "combined:f0dfd60ff51854a70f4d",
-      "Effect ID": "combined:f0dfd60ff51854a70f4d",
+      "Record ID": "combined:5b56ba02768da35bf36c",
+      "Effect ID": "combined:5b56ba02768da35bf36c",
       "context_id": "26264348|DASH diet|Lung and bronchus cancer",
       "PMID": "26264348",
       "PMCID": "",
@@ -2091,7 +2070,7 @@
       "effect_inverted": false,
       "combined_direction_harmonization": null,
       "P Value": null,
-      "Sample Size": 460770,
+      "Sample Size": null,
       "Cases": null,
       "SE": null,
       "Quality Score": "Moderate",
@@ -2111,93 +2090,73 @@
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "prospective cohort",
-      "Timing": "baseline dietary assessment with median 10.5 years of follow-up",
+      "Design": "Prospective NIH-AARP Diet and Health Study cohort",
+      "Timing": "Median follow-up of 10.5 years",
       "Continent": "North America",
       "Population": "NIH-AARP Diet and Health Study participants",
       "Gender": "Mixed",
       "Ethnicity": "NA",
       "Smoking Status": "previous smoker",
       "Stage": null,
-      "comparison_type": "higher DASH index score vs lower score among former smokers",
+      "comparison_type": null,
       "exposure_measurement_type": "dietary_intake",
-      "exposure_subtype": "dietary_component",
+      "exposure_subtype": "whole_food",
       "extraction_evidence": {
-        "sample_size": {
-          "excerpt": "Baseline dietary intake was assessed in 460 770 participants. Over a median of 10.5 years of follow-up, 9272 incident lung cancer cases occurred.",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-          "location": "abstract, methods"
-        },
+        "sample_size": null,
         "cases": null,
         "effect_size": null,
         "confidence_interval": null,
         "p_value": null,
-        "comparison": {
-          "excerpt": "Total index score analyses stratified by smoking status showed inverse associations with lung cancer for former smokers",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-          "location": "abstract, results"
-        },
+        "comparison": null,
         "design": {
-          "excerpt": "Cox proportional hazards regression was used to estimate hazard ratios (HRs) and confidence intervals (CIs).",
+          "excerpt": "in the NIH-AARP (National Institutes of Health-American Association of Retired Persons) Diet and Health study",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-          "location": "abstract, methods"
+          "location": "Abstract, sentence 3"
         },
         "timing": {
           "excerpt": "Over a median of 10.5 years of follow-up",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-          "location": "abstract, methods"
+          "location": "Abstract, sentence 5"
         },
-        "continent": {
-          "excerpt": "NIH-AARP (National Institutes of Health-American Association of Retired Persons) Diet and Health study",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-          "location": "abstract, methods"
-        },
+        "continent": null,
         "ethnicity": null,
         "gender": null,
         "smoking_status": {
           "excerpt": "Total index score analyses stratified by smoking status showed inverse associations with lung cancer for former smokers",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-          "location": "abstract, results"
+          "location": "Abstract, sentence 9"
         },
         "exposure_quantification": {
-          "excerpt": "Total index score analyses stratified by smoking status",
+          "excerpt": "Dietary Approaches to Stop Hypertension (DASH)",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-          "location": "abstract, results"
+          "location": "Abstract, sentence 3"
         },
         "exposure_measurement": {
-          "excerpt": "Baseline dietary intake was assessed in 460 770 participants.",
+          "excerpt": "Baseline dietary intake was assessed",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-          "location": "abstract, methods"
+          "location": "Abstract, sentence 4"
         }
       },
       "extraction_supporting_text": {
-        "sample_size": "Baseline dietary intake was assessed in 460 770 participants. Over a median of 10.5 years of follow-up, 9272 incident lung cancer cases occurred.",
-        "comparison": "Total index score analyses stratified by smoking status showed inverse associations with lung cancer for former smokers",
-        "design": "Cox proportional hazards regression was used to estimate hazard ratios (HRs) and confidence intervals (CIs).",
+        "design": "in the NIH-AARP (National Institutes of Health-American Association of Retired Persons) Diet and Health study",
         "timing": "Over a median of 10.5 years of follow-up",
-        "continent": "NIH-AARP (National Institutes of Health-American Association of Retired Persons) Diet and Health study",
         "smoking_status": "Total index score analyses stratified by smoking status showed inverse associations with lung cancer for former smokers",
-        "exposure_quantification": "Total index score analyses stratified by smoking status",
-        "exposure_measurement": "Baseline dietary intake was assessed in 460 770 participants."
+        "exposure_quantification": "Dietary Approaches to Stop Hypertension (DASH)",
+        "exposure_measurement": "Baseline dietary intake was assessed"
       },
-      "exposure_measurement_supporting_text": "Baseline dietary intake was assessed in 460 770 participants.",
+      "exposure_measurement_supporting_text": "Baseline dietary intake was assessed",
       "policy_poolable": false,
       "Primary Estimate": false,
       "combined_source_estimate_index": 1,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n"
-      ],
+      "combined_source": "chatgpt",
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -2206,84 +2165,69 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "total_n": 460770,
+        "total_n": null,
         "cases": null,
-        "comparison_type": "higher DASH index score vs lower score among former smokers",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "higher DASH index score",
-        "reference_group": "lower DASH index score",
+        "comparison_type": null,
+        "comparison_direction": null,
+        "comparison_group": null,
+        "reference_group": null,
         "unit": null,
         "scale": null,
-        "adjusted_model": null,
-        "subgroup": "smoking status",
+        "adjusted_model": "Smoking-stratified Cox proportional hazards analysis",
+        "subgroup": "former smokers",
         "stratum": "former smokers",
         "standard_error": null,
-        "design": "prospective cohort",
-        "timing": "baseline dietary assessment with median 10.5 years of follow-up",
+        "design": "Prospective NIH-AARP Diet and Health Study cohort",
+        "timing": "Median follow-up of 10.5 years",
         "continent": "North America",
         "country": null,
         "population": "NIH-AARP Diet and Health Study participants",
         "gender": "Mixed",
         "smoking_status": "previous smoker",
-        "exposure_quantification": "Total DASH index score, analyses stratified by smoking status",
-        "exposure_subtype": "dietary_component",
+        "exposure_quantification": "DASH diet quality index score",
+        "exposure_subtype": "whole_food",
         "exposure_measurement_type": "dietary_intake",
         "needs_inversion": false,
         "p_value_relation": null,
         "evidence": {
-          "sample_size": {
-            "excerpt": "Baseline dietary intake was assessed in 460 770 participants. Over a median of 10.5 years of follow-up, 9272 incident lung cancer cases occurred.",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-            "location": "abstract, methods"
-          },
+          "sample_size": null,
           "cases": null,
           "effect_size": null,
           "confidence_interval": null,
           "p_value": null,
-          "comparison": {
-            "excerpt": "Total index score analyses stratified by smoking status showed inverse associations with lung cancer for former smokers",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-            "location": "abstract, results"
-          },
+          "comparison": null,
           "design": {
-            "excerpt": "Cox proportional hazards regression was used to estimate hazard ratios (HRs) and confidence intervals (CIs).",
+            "excerpt": "in the NIH-AARP (National Institutes of Health-American Association of Retired Persons) Diet and Health study",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-            "location": "abstract, methods"
+            "location": "Abstract, sentence 3"
           },
           "timing": {
             "excerpt": "Over a median of 10.5 years of follow-up",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-            "location": "abstract, methods"
+            "location": "Abstract, sentence 5"
           },
-          "continent": {
-            "excerpt": "NIH-AARP (National Institutes of Health-American Association of Retired Persons) Diet and Health study",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-            "location": "abstract, methods"
-          },
+          "continent": null,
           "ethnicity": null,
           "gender": null,
           "smoking_status": {
             "excerpt": "Total index score analyses stratified by smoking status showed inverse associations with lung cancer for former smokers",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-            "location": "abstract, results"
+            "location": "Abstract, sentence 9"
           },
           "exposure_quantification": {
-            "excerpt": "Total index score analyses stratified by smoking status",
+            "excerpt": "Dietary Approaches to Stop Hypertension (DASH)",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-            "location": "abstract, results"
+            "location": "Abstract, sentence 3"
           },
           "exposure_measurement": {
-            "excerpt": "Baseline dietary intake was assessed in 460 770 participants.",
+            "excerpt": "Baseline dietary intake was assessed",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/26264348/",
-            "location": "abstract, methods"
+            "location": "Abstract, sentence 4"
           }
         },
         "ci_source_p_value": null,
@@ -2294,10 +2238,10 @@
         "p_source_ci_role": null,
         "p_value_wald_source_estimate_identity_digest": null,
         "inversion_applied": false,
-        "estimate_identity_digest": "3de80b5fdea7f14ef21a166b2c2193c67f55d27709f8f614d4730967a03b880c",
-        "estimate_bundle_digest": "506e48947c561d857b61ea37fdc876978a211f40b52267f76cc5d8c4c3a17921",
+        "estimate_identity_digest": "142a9c8cdb94c9f7c67250adf130f964f4d4eae40d4d3d7b4573ed4d37aa8880",
+        "estimate_bundle_digest": "cb5886df9f63e87f10ed49396b4280d81e4288d0ff5aa7bd121d41273ac1f2ce",
         "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "15f677c34b77fa558e926db32c8b7446974992333f319b89eaacffc04cae069a",
+        "smoking_status_source_identity_digest": "4a8b15b2a7bfbc1324989a75f3bac18a37bee5d21250668a1009c07f16d837af",
         "ethnicity": "NA",
         "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
         "ethnicity_supporting_text": "NA",
@@ -2330,57 +2274,38 @@
         "label": "Dietary intake only",
         "reason": "User-approved classification for this exposure; original source classification is retained."
       },
-      "comparison_direction": "higher_vs_lower",
-      "comparison_group": "higher DASH index score",
-      "reference_group": "lower DASH index score",
+      "comparison_direction": null,
+      "comparison_group": null,
+      "reference_group": null,
       "unit": null,
       "scale": null,
-      "adjusted_model": null,
-      "subgroup": "smoking status",
+      "adjusted_model": "Smoking-stratified Cox proportional hazards analysis",
+      "subgroup": "former smokers",
       "stratum": "former smokers",
-      "manual_review_pending": true,
+      "scientific_pooling_eligible": false,
       "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "cohort",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Unclear",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Unclear",
-            "q11": "Yes",
-            "q12": "NA",
-            "q13": "NA"
-          },
-          "score_percent": 72.7,
-          "grade": "Moderate"
-        },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaBreath-0425"
-        ],
-        "source_fingerprint": "ab508ad95eb7ca0ff01819ecc4aa3876727ff4c83095347569cf6a7c88bbc5d7",
+        "version": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3",
+        "pending": false,
+        "selected_track": "chatgpt",
+        "review_ids": [],
         "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "source_pair_poolability": {
+          "chatgpt": false,
+          "claude_gemini": false
+        },
+        "reason": "Neither pipeline supplies a poolable estimate; the ChatGPT extraction is display only."
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": 23960,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "resolution_kind": "pair_both_not_poolable"
+      },
+      "display_only_reason": "Neither pipeline supports pooling. The ChatGPT extraction is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "DASH diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "add87d8f9f7292c3c0b6c449e6559e5bc363f57670f79cc2e11d45ce3ab89913",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "df6618307d8c2a71698df666d37071292d5d57c1df046e6b7a20b3e7736d9071"
     },
     {
       "Record ID": "combined:d85cb15205a613bf8c59",
@@ -3502,12 +3427,8 @@
       "combined_source_estimate_index": 2,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "effect_size",
-        "ci"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -3633,49 +3554,30 @@
       "adjusted_model": "Smoking-stratified Cox proportional hazards analysis",
       "subgroup": "current smokers",
       "stratum": "current smokers",
-      "manual_review_pending": true,
+      "scientific_pooling_eligible": false,
       "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "cohort",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Unclear",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Unclear",
-            "q11": "Yes",
-            "q12": "NA",
-            "q13": "NA"
-          },
-          "score_percent": 72.7,
-          "grade": "Moderate"
-        },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaBreath-0426"
-        ],
-        "source_fingerprint": "ab508ad95eb7ca0ff01819ecc4aa3876727ff4c83095347569cf6a7c88bbc5d7",
+        "version": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3",
+        "pending": false,
+        "selected_track": "chatgpt",
+        "review_ids": [],
         "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "source_pair_poolability": {
+          "chatgpt": false,
+          "claude_gemini": false
+        },
+        "reason": "Neither pipeline supplies a poolable estimate; the ChatGPT extraction is display only."
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "resolution_kind": "pair_both_not_poolable"
+      },
+      "display_only_reason": "Neither pipeline supports pooling. The ChatGPT extraction is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "DASH diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "c38e75cfeb0f6f9bdc9e297cb2774d4912c8a23e1581372d100b69d8d19df144",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "c38e75cfeb0f6f9bdc9e297cb2774d4912c8a23e1581372d100b69d8d19df144"
     },
     {
       "Record ID": "combined:de15c2b2d3e157fbec03",
@@ -4770,12 +4672,8 @@
       "combined_source_estimate_index": 3,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
-      "key_differences": [
-        "total_n",
-        "effect_size",
-        "ci"
-      ],
+      "requires_key_review": false,
+      "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
       "combined_source_extraction": {
@@ -4901,49 +4799,30 @@
       "adjusted_model": "Smoking-stratified Cox proportional hazards analysis",
       "subgroup": "never smokers",
       "stratum": "never smokers",
-      "manual_review_pending": true,
+      "scientific_pooling_eligible": false,
       "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "cohort",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Unclear",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Unclear",
-            "q10": "Unclear",
-            "q11": "Yes",
-            "q12": "NA",
-            "q13": "NA"
-          },
-          "score_percent": 72.7,
-          "grade": "Moderate"
-        },
-        "higher_jbi_grade": "Moderate",
-        "review_ids": [
-          "metaBreath-0427"
-        ],
-        "source_fingerprint": "ab508ad95eb7ca0ff01819ecc4aa3876727ff4c83095347569cf6a7c88bbc5d7",
+        "version": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3",
+        "pending": false,
+        "selected_track": "chatgpt",
+        "review_ids": [],
         "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "source_pair_poolability": {
+          "chatgpt": false,
+          "claude_gemini": false
+        },
+        "reason": "Neither pipeline supplies a poolable estimate; the ChatGPT extraction is display only."
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "resolution_kind": "pair_both_not_poolable"
+      },
+      "display_only_reason": "Neither pipeline supports pooling. The ChatGPT extraction is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "DASH diet",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "e321b49dbcd8298e753251627fd69c6c454bd22bddaf863d1b24ea95977f4847",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "e321b49dbcd8298e753251627fd69c6c454bd22bddaf863d1b24ea95977f4847"
     },
     {
       "Record ID": "combined:aea923d0af6e4cc0aec7",
@@ -5936,9 +5815,10 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "combined_reconciliation": {
     "source": "outputs/track_comparison_2026-09-05/discrepancies.json",
     "original_screening_tracks_unchanged": true
-  }
+  },
+  "pair_nonpoolable_display_policy": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3"
 }

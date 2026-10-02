@@ -488,7 +488,7 @@
       "combined_direction_harmonization": null,
       "P Value": null,
       "Sample Size": 71267,
-      "Cases": 428,
+      "Cases": 428.0,
       "SE": null,
       "Quality Score": "Good",
       "Quality %": 100.0,
@@ -590,7 +590,7 @@
       "combined_source_estimate_index": 1,
       "canonical_track": "combined",
       "combined_source": "chatgpt",
-      "requires_key_review": true,
+      "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
       "combined_p_value_resolution": null,
@@ -707,49 +707,30 @@
       "adjusted_model": "Cox proportional hazards regression adjusted for age, passive smoking, asthma history, occupation, income, total caloric intake, and BMI",
       "subgroup": "Female never smokers",
       "stratum": null,
-      "manual_review_pending": true,
+      "scientific_pooling_eligible": false,
       "provisional_ui_selection": {
-        "version": "provisional-human-review-2026-09-07-v2",
-        "pending": true,
-        "selected_track": null,
-        "extraction": null,
-        "higher_jbi": {
-          "checklist_type": "cohort",
-          "answers": {
-            "q1": "Yes",
-            "q2": "Yes",
-            "q3": "Yes",
-            "q4": "Yes",
-            "q5": "Yes",
-            "q6": "Yes",
-            "q7": "Yes",
-            "q8": "Yes",
-            "q9": "Yes",
-            "q10": "Yes",
-            "q11": "Yes",
-            "q12": "NA",
-            "q13": "NA"
-          },
-          "score_percent": 100.0,
-          "grade": "Good"
-        },
-        "higher_jbi_grade": "Good",
-        "review_ids": [
-          "metaBreath-0326"
-        ],
-        "source_fingerprint": "728b4e8088fb8a5c962ac34cfe3cc55b4a2f3b076b46a103ecade8ba4eb78078",
+        "version": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3",
+        "pending": false,
+        "selected_track": "chatgpt",
+        "review_ids": [],
         "selection_poolable_candidate": false,
-        "protect_adjudicated_quantities": false,
-        "reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates."
+        "source_pair_poolability": {
+          "chatgpt": false,
+          "claude_gemini": false
+        },
+        "reason": "Neither pipeline supplies a poolable estimate; the ChatGPT extraction is display only."
       },
-      "manual_poolable": false,
-      "display_only_reason": "Neither pipeline supplies a complete eligible estimate; retain unpooled review candidates.",
-      "Estimated Cases": null,
+      "subexposure_pooling_selected": false,
+      "display_only": true,
+      "nonpoolable_status_resolution": {
+        "retained_track": "chatgpt",
+        "resolution_kind": "pair_both_not_poolable"
+      },
+      "display_only_reason": "Neither pipeline supports pooling. The ChatGPT extraction is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Vitamin B3",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "1ed3285bf8c817bf6c0ecc474ebc30aa2ff7dde3da54f4b4b70327d428391d38",
-      "subexposure_pooling_selected": false
+      "subexposure_projection_id": "cb98a8c43b1077f0903af7f02642553b6652440953ec7a3931cf9bbf6328c426"
     }
   ],
   "canonical_track": "combined",
@@ -757,11 +738,12 @@
   "plot_url": null,
   "funnel_plot_url": null,
   "baujat_plot_url": null,
-  "requires_key_review": true,
+  "requires_key_review": false,
   "astra_adjudication_version": "provisional-human-review-2026-09-07-v2",
   "subexposure_projection": {
     "mode": "no",
     "table_rows": 2,
     "pooling_rows": 1
-  }
+  },
+  "pair_nonpoolable_display_policy": "provisional-human-review-2026-10-01-nonpoolable-pairs-v3"
 }

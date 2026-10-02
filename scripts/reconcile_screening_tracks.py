@@ -114,11 +114,11 @@ def reconcile_context(gpt,cg):
     retained = {'chatgpt': gpt, 'claude_gemini': cg}.get((resolution or {}).get('retained_track'))
     preferred=human or retained or cg or gpt
     other=cg if preferred is gpt else gpt
-    if (resolution or {}).get('resolution_kind') == 'both_eligible_not_poolable':
+    if resolution:
         record, fills = copy.deepcopy(preferred), []
     else:
         record,fills=policy.merge_missing_fields(preferred,other or {},protected_fields=('jbi','JBI','jbi_answers','jbi_grade','jbi_quality','manual_review','manual_adjudication'))
-    accepted=[];pending=[];discrepancies=[]
+    accepted=[];pending=[];discrepancies=[];nonpoolable_pairs=[]
     if human:
         if not excluded(human):
             for i,extraction in enumerate(policy.extracts(human)):
@@ -128,16 +128,29 @@ def reconcile_context(gpt,cg):
         record.update(eligibility='INCLUDE', final_status='ELIGIBLE_NOT_POOLABLE',
                       full_text_status='ELIGIBLE_NOT_POOLABLE', scientific_pooling_eligible=False,
                       nonpoolable_status_resolution=copy.deepcopy(resolution))
-        record['poolability_reason'] = ('Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display; no manual comparison or pooling is required.' if resolution.get('resolution_kind') == 'both_eligible_not_poolable' else 'EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; no manual comparison is required.')
+        record['poolability_reason'] = ('Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display; no manual comparison or pooling is required.' if resolution.get('resolution_kind') == 'both_eligible_not_poolable' else 'EXCLUDE versus ELIGIBLE_NOT_POOLABLE resolves to eligible, not poolable; the ChatGPT extraction is retained for display.')
         retained_extractions = policy.extracts(retained)
-        if not retained_extractions and resolution.get('resolution_kind') == 'both_eligible_not_poolable':
+        if not retained_extractions:
             retained_extractions = [policy.normalise_estimate({})]
         for index, extraction in enumerate(retained_extractions):
             accepted.append(candidate(record, extraction, resolution['retained_track'], index, source_index=index))
     else:
         for i,pair in enumerate(comparison['pairs']):
             left,right=pair['chatgpt'],pair['claude_gemini']
-            if pair['key_agreement'] and left is not None and right is not None:
+            source_poolability=source_pair_poolability(gpt,cg,left,right,i)
+            if not any(source_poolability.values()):
+                display_source=copy.deepcopy(gpt or record)
+                display_source.update(eligibility='INCLUDE',final_status='ELIGIBLE_NOT_POOLABLE',
+                                      scientific_pooling_eligible=False)
+                accepted.append(candidate(display_source,left or policy.normalise_estimate({}),
+                                          'chatgpt',i,source_index=pair.get('chatgpt_index')))
+                nonpoolable_pairs.append({'pair_index':i,'retained_track':'chatgpt',
+                                          'source_pair_poolability':source_poolability})
+                continue
+            differences=list(pair['differences'])
+            if source_poolability['chatgpt'] != source_poolability['claude_gemini'] and 'poolability_status' not in differences:
+                differences.append('poolability_status')
+            if not differences and left is not None and right is not None:
                 merged,extra_fills=policy.merge_missing_fields(right,left,protected_fields=('jbi','JBI','jbi_answers','jbi_grade','jbi_quality','manual_review','manual_adjudication'))
                 merged=apply_p_resolution(merged,pair.get('p_resolution') or {})
                 if extra_fills or (pair.get('p_resolution') or {}).get('resolution')=='computed_two_sided_wald':
@@ -146,11 +159,11 @@ def reconcile_context(gpt,cg):
             else:
                 for extraction,source,source_record in [(left,'chatgpt',gpt),(right,'claude_gemini',cg)]:
                     if extraction is not None and source_record and not excluded(source_record):
-                        pending.append(candidate(source_record,extraction,source,i,True,pair['differences'],source_index=pair.get(source+'_index')))
+                        pending.append(candidate(source_record,extraction,source,i,True,differences,source_index=pair.get(source+'_index')))
                 exposure,disease,endpoint=scope(context)
                 discrepancies.append({'repo':ROOT.name,'context_id':context.get('context_id'),
                     'pmid':str(context.get('pmid') or ''),'title':context.get('title'),'exposure':exposure,'disease':disease,'endpoint':endpoint,
-                    'estimate_pair':i+1,'key_differences':pair['differences'],
+                    'estimate_pair':i+1,'key_differences':differences,
                     'chatgpt':numeric_snapshot(left),'claude_gemini':numeric_snapshot(right),
                     'chatgpt_status':(gpt or {}).get('final_status'),'claude_gemini_status':(cg or {}).get('final_status'),
                     'chatgpt_estimate_index':pair.get('chatgpt_index'),'claude_gemini_estimate_index':pair.get('claude_gemini_index'),
@@ -161,13 +174,17 @@ def reconcile_context(gpt,cg):
     record['additional_extractions']=[copy.deepcopy(item['extraction']) for item in accepted[1:]]
     record['key_review_candidates']=[{key:copy.deepcopy(value) for key,value in item.items() if key!='source_record'} for item in pending]
     record['requires_key_review']=bool(pending or discrepancies)
+    if nonpoolable_pairs:
+        record['combined_pair_nonpoolable_resolutions']=nonpoolable_pairs
     record['combined_sources']={'chatgpt':{'path':str((SOURCE_DIR/'chatgpt_effective_results.json').relative_to(ROOT)),'context_id':(gpt or {}).get('context_id')},
         'claude_gemini':{'path':str((SOURCE_DIR/'claude_gemini_effective_results.json').relative_to(ROOT)),'context_id':(cg or {}).get('context_id')}}
     record['combined_nonkey_fills']=fills
     if not human and record['requires_key_review'] and not accepted:
         record['eligibility']='INCLUDE';record['final_status']='ELIGIBLE_NOT_POOLABLE'
         record['poolability_reason']='Key numeric results disagree between screening tracks; both candidates are retained for review.'
-    record['combined_numeric_consensus']=bool(accepted) and not record['requires_key_review'] and not resolution
+    record['combined_numeric_consensus']=bool(accepted) and not record['requires_key_review'] and not resolution and not nonpoolable_pairs
+    if not human and not resolution and accepted and not any(app_row(item)['policy_poolable'] for item in accepted):
+        record.update(final_status='ELIGIBLE_NOT_POOLABLE',scientific_pooling_eligible=False)
     record['combined_reconciliation_version']=policy.VERSION
     receipt_fields=[key for key in record if key in {'result_digest','packet_sha256','extraction_sha256','estimate_digest'}]
     if receipt_fields:
@@ -256,6 +273,16 @@ def app_row(item):
     from scripts.human_evidence_additions import decorate_row
     from scripts import multicancer_revision
     return dietary.apply_row(multicancer_revision.decorate_row(decorate_row(row, record), record),exposure)
+
+
+def source_pair_poolability(chatgpt_record, claude_gemini_record,
+                            chatgpt_estimate, claude_gemini_estimate, pair_index=0):
+    """Evaluate each source estimate using the same gates as a cached study row."""
+    sources={'chatgpt':(chatgpt_record,chatgpt_estimate),
+             'claude_gemini':(claude_gemini_record,claude_gemini_estimate)}
+    return {track:bool(isinstance(record,dict) and isinstance(estimate,dict)
+                       and app_row(candidate(record,estimate,track,pair_index))['policy_poolable'])
+            for track,(record,estimate) in sources.items()}
 
 
 def materialize(groups):

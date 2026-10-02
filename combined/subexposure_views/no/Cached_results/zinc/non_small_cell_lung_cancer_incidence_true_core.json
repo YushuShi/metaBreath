@@ -9,8 +9,8 @@
   "outcome": "Incidence",
   "studies": [
     {
-      "Record ID": "combined:f51c8aa733be53b1ee1e",
-      "Effect ID": "combined:f51c8aa733be53b1ee1e",
+      "Record ID": "combined:3dc3db7f23ee65c615c1",
+      "Effect ID": "combined:3dc3db7f23ee65c615c1",
       "context_id": "20638923|Zinc|Non-small cell lung cancer",
       "PMID": "20638923",
       "PMCID": "",
@@ -34,7 +34,7 @@
       "Original Effect Type": "OR",
       "effect_inverted": false,
       "combined_direction_harmonization": null,
-      "P Value": null,
+      "P Value": 0.01,
       "Sample Size": null,
       "Cases": null,
       "SE": null,
@@ -45,25 +45,25 @@
         "q2": "Unclear",
         "q3": "Unclear",
         "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Unclear",
+        "q5": "Unclear",
+        "q6": "Yes",
         "q7": "Unclear",
         "q8": "Yes",
-        "q9": "Unclear",
-        "q10": "Yes",
+        "q9": "Yes",
+        "q10": "Unclear",
         "q11": "NA",
         "q12": "NA",
         "q13": "NA"
       },
-      "Design": "hospital-based case-control",
+      "Design": "hospital-based case-control study",
       "Timing": null,
       "Continent": "Asia",
-      "Population": "hospital-based non-small cell lung cancer cases and controls",
+      "Population": null,
       "Gender": "NA",
       "Ethnicity": "NA",
       "Smoking Status": "NA",
       "Stage": null,
-      "comparison_type": "high vs lower serum zinc concentration",
+      "comparison_type": "serum zinc >1200 ng/ml versus lower serum zinc",
       "exposure_measurement_type": "human_biospecimen",
       "exposure_subtype": "human_biomarker",
       "extraction_evidence": {
@@ -71,47 +71,53 @@
         "cases": null,
         "effect_size": null,
         "confidence_interval": null,
-        "p_value": null,
-        "comparison": {
-          "excerpt": "the ORs of the higher serum Zn (>1200 ng/ml), Se (>50 ng/ml) or Cr(3+) (>600 ng/ml) for NSCLC were all significantly less than 0.20",
+        "p_value": {
+          "excerpt": "the ORs of the higher serum Zn (>1200 ng/ml), Se (>50 ng/ml) or Cr(3+) (>600 ng/ml) for NSCLC were all significantly less than 0.20 (all p<0.01)",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-          "location": "abstract, results"
+          "location": "Results sentence 1"
+        },
+        "comparison": {
+          "excerpt": "higher serum Zn (>1200 ng/ml)",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
+          "location": "Results sentence 1"
         },
         "design": {
-          "excerpt": "Based on a hospital based case-control study, the epidemiological questionnaires were completed by face to face interview",
+          "excerpt": "Based on a hospital based case-control study",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-          "location": "abstract, methods"
+          "location": "Methods sentence"
         },
         "timing": null,
         "continent": {
           "excerpt": "a hospital based case-control study in China",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-          "location": "title"
+          "location": "Title"
         },
         "ethnicity": null,
         "gender": null,
         "smoking_status": null,
         "exposure_quantification": {
-          "excerpt": "the higher serum Zn (>1200 ng/ml)",
+          "excerpt": "serum Zn (>1200 ng/ml)",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-          "location": "abstract, results"
+          "location": "Results sentence 1"
         },
         "exposure_measurement": {
           "excerpt": "serum trace metals were measured by atomic absorption spectrophotometer",
           "source": "abstract",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-          "location": "abstract, methods"
+          "location": "Methods sentence"
         }
       },
       "extraction_supporting_text": {
-        "comparison": "the ORs of the higher serum Zn (>1200 ng/ml), Se (>50 ng/ml) or Cr(3+) (>600 ng/ml) for NSCLC were all significantly less than 0.20",
-        "design": "Based on a hospital based case-control study, the epidemiological questionnaires were completed by face to face interview",
+        "p_value": "the ORs of the higher serum Zn (>1200 ng/ml), Se (>50 ng/ml) or Cr(3+) (>600 ng/ml) for NSCLC were all significantly less than 0.20 (all p<0.01)",
+        "comparison": "higher serum Zn (>1200 ng/ml)",
+        "design": "Based on a hospital based case-control study",
         "continent": "a hospital based case-control study in China",
-        "exposure_quantification": "the higher serum Zn (>1200 ng/ml)",
+        "exposure_quantification": "serum Zn (>1200 ng/ml)",
         "exposure_measurement": "serum trace metals were measured by atomic absorption spectrophotometer"
       },
       "exposure_measurement_supporting_text": "serum trace metals were measured by atomic absorption spectrophotometer",
@@ -119,7 +125,7 @@
       "Primary Estimate": false,
       "combined_source_estimate_index": 0,
       "canonical_track": "combined",
-      "combined_source": "claude_gemini",
+      "combined_source": "chatgpt",
       "requires_key_review": false,
       "key_differences": [],
       "combined_nonkey_fills": [],
@@ -129,72 +135,84 @@
         "effect_type": "OR",
         "ci_lower": null,
         "ci_upper": null,
-        "p_value": null,
+        "p_value": 0.01,
         "total_n": null,
         "cases": null,
-        "comparison_type": "high vs lower serum zinc concentration",
-        "comparison_direction": "higher_vs_lower",
-        "comparison_group": "serum zinc >1200 ng/ml",
-        "reference_group": "lower serum zinc (≤1200 ng/ml)",
-        "unit": "ng/ml",
-        "scale": null,
-        "adjusted_model": null,
-        "subgroup": null,
-        "stratum": null,
-        "standard_error": null,
-        "design": "hospital-based case-control",
+        "comparison_type": "serum zinc >1200 ng/ml versus lower serum zinc",
+        "design": "hospital-based case-control study",
         "timing": null,
         "continent": "Asia",
         "country": "China",
-        "population": "hospital-based non-small cell lung cancer cases and controls",
+        "population": null,
         "gender": "NA",
         "smoking_status": "NA",
-        "exposure_quantification": "serum zinc level >1200 ng/ml measured by atomic absorption spectrophotometer",
+        "exposure_quantification": ">1200 ng/ml",
         "exposure_subtype": "human_biomarker",
         "exposure_measurement_type": "human_biospecimen",
         "needs_inversion": false,
-        "p_value_relation": null,
+        "p_value_relation": "<",
         "evidence": {
           "sample_size": null,
           "cases": null,
           "effect_size": null,
           "confidence_interval": null,
-          "p_value": null,
-          "comparison": {
-            "excerpt": "the ORs of the higher serum Zn (>1200 ng/ml), Se (>50 ng/ml) or Cr(3+) (>600 ng/ml) for NSCLC were all significantly less than 0.20",
+          "p_value": {
+            "excerpt": "the ORs of the higher serum Zn (>1200 ng/ml), Se (>50 ng/ml) or Cr(3+) (>600 ng/ml) for NSCLC were all significantly less than 0.20 (all p<0.01)",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-            "location": "abstract, results"
+            "location": "Results sentence 1"
+          },
+          "comparison": {
+            "excerpt": "higher serum Zn (>1200 ng/ml)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
+            "location": "Results sentence 1"
           },
           "design": {
-            "excerpt": "Based on a hospital based case-control study, the epidemiological questionnaires were completed by face to face interview",
+            "excerpt": "Based on a hospital based case-control study",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-            "location": "abstract, methods"
+            "location": "Methods sentence"
           },
           "timing": null,
           "continent": {
             "excerpt": "a hospital based case-control study in China",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-            "location": "title"
+            "location": "Title"
           },
           "ethnicity": null,
           "gender": null,
           "smoking_status": null,
           "exposure_quantification": {
-            "excerpt": "the higher serum Zn (>1200 ng/ml)",
+            "excerpt": "serum Zn (>1200 ng/ml)",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-            "location": "abstract, results"
+            "location": "Results sentence 1"
           },
           "exposure_measurement": {
             "excerpt": "serum trace metals were measured by atomic absorption spectrophotometer",
             "source": "abstract",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20638923/",
-            "location": "abstract, methods"
+            "location": "Methods sentence"
           }
         },
+        "ethnicity": "NA",
+        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
+        "ethnicity_supporting_text": "NA",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "direction_imputed": false,
+        "comparison_direction": "higher_vs_lower",
+        "comparison_group": "higher",
+        "comparison_labels_imputed": true,
+        "reference_group": "lower",
+        "unit": null,
+        "scale": null,
+        "adjusted_model": null,
+        "subgroup": null,
+        "stratum": null,
+        "standard_error": null,
         "ci_source_p_value": null,
         "ci_method": null,
         "ci_source_p_value_role": null,
@@ -203,33 +221,25 @@
         "p_source_ci_role": null,
         "p_value_wald_source_estimate_identity_digest": null,
         "inversion_applied": false,
-        "estimate_identity_digest": "487a5b6c179b7ea2325b8ddaa5925e784cbec37a24a7d851178018eba2ab3d2c",
-        "estimate_bundle_digest": "4543f18e5836c2ac3742184b55cf0da148bed27c4ae88cce9ecd5c3f8e6b486e",
-        "smoking_status_source_stage": "second",
-        "smoking_status_source_identity_digest": "543fb9ef1b6d10efbcc08156c323a7b179211d1e5cb3ec177e96615e2b7ffbaf",
-        "ethnicity": "NA",
-        "ethnicity_basis": "NA: no field-specific ethnicity evidence was available",
-        "ethnicity_supporting_text": "NA",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "reported_effect_type": "OR",
-        "direction_imputed": false
+        "estimate_identity_digest": "f819c3e9b2084035e90d745013b06a3d3efc60a07cdeb896d9a92afafd96285c",
+        "estimate_bundle_digest": "bad088c9d949cb51069a5f474b70fb76595484703b7a1396b6364ef00cfbd97a"
       },
       "final_status": "ELIGIBLE_NOT_POOLABLE",
       "direction_imputed": false,
       "comparison_direction": "higher_vs_lower",
-      "comparison_group": "serum zinc >1200 ng/ml",
-      "reference_group": "lower serum zinc (≤1200 ng/ml)",
-      "unit": "ng/ml",
+      "comparison_group": "higher",
+      "reference_group": "lower",
+      "unit": null,
       "scale": null,
       "adjusted_model": null,
       "subgroup": null,
       "stratum": null,
       "scientific_pooling_eligible": false,
       "nonpoolable_status_resolution": {
-        "retained_track": "claude_gemini",
+        "retained_track": "chatgpt",
         "final_status": "ELIGIBLE_NOT_POOLABLE",
         "resolution_kind": "both_eligible_not_poolable",
-        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "display_selection_version": "both-nonpoolable-display-chatgpt-2026-10-01-v2",
         "information_profiles": {
           "chatgpt": {
             "score": 15,
@@ -286,11 +296,11 @@
       "subexposure_pooling_selected": false,
       "display_only": true,
       "manual_review_pending": false,
-      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The more informative single-pipeline record is retained for display only; no manual comparison or pooling is required.",
+      "display_only_reason": "Both pipelines classify this study as eligible, not poolable. The ChatGPT extraction is retained for display only; no manual comparison or pooling is required.",
       "subexposure_source": "Zinc",
       "subexposure_inherited": false,
       "include_subexposures": "no",
-      "subexposure_projection_id": "0c7429e44f0dad475145022f7fb9caca27ff130bd78d3f495f99e55f9c4ac7f0"
+      "subexposure_projection_id": "aa05121e43660d40129b24732f26d8be4328723f46b830c0a9b855649261026f"
     }
   ],
   "canonical_track": "combined",
@@ -305,5 +315,5 @@
     "table_rows": 1,
     "pooling_rows": 0
   },
-  "both_nonpoolable_display_policy": "both-nonpoolable-display-2026-09-08-v1"
+  "both_nonpoolable_display_policy": "both-nonpoolable-display-chatgpt-2026-10-01-v2"
 }

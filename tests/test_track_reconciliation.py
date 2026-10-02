@@ -36,6 +36,34 @@ class TrackReconciliationTests(unittest.TestCase):
         self.assertEqual({r['Sample Size'] for r in rows},{1000,1001})
         self.assertTrue(all(r['requires_key_review'] and not r['policy_poolable'] for r in rows))
 
+    def test_effect_type_disagreement_is_reviewed_but_spelling_aliases_agree(self):
+        gpt=record();cg=record()
+        cg['extraction']['effect_type']='OR'
+        merged,entries,issues=reconcile.reconcile_context(gpt,cg)
+        self.assertEqual(issues[0]['key_differences'],['effect_type'])
+        self.assertIsNone(merged['extraction'])
+        self.assertTrue(all(not reconcile.app_row(item)['policy_poolable'] for item in entries))
+        cg['extraction']['effect_type']='Relative Risk'
+        merged,_,issues=reconcile.reconcile_context(gpt,cg)
+        self.assertFalse(issues)
+        self.assertEqual(merged['extraction']['effect_type'],'Relative Risk')
+
+    def test_scientific_poolability_disagreement_needs_review_with_equal_numbers(self):
+        gpt=record();cg=record(exposure_classification_ambiguous=True)
+        merged,entries,issues=reconcile.reconcile_context(gpt,cg)
+        self.assertEqual(issues[0]['key_differences'],['poolability_status'])
+        self.assertTrue(merged['requires_key_review'])
+        self.assertTrue(all(not reconcile.app_row(item)['policy_poolable'] for item in entries))
+
+    def test_neither_poolable_pair_displays_chatgpt_without_numeric_agreement(self):
+        gpt=record(jbi={'grade':'Fair'});cg=record(jbi={'grade':'Fair'})
+        cg['extraction']['effect_size']=1.8
+        merged,entries,issues=reconcile.reconcile_context(gpt,cg)
+        self.assertFalse(issues)
+        self.assertEqual(merged['extraction']['effect_size'],gpt['extraction']['effect_size'])
+        self.assertEqual(entries[0]['source'],'chatgpt')
+        self.assertFalse(reconcile.app_row(entries[0])['policy_poolable'])
+
     def test_excluded_counterpart_is_explicitly_reviewed(self):
         a=record(eligibility='EXCLUDE',final_status='EXCLUDE');b=record()
         merged,entries,issues=reconcile.reconcile_context(a,b)
@@ -93,9 +121,11 @@ class TrackReconciliationTests(unittest.TestCase):
     def test_jbi_answers_are_not_synthesized_across_reviewers(self):
         a=record(jbi={'grade':'Good','score_percent':90,'answers':{'q1':'yes','q2':'yes'}})
         b=record(jbi={'grade':'Fair','score_percent':None,'answers':{'q1':'no'}})
-        merged,entries,_=reconcile.reconcile_context(a,b)
+        merged,entries,issues=reconcile.reconcile_context(a,b)
         self.assertEqual(merged['jbi'],b['jbi'])
-        self.assertEqual(entries[0]['source_record']['jbi'],b['jbi'])
+        self.assertEqual(issues[0]['key_differences'],['poolability_status'])
+        self.assertEqual({item['source']:item['source_record']['jbi'] for item in entries},
+                         {'chatgpt':a['jbi'],'claude_gemini':b['jbi']})
         self.assertFalse(any(fill['field'].startswith('jbi') for fill in merged['combined_nonkey_fills']))
         b=record(full_text_pooling_block='Clinical source conflict')
         _,entries,_=reconcile.reconcile_context(b,b)

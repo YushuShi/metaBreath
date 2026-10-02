@@ -47,7 +47,25 @@ def finalized(prior, entry):
     return bool(event and event.get('applied') and not event.get('follow_up_required'))
 
 
-def verify_pair(pair, reviews):
+def frozen_ci_was_retracted(row, prefix, extraction):
+    """Allow only a documented trend-p CI retraction to stale a frozen CI."""
+    event = extraction.get('p_value_ci_retraction') or {}
+    removed = event.get('removed') or {}
+    if not event.get('version') or event.get('version') != extraction.get('p_value_ci_guard_version'):
+        return False
+    if not event.get('reason') or event.get('reason') != extraction.get('p_value_ci_ineligible_reason'):
+        return False
+    try:
+        return all(policy.missing(extraction.get(key))
+                   and not policy.missing(row.get(prefix + ' ' + suffix))
+                   and not policy.missing(removed.get(key))
+                   and float(row[prefix + ' ' + suffix]) == float(removed[key])
+                   for key, suffix in (('ci_lower', 'CI lower'), ('ci_upper', 'CI upper')))
+    except (TypeError, ValueError):
+        return False
+
+
+def verify_pair(pair, reviews, *, verify_numbers=True):
     """Reject a stale queue when source indices or its original numbers changed."""
     for entry in reviews:
         row = entry['source_row']
@@ -56,9 +74,13 @@ def verify_pair(pair, reviews):
             index = row.get(prefix + ' estimate index')
             if not policy.missing(index) and not policy.numeric_equal(index, pair.get(track + '_index'), 'count'):
                 raise ValueError('Source estimate index changed: ' + entry['id'])
-            for key, suffix in [('total_n', 'sample size'), ('effect_size', 'effect size'),
-                                ('ci_lower', 'CI lower'), ('ci_upper', 'CI upper')]:
+            retracted_ci = frozen_ci_was_retracted(row, prefix, extraction)
+            for key, suffix in ([('total_n', 'sample size'), ('effect_size', 'effect size'),
+                                 ('ci_lower', 'CI lower'), ('ci_upper', 'CI upper')]
+                                if verify_numbers else []):
                 column = prefix + ' ' + suffix
+                if retracted_ci and key in ('ci_lower', 'ci_upper'):
+                    continue
                 if column in row and not common.source_value_equal(row[column], extraction.get(key),
                         'count' if key == 'total_n' else 'ratio'):
                     raise ValueError('Source numeric bundle changed: ' + entry['id'] + ' / ' + column)
@@ -70,8 +92,8 @@ def marked_candidate(item, decision, *, allow_pooling=False):
         item['source_record']['jbi'] = copy.deepcopy(decision['higher_jbi'])
     # Human-review status stays pending even when the temporary source rule
     # chooses a complete bundle for pooling.
-    item['requires_key_review'] = not allow_pooling
-    item['manual_review_pending'] = True
+    item['requires_key_review'] = bool(decision['pending'] and not allow_pooling)
+    item['manual_review_pending'] = bool(decision['pending'])
     item['provisional_ui_selection'] = copy.deepcopy(decision)
     return item
 
@@ -108,7 +130,6 @@ def apply_context(prior, tracks, entries):
     for index, reviews in sorted(grouped.items()):
         if not 0 <= index < len(pairs):
             raise ValueError('Pending review pair is absent from current sources: ' + reviews[0]['id'])
-        verify_pair(pairs[index], reviews)
         if any(finalized(prior, review) for review in reviews):
             audit.extend({'id': review['id'], 'context_id': cid, 'pair_index': index,
                           'pending': True, 'changed': False,
@@ -121,6 +142,10 @@ def apply_context(prior, tracks, entries):
         pair = pairs[index]
         decision = provisional.select_pending_pair(a, b, pair.get('chatgpt'),
             pair.get('claude_gemini'), reviews, baseline_estimate=baseline)
+        # Rejected trend-derived CIs can make an old numeric queue snapshot
+        # stale. Resolved display-only pairs still require matching source
+        # estimate indices; pending comparisons require full numeric identity.
+        verify_pair(pair, reviews, verify_numbers=bool(decision['pending']))
         replacements = []
         if decision['protect_adjudicated_quantities']:
             # Neither original source supplies a complete bundle in this case;
@@ -132,6 +157,9 @@ def apply_context(prior, tracks, entries):
             source = copy.deepcopy({'chatgpt': a, 'claude_gemini': b}[track])
             if decision.get('higher_jbi'):
                 source['jbi'] = copy.deepcopy(decision['higher_jbi'])
+            if not decision['pending']:
+                source.update(eligibility='INCLUDE', final_status='ELIGIBLE_NOT_POOLABLE',
+                              scientific_pooling_eligible=False)
             extraction = copy.deepcopy(decision.get('extraction') or {})
             extraction = common.preserve_scientific_gates(extraction,
                 [item.get('extraction') for item in current])
@@ -152,7 +180,7 @@ def apply_context(prior, tracks, entries):
                             for item in current]
         items = [item for item in items if item['pair_index'] != index] + replacements
         audit.extend({'id': review['id'], 'context_id': cid, 'pair_index': index,
-                      'pending': True, 'changed': bool(replacements),
+                      'pending': bool(decision['pending']), 'changed': bool(replacements),
                       'decision': copy.deepcopy(decision), 'reason': decision['reason'],
                       'display_candidates': len(replacements),
                       'pooling_candidates': sum(reconcile.app_row(item)['policy_poolable'] for item in replacements)}
@@ -161,13 +189,14 @@ def apply_context(prior, tracks, entries):
     result = copy.deepcopy(prior)
     # Keep the adjudicated record intact inside the view. The provisional
     # candidates are explicit UI data, never a new final adjudication.
-    result['manual_review_pending'] = True
+    result['manual_review_pending'] = any(item.get('manual_review_pending') for item in items)
+    result['requires_key_review'] = any(item.get('requires_key_review') for item in items)
     result['provisional_ui_candidates'] = [
         {key: copy.deepcopy(value) for key, value in item.items() if key != 'source_record'}
         | {'source_gate_snapshot': abstract.candidate_receipt(item).get('source_gate_snapshot', {}),
            'jbi': copy.deepcopy(item['source_record'].get('jbi'))}
         for item in items]
-    result['provisional_ui_review_ids'] = [entry['id'] for entry in entries]
+    result['provisional_ui_review_ids'] = [event['id'] for event in audit if event['pending']]
     return result, items, audit
 
 
@@ -219,12 +248,16 @@ def build(output, apply=False, summary=True):
             changed_scopes.add(reconcile.scope(original))
     if {row['id'] for row in audit} != set(ids):
         raise ValueError('Pending review rows are missing from saved combined evidence.')
+    pending_ids = {row['id'] for row in audit if row['pending']}
+    pending_entries = [entry for entry in entries if entry['id'] in pending_ids]
     counts = Counter(row['reason'] for row in audit)
     report = {'version': provisional.VERSION, 'repository': ALIAS,
-              'pending_rows': len(entries), 'frozen_pending_rows': frozen_pending_count,
-              'supplemental_pending_rows': len(entries) - frozen_pending_count, 'reason_counts': dict(counts),
+              'pending_rows': len(pending_entries),
+              'frozen_pending_rows': sum(entry['id'] in pending_ids for entry in entries[:frozen_pending_count]),
+              'supplemental_pending_rows': sum(entry['id'] in pending_ids for entry in entries[frozen_pending_count:]),
+              'reason_counts': dict(counts),
               'changed_scopes': len(changed_scopes), 'protected_source_hashes': hashes,
-              'model_calls': 0, 'human_review_rows_resolved': 0}
+              'model_calls': 0, 'human_review_rows_resolved': len(entries) - len(pending_entries)}
     write(output / 'review_audit.json', audit)
     write(output / 'proposed_effective_results.json', {**packet, 'results': results})
     if apply:
@@ -286,7 +319,7 @@ def build(output, apply=False, summary=True):
         write(output / 'review_audit.json', audit)
         write(stage / 'effective_results.json', {**packet, 'results': results,
               'provisional_ui_version': provisional.VERSION})
-        write(stage / 'pending_manifest.json', {'version': provisional.VERSION, 'rows': entries})
+        write(stage / 'pending_manifest.json', {'version': provisional.VERSION, 'rows': pending_entries})
         write(stage / 'review_audit.json', audit)
         if summary:
             from scripts import build_summary_plots as summary_builder
@@ -319,7 +352,8 @@ def build(output, apply=False, summary=True):
         write(stage / 'manifest.json', manifest)
         (stage / 'README.md').write_text(
             '# Saved temporary combined UI view\n\n'
-            'Pending human-review pairs use the complete eligible pipeline when the other is incomplete or excluded; '
+            'Pairs for which neither source is poolable display ChatGPT without entering a pool or the review queue. '
+            'Other pending pairs use the complete eligible pipeline when the other is incomplete or excluded; '
             'when both are complete, ChatGPT is selected. The higher saved JBI assessment is used while pending. '
             'Independent scientific and cohort restrictions still govern pooling. These choices do not resolve reviews.\n\n'
             '`effective_results.json` retains adjudicated records and adds explicit provisional candidates; '
