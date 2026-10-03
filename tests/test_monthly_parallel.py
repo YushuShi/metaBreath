@@ -186,3 +186,104 @@ def test_agreement_does_not_clear_native_human_review_flag(run):
     parallel.run_parallel(root,folder,driver=driver,client=object())
     compared=parallel.read(folder/parallel.COMPARISON)['records'][0]
     assert compared['different_fields']==['human_review_required']
+
+
+def test_loaded_native_driver_executes_empty_r2_without_gateway(tmp_path, monkeypatch):
+    # Native cache recovery accesses sys.modules[__name__] before any request.
+    # A fake driver never exercised the loader registration required here.
+    import sys
+    import hashlib
+    root = Path(__file__).resolve().parents[1]
+    name = "monthly_parallel_native_driver_" + hashlib.sha256(str((root / "scripts/run_claude_gemini_parallel_review.py").resolve()).encode()).hexdigest()[:16]
+    previous = sys.modules.get(name)
+    try:
+        driver = parallel.load_driver(root)
+        assert sys.modules[name] is driver
+        output = tmp_path / "native_parallel"
+        monkeypatch.setattr(driver, "OUTPUT_DIR", output)
+        monkeypatch.setattr(driver, "COST_PATH", output / "ClaudeGeminiCost.txt")
+        packet(output / "r1_pass_candidates.json", {
+            "publication_date_end": "2026-09-30", "articles": [],
+            "candidate_contexts": 0, "candidate_pmids": 0,
+        })
+        packet(output / "r1_pass_packet.json", {
+            "input_digest": "empty-current-month", "pass": 0, "fail": 0,
+            "results": [],
+        })
+        packet(output / "r1_selected_decisions.json", {"results": []})
+        def no_gateway(*args, **kwargs):
+            raise AssertionError("Empty native R2 must not request a model")
+        monkeypatch.setattr(driver, "_configure_client", no_gateway)
+        monkeypatch.setattr(driver, "_call_gateway_json", no_gateway)
+        result = driver.run_r2(output)
+        assert result["status"] == "complete"
+        assert result["completed_contexts"] == 0
+        assert parallel.read(output / "claude_r2_results.json")["results"] == []
+    finally:
+        if previous is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = previous
+
+
+def test_dynamic_driver_registration_isolated_and_rolled_back(tmp_path):
+    import sys
+    roots = [tmp_path / "one", tmp_path / "two"]
+    loaded = []
+    try:
+        for root in roots:
+            script = root / "scripts/run_claude_gemini_parallel_review.py"
+            script.parent.mkdir(parents=True)
+            script.write_text("import sys\nSELF = sys.modules[__name__]\n")
+            driver = parallel.load_driver(root)
+            loaded.append(driver)
+            assert driver.SELF is driver and sys.modules[driver.__name__] is driver
+        assert loaded[0].__name__ != loaded[1].__name__
+        script = roots[0] / "scripts/run_claude_gemini_parallel_review.py"
+        script.write_text("raise RuntimeError('intentional import failure')\n")
+        with pytest.raises(RuntimeError, match="intentional import failure"):
+            parallel.load_driver(roots[0])
+        assert sys.modules[loaded[0].__name__] is loaded[0]
+        sys.modules.pop(loaded[0].__name__)
+        with pytest.raises(RuntimeError, match="intentional import failure"):
+            parallel.load_driver(roots[0])
+        assert loaded[0].__name__ not in sys.modules
+    finally:
+        for driver in loaded:
+            sys.modules.pop(driver.__name__, None)
+
+
+@pytest.mark.parametrize("has_rows", [False, True])
+def test_review_csv_git_roundtrip_preserves_receipt_bytes(run, has_rows):
+    import hashlib
+    import subprocess
+    root, folder, row = run
+    parallel.run_parallel(root, folder, driver=fake_driver(row), client=object())
+    reports = root / "data/monthly_reports" / folder.name
+    result = adjudication.adjudicate_run(folder, reports, execute=False)
+    path = Path(result["csv_path"])
+    if not has_rows:
+        queue.write_review(path, [], context={"run_id": folder.name})
+    else:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            annotated = list(csv.DictReader(stream))
+        annotated[0]["comment"] = "First line\r\nSecond line\rThird line"
+        with path.open("w", encoding="utf-8-sig", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(annotated[0]))
+            writer.writeheader(); writer.writerows(annotated)
+        adjudication.adjudicate_run(folder, reports, execute=False)
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            assert next(csv.DictReader(stream))["comment"] == "First line\nSecond line\nThird line"
+    before = path.read_bytes()
+    assert b"\r\n" not in before
+    checksum = hashlib.sha256(before).hexdigest()
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    (root / ".gitattributes").write_text("* text=auto\n")
+    relative = str(path.relative_to(root))
+    subprocess.run(["git", "-c", "core.autocrlf=input", "add", "--", relative], cwd=root, check=True)
+    staged = subprocess.check_output(["git", "cat-file", "blob", ":" + relative], cwd=root)
+    assert staged == before
+    assert hashlib.sha256(staged).hexdigest() == checksum
+    path.unlink()
+    subprocess.run(["git", "-c", "core.autocrlf=input", "checkout-index", "--", relative], cwd=root, check=True)
+    assert path.read_bytes() == before
