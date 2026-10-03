@@ -179,8 +179,6 @@ def reject_invalid_ncbi_api_key(
     global _ENTREZ_REJECTED_KEY_DIGEST
     if not attempted_api_key or not _ncbi_error_is_http_400(error):
         return False
-    if os.getenv("MONTHLY_REQUIRE_VALID_NCBI_KEY", "false").lower() == "true":
-        return False
     digest = hashlib.sha256(attempted_api_key.encode("utf-8")).hexdigest()
     with _ENTREZ_CONFIGURATION_LOCK:
         first_rejection = _ENTREZ_REJECTED_KEY_DIGEST != digest
@@ -305,26 +303,18 @@ def configure_entrez(*, validate_api_key: bool = True) -> str:
     with _ENTREZ_CONFIGURATION_LOCK:
         load_dotenv(REPO_ROOT / "mykey.env", override=True)
         configure_ncbi_socket_timeout()
-        Entrez.email = os.getenv("NCBI_EMAIL") or os.getenv("PUBMED_EMAIL")
-        requested_key = os.getenv("NCBI_API_KEY") or os.getenv("PUBMED_API_KEY")
+        Entrez.email = (os.getenv("NCBI_EMAIL") or "").strip() or (os.getenv("PUBMED_EMAIL") or "").strip()
+        requested_key = (os.getenv("NCBI_API_KEY") or "").strip() or (os.getenv("PUBMED_API_KEY") or "").strip() or None
         # Keep retries in the explicit paced loops below.
         Entrez.max_tries = 1
-        strict_key = os.getenv("MONTHLY_REQUIRE_VALID_NCBI_KEY", "false").lower() == "true"
         if not Entrez.email:
             raise RuntimeError("NCBI_EMAIL (or PUBMED_EMAIL) is not configured")
         if not requested_key:
             Entrez.api_key = None
-            if strict_key:
-                raise RuntimeError("NCBI_API_KEY is missing; strict monthly validation is enabled")
             return "not_configured"
         key_digest = hashlib.sha256(requested_key.encode("utf-8")).hexdigest()
         if _ENTREZ_REJECTED_KEY_DIGEST == key_digest:
             Entrez.api_key = None
-            if strict_key:
-                raise RuntimeError(
-                    "NCBI_API_KEY was previously rejected with HTTP 400; "
-                    "strict monthly validation is enabled"
-                )
             return "rejected_http_400"
         Entrez.api_key = requested_key
         if not validate_api_key:
@@ -344,11 +334,6 @@ def configure_entrez(*, validate_api_key: bool = True) -> str:
         except Exception as exc:
             if not _ncbi_error_is_http_400(exc):
                 raise RuntimeError(f"NCBI API-key validation failed: {exc}") from exc
-            if strict_key:
-                raise RuntimeError(
-                    "NCBI_API_KEY was rejected with HTTP 400 (expired or invalid); "
-                    "strict monthly validation is enabled"
-                ) from exc
             reject_invalid_ncbi_api_key(exc, requested_key)
             return "rejected_http_400"
 
@@ -1684,6 +1669,7 @@ def _entrez_search_page(
     request_count = 0
     last_error: Exception | None = None
     for attempt in range(4):
+        attempted_api_key = Entrez.api_key
         try:
             request_count += 1
             wait_for_ncbi_request_slot()
@@ -1702,6 +1688,8 @@ def _entrez_search_page(
             return record, request_count
         except Exception as exc:  # pragma: no cover - network retry path
             last_error = exc
+            if reject_invalid_ncbi_api_key(exc, attempted_api_key):
+                continue
             if not _retryable_ncbi_request_failure(exc):
                 break
             if attempt < 3:

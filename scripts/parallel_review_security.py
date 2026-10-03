@@ -23,6 +23,7 @@ GATEWAY_BASE_URL_NAMES = (
     "CORNELL_API_BASE_URL",
     "Cornell_API_Base_URL",
     "API_Base_URI",
+    "API_BASE_URI",
 )
 NCBI_EMAIL_NAMES = ("NCBI_EMAIL", "PUBMED_EMAIL")
 NCBI_KEY_NAMES = ("NCBI_API_KEY", "PUBMED_API_KEY")
@@ -175,6 +176,12 @@ def read_allowed_credentials(
     requested = frozenset(names)
     if not requested <= ALLOWED_CREDENTIAL_NAMES:
         raise RuntimeError("Credential loader requested a non-allowlisted name")
+    # Monthly Actions explicitly supplies repository/environment credentials;
+    # there is no local secret file on a fresh runner. Keep the standalone
+    # historical review's file-only contract outside this authorized mode.
+    if os.getenv("MONTHLY_AUTOMATION_REQUIRE_GATE", "").strip().lower() == "true":
+        return {name: str(os.environ[name]).strip() for name in requested
+                if str(os.environ.get(name) or "").strip()}
     credential_path = authorized_credential_file(path, label)
     flags = os.O_RDONLY
     if hasattr(os, "O_CLOEXEC"):
