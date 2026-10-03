@@ -287,3 +287,20 @@ def test_review_csv_git_roundtrip_preserves_receipt_bytes(run, has_rows):
     path.unlink()
     subprocess.run(["git", "-c", "core.autocrlf=input", "checkout-index", "--", relative], cwd=root, check=True)
     assert path.read_bytes() == before
+
+
+def test_breath_recovery_hook_is_scoped_to_repository_helper(run, monkeypatch):
+    from automation import monthly_breath_recovery
+    root, folder, row = run
+    helper = root / "automation/monthly_breath_recovery.py"
+    helper.parent.mkdir(); helper.write_text("# scoped helper exists\n")
+    driver = fake_driver(row)
+    called = []
+    def recover(actual_driver, output, gateway):
+        called.append((actual_driver, output, gateway))
+        return actual_driver.run_r2(output, client=gateway)
+    monkeypatch.setattr(monthly_breath_recovery, "run_r2", recover)
+    client = object()
+    result = parallel.run_parallel(root, folder, driver=driver, client=client)
+    assert result["complete"]
+    assert called == [(driver, folder / "monthly_parallel", client)]

@@ -299,7 +299,11 @@ def run_parallel(root, run_dir, *, adapter=None, driver=None, client=None):
                 driver.OUTPUT_DIR = output
                 driver.COST_PATH = output / "ClaudeGeminiCost.txt"
                 driver.PUBLICATION_DATE_END = read(run_dir / "candidates.json").get("publication_date_end")
-                driver.run_r2(output, client=gateway)
+                if (root / "automation/monthly_breath_recovery.py").is_file():
+                    from automation.monthly_breath_recovery import run_r2
+                    run_r2(driver, output, gateway)
+                else:
+                    driver.run_r2(output, client=gateway)
                 driver.run_r3(output, client=gateway)
                 driver.write_outputs_and_state(output, stopped_reason="monthly_current_window")
         except Exception as exc:
