@@ -22,7 +22,7 @@ AUDIT = Path('data/claude_gemini_screening/all_history_through_2026-08-29/r1_sel
 R1_MANIFEST = AUDIT.with_name('r1_precedence_manifest.json')
 CAMPAIGN = 'nonmalignant_extension_2026-09-10'
 REASONS = {
-    'S2-REVIEW': 'Review or meta-analysis',
+    'S2-REVIEW': 'Publication is a review or meta-analysis',
     'S2-NONPRIMARY': 'Not an eligible primary study',
     'S2-ANIMAL': 'Animal or laboratory study',
     'S2-EXPOSURE-MISMATCH': 'Exposure outside the review scope',
