@@ -138,8 +138,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         pooledPi: document.getElementById('pooled-pi'),
         pooledPowerPerGroup: document.getElementById('pooled-power-per-group')
     };
-    window.addEventListener('analysissettingsready', () => updateBaselineIncidence());
+    let lastKeepLatestCohort = window.AnalysisSettings?.get().keep_latest_cohort || false;
+    window.addEventListener('analysissettingsready', () => {lastKeepLatestCohort=window.AnalysisSettings.get().keep_latest_cohort;updateBaselineIncidence();});
     window.addEventListener('analysissettingschange', () => {
+        const keepLatest = window.AnalysisSettings.get().keep_latest_cohort;
+        if (keepLatest !== lastKeepLatestCohort) {
+            lastKeepLatestCohort = keepLatest;
+            if (allStudies.length || (elements.loading && !elements.loading.classList.contains('hidden'))) {runAnalysis();return;}
+        }
         updateBaselineIncidence();
         if (currentStudies.length) {
             refreshCaseSelection();
@@ -1150,6 +1156,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function applyFilters() {
+        resetCohortSelectionForFilters();
         const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
         const stage = elements.filterStage ? elements.filterStage.value : 'All';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
@@ -1416,6 +1423,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function refreshCaseSelection() {
+        resetCohortSelectionForFilters();
         window.CaseCounts.rememberSelection(currentStudies);
         renderStudiesTable();
         window.CaseCounts.restoreSelection(currentStudies);
@@ -1428,6 +1436,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     // Render Table
+    function resetCohortSelectionForFilters() {
+        if (!window.AnalysisSettings.get().keep_latest_cohort) return;
+        for (const row of [...allStudies, ...currentStudies]) {
+            row.cohort_latest_excluded = false;
+            delete row.cohort_selection_reason;
+        }
+    }
+
     function renderStudiesTable() {
         if (!elements.studiesTbody) return;
         elements.studiesTbody.innerHTML = '';
@@ -1456,13 +1472,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             const primaryEstimate = isPrimaryPoolingEstimate(study);
             const finalNonpoolable = study.scientific_pooling_eligible === false;
             const jbiEntries = itemizedJbiEntries(study);
-            const isChecked = (!finalNonpoolable && study.smoking_pooling_selected !== false && study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && hasRequiredSampleSize && eligibleEffectMeasurement && passesMinimum) ? 'checked' : '';
+            const isChecked = (study.cohort_latest_excluded !== true && !finalNonpoolable && study.smoking_pooling_selected !== false && study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && hasRequiredSampleSize && eligibleEffectMeasurement && passesMinimum) ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
                 const projectionReason = String(study.smoking_pooling_reason || study.subexposure_pooling_reason || '').trim();
-                if (finalNonpoolable) unselectedReason = 'Eligible but not poolable: displayed as evidence; excluded from pooled estimates.';
+                if (study.cohort_latest_excluded === true) unselectedReason = study.cohort_selection_reason;
+                else if (finalNonpoolable) unselectedReason = 'Eligible but not poolable: displayed as evidence; excluded from pooled estimates.';
                 else if ((study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false) && projectionReason && !['-', 'na', 'n/a', 'none'].includes(projectionReason.toLowerCase())) unselectedReason = projectionReason;
                 else if (!primaryEstimate) unselectedReason = uiText('Additional estimate from this article; one estimate is pooled by default to avoid counting the same participants twice.');
                 else if (!hasRequiredSampleSize) unselectedReason = 'Total sample size is required';
@@ -1489,7 +1506,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${passesMinimum ? '' : 'disabled'} ${isChecked} ${study.display_only === true || study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false || finalNonpoolable || (qualityScore.toLowerCase() === 'fair' && !study.fair_quality_opted_in) ? 'disabled' : ''}></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${passesMinimum && study.cohort_latest_excluded !== true ? '' : 'disabled'} ${isChecked} ${study.display_only === true || study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false || finalNonpoolable || (qualityScore.toLowerCase() === 'fair' && !study.fair_quality_opted_in) ? 'disabled' : ''}></td>
                 <td>${index + 1}</td>
                 <td title="${unselectedReason}">
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
@@ -1723,6 +1740,26 @@ document.addEventListener('DOMContentLoaded', async () => {
             detailsTr.querySelector('[data-ethnicity-support]').textContent = study['Ethnicity Supporting Text'] || '';
             appendDirectionImputationNotice(detailsTr.querySelector('[data-direction-imputation]'), study, true);
 
+            const cohortDetails = document.createElement('div');
+            cohortDetails.className = 'snippet-item cohort-details';
+            const cohortHeading = document.createElement('strong');
+            cohortHeading.textContent = 'Cohort / study name';
+            const cohortValue = document.createElement('div');
+            cohortValue.className = 'notranslate';
+            cohortValue.setAttribute('translate', 'no');
+            cohortValue.textContent = study['Cohort Name'] || 'Not reported';
+            const cohortDate = document.createElement('div');
+            cohortDate.textContent = 'Publication date: ' + (study['Cohort Publication Date'] || 'Not reported');
+            const cohortSource = document.createElement('div');
+            cohortSource.textContent = 'Name source: ' + ({saved_row:'Saved study record',registry_exact_record:'Saved cohort registry for this estimate',registry_publication:'Saved cohort registry for this publication',registry_exact_record_unresolved:'Unresolved for this estimate',unresolved:'Not reported'}[study.cohort_provenance?.identity_source] || 'Not reported');
+            cohortDetails.append(cohortHeading, cohortValue, cohortDate, cohortSource);
+            if (study.cohort_latest_excluded === true) {
+                const cohortReason = document.createElement('div');
+                cohortReason.textContent = study.cohort_selection_reason;
+                cohortDetails.appendChild(cohortReason);
+            }
+            (detailsTr.querySelector('.snippets-container') || detailsTr.querySelector('td'))?.prepend(cohortDetails);
+
             elements.studiesTbody.appendChild(tr);
             elements.studiesTbody.appendChild(detailsTr);
         });
@@ -1904,8 +1941,33 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (notice) notice.classList.toggle('hidden', Boolean(data.headline));
     }
 
+    function mergeCohortSelectionUpdates(data) {
+        if (window.AnalysisSettings.get().keep_latest_cohort && Array.isArray(data.studies)) {
+            const cohortRowKey = row => row.cohort_selection_record_id || row.cohort_record_metadata_id || JSON.stringify(['PMID','Study','Effect Size','Lower CI','Upper CI'].map(key=>String(row[key] ?? '')));
+            const selection = new Map(data.studies.map(row=>[cohortRowKey(row),row]));
+            for (const row of [...allStudies, ...currentStudies]) {
+                const update = selection.get(cohortRowKey(row));
+                if (update) {
+                    for (const field of ['Cohort Name','Cohort Publication Date','cohort_provenance','cohort_ids','cohort_selection_record_id','cohort_record_metadata_id','cohort_record_metadata','cohort_record_metadata_source']) {
+                        if (field in update) row[field] = update[field];
+                    }
+                    if (update.cohort_selection_evaluated === true) {
+                        row.cohort_latest_excluded = update.cohort_latest_excluded === true;
+                        row.cohort_selection_reason = update.cohort_selection_reason;
+                        row.cohort_selection_evaluated = true;
+                    }
+                }
+            }
+            window.CaseCounts.rememberSelection(currentStudies);
+            renderStudiesTable();
+            window.CaseCounts.restoreSelection(currentStudies);
+        }
+    }
+
     function updateResultsUI(data, analysisContext = null) {
         data = window.AnalysisSettings.receive(data);
+        mergeCohortSelectionUpdates(data);
+
         clearPreviousAnalysis(data);
         if (analysisContext) {
             lastAnalysisContext = {

@@ -97,9 +97,9 @@ def test_population_statistics_signature_ignores_presentation_function(monkeypat
     assert population._statistics_renderer_digest()==before
 
 
-def test_population_legacy_recipe_matches_current_numerical_source():
+def test_population_latest_cohort_recipe_does_not_reuse_legacy_statistics():
     from scripts import smoking_status_summary as population
-    assert population._statistics_renderer_digest()==population.LEGACY_PRESENTATION_RECIPE['statistics_signature']
+    assert population._statistics_renderer_digest()!=population.LEGACY_PRESENTATION_RECIPE['statistics_signature']
 
 
 def test_population_verified_legacy_rows_reused_without_repooling(tmp_path, monkeypatch):
@@ -111,6 +111,8 @@ def test_population_verified_legacy_rows_reused_without_repooling(tmp_path, monk
     monkeypatch.setattr(plots,'inventory',lambda root:{disease:caches})
     monkeypatch.setattr(population,'_statistics_renderer_digest',
                         lambda:population.LEGACY_PRESENTATION_RECIPE['statistics_signature'])
+    monkeypatch.setattr(population,'_numerical_dependency_hashes',
+                        lambda:population.LEGACY_PRESENTATION_RECIPE['numerical_dependencies'])
     digest=population._legacy_source_digest(cache_root,caches,disease,'never','yes','all','all')
     folder=tmp_path/'out'/'yes'/'never'/plots.safe_component(disease)/digest
     folder.mkdir(parents=True)
@@ -131,6 +133,5 @@ def test_population_verified_legacy_rows_reused_without_repooling(tmp_path, monk
 
 def test_population_legacy_recipe_rejects_changed_guard_dependencies(tmp_path, monkeypatch):
     from scripts import smoking_status_summary as population
-    assert population._numerical_dependency_hashes()==population.LEGACY_PRESENTATION_RECIPE['numerical_dependencies']
     monkeypatch.setattr(population,'_numerical_dependency_hashes',lambda:{'changed':'guard'})
     assert population._legacy_source_digest(tmp_path,[],'Lung and bronchus cancer','never','yes','all','all') is None

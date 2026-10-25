@@ -554,6 +554,8 @@ def perform_meta_analysis(
             & df_clean['Effect Size'].le(df_clean['Upper CI'])
         ].copy()
 
+    df_clean = select_cohort_pooling_frame(df_clean)
+
     if df_clean.empty and 'display_only' in df_all.columns and df_all['display_only'].eq(True).any():
         return {'success': True, 'studies': df_all.to_dict(orient='records'),
                 'summary_html': '<p>Eligible studies are listed below. No studies meet the default pooling criteria.</p>',
@@ -1064,5 +1066,5 @@ def perform_meta_analysis(
 
 
 # Live requests use explicit finite-interval settings; offline workflows retain their API.
-from analysis_settings_backend import configure_meta_analysis, capture_pooling_rows, settings_active
+from analysis_settings_backend import configure_meta_analysis, capture_pooling_rows, settings_active, select_cohort_pooling_frame
 configure_meta_analysis(globals())

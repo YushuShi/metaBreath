@@ -12,6 +12,7 @@ import tempfile
 import threading
 
 from scripts import build_summary_plots as plots
+from cohort_summary_support import bind_cohort_manifest, cohort_summary_audit
 from scripts import smoking_status_policy as smoking
 from scripts import study_ethnicity_policy as ethnicity_policy
 from scripts import study_gender_policy as gender_policy
@@ -110,7 +111,7 @@ def _presentation_digest():
     return hashlib.sha256(json.dumps([_hash(path) for path in paths]).encode()).hexdigest()
 
 
-def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='all', gender='all'):
+def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='all', gender='all', keep_latest_cohort=False):
     """Read source caches only; default All continues using existing summaries."""
     selection = smoking.normalize_selection(selection)
     ethnicity = ethnicity_policy.normalize_selection(ethnicity)
@@ -119,8 +120,10 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
         raise ValueError('All population filters use the existing summary.')
     cache_root, output_root = Path(cache_root), Path(output_root)
     caches = plots.inventory(cache_root).get(disease, [])
+    registry = plots.REPO_ROOT / 'data/cohort_registry.json'
+    cohort_source = _hash(registry) if keep_latest_cohort and registry.is_file() else None
     digest = hashlib.sha256(json.dumps([
-        VERSION, selection, ethnicity, gender, mode, disease, str(cache_root.resolve()),
+        bool(keep_latest_cohort), cohort_source, VERSION, selection, ethnicity, gender, mode, disease, str(cache_root.resolve()),
         _statistics_renderer_digest(), _numerical_dependency_hashes(),
         [_hash(path) for path in [Path(smoking.__file__),
          Path(ethnicity_policy.__file__), Path(gender_policy.__file__),
@@ -133,7 +136,7 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
     with LOCK:
         if manifest_path.is_file():
             return folder, json.loads(manifest_path.read_text())
-        legacy_digest = _legacy_source_digest(cache_root, caches, disease, selection, mode, ethnicity, gender)
+        legacy_digest = None if keep_latest_cohort else _legacy_source_digest(cache_root, caches, disease, selection, mode, ethnicity, gender)
         legacy_folder = folder.parent / legacy_digest if legacy_digest else None
         if legacy_folder is not None and (legacy_folder / 'summary_manifest.json').is_file():
             legacy_manifest = json.loads((legacy_folder / 'summary_manifest.json').read_text())
@@ -143,7 +146,7 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
         datasets = {}
         workbooks = {}
         for dataset, dietary in [('combined', False), ('dietary', True)]:
-            rows = [plots.summarize_cache(path, disease, exposure, dietary, selection, ethnicity, gender)
+            rows = [plots.summarize_cache(path, disease, exposure, dietary, selection, ethnicity, gender, keep_latest_cohort=keep_latest_cohort)
                     for path, exposure in caches]
             rows = sorted((row for row in rows if row), key=lambda row: row['Pooled RR'])
             datasets[dataset] = rows
@@ -165,7 +168,7 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
             entries[name] = _plot_entry(filename, count, languages)
         scope = {'label': disease, 'cache_count': len(caches), 'workbooks': workbooks, 'plots': entries}
         manifest = {
-            'schema_version': 2, 'canonical_track': 'combined',
+            'keep_latest_cohort': bool(keep_latest_cohort), 'schema_version': 2, 'canonical_track': 'combined',
             'generated_at': datetime.now(timezone.utc).isoformat(),
             'smoking_status': selection, 'smoking_status_label': smoking.SELECTION_LABELS[selection],
             'ethnicity': ethnicity, 'ethnicity_label': ethnicity_policy.SELECTION_LABELS[ethnicity],
@@ -179,6 +182,9 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
             'languages': list(languages), 'scopes': {plots.safe_component(disease): scope},
         }
         _write_json(folder / 'summary_rows.json', datasets)
+        bind_cohort_manifest(manifest, plots.REPO_ROOT, keep_latest_cohort)
+        for scope in manifest.get('scopes', {}).values():
+            scope['cohort_selection'] = cohort_summary_audit(datasets)
         _write_json(manifest_path, manifest)
         return folder, manifest
 
@@ -198,6 +204,7 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
     filename = entry['locales'][locale]
     target = Path(folder) / filename
     with LOCK:
+        plots.KEEP_LATEST_COHORT = bool(manifest.get('keep_latest_cohort'))
         presentation_path = Path(folder) / 'plot_presentation.json'
         presentation = json.loads(presentation_path.read_text()) if presentation_path.is_file() else {}
         signature = _presentation_digest()
@@ -240,6 +247,7 @@ def ensure_workbook(folder, manifest, scope_key, dataset):
         return None
     target = Path(folder) / entry['filename']
     with LOCK:
+        plots.KEEP_LATEST_COHORT = bool(manifest.get('keep_latest_cohort'))
         if not target.is_file():
             data = json.loads((Path(folder) / 'summary_rows.json').read_text())
             from openpyxl import load_workbook

@@ -143,6 +143,17 @@ def active_cache_dir():
     return mode_root if os.path.abspath(CACHE_DIR) == os.path.abspath(PROVISIONAL_UI_DIR) else CACHE_DIR
 
 
+def latest_cohort_mode():
+    """An optional independent mode; absent flags preserve existing summaries."""
+    if not has_request_context():
+        return False
+    value = request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'no'))
+    normalized = str(value).strip().casefold()
+    if normalized not in {'yes', 'true', '1', 'no', 'false', '0'}:
+        raise ValueError('latest_cohort must be yes or no.')
+    return normalized in {'yes', 'true', '1'}
+
+
 def active_plot_dir():
     original = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', 'yes', 'Plot')
     return os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', subexposure_mode(), 'Plot') if os.path.abspath(PLOT_DIR) == os.path.abspath(original) else PLOT_DIR
@@ -236,18 +247,18 @@ def smoking_summary_bundle(disease):
     unfiltered = selection == ethnicity == gender == 'all'
     if is_new_disease(disease):
         mode_root = os.path.join(active_nonmalignant_dir(), 'subexposure_views', subexposure_mode())
-        plot_root = os.path.join(mode_root, 'Plot')
+        plot_root = _cohort_summary_root(os.path.join(mode_root, 'Plot'))
         if unfiltered:
             return plot_root, load_json(os.path.join(plot_root, 'summary_manifest.json'), {})
         from scripts.smoking_status_summary import ensure_view
         return ensure_view(os.path.join(mode_root, 'Cached_results'),
                            os.path.join(active_nonmalignant_dir(), 'Plot', 'smoking_status'),
-                           disease, selection, subexposure_mode(), ethnicity=ethnicity, gender=gender)
+                           disease, selection, subexposure_mode(), ethnicity=ethnicity, gender=gender, keep_latest_cohort=latest_cohort_mode())
     if unfiltered:
         return active_plot_dir(), load_summary_manifest()
     from scripts.smoking_status_summary import ensure_view
     return ensure_view(active_cache_dir(), os.path.join(BASE_DIR, 'Plot', 'smoking_status'),
-                       disease, selection, subexposure_mode(), ethnicity=ethnicity, gender=gender)
+                       disease, selection, subexposure_mode(), ethnicity=ethnicity, gender=gender, keep_latest_cohort=latest_cohort_mode())
 
 
 @app.before_request
@@ -261,13 +272,15 @@ def validate_smoking_selection():
 
 @app.before_request
 def validate_subexposure_mode():
-    try: subexposure_mode()
+    try:
+        subexposure_mode()
+        latest_cohort_mode()
     except ValueError as exc: return jsonify({'error':str(exc)}),400
 
 
 @app.context_processor
 def subexposure_template_context():
-    return {'include_subexposures':subexposure_mode()}
+    return {'include_subexposures':subexposure_mode(), 'latest_cohort': latest_cohort_mode()}
 BUNDLED_VERIFICATIONS_FILE = os.path.join(DATA_DIR, 'verifications.json')
 # Production deployments should point this at durable storage (for example a
 # mounted Render disk). The bundled JSON remains the local-development default
@@ -364,7 +377,7 @@ def get_major_scope_key(disease, scopes=None):
 def load_summary_manifest():
     """Load generated cross-exposure plot metadata without trusting paths from requests."""
     manifest = load_json(active_summary_manifest(), {})
-    return manifest if isinstance(manifest.get('scopes'), dict) else {'scopes': {}}
+    return manifest if isinstance(manifest.get('scopes'), dict) and bool(manifest.get('keep_latest_cohort', False)) == latest_cohort_mode() else {'scopes': {}}
 
 
 def summary_scope_for_label(label, manifest=None):
@@ -1647,6 +1660,40 @@ def get_synonyms():
 @app.route('/static/<path:filename>')
 def serve_static(filename):
     return send_from_directory(STATIC_DIR, filename)
+
+
+
+# Latest-cohort summaries are additive views over the saved release.
+@app.before_request
+def validate_latest_cohort_summary_mode():
+    try:
+        latest_cohort_mode()
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 400
+
+@app.context_processor
+def latest_cohort_template_context():
+    return {'latest_cohort': latest_cohort_mode()}
+
+@app.url_defaults
+def latest_cohort_summary_urls(endpoint, values):
+    if has_request_context() and 'summary' in endpoint:
+        values.setdefault('latest_cohort', 'yes' if latest_cohort_mode() else 'no')
+
+def _cohort_summary_root(root):
+    return os.path.join(root, 'cohort_latest') if latest_cohort_mode() and os.path.basename(root) != 'cohort_latest' else root
+
+_all_records_active_plot_dir = active_plot_dir
+def active_plot_dir(*args, **kwargs):
+    return _cohort_summary_root(_all_records_active_plot_dir(*args, **kwargs))
+
+
+# Every summary/download validates the registry used to generate its values.
+from cohort_summary_support import validate_cohort_summary_file
+_all_records_load_json = load_json
+def load_json(filepath, default_val):
+    payload = _all_records_load_json(filepath, default_val)
+    return validate_cohort_summary_file(filepath, payload, default_val, BASE_DIR, latest_cohort_mode())
 
 # Recompute saved evidence under request-local baseline/display settings.
 from analysis_settings_backend import install_app as install_analysis_settings
