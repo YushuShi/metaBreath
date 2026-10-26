@@ -61,7 +61,7 @@ def test_summary_cohort_and_disease_share_a_row_and_keep_get_state():
         assert response.status_code==200
         html=response.get_data(as_text=True);controls=Controls(html);key='summary-latest-cohort'
         assert key in controls.labels
-        assert controls.controls[key]['aria-describedby'] in controls.ids
+        assert 'aria-describedby' not in controls.controls[key]
         selected=[option['value'] for option in controls.options[key] if 'selected' in option]
         assert selected==[mode]
         assert 'summary-selector-row' in controls.containers[key]
