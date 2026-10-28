@@ -144,10 +144,10 @@ def active_cache_dir():
 
 
 def latest_cohort_mode():
-    """An optional independent mode; absent flags preserve existing summaries."""
+    """Default to the latest poolable publication; explicit no includes earlier records."""
     if not has_request_context():
         return False
-    value = request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'no'))
+    value = request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'yes'))
     normalized = str(value).strip().casefold()
     if normalized not in {'yes', 'true', '1', 'no', 'false', '0'}:
         raise ValueError('latest_cohort must be yes or no.')
@@ -1698,6 +1698,9 @@ def load_json(filepath, default_val):
 # Recompute saved evidence under request-local baseline/display settings.
 from analysis_settings_backend import install_app as install_analysis_settings
 install_analysis_settings(app, meta_analysis, __file__)
+
+from sample_size_summary import install_app as install_sample_size_summary
+install_sample_size_summary(app, globals())
 
 if __name__ == '__main__':
     # Keep local apps on separate ports; preserve PORT for hosted deployments.

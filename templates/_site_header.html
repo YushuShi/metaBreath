@@ -1,3 +1,4 @@
+<script src="/static/sample-size-navigation.js?v=20261027" defer></script>
 {% set nav_scope = selected_scope_key|default(flow_scope_key|default(request.args.get('scope'))) %}
 {% set nav_disease = flow.disease if flow is defined else request.args.get('disease', selected_scope_label|default(None)) %}
 {% set nav_exposure = flow.exposure if flow is defined else request.args.get('exposure') %}
@@ -16,6 +17,7 @@
         {% include '_language_picker.html' %}
         {% include '_subexposure_toggle.html' %}
         <a class="header-action" data-site-link data-study-selection-link href="{{ url_for('study_selection', scope=nav_scope, disease=nav_disease, exposure=nav_exposure, smoking_status=nav_smoking, ethnicity=nav_ethnicity, gender=nav_gender, include_subexposures=include_subexposures, lang=nav_language) }}"{% if request.endpoint == 'study_selection' %} aria-current="page"{% endif %}>Study selection</a>
+        <a class="header-action" data-site-link data-sample-size-link href="/sample-size-summary"{% if request.path == "/sample-size-summary" %} aria-current="page"{% endif %}>Sample size summary</a>
         <a class="header-action" data-site-link href="{{ url_for('summary', scope=nav_scope, disease=nav_disease, exposure=nav_exposure, smoking_status=nav_smoking, ethnicity=nav_ethnicity, gender=nav_gender, include_subexposures=include_subexposures, lang=nav_language) }}"{% if request.endpoint == 'summary' %} aria-current="page"{% endif %}>Summary</a>
         <a class="header-action" data-site-link href="{{ url_for('about', scope=nav_scope, disease=nav_disease, exposure=nav_exposure, smoking_status=nav_smoking, ethnicity=nav_ethnicity, gender=nav_gender, include_subexposures=include_subexposures, lang=nav_language) }}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %}>About</a>
     </nav>
