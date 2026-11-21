@@ -18,7 +18,13 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
+from automation import monthly_profile
+
+
 MODEL_RATES_USD_PER_MILLION: dict[str, dict[str, float]] = {
+    # Cornell gateway model catalog, November 2026 (USD per million tokens).
+    "gpt-6-luna": {"input": 0.10, "cached_input": 0.01, "output": 0.50},
+    "gpt-6.1-sol": {"input": 2.00, "cached_input": 0.10, "output": 10.00},
     "gpt-5.6-luna": {
         "input": 0.20,
         "cached_input": 0.02,
@@ -61,6 +67,18 @@ def canonical_model(model: Any) -> str | None:
         if value == priced_model or value.endswith("/" + priced_model):
             return priced_model
     return None
+
+
+def report_rates(rows):
+    used = {row["model"] for row in rows}
+    if not used:
+        used = (
+            {monthly_profile.MODELS["r1"], monthly_profile.MODELS["sol"]}
+            if monthly_profile.enabled() else {"gpt-5.6-luna", "gpt-5.6-sol"}
+        )
+    for model, rates in MODEL_RATES_USD_PER_MILLION.items():
+        if model in used:
+            yield f"{model} | ${rates['input']:.2f} | ${rates['cached_input']:.2f} | ${rates['output']:.2f}"
 
 
 def estimated_cost_usd(usage: dict[str, Any], model: Any = None) -> float:
@@ -334,7 +352,9 @@ def render_cost_report(
         key=str.casefold,
     )
 
-    summaries = _summarize_usage_rows(rows)
+    summaries = _summarize_usage_rows(
+        {**row, "model": row["model"].rsplit("-", 1)[-1]} for row in rows
+    )
 
     timestamp = updated_at or datetime.now().astimezone().isoformat()
     complete = (output_dir / "final_screening.json").is_file() and (
@@ -363,8 +383,7 @@ def render_cost_report(
         "Rates (USD per 1 million tokens)",
         "--------------------------------",
         "Model | Input | Cached input | Output",
-        "gpt-5.6-luna | $0.20 | $0.02 | $1.20",
-        "gpt-5.6-sol | $5.00 | $0.50 | $30.00",
+        *report_rates(rows),
         "",
         "Per-exposure token and estimated-cost ledger",
         "--------------------------------------------",
@@ -374,8 +393,8 @@ def render_cost_report(
         "Sol reasoning tokens | Sol total tokens | Sol cost | Total cost",
     ]
     for exposure in exposures:
-        luna = _model_summary(summaries, exposure, "gpt-5.6-luna")
-        sol = _model_summary(summaries, exposure, "gpt-5.6-sol")
+        luna = _model_summary(summaries, exposure, "luna")
+        sol = _model_summary(summaries, exposure, "sol")
         luna_cost = float(luna["estimated_cost_usd"])
         sol_cost = float(sol["estimated_cost_usd"])
         lines.append(
@@ -392,12 +411,12 @@ def render_cost_report(
     total_luna = sum(
         float(summary["estimated_cost_usd"])
         for (exposure, model), summary in summaries.items()
-        if model == "gpt-5.6-luna"
+        if model == "luna"
     )
     total_sol = sum(
         float(summary["estimated_cost_usd"])
         for (exposure, model), summary in summaries.items()
-        if model == "gpt-5.6-sol"
+        if model == "sol"
     )
     lines.extend(
         [

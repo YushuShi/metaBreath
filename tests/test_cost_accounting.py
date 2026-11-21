@@ -12,7 +12,11 @@ class CostAccountingTests(unittest.TestCase):
     def test_additional_cost_scope_includes_v2_catalog(self):
         root = Path(__file__).resolve().parents[1]
         exposures = cost_accounting._additional_exposure_names(root)
-        self.assertEqual(len(exposures), 215)
+        expected = set().union(*(
+            json.loads((root / "data" / name).read_text(encoding="utf-8"))
+            for name in ("additionalExposure.json", "additionalExposureV2.json")
+        ))
+        self.assertCountEqual(exposures, expected)
         self.assertIn("DASH diet", exposures)
 
     def test_fresh_cost_ledger_is_explicitly_not_started(self):

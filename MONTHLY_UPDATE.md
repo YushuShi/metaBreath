@@ -8,8 +8,8 @@ the corresponding original run's caches, reapply with
 `python scripts/apply_manual_review_20260905.py` before using these saved results.
 Then regenerate served summaries with `python scripts/build_summary_plots.py`.
 
-The scheduled job screens PubMed records published during the previous calendar
-month for nutritional exposures and incident respiratory-system cancers. It is
+The scheduled job screens PubMed records after the last completed publication
+cutoff for nutritional exposures and incident respiratory-system cancers. It is
 a Python-only pipeline scoped to the 10 canonical diseases, their aliases, and
 their lifetime incidences in
 [`respiratory_cancers_lifetime_incidence_aliases.csv`](respiratory_cancers_lifetime_incidence_aliases.csv).
@@ -19,14 +19,12 @@ explicit exclusions rather than a separate evidence stream.
 
 ## Screening contract
 
-One immutable title/abstract/MeSH candidate packet is currently screened by the
-ChatGPT primary track:
-
-- ChatGPT primary/canonical: `gpt-5.6-luna` lenient first screen,
-  `gpt-5.6-sol` detailed second screen, and `gpt-5.6-luna` conditional
-  full-text review.
-- DeepSeek validation is pending until Cornell enables V4 Flash/Pro. No
-  DeepSeek request is made in the current default mode.
+R1 screens titles, abstracts and MeSH terms with `gpt-6-luna` at `xhigh`.
+For records that pass R1, `gpt-6.1-sol` and `claude-opus-5-5` independently
+assess eligibility and extract estimates at `xhigh`. When a track requires
+full text and a usable source is available, its R3 reviewer is `gpt-6-luna`
+at `xhigh` for the Sol track or `gemini-3.8-flash` at `high` for the Opus
+track. These settings also apply to extraction from the full text.
 
 Both screening rounds use the same title, abstract, and MeSH packet. Luna's
 first round is deliberately sensitive: uncertainty, null findings, and missing
@@ -143,7 +141,7 @@ historical artifact graph after cache application.
 - Failure alerts in GitHub Actions: the `SMTP_*` secrets declared in the
   workflow.
 
-The canonical model sequence is pinned to `gpt-5.6-luna` → `gpt-5.6-sol` →
+The standalone historical run uses `gpt-5.6-luna` → `gpt-5.6-sol` →
 `gpt-5.6-luna`. ChatGPT model environment overrides are intentionally ignored
 so the live run and cache-application audit gate cannot diverge.
 

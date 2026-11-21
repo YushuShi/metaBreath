@@ -40,6 +40,7 @@ from openai import OpenAI
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
+from automation import monthly_profile  # noqa: E402
 from scripts import dual_screening  # noqa: E402
 from scripts import monthly_evidence_update  # noqa: E402
 from scripts import parallel_review_security as review_security  # noqa: E402
@@ -63,8 +64,8 @@ DATA_DIR = REPO_ROOT / "data"
 OUTPUT_DIR = DATA_DIR / "claude_gemini_screening" / "all_history_through_2026-08-29"
 COST_PATH = REPO_ROOT / "ClaudeGeminiCost.txt"
 
-CLAUDE_R2_MODEL = "claude-opus-5"
-GEMINI_R3_MODEL = "gemini-3.7-flash"
+CLAUDE_R2_MODEL = monthly_profile.MODELS["opus"] if monthly_profile.enabled() else "claude-opus-5"
+GEMINI_R3_MODEL = monthly_profile.MODELS["gemini"] if monthly_profile.enabled() else "gemini-3.7-flash"
 PROTOCOL_VERSION = "metabreath-claude-gemini-parallel-v1"
 PUBLICATION_DATE_END = "2026-08-29"
 PUBMED_EFETCH_ENDPOINT = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
@@ -1520,6 +1521,10 @@ def _call_gateway_json(
     last_feedback = ""
     for path in existing_paths:
         cached = load_json(path, {})
+        if monthly_profile.enabled() and cached.get("validation_status") in {"valid", "received", "invalid"}:
+            if cached.get("model_requested") != model or cached.get("reasoning_effort") != monthly_profile.requested_effort(model):
+                raise monthly_profile.ResponsePolicyMismatch("Cached review used a different screening profile")
+            monthly_profile.verify_reported(model, cached.get("model_reported"), cached.get("reasoning_effort_reported"))
         if cached.get("validation_status") == "valid" and isinstance(
             cached.get("validated_results"), list
         ):
@@ -1585,6 +1590,7 @@ def _call_gateway_json(
                 "model": model,
                 "api_style": "chat_completions",
                 "system": system,
+                **monthly_profile.effort_record(model),
                 "input": contracted_prompt,
                 "schema": schema,
             }
@@ -1599,6 +1605,7 @@ def _call_gateway_json(
             if raw_api is not None:
                 raw_response = raw_api.create(
                     model=model,
+                    **monthly_profile.request_options(model),
                     messages=[
                         {"role": "system", "content": system},
                         {"role": "user", "content": contracted_prompt},
@@ -1610,6 +1617,7 @@ def _call_gateway_json(
             else:  # pragma: no cover - compatibility with older OpenAI clients
                 response = completions.create(
                     model=model,
+                    **monthly_profile.request_options(model),
                     messages=[
                         {"role": "system", "content": system},
                         {"role": "user", "content": contracted_prompt},
@@ -1639,6 +1647,7 @@ def _call_gateway_json(
                     "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
                     "response_format_omitted": True,
                     "model_requested": model,
+                    **monthly_profile.effort_record(model),
                     "model_reported": "",
                     "work_unit_key": base_unit_key,
                     "attempt": attempt,
@@ -1710,7 +1719,10 @@ def _call_gateway_json(
             "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
             "response_format_omitted": True,
             "model_requested": model,
+            **monthly_profile.effort_record(model),
             "model_reported": str(getattr(response, "model", "") or ""),
+            **({"reasoning_effort_reported": monthly_profile.reported_effort(response)}
+               if monthly_profile.enabled() else {}),
             "work_unit_key": base_unit_key,
             "attempt": attempt,
             "context_ids": sorted(context_ids),
@@ -1748,6 +1760,7 @@ def _call_gateway_json(
             _append_gateway_receipt(output_dir, receipt)
             _write_cost_files(output_dir)
         try:
+            monthly_profile.verify_reported(model, receipt["model_reported"], receipt.get("reasoning_effort_reported"))
             payload = dual_screening.json_from_text(output_text)
             results = validator(payload)
         except Exception as exc:
@@ -1763,6 +1776,8 @@ def _call_gateway_json(
                     validation_error=safe_error(exc),
                 )
                 _write_cost_files(output_dir)
+            if isinstance(exc, monthly_profile.ResponsePolicyMismatch):
+                raise
             last_feedback = safe_error(exc)
             continue
         record["validation_status"] = "valid"
@@ -2468,6 +2483,7 @@ def _recover_interrupted_active_dispatch(output_dir: Path) -> int:
                 "schema_transport": "prompt_embedded_schema_with_strict_local_validation",
                 "response_format_omitted": True,
                 "model_requested": model,
+                **monthly_profile.effort_record(model),
                 "model_reported": "",
                 "work_unit_key": work_unit_key,
                 "attempt": None,
