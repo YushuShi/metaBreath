@@ -154,7 +154,7 @@ def _native_rows(namespace, repo, scope, exposure, path, payload, settings):
         rows = namespace['quality_request_rows'](rows, data, exposure)
     elif namespace.get('adapt_trusted_source_rows'):
         rows = namespace['adapt_trusted_source_rows'](rows, str(repo), exposure)
-    dietary = namespace.get('dietary')
+    dietary = namespace.get('dietary_policy') or namespace.get('dietary')
     if dietary is not None and hasattr(dietary, 'apply_row'):
         rows = [dietary.apply_row(row, exposure) for row in rows]
     return rows
@@ -162,7 +162,8 @@ def _native_rows(namespace, repo, scope, exposure, path, payload, settings):
 
 def _frame(rows, dietary):
     import pandas as pd
-    frame = pd.DataFrame(rows)
+    from scripts.analysis_evidence import prepare_row
+    frame = pd.DataFrame([prepare_row(r) for r in rows])
     if frame.empty:
         return frame
     quality = frame.get('Quality Score', pd.Series('', index=frame.index)).astype(str).str.strip().str.lower()
@@ -300,7 +301,7 @@ def install_app(app, namespace):
                     continue
                 stamp = path.stat() if path else None
                 registry_stamp = []
-                for filename in ('data/cohort_registry.json', 'data/cohort_record_metadata.json'):
+                for filename in ('data/cohort_registry.json', 'data/cohort_record_metadata.json', 'data/cohort_fulltext.json'):
                     metadata = repo / filename
                     stat = metadata.stat() if metadata.is_file() else None
                     registry_stamp.append((filename, stat.st_mtime_ns if stat else 0, stat.st_size if stat else 0))

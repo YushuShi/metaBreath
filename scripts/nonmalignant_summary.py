@@ -20,7 +20,8 @@ import pandas as pd
 import meta_analysis
 from scripts import build_summary_plots as summary
 from scripts import export_interim_campaign as exporter
-from scripts.subexposure_policy import pooling_rows
+from scripts.analysis_evidence import prepare_row, select_estimates
+from analysis_settings_backend import select_cohort_pooling_frame
 
 
 LABELS = {
@@ -54,7 +55,7 @@ LABELS = {
 
 def rr_summary_rows(rows, disease, exposure):
     """Apply the saved selection and existing native-RR scientific gates."""
-    frame = pd.DataFrame(pooling_rows(rows))
+    frame = pd.DataFrame([prepare_row(row) for row in rows])
     if frame.empty:
         return frame
     frame = meta_analysis.nonmalignant_evidence_rows(frame, for_pooling=True)
@@ -64,17 +65,17 @@ def rr_summary_rows(rows, disease, exposure):
         return frame
     effect = summary._numeric(frame, 'Effect Size')
     low, high = summary._numeric(frame, 'Lower CI'), summary._numeric(frame, 'Upper CI')
-    n = summary._numeric(frame, 'Sample Size')
-    return frame.loc[
+    selected = frame.loc[
         frame['Effect Type'].map(meta_analysis.normalize_effect_type).eq('RR')
         & frame['Quality Score'].str.strip().str.lower().isin({'good', 'moderate'})
         & effect.gt(0) & low.gt(0) & high.gt(low) & low.le(effect) & effect.le(high)
-        & n.gt(0) & n.mod(1).eq(0)
     ].copy()
+    return select_cohort_pooling_frame(select_estimates(selected, exposure, disease=disease))
 
 
-def coverage(caches, disease):
+def coverage(caches, disease, *, estimates=None):
     papers, selected_papers, contexts = set(), set(), set()
+    calculated = {r['Exposure']: r for r in estimates} if estimates is not None else None
     exposures = []
     for path, exposure in caches:
         payload = json.loads(path.read_text())
@@ -91,7 +92,8 @@ def coverage(caches, disease):
         selected_ids = set(selected['PMID'].astype(str)) if len(selected) else set()
         # Fail on a discrepancy instead of publishing counts that differ from
         # the actual summary workbook. No scientific policy is changed here.
-        estimate = summary.summarize_cache(path, disease, exposure, False)
+        estimate = (calculated.get(exposure) if calculated is not None
+                    else summary.summarize_cache(path, disease, exposure, False))
         if len(selected) != (estimate['number studies'] if estimate else 0):
             raise ValueError(f'Coverage and RR summary selection disagree: {path}')
         papers.update(ids)

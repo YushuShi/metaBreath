@@ -185,7 +185,7 @@ def test_combination_changes_summary_plot_and_workbook_data(population_routes):
 
 @pytest.mark.parametrize(('population', 'expected_studies'), [
     ({'ethnicity': 'Asian'}, 6),
-    ({'gender': 'male'}, 6),
+    ({'gender': 'male'}, 8),
     ({'ethnicity': 'Unknown'}, 2),
 ])
 def test_demographic_filter_works_with_all_smoking_statuses(population_routes, population, expected_studies):
@@ -217,16 +217,18 @@ def test_empty_intersection_cannot_serve_all_population_artifacts(population_rou
 
 
 @pytest.mark.parametrize('explicit_all', [False, True])
-def test_all_defaults_use_saved_assets_without_derivation(population_routes, explicit_all):
+def test_all_defaults_derive_from_current_rules(population_routes, explicit_all):
     env = population_routes
     query = {'smoking_status': 'all', 'ethnicity': 'all', 'gender': 'all'} if explicit_all else {}
     assert env['client'].get('/summary', query_string=query).status_code == 200
-    plot = env['client'].get(f"/summary/plots/{env['scope']}/forest-protective", query_string=query)
+    plot = env['client'].get(f"/summary/plots/{env['scope']}/forest-harmful", query_string=query)
     workbook = env['client'].get(f"/summary/workbooks/{env['scope']}/combined", query_string=query)
     assert plot.status_code == workbook.status_code == 200
-    assert plot.data == (env['saved_plots'] / 'published-forest.pdf').read_bytes()
-    assert workbook.data == (env['saved_plots'] / 'published-combined.xlsx').read_bytes()
-    assert env['generated'] == []
+    derived = _derived_rows(env['generated'][-1])
+    assert json.loads(plot.data.split(b'\n', 1)[1])['combined'] == derived
+    sheet = load_workbook(io.BytesIO(workbook.data), data_only=True).active
+    assert sheet.max_row == len(derived) + 1
+    assert len({call['folder'] for call in env['generated']}) == 1
 
 
 @pytest.mark.parametrize('mode', ['yes', 'no'])
@@ -247,10 +249,10 @@ def test_nonmalignant_uses_selected_mode_for_joint_filters_and_default_assets(po
     generated_count = len(env['generated'])
     query = {**query, 'smoking_status': 'all', 'ethnicity': 'all', 'gender': 'all'}
     assert env['client'].get('/summary', query_string=query).status_code == 200
-    response = env['client'].get(f'/summary/plots/{scope}/forest-protective', query_string=query)
+    response = env['client'].get(f'/summary/plots/{scope}/forest-harmful', query_string=query)
     assert response.status_code == 200
-    assert response.data == b'%PDF-1.7\npublished all populations'
-    assert len(env['generated']) == generated_count
+    assert json.loads(response.data.split(b'\n', 1)[1])['combined'] == _derived_rows(env['generated'][-1])
+    assert len(env['generated']) > generated_count
 
 
 def test_main_query_preselects_population_controls_and_preserves_summary_links(population_routes):

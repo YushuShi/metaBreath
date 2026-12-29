@@ -9,6 +9,7 @@ import copy
 import re
 from collections import defaultdict
 
+from scripts.estimate_priority import estimate_rank
 from scripts.subexposure_policy import eligible_for_selection, key, row_direct_exposure
 
 VERSION = 1
@@ -117,14 +118,6 @@ def _independent_population(row):
     return None
 
 
-def _rank(item):
-    index, row = item
-    adjusted = any(row.get(field) is True for field in (
-        'effect_is_adjusted', 'effect_adjusted', 'Effect Is Adjusted'))
-    return (not adjusted, row.get('Primary Estimate') is not True,
-            row.get('subexposure_pooling_selected') is not True, index)
-
-
 def _set_subexposure_selection(row, selected):
     previous = row.get('subexposure_pooling_selected')
     if 'subexposure_pooling_selected' in row and previous is not selected:
@@ -168,7 +161,7 @@ def project_rows(rows, selection, target_exposure):
                       if key(row_direct_exposure(row, target_exposure)) == preferred_source]
         independent = all(_independent_population(row) for _, row in candidates)
         strata = {}
-        for index, row in sorted(candidates, key=_rank):
+        for index, row in sorted(candidates, key=lambda item: estimate_rank(item[1]), reverse=True):
             population = _independent_population(row) if independent else 'overlapping_study'
             strata.setdefault(population, index)
         selected_indices.update(strata.values())

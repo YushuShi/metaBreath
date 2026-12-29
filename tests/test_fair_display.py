@@ -37,7 +37,7 @@ class FairDisplayTests(unittest.TestCase):
 
     def test_visible_fair_does_not_change_pooled_effect(self):
         fair=display_row(self.item())
-        good=dict(fair,PMID='654321',Study='Control et al. (2020)',display_only=False,policy_poolable=True,manual_poolable=True,
+        good=dict(fair,final_status='INCLUDE',JBI={'grade':'Good'},display_only_reason=None,PMID='654321',Study='Control et al. (2020)',display_only=False,policy_poolable=True,manual_poolable=True,
                   **{'Primary Estimate':True,'pool_in_parent_meta_analysis':True,'Quality Score':'Good','Effect Type':'RR',
                      'Effect Size':0.8,'Lower CI':0.6,'Upper CI':1.0,'Sample Size':10000,'Cases':100,'Estimated Cases':100,'SE':0.130309})
         fair.update({'Effect Type':'RR','Effect Size':20.,'Lower CI':10.,'Upper CI':30.,'Sample Size':10000,'Cases':100,'SE':.3})
@@ -53,7 +53,7 @@ class FairDisplayTests(unittest.TestCase):
     def test_default_table_filter_shows_fair_but_pooling_quality_stays_moderate(self):
         source=(ROOT/'static/script.js').read_text()
         html=(ROOT/'templates/index.html').read_text()
-        self.assertIn('<option value="Moderate+" selected>',html)
+        self.assertRegex(html, r'<option value="Moderate\+" selected(?: [^>]+)?>')
         self.assertIn("quality_filter: selectedQualityFilter()",source)
         self.assertIn("allow_fair_quality: fairQualityRequested()",source)
         self.assertNotIn('<option value="Fair+"',html)
@@ -115,6 +115,6 @@ const document={querySelectorAll(){return [{checked:true,disabled:true,dataset:{
         result=subprocess.run(['node','-e',js],text=True,capture_output=True,cwd=ROOT)
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertIn("querySelectorAll('.study-checkbox:not(:disabled)')",source)
-        self.assertIn("qualityScore.toLowerCase() === 'fair' ? 'disabled'",source)
+        self.assertIn("qualityScore.toLowerCase() === 'fair' && !study.fair_quality_opted_in) ? 'disabled'",source)
 
 if __name__=='__main__':unittest.main()

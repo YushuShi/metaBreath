@@ -221,10 +221,11 @@ def app_row(item):
     exposure,disease,endpoint=scope(record)
     n,effect,lower,upper=(number(e.get(key)) for key in ['total_n','effect_size','ci_lower','ci_upper'])
     original_effect,original_lower,original_upper=effect,lower,upper
-    typ=e.get('effect_type');ratio=re.sub('[^a-z]','',str(typ).lower()) in ['rr','hr','or','arr','ahr','aor']
+    typ=e.get('effect_type');ratio=policy.wald_scale(e)=='log_ratio'
     inverted=bool(ratio and e.get('needs_inversion') is True and e.get('inversion_applied') is not True and e.get('combined_source_inversion_applied') is not True and all(value is not None and value>0 for value in [effect,lower,upper]))
     if inverted:effect,lower,upper=1/effect,1/upper,1/lower
-    valid=n is not None and n>0 and n.is_integer() and all(x is not None for x in [effect,lower,upper]) and lower<upper and (not ratio or lower>0)
+    valid_n=policy.missing(e.get('total_n')) or (n is not None and n>0 and n.is_integer())
+    valid=valid_n and all(x is not None for x in [effect,lower,upper]) and lower<=effect<=upper and lower<upper and (not ratio or lower>0)
     poolable=bool(valid and record.get('final_status')=='INCLUDE_META' and str(jbi.get('grade')).casefold() in ['good','moderate'] and not item['requires_key_review'])
     for flag in ['manual_poolable','policy_poolable','included_in_parent_meta_analysis','scientific_pooling_eligible']:
         if record.get(flag) is False or e.get(flag) is False:poolable=False

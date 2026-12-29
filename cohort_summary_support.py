@@ -19,6 +19,11 @@ def cohort_registry_sha256(repo_root):
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
+def cohort_fulltext_sha256(repo_root):
+    path = Path(repo_root) / 'data/cohort_fulltext.json'
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
 def cohort_summary_audit(datasets):
     result = {}
     for dataset, rows in datasets.items():
@@ -34,9 +39,13 @@ def bind_cohort_manifest(manifest, repo_root, enabled=True):
     manifest['keep_latest_cohort'] = bool(enabled)
     if enabled:
         manifest['cohort_registry_sha256'] = cohort_registry_sha256(repo_root)
+        manifest['cohort_fulltext_sha256'] = cohort_fulltext_sha256(repo_root)
         manifest['cohort_record_metadata_sha256'] = cohort_record_metadata_sha256(repo_root)
         manifest['cohort_policy_sha256'] = cohort_policy_sha256(repo_root)
-        manifest['cohort_policy'] = 'newest definitely dated publication within each poolable comparison; older publications sharing any named cohort with a retained newer publication excluded; multi-cohort estimates kept whole; numbered cohorts separate; unknowns and ties retained; all source evidence preserved'
+        manifest['cohort_policy'] = ('One eligible publication per identified cohort and comparison. '
+                                     'Use the latest reported start of the publication date interval, then its precision and publication identifier. '
+                                     'Undated records rank last. Multi-cohort estimates stay whole. Numbered cohorts stay separate. '
+                                     'Records with unknown cohort identity remain eligible.')
     return manifest
 
 
@@ -44,6 +53,7 @@ def cohort_manifest_current(manifest, repo_root):
     return (isinstance(manifest, dict) and manifest.get('keep_latest_cohort') is True
             and 'cohort_registry_sha256' in manifest
             and manifest['cohort_registry_sha256'] == cohort_registry_sha256(repo_root)
+            and manifest.get('cohort_fulltext_sha256') == cohort_fulltext_sha256(repo_root)
             and 'cohort_record_metadata_sha256' in manifest
             and manifest['cohort_record_metadata_sha256'] == cohort_record_metadata_sha256(repo_root)
             and 'cohort_policy_sha256' in manifest

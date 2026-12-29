@@ -219,20 +219,20 @@ def _round_differences(left: dict, right: dict) -> list[str]:
             if not _missing(one.get(key)) and not _missing(two.get(key)) and not equal:
                 fields.append(prefix + key)
     old_jbi, new_jbi = left.get("jbi") or {}, right.get("jbi") or {}
-    # A third-round quality upgrade is an intended workflow outcome. Downgrades
-    # or conflicting definite answers merit review; Unclear -> Yes adds evidence.
-    ranking = {"poor": 0, "fair": 1, "moderate": 2, "good": 3}
-    old_grade, new_grade = str(old_jbi.get("grade", "")).lower(), str(new_jbi.get("grade", "")).lower()
-    if old_grade in ranking and new_grade in ranking and ranking[new_grade] < ranking[old_grade]:
+    # These are sequential stages. Full text may legitimately upgrade an
+    # abstract. Flag only a loss of eligibility, with the relevant answers.
+    from scripts.key_comparison_policy import jbi_threshold_disagreement
+    if jbi_threshold_disagreement(left, right) and str(new_jbi.get("grade", "")).strip().lower() == "fair":
         fields.append("jbi.grade")
-    for key, before in (old_jbi.get("answers") or {}).items():
-        after = (new_jbi.get("answers") or {}).get(key)
-        if str(before).lower() in {"yes", "no"} and str(after).lower() in {"yes", "no"} and not _equal(before, after):
-            fields.append("jbi.answers." + key)
+        for key, before in (old_jbi.get("answers") or {}).items():
+            after = (new_jbi.get("answers") or {}).get(key)
+            if str(before).lower() in {"yes", "no"} and str(after).lower() in {"yes", "no"} and not _equal(before, after):
+                fields.append("jbi.answers." + key)
     return sorted(set(fields))
 
 
 def detect_discrepancies(run_dir: Path) -> tuple[list[dict], dict[str, str]]:
+    from scripts.key_comparison_policy import review_fields
     candidates, stages, hashes = _load_stages(run_dir)
     articles = _articles(candidates, stages["r1"])
     for rows in stages.values():
@@ -259,6 +259,9 @@ def detect_discrepancies(run_dir: Path) -> tuple[list[dict], dict[str, str]]:
                 primary, validation = row.get("chatgpt"), row.get("deepseek") or row.get("validation") or row.get("claude_gemini")
                 fields = row.get("different_fields") or row.get("differing_fields") or []
                 if not isinstance(primary, dict) or not primary or not isinstance(validation, dict) or not validation or not fields:
+                    continue
+                fields = review_fields(primary, validation, fields)
+                if not fields:
                     continue
                 cid, *_ = _identity(row)
                 if cid not in articles:

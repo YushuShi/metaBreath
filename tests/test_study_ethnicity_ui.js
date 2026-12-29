@@ -15,7 +15,8 @@ function between(start, end) {
 const smokingSelection = between('    function selectedSmokingStatus() {', '    function syncSmokingScopeLinks()');
 const filters = between('    function applyFilters() {', '    function selectedDiseaseOption()');
 const selectedRows = between('    function selectedStudiesFromTable() {', '    async function requestReanalysis(');
-const reanalysis = between('    async function requestReanalysis(', '    // Run Analysis Function');
+const measurement = source.slice(source.indexOf('    function selectedMeasurement() {'), source.indexOf('    function applyFilters() {'));
+const reanalysis = measurement + between('    async function requestReanalysis(', '    // Run Analysis Function');
 const csvExport = between('    function csvCell(value) {', '    // Select All / Export');
 const ethnicityChange = between('    if (elements.filterEthnicity) {', '    if (elements.filterTiming)');
 const analysis = between('    async function runAnalysis() {', '    // Update (Re-analyze) Logic');

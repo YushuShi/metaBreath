@@ -49,24 +49,24 @@ class ProvisionalReviewTests(unittest.TestCase):
         self.assertTrue(row['policy_poolable'])
 
     def test_temporary_source_choice_does_not_modify_applied_astra_partial(self):
-        entry = self.entry(); entry['adjudication']['extraction']['total_n'] = None
+        entry = self.entry(); entry['adjudication']['extraction']['ci_upper'] = None
         prior, _, _ = fulltext.apply_context(self.current(), self.tracks, [entry])
         snapshot = copy.deepcopy(prior)
         result, items, _ = provisional_ui.apply_context(prior, self.tracks, [self.pending(applied=True)])
         self.assertEqual(prior, snapshot)
         self.assertEqual(result['extraction'], snapshot['extraction'])
-        self.assertIsNone(result['extraction']['total_n'])
-        self.assertEqual(items[0]['extraction']['total_n'], 1000)
+        self.assertIsNone(result['extraction']['ci_upper'])
+        self.assertEqual(items[0]['extraction']['ci_upper'], 1.3)
         self.assertTrue(items[0]['provisional_ui_selection']['overrides_pending_astra_partial'])
 
     def test_automated_partial_does_not_promote_neither_poolable_sources(self):
-        entry = self.entry(); entry['adjudication']['extraction']['total_n'] = None
+        entry = self.entry(); entry['adjudication']['extraction']['ci_upper'] = None
         prior, _, _ = fulltext.apply_context(self.current(), self.tracks, [entry])
-        self.a['extraction']['total_n'] = self.b['extraction']['total_n'] = None
+        self.a['extraction']['ci_upper'] = self.b['extraction']['ci_upper'] = None
         result, items, audit = provisional_ui.apply_context(prior, self.tracks, [self.pending(applied=True)])
         self.assertEqual(result['extraction'], prior['extraction'])
         self.assertEqual(items[0]['source'], 'chatgpt')
-        self.assertIsNone(items[0]['extraction']['total_n'])
+        self.assertIsNone(items[0]['extraction']['ci_upper'])
         self.assertFalse(reconcile.app_row(items[0])['policy_poolable'])
         self.assertFalse(audit[0]['pending'])
 

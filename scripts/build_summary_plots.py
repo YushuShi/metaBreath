@@ -95,7 +95,6 @@ def _numeric(frame: pd.DataFrame, column: str) -> pd.Series:
 
 def analysis_cases(frame: pd.DataFrame, disease: str) -> pd.Series:
     reported = _numeric(frame, "Cases")
-    estimated = _numeric(frame, "Estimated Cases")
     sample_size = _numeric(frame, "Sample Size")
     baseline = meta_analysis.baseline_risk_for_disease(disease)
     derived = (
@@ -103,7 +102,7 @@ def analysis_cases(frame: pd.DataFrame, disease: str) -> pd.Series:
         if baseline is not None
         else pd.Series(np.nan, index=frame.index)
     )
-    return reported.fillna(estimated).fillna(derived)
+    return reported.fillna(derived)
 
 
 def eligible_effect_type(value: Any) -> bool:
@@ -117,7 +116,7 @@ def eligible_effect_type(value: Any) -> bool:
 
 def summarize_cache(
     path: Path, disease: str, exposure: str, dietary: bool,
-    smoking_status: str = "all", ethnicity: str = "all", gender: str = "all", keep_latest_cohort: bool = False,
+    smoking_status: str = "all", ethnicity: str = "all", gender: str = "all", keep_latest_cohort: bool = True,
 ) -> dict[str, Any] | None:
     from scripts import smoking_status_policy as smoking_policy
     from scripts import study_ethnicity_policy as ethnicity_policy
@@ -128,39 +127,18 @@ def summarize_cache(
     gender = gender_policy.normalize_selection(gender)
     population_filtered = any(value != "all" for value in (smoking_status, ethnicity, gender))
     payload = json.loads(path.read_text(encoding="utf-8"))
-    from scripts.trend_ci_policy import guard_row
-    rows = [guard_row(row) for row in payload.get("studies", [])]
-    # Match the extracted-study scope before electing smoking-specific estimates.
-    # The classifiers read saved evidence without modifying the release caches.
-    if ethnicity != "all":
-        rows = [row for row in rows if ethnicity_policy.matches(row, ethnicity)]
-    if gender != "all":
-        rows = [row for row in rows if gender_policy.matches(row, gender)]
-    if smoking_status != "all":
-        if dietary:
-            rows = [row for row in rows if str(row.get('exposure_measurement_type') or '').strip().lower() == 'dietary_intake']
-        rows = smoking_policy.project_rows(rows, smoking_status, exposure)
-    if population_filtered:
-        from scripts.subexposure_policy import pooling_rows
-        # Use the same clinical/manual gates as extracted-study reanalysis so
-        # display-only candidates cannot inflate the exported study totals.
-        rows = pooling_rows(rows)
-    frame = pd.DataFrame(rows)
-    if 'subexposure_pooling_selected' in frame.columns:
-        frame = frame.loc[~frame['subexposure_pooling_selected'].eq(False)].copy()
-    if frame.empty:
-        return None
+    from scripts.analysis_evidence import prepare_row
+    rows = [prepare_row(r) for r in payload.get('studies', [])]
     if dietary:
-        measurement = frame.get(
-            "exposure_measurement_type", pd.Series("", index=frame.index)
-        ).fillna("").astype(str).str.strip().str.lower()
-        frame = frame.loc[measurement.eq("dietary_intake")].copy()
+        rows = [r for r in rows if r.get('exposure_measurement_type') == 'dietary_intake']
+    rows = [r for r in rows if ethnicity_policy.matches(r, ethnicity) and gender_policy.matches(r, gender)]
+    if smoking_status != 'all':
+        rows = smoking_policy.project_rows(rows, smoking_status, exposure)
+    frame = pd.DataFrame(rows)
     if frame.empty:
         return None
-
     frame = meta_analysis.human_pooling_rows(frame)
-    if population_filtered:
-        frame = meta_analysis.filter_curated_meta_analysis_exclusions(frame, disease, exposure)
+    frame = meta_analysis.filter_curated_meta_analysis_exclusions(frame, disease, exposure)
     if frame.empty:
         return None
     if meta_analysis.is_new_disease(disease):
@@ -176,33 +154,20 @@ def summarize_cache(
     ):
         frame[column] = _numeric(frame, column)
     # A general-population risk cannot supply missing population-subgroup cases.
-    cases = _numeric(frame, "Cases") if population_filtered else analysis_cases(frame, disease)
     quality = frame.get("Quality Score", pd.Series("", index=frame.index)).fillna("").astype(str).str.strip().str.lower()
     effects = frame.get("Effect Type", pd.Series("", index=frame.index)).map(eligible_effect_type)
-    primary_values = frame.get(
-        "Primary Estimate", pd.Series(True, index=frame.index)
-    )
-    primary = primary_values.map(
-        lambda value: (
-            True
-            if value is None or bool(pd.isna(value))
-            else str(value).strip().casefold() not in {"false", "0", "no"}
-        )
-    )
     valid = frame.loc[
-        primary
-        & (frame["Effect Size"] > 0)
+        (frame["Effect Size"] > 0)
         & (frame["Lower CI"] > 0)
         & (frame["Upper CI"] > frame["Lower CI"])
-        & frame["Sample Size"].gt(0)
-        & frame["Sample Size"].mod(1).eq(0)
         & effects
         & quality.isin({"good", "moderate"})
     ].copy()
     if valid.empty:
         return None
 
-    with latest_cohort_pooling(keep_latest_cohort) as cohort_context, warnings.catch_warnings(), redirect_stdout(io.StringIO()):
+    with latest_cohort_pooling() as cohort_context, warnings.catch_warnings(), redirect_stdout(io.StringIO()):
+        cohort_context["gender"] = gender
         warnings.simplefilter("ignore")
         result = meta_analysis.perform_meta_analysis(
             valid,
@@ -216,16 +181,13 @@ def summarize_cache(
     headline = result.get("headline") if isinstance(result, dict) else None
     if not isinstance(headline, dict) or headline.get("pooled_es") is None:
         return None
-    if keep_latest_cohort:
-        # Capture the exact rows after the analysis engine's complete eligibility
-        # policy and latest-publication selection, including curated exclusions.
-        valid = pd.DataFrame(cohort_context.get('rows', []))
-        if valid.empty:
-            return None
-        case_counts = analysis_cases(valid, disease)
-    else:
-        case_counts = cases.loc[valid.index]
-    sample_sizes = valid["Sample Size"].fillna(0)
+    # Keep study counts and participant totals aligned with the final pool.
+    valid = pd.DataFrame(cohort_context.get('rows', []))
+    if valid.empty:
+        return None
+    case_counts = _numeric(valid, 'Cases') if population_filtered else analysis_cases(valid, disease)
+    sample_sizes = _numeric(valid, 'Sample Size')
+    complete_n = (sample_sizes.gt(0) & sample_sizes.mod(1).eq(0)).all()
     return {
         "Exposure": exposure,
         "cohort_selection": cohort_context.get('audit', {'enabled':False}),
@@ -237,8 +199,8 @@ def summarize_cache(
         "upper PI RR": headline.get("pi_upp"),
         "I^2 (%)": round(float(headline.get("i2") or 0), 1),
         "eggers p-value": headline.get("eggers_p"),
-        "total N": int(sample_sizes.sum()),
-        "total Cases": (None if population_filtered and case_counts.isna().any() else int(case_counts.fillna(0).sum())),
+        "total N": int(sample_sizes.sum()) if complete_n else None,
+        "total Cases": (None if case_counts.isna().any() else int(case_counts.sum())),
         "category": exposure_category(exposure),
     }
 
@@ -266,7 +228,7 @@ def workbook(path: Path, rows: list[dict[str, Any]], subexposure_mode: str | Non
     if KEEP_LATEST_COHORT:
         cohort_info = book.create_sheet('Cohort selection')
         cohort_info.append(['Keep latest record from same cohort', 'Yes'])
-        cohort_info.append(['Policy', 'Latest publication when cohorts overlap within each poolable comparison; combined cohort estimates remain whole; numbered cohorts separate; unknown identity/date retained.'])
+        cohort_info.append(['Policy', 'Use one latest eligible publication per identified cohort and comparison. Keep distinct numbered cohorts separate. Break date ties by precision and publication ID.'])
     sheet = book.active
     sheet.freeze_panes = "A2"
     sheet.auto_filter.ref = sheet.dimensions
@@ -550,7 +512,7 @@ def forest_plot(
                 va="center",
             )
             table_ax.text(0.49, y, f'{row["number studies"]:,}', ha="center", va="center", fontsize=8.0, color=color)
-            table_ax.text(0.62, y, f'{row["total N"]:,}', ha="center", va="center", fontsize=8.0, color=color)
+            table_ax.text(0.62, y, '–' if row["total N"] is None else f'{row["total N"]:,}', ha="center", va="center", fontsize=8.0, color=color)
             case_label = '-' if row["total Cases"] is None else f'{row["total Cases"]:,}'
             table_ax.text(0.75, y, case_label, ha="center", va="center", fontsize=8.0, color=color)
             table_ax.text(0.98, y, f'{row["Pooled RR"]:.2f} ({row["lower CI RR"]:.2f}-{row["upper CI RR"]:.2f})', ha="right", va="center", fontsize=8.0, color=color, fontstyle="italic")
@@ -864,17 +826,17 @@ def _localized_plot_path(plot_root: Path, filename: str, locale: str) -> Path:
 
 
 SUBEXPOSURE_MODE = None
-KEEP_LATEST_COHORT = False
+KEEP_LATEST_COHORT = True
 
 
 def build(
     cache_root: Path,
     plot_root: Path,
     languages: tuple[str, ...] | None = None,
-    keep_latest_cohort: bool = False,
+    keep_latest_cohort: bool = True,
 ) -> dict[str, Any]:
     global SUBEXPOSURE_MODE, KEEP_LATEST_COHORT
-    KEEP_LATEST_COHORT = bool(keep_latest_cohort)
+    KEEP_LATEST_COHORT = True
     mode_path = cache_root / '_subexposure_manifest.json'
     SUBEXPOSURE_MODE = json.loads(mode_path.read_text()).get('include_subexposures') if mode_path.exists() else None
     plot_root.mkdir(parents=True, exist_ok=True)
@@ -899,7 +861,7 @@ def build(
         "keep_latest_cohort": KEEP_LATEST_COHORT,
         "include_subexposures": SUBEXPOSURE_MODE,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "eligibility_note": "Good or Moderate JBI, eligible ratio effect, total sample size required; exact cases optional; automated summaries use one primary estimate per study context, and forest summaries require at least two studies per exposure.",
+        "eligibility_note": "Eligible ratios require usable precision and Good or Moderate JBI. Missing N is allowed. Blank totals indicate incomplete counts. Forest summaries require at least two studies per exposure.",
         "languages": list(languages),
         "scopes": {},
     }

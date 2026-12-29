@@ -49,10 +49,11 @@ def _load(combined_root):
             raise ValueError('Unsupported or unresolved addition status')
         extraction = row.get('extraction') or {}
         values = [extraction.get(k) for k in ('total_n', 'effect_size', 'ci_lower', 'ci_upper')]
-        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in values):
+        required = values if values[0] is not None else values[1:]
+        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in required):
             raise ValueError('Addition has incomplete numerical evidence')
         n, effect, lower, upper = values
-        if n <= 0 or int(n) != n or not 0 < lower <= effect <= upper or lower >= upper:
+        if (n is not None and (n <= 0 or int(n) != n)) or not 0 < lower <= effect <= upper or lower >= upper:
             raise ValueError('Addition has invalid numerical evidence')
         if extraction.get('effect_type') not in {'RR', 'HR', 'OR', 'IRR'} or str((row.get('jbi') or {}).get('grade')).casefold() not in {'good', 'moderate'}:
             raise ValueError('Human evidence addition failed pooling validation')

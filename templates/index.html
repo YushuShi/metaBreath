@@ -7,7 +7,7 @@
     <title>MetaBreath: Respiratory Diseases &amp; Nutrition</title>
     <link rel="stylesheet" href="/static/style.css?v=nonmalignant-20260916">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="/static/i18n.js?v=20260925-branding" defer></script>
+    <script src="/static/i18n.js?v=20261228-pooling" defer></script>
 <script src="/static/subexposures.js" defer></script>
 </head>
 
@@ -121,7 +121,7 @@
                     <div class="filter-group">
                         <label for="filter-gender">Gender</label>
                         <select id="filter-gender">
-                            <option value="all"{% if gender|default('all') == 'all' %} selected{% endif %}>All</option>
+                            <option value="all"{% if gender|default('all') == 'all' %} selected{% endif %}>Both</option>
                             <option value="male"{% if gender|default('all') == 'male' %} selected{% endif %}>Male</option>
                             <option value="female"{% if gender|default('all') == 'female' %} selected{% endif %}>Female</option>
                         </select>
@@ -160,7 +160,7 @@
                         <label for="filter-exposure-type">Exposure Measurement</label>
                         <select id="filter-exposure-type">
                             <option value="Anything">Anything</option>
-                            <option value="Dietary intake only">Dietary intake only</option>
+                            <option value="Dietary intake or supplement only">Dietary intake or supplement only</option>
                             <option value="Human biospecimen only">Human biospecimen only</option>
                         </select>
                     </div>
@@ -234,7 +234,7 @@
                                 id="pooled-ci"></span><span id="pi-container" style="display: none;"> | 95% PI: <span id="pooled-pi"></span></span>)</span>
                     </div>
                     <div id="estimated-rr-container" style="font-size: 1.1rem; color: var(--primary-hover); margin-top: 0.3rem; font-weight: 600; display: none;">
-                        Estimated Relative Risk <span style="font-size: 0.85em; font-weight: 400; opacity: 0.8;">(assuming <span id="estimated-risk-percent">—</span>% lifetime risk):</span>
+                        Estimated Relative Risk <span style="font-size: 0.85em; font-weight: 400; opacity: 0.8;">(assuming <span id="estimated-risk-percent">—</span>% baseline risk):</span>
                         <div id="estimated-rr" style="font-size: 0.9em; margin-top: 0.3rem; margin-left: 0.5rem; font-weight: 400; color: #555;"></div>
                     </div>
                     <div id="interpretation"
@@ -368,7 +368,7 @@
 
     <script src="/static/smoking_status.js?v=20260908"></script>
     <script src="/static/case-counts.js?v=20260918"></script>
-    <script src="/static/script.js?v=20261018-recorded-design"></script>
+    <script src="/static/script.js?v=20261228-pooling"></script>
     <script src="/static/plot_controls.js?v=smoking-status-20260907"></script>
 </body>
 

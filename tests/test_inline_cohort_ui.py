@@ -1,4 +1,4 @@
-"""Rendered cohort controls have an accessible label and separate summary group."""
+"""The cohort rule is visible without exposing an opt-out from duplicate prevention."""
 from html.parser import HTMLParser
 
 import app
@@ -38,15 +38,12 @@ def test_extracted_evidence_control_is_inside_the_studies_section():
     response=app.app.test_client().get('/',follow_redirects=True)
     assert response.status_code==200
     html=response.get_data(as_text=True);controls=Controls(html)
-    key='evidence-keep-latest-cohort'
-    assert key in controls.labels
-    assert controls.controls[key]['aria-describedby'] in controls.ids
-    assert [option['value'] for option in controls.options[key]]==['false','true']
+    key='evidence-cohort-policy'
+    assert key in controls.ids
+    assert 'evidence-keep-latest-cohort' not in controls.controls
+    assert 'settings-keep-latest-cohort' not in controls.controls
     assert html.index('Extracted Studies') < html.index('id="'+key+'"') < html.index('id="studies-table"')
     assert html.count('id="'+key+'"')==1
-    for selector in [key,'settings-keep-latest-cohort']:
-        assert all('(default)' not in text.casefold() for text in controls.option_text[selector])
-    assert 'evidence-filters' in controls.containers[key]
     for control in ['filter-timing','filter-min-cases','filter-quality','filter-measure','filter-exposure-type']:
         assert 'evidence-filters' in controls.containers[control]
     for action in ['select-all-btn','deselect-all-btn','update-btn','export-studies-btn']:
@@ -54,37 +51,20 @@ def test_extracted_evidence_control_is_inside_the_studies_section():
         assert 'evidence-filters' not in controls.containers[action]
 
 
-def test_summary_cohort_and_disease_share_a_row_and_keep_get_state():
+def test_summary_cannot_pool_earlier_duplicates_from_bookmarks():
     client=app.app.test_client()
     for mode in ['yes','no']:
         response=client.get('/summary?latest_cohort='+mode+'&include_subexposures=no&lang=en&source=combined',follow_redirects=True)
         assert response.status_code==200
-        html=response.get_data(as_text=True);controls=Controls(html);key='summary-latest-cohort'
-        assert key in controls.labels
-        assert 'aria-describedby' not in controls.controls[key]
-        selected=[option['value'] for option in controls.options[key] if 'selected' in option]
-        assert selected==[mode]
-        assert 'summary-selector-row' in controls.containers[key]
-        disease=next(name for name,attrs in controls.controls.items() if attrs.get('name') in {'scope','disease'} and name!=key)
-        assert 'summary-selector-row' in controls.containers[disease]
-        assert controls.label_text[key].strip()=='Records from the same cohort'
-        assert all('(default)' not in text.casefold() for text in controls.option_text[key])
+        html=response.get_data(as_text=True)
+        controls=Controls(html)
+        assert 'summary-latest-cohort' not in controls.controls
+        assert 'Latest eligible publication only for each identified cohort.' in html
         assert not controls.nested_forms
-        policy_form=next(form for form in controls.forms if any(control.get('id')==key for control in form['controls']))
-        disease_form=next(form for form in controls.forms if any(control.get('id')==disease for control in form['controls']))
-        for form in [policy_form,disease_form]:
-            assert form['attrs'].get('method','get').casefold()=='get'
-            hidden={control.get('name'):control.get('value') for control in form['controls'] if control.get('type')=='hidden'}
-            assert hidden['include_subexposures']=='no'
-            assert hidden['lang']=='en'
-        if policy_form is not disease_form:
-            assert any(control.get('name')=='source' and control.get('value')=='combined' for control in policy_form['controls'])
-            assert any(control.get('name')=='latest_cohort' and control.get('value')==mode for control in disease_form['controls'])
-
-
-def test_summary_latest_poolable_records_are_the_default():
-    response=app.app.test_client().get('/summary',follow_redirects=True)
-    assert response.status_code==200
-    controls=Controls(response.get_data(as_text=True));key='summary-latest-cohort'
-    assert [option['value'] for option in controls.options[key] if 'selected' in option]==['yes']
-    assert controls.option_text[key][0].strip()=='Include all records'
+        disease_form=next(form for form in controls.forms if any(control.get('id')=='summary-scope' for control in form['controls']))
+        hidden={control.get('name'):control.get('value') for control in disease_form['controls'] if control.get('type')=='hidden'}
+        assert hidden['include_subexposures']=='no'
+        assert hidden['lang']=='en'
+        assert hidden['latest_cohort']=='yes'
+    with app.app.test_request_context('/summary?keep_latest_cohort=false'):
+        assert app.latest_cohort_mode() is True

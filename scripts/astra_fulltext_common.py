@@ -23,6 +23,7 @@ MODEL = 'gpt-6-astra'
 CHECKPOINT_NAME = 'astra_fulltext/current_decisions.json'
 NUMERIC_FIELDS = ('total_n', 'effect_size', 'ci_lower', 'ci_upper', 'p_value')
 EXTRACTION_FIELDS = set(NUMERIC_FIELDS) | {
+    *relaxed.P_VALUE_BINDING_FIELDS,
     'effect_type','reported_effect_type','ci_level','ci_confidence_level','ci_scale','effect_scale','cases',
     'p_value_relation','p_value_is_exact','p_value_targets_selected_estimate','ci_targets_selected_estimate',
     'wald_inputs_same_estimate','comparison_type','comparison_direction','comparison_group','reference_group',
@@ -92,7 +93,7 @@ def valid_partial(extraction):
 
 
 def coherent(extraction):
-    return bool(extraction and valid_partial(extraction) and all(policy.number(extraction.get(key)) is not None for key in policy.KEY_FIELDS)
+    return bool(extraction and valid_partial(extraction) and all(policy.number(extraction.get(key)) is not None for key in policy.POOLING_FIELDS)
                 and policy.wald_scale(extraction) is not None)
 
 
@@ -111,7 +112,7 @@ def preserve_scientific_gates(extraction,originals):
     return result
 
 
-def normalize_extraction(extraction):
+def normalize_extraction(extraction, *, p_quotes=()):
     result={key:copy.deepcopy(value) for key,value in (extraction or {}).items() if key in EXTRACTION_FIELDS}
     for key in NUMERIC_FIELDS:
         value=policy.number(result.get(key))
@@ -157,8 +158,13 @@ def normalize_extraction(extraction):
     if result.get('comparison_direction')=='unclear':result['comparison_direction']=None
     if not result.get('comparison_direction'):
         result.pop('direction_imputed',None)
-    if re.search(r'\b(?:trend|interaction|heterogeneity|global|nonlinearity|one[- ]sided|likelihood|log[- ]rank)\b',str(result.get('p_value_method') or ''),re.I):
-        result['p_value_targets_selected_estimate']=False
+    # Validate the p-value support before completion, including text kept
+    # separately from the numeric adjudication packet.
+    if p_quotes:
+        result['p_value_supporting_text']=' '.join([str(result.get('p_value_supporting_text') or ''),*p_quotes]).strip()
+    p_evidence=(extraction or {}).get('evidence') or {}
+    if isinstance(p_evidence,dict) and p_evidence.get('p_value'):
+        result['evidence']={'p_value':copy.deepcopy(p_evidence['p_value'])}
     # The ratio policy supplies only the explicitly authorized deterministic
     # imputations. A p bound is never silently treated as an exact p value.
     relaxed.complete(result)
@@ -316,13 +322,14 @@ def validate_entry(entry,a,b):
     for key in NUMERIC_FIELDS:
         if not policy.missing(reported.get(key)) and key not in covered:
             return None,'PMC evidence does not identify the reported '+key+' input.'
-    result=normalize_extraction(proposed)
+    p_quotes=[item['quote'] for item in evidence if 'p_value' in item.get('fields',[])]
+    result=normalize_extraction(proposed,p_quotes=p_quotes)
     if not valid_partial(result):return None,'The full-text numeric bundle contains incoherent values.'
     if not any(policy.number(result.get(key)) is not None for key in policy.KEY_FIELDS):return None,'No supported quantitative value was recovered.'
     # Inputs reported separately by the validator permit deterministic
     # CI/point/Wald completion, but never an unexplained numerical rewrite.
     if decision.get('reported_extraction'):
-        normalized=normalize_extraction(reported)
+        normalized=normalize_extraction(reported,p_quotes=p_quotes)
         for key in policy.KEY_FIELDS:
             if not policy.numeric_equal(normalized.get(key),result.get(key),'count' if key=='total_n' else 'ratio'):
                 return None,'Canonical numeric bundle is not reproduced from the reported inputs.'

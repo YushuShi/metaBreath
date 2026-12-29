@@ -21,7 +21,7 @@ for(const id of ['settings-race','settings-sex','settings-age','settings-years',
 const document={readyState:'complete',getElementById:id=>nodes[id] || null,
     createElement:()=>node('created'),addEventListener(){}};
 const window={addEventListener(){},dispatchEvent(event){events.push(event);}};
-const sandbox={window,document,location:{pathname:'/'},
+const sandbox={window,document,URL,location:{pathname:'/',href:'https://example.test/'},
     localStorage:{getItem:key=>stored[key] || null,setItem:(key,value)=>{stored[key]=value;}},
     fetch:async url=>({ok:true,json:async()=>url.includes('seer-baseline')?catalog:{}}),
     setTimeout:callback=>{callback();return 1;},clearTimeout(){},

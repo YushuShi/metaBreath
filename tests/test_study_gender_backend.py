@@ -99,7 +99,7 @@ def test_analyze_and_reanalyze_filter_trusted_gender(
     response = client.post('/analyze', json=request)
     assert response.status_code == 200, response.get_json()
     result = response.get_json()
-    assert [row['Record ID'] for row in result['studies']] == [selection]
+    assert [row['Record ID'] for row in result['studies']] == [selection, 'mixed', 'na', 'missing']
     row = result['studies'][0]
     assert row['Gender'] == source_gender
     assert row['gender_group'] == selection
@@ -113,7 +113,7 @@ def test_analyze_and_reanalyze_filter_trusted_gender(
     repeated = client.post('/reanalyze', json={**request, 'studies': result['studies']})
     assert repeated.status_code == 200, repeated.get_json()
     repeated_result = repeated.get_json()
-    assert [row['Record ID'] for row in repeated_result['studies']] == [selection]
+    assert [row['Record ID'] for row in repeated_result['studies']] == [selection, 'mixed', 'na', 'missing']
     assert repeated_result['studies'][0]['Gender'] == source_gender
     assert repeated_result['studies'][0]['gender_group'] == selection
     assert repeated_result['canonical_rr']['pooled_es'] == pytest.approx(

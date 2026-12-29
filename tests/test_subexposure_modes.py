@@ -52,7 +52,7 @@ class SubexposureTests(unittest.TestCase):
         self.assertEqual(len(policy.pooling_rows(result)),1)
 
     def test_fair_manual_clinical_and_missing_numbers_never_win(self):
-        for change in [{'Quality Score':'Fair'},{'manual_poolable':False},{'policy_poolable':False},{'final_status':'EXCLUDE'},{'Sample Size':None}]:
+        for change in [{'Quality Score':'Fair'},{'manual_poolable':False},{'policy_poolable':False},{'final_status':'EXCLUDE'},{'Lower CI':None}]:
             parent=self.row('1',**change);child=self.row('1')
             rows=policy.project_rows({'Parent':[parent],'Child':[child]},'Parent',{'Child':['Parent']},True)
             pool=policy.pooling_rows(rows);self.assertEqual(len(pool),1);self.assertEqual(pool[0]['subexposure_source'],'Child')
@@ -99,7 +99,7 @@ class SubexposureTests(unittest.TestCase):
         for mode in ['yes','no']:
             html=client.get('/?include_subexposures='+mode).get_data(as_text=True)
             self.assertIn('Include subexposures',html);self.assertIn('value="'+mode+'" selected',html)
-            self.assertIn('/summary?include_subexposures='+mode,html)
+            self.assertRegex(html, r'/summary\?[^\x22]*include_subexposures='+mode)
             self.assertEqual(client.get('/api/config?include_subexposures='+mode).status_code,200)
             summary=client.get('/summary?include_subexposures='+mode)
             self.assertEqual(summary.status_code,200)

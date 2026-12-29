@@ -50,7 +50,8 @@ def test_all_current_cancer_pools_reconcile_with_screening_without_regenerating_
     for key, packet in pools.items():
         if packet['incomplete']:
             continue
-        flow = selection._report_counts(first_groups.get(key, []), final_groups.get(key, []),
+        reviewed = selection._revised_decisions(final_groups.get(key, []), selection._review_decisions(packet)[0])
+        flow = selection._report_counts(first_groups.get(key, []), reviewed,
                                         packet['pool'], packet['nonpooling_evidence'])
         assert flow['screened'] + flow['additional_reports'] == flow['screening_excluded'] + flow['assessed']
         assert flow['assessed'] == flow['eligibility_excluded'] + flow['pending_reports'] + flow['included_reports']
@@ -163,7 +164,7 @@ def test_retained_branch_and_pooled_row_have_print_controls():
     assert retained.select_one('.flow-box--side .flow-reasons') is not None
     pooled = retained.find_next_sibling('section')
     assert 'flow-stage--pooled' in pooled['class']
-    assert pooled.select_one('.flow-box--pool h3').text == 'Reports in the current pooled result'
+    assert pooled.select_one('.flow-box--pool h3').text == 'Reports in the saved direct-exposure pool'
     title = page.select_one('.selection-title-row')
     assert title.h1.find_next_sibling('button')['id'] == 'print-diagram'
     css = (selection.ROOT / 'static/study-selection.css').read_text()

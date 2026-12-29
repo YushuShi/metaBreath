@@ -84,7 +84,7 @@ def test_nonpoolable_visible_excluded_hidden_and_astra_include_enters_numerical_
     root, run, calls, write_packet, cache = publication
     rows = [record('1'), record('2', status='eligible but not poolable'), record('3', status='exclude')]
     invalid = record('4')
-    invalid['extraction']['total_n'] = None
+    invalid['extraction']['ci_upper'] = None
     rows.append(invalid)
     packet = write_packet(rows)
     before = copy.deepcopy(packet)

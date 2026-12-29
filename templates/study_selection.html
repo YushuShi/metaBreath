@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/study-selection.css?v=population-20260925">
 <script src="/static/study-selection.js?v=population-20260925" defer></script>
-<script src="/static/i18n.js?v=20260925-branding" defer></script>
+<script src="/static/i18n.js?v=20261228-pooling" defer></script>
 <script src="/static/subexposures.js" defer></script>
 </head><body>
 {% include '_site_header.html' %}
@@ -36,14 +36,14 @@
         <div class="flow-box flow-box--side"><h3>Reports excluded after detailed assessment</h3>{{ count(flow.eligibility_excluded) }}{% if flow.partial %}<p>A complete detailed-screen ledger is not available in this interim release.</p>{% endif %}<ul class="flow-reasons">{% for reason in flow.reasons %}<li>{{ reason.label }}: <strong>{{ '{:,}'.format(reason.count) }}</strong></li>{% endfor %}</ul></div>
       </section>
       <section class="flow-stage" aria-labelledby="phase-included"><h2 class="flow-phase" id="phase-included">{% if flow.partial %}Saved evidence{% else %}Included{% endif %}</h2>
-        <div class="flow-box flow-box--included flow-next"><h3>{% if flow.partial %}Reports in the released evidence table{% else %}Reports retained after assessment{% endif %}</h3>{{ count(flow.included_reports) }}<dl class="flow-breakdown"><div><dt>Current pooled result</dt><dd>{{ '{:,}'.format(flow.poolable_reports) }}</dd></div><div><dt>{% if flow.partial %}Other reports in the table{% else %}Retained but not in the current pool{% endif %}</dt><dd>{{ '{:,}'.format(flow.nonpoolable_reports) }}</dd></div></dl></div>
+        <div class="flow-box flow-box--included flow-next"><h3>{% if flow.partial %}Reports in the released evidence table{% else %}Reports retained after assessment{% endif %}</h3>{{ count(flow.included_reports) }}<dl class="flow-breakdown"><div><dt>Saved direct-exposure pool</dt><dd>{{ '{:,}'.format(flow.poolable_reports) }}</dd></div><div><dt>{% if flow.partial %}Other reports in the table{% else %}Retained but outside the saved pool{% endif %}</dt><dd>{{ '{:,}'.format(flow.nonpoolable_reports) }}</dd></div></dl></div>
         <span class="flow-branch" aria-hidden="true"></span>
-        <div class="flow-box flow-box--side"><h3>{% if flow.partial %}Other reports in the released table{% else %}Eligible reports not in the current pool{% endif %}</h3>{{ count(flow.nonpoolable_reports) }}<ul class="flow-reasons">{% for reason in flow.nonpoolable_reasons %}<li>{{ reason.label }}: <strong>{{ '{:,}'.format(reason.count) }}</strong></li>{% endfor %}</ul></div>
+        <div class="flow-box flow-box--side"><h3>{% if flow.partial %}Other reports in the released table{% else %}Eligible reports outside the saved pool{% endif %}</h3>{{ count(flow.nonpoolable_reports) }}<ul class="flow-reasons">{% for reason in flow.nonpoolable_reasons %}<li>{{ reason.label }}: <strong>{{ '{:,}'.format(reason.count) }}</strong></li>{% endfor %}</ul></div>
       </section>
-      <section class="flow-stage flow-stage--pooled" aria-label="Current pooled result">
-        <div class="flow-box flow-box--pool flow-next"><h3>Reports in the current pooled result</h3>{{ count(flow.poolable_reports) }}</div>
+      <section class="flow-stage flow-stage--pooled" aria-label="Saved direct-exposure pool">
+        <div class="flow-box flow-box--pool flow-next"><h3>Reports in the saved direct-exposure pool</h3>{{ count(flow.poolable_reports) }}</div>
         <span class="flow-branch" aria-hidden="true"></span>
-        <div class="flow-box flow-box--side"><h3>Reports not matching the selected population</h3>{{ count(flow.population_excluded_reports) }}</div>
+        <div class="flow-box flow-box--side"><h3>Reports omitted by current eligibility, population or cohort selection</h3>{{ count(flow.population_excluded_reports) }}</div>
       </section>
       <section class="flow-stage flow-stage--population" aria-label="Selected population pooled result">
         <div class="flow-box flow-box--pool"><h3>Reports pooled for the selected population</h3>{{ count(flow.population_pooled_reports) }}</div>

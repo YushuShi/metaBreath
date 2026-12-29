@@ -3769,13 +3769,12 @@ def extraction_record_id(item: dict[str, Any], extraction: dict[str, Any]) -> st
 def poolable_study_items(item: dict[str, Any]) -> list[dict[str, Any]]:
     """Flatten one context while nominating one default pooling estimate.
 
-    Every valid subgroup or dietary quantification remains a separately saved
-    row.  The first canonical extraction record is the default estimate used by
-    automated pooling, which avoids treating correlated estimates from the same
-    study population as independent studies.  Reviewers can still select any of
-    the other records explicitly in the UI.
+    Keep all eligible strata. Prefer a reported overall estimate, then an
+    extreme-category contrast and its most fully adjusted eligible model.
     """
     from scripts.display_eligibility import eligible_fair
+    from scripts.estimate_priority import estimate_rank
+    from scripts.study_gender_policy import status_for_row
     if eligible_fair(item):
         return [dict(item, is_primary_estimate=False)]
     if (item.get("jbi") or {}).get("grade") not in {"Moderate", "Good"}:
@@ -3784,13 +3783,18 @@ def poolable_study_items(item: dict[str, Any]) -> list[dict[str, Any]]:
     for extraction in dual_screening.extraction_records(item.get("extraction")):
         if any(
             extraction.get(field) is None
-            for field in dual_screening.KEY_EVIDENCE_FIELDS
+            for field in dual_screening.POOLING_FIELDS
         ):
             continue
         record_item = {**item, "extraction": extraction}
         record_item["record_id"] = extraction_record_id(record_item, extraction)
-        record_item["is_primary_estimate"] = not expanded
+        record_item["is_primary_estimate"] = False
         expanded.append(record_item)
+    if expanded:
+        def priority(candidate):
+            estimate = candidate["extraction"]
+            return status_for_row(estimate) == "mixed", estimate_rank(estimate)
+        max(expanded, key=priority)["is_primary_estimate"] = True
     return expanded
 
 
@@ -3853,20 +3857,14 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         )
 
     measurement_support = excerpt("exposure_measurement")
-    raw_measurement = one_line(extraction.get("exposure_measurement_type")).lower()
-    if any(term in raw_measurement for term in ("diet", "questionnaire", "self-report", "recall")):
-        measurement_type = "dietary_intake"
-    elif any(term in raw_measurement for term in ("biospecimen", "blood", "serum", "plasma", "urine")):
-        measurement_type = "human_biospecimen"
-    else:
-        measurement_type = "unclear"
+    measurement_type, _ = dietary_policy.classify(extraction)
     total_n = extraction.get("total_n")
     cases = extraction.get("cases")
-    estimated_cases = (
-        int(round(float(total_n) * meta_analysis.baseline_risk_for_disease(item.get("cancer"))))
-        if cases is None and total_n is not None
-        else None
-    )
+    estimated_cases = None
+    if cases is None and total_n is not None:
+        baseline = meta_analysis.baseline_risk_for_disease(item.get("cancer"))
+        if baseline is not None:
+            estimated_cases = int(round(float(total_n) * baseline))
     stratum_labels = [
         value
         for value in (
@@ -3939,6 +3937,9 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         "comparison_direction": extraction.get("comparison_direction"),
         "comparison_group": extraction.get("comparison_group"),
         "reference_group": extraction.get("reference_group"),
+        "adjusted_model": extraction.get("adjusted_model"),
+        "stratum": extraction.get("stratum"),
+        "subgroup": extraction.get("subgroup"),
         "effect_inverted": was_inverted,
         "inversion_provenance": inversion_provenance or None,
         "exposure_subtype": extraction.get("exposure_subtype") or "mixed_or_unclear",
@@ -3972,7 +3973,9 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         },
     }
 
-    for field in dietary_policy.AUDIT_FIELDS:
+    for field in (*dietary_policy.AUDIT_FIELDS, "ci_imputed", "ci_method",
+                  "ci_source_p_value", "ci_source_p_value_role", "ci_confidence_level",
+                  "p_value_imputed", "p_value_method", "p_source_ci_role"):
         if field in extraction:
             row[field] = extraction[field]
     return dietary_policy.apply_row(row, item.get("exposure"))

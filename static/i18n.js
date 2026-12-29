@@ -288,7 +288,7 @@
 
     async function initialize() {
         try {
-            const response = await fetch('/static/i18n-translations.json?v=20260925-branding');
+            const response = await fetch('/static/i18n-translations.json?v=20261228-pooling');
             if (!response.ok) throw new Error('Translation catalogue could not be loaded.');
             translations = await response.json();
             prepareTranslationTemplates();

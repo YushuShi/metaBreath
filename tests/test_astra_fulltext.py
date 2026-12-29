@@ -95,11 +95,18 @@ class FulltextTests(unittest.TestCase):
         self.b['extraction']['total_n']=9999
         self.assertEqual(overlay.replay_record(self.prior,self.a,self.b,self.root),self.prior)
 
-    def test_incomplete_corrected_bundle_is_saved_without_pooling(self):
+    def test_corrected_bundle_without_n_needs_no_followup(self):
         entry=self.entry();entry['adjudication']['extraction']['total_n']=None
+        entry['adjudication']['evidence'].pop(0)
+        updated,items,audit=overlay.apply_context(self.prior,self.tracks,[entry])
+        self.assertTrue(audit[0]['applied']);self.assertFalse(audit[0]['follow_up_required'])
+        self.assertTrue(reconcile.app_row(items[0])['policy_poolable']);self.assertIsNone(updated['extraction']['total_n'])
+
+    def test_incomplete_corrected_bundle_is_saved_without_pooling(self):
+        entry=self.entry();entry['adjudication']['extraction']['ci_upper']=None
         updated,items,audit=overlay.apply_context(self.prior,self.tracks,[entry])
         self.assertTrue(audit[0]['applied']);self.assertTrue(audit[0]['follow_up_required'])
-        self.assertFalse(reconcile.app_row(items[0])['policy_poolable']);self.assertIsNone(updated['extraction']['total_n'])
+        self.assertFalse(reconcile.app_row(items[0])['policy_poolable']);self.assertIsNone(updated['extraction']['ci_upper'])
 
     def test_absent_numeric_evidence_is_rejected(self):
         entry=self.entry();entry['adjudication']['evidence'][0]['fields']=[]

@@ -9,6 +9,8 @@ the same cumulative-risk transformation once a baseline risk is supplied.
 from __future__ import annotations
 
 import csv
+import json
+import hashlib
 import math
 import re
 import unicodedata
@@ -240,8 +242,75 @@ def disease_catalog():
     return (*disease_incidence_catalog(), *nonmalignant_catalog())
 
 
+@lru_cache(maxsize=4)
+def _published_catalog(path, mtime, size):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+@lru_cache(maxsize=4)
+def _verified_site(path, mtime, size, digest):
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError("SEER source does not match the archived download manifest")
+    data = json.loads(raw)
+    if isinstance(data, str):
+        data = json.loads(data)
+    if data['info']['key-order'] != ['stat_type', 'sex', 'race', 'age_range', 'risk_interval', 'site']:
+        raise ValueError('Unexpected SEER risk index')
+    return data['data']
+
+
+def _sex_specific_risk(catalog, result, sex, race, age, years):
+    """Read the published site table for either sex when the UI catalog only stores Both."""
+    if sex not in ('male', 'female') or age not in catalog['ages'] or years not in catalog['years']:
+        return None
+    if age + years > catalog['max_end_age']:
+        return None
+    site = next((r['source_site_code'] for r in catalog['diseases']
+                 if r['id'] == result.get('disease') and r['status'] == 'published_values_available'), None)
+    race_code = next((r['seer_code'] for r in catalog['races'] if r['id'] == race), None)
+    if not site or not race_code:
+        return None
+    root = Path(__file__).resolve().parent / 'incidenceRate' / 'published_seer' / 'sources'
+    path = root / f'risk_comparison_site_{site}.json'
+    manifest = root / 'DOWNLOADS_MANIFEST.json'
+    if not (path.is_file() and manifest.is_file()):
+        return None
+    stamp = manifest.stat()
+    sources = _published_catalog(manifest, stamp.st_mtime_ns, stamp.st_size)
+    digest = next((r['sha256'] for r in sources if r['file'] == path.name), None)
+    if not digest:
+        return None
+    stat = path.stat()
+    data = _verified_site(path, stat.st_mtime_ns, stat.st_size, digest)
+    sex_code = {'male': 2, 'female': 3}[sex]
+    point = data.get(f'10_{sex_code}_{race_code}_{300 + age // 5}_{years}_{site}')
+    if not point or point.get('year_range') != 8 or len(point['data_series']) != 1:
+        return None
+    value = point['data_series'][0][0]
+    if value in ('', None):
+        return None
+    risk = float(value) / 100
+    return risk if 0 <= risk < 1 else None
+
+
+def published_risk(disease, *, sex='both', age=60, years=10, race='all_races_ethnicities'):
+    """Use only a directly matched disease and stratum, with risk as a proportion."""
+    from analysis_settings_backend import resolve_baseline
+    path = Path(__file__).resolve().parent / 'static' / 'seer-baseline.json'
+    if not path.is_file():
+        return None
+    stat = path.stat()
+    catalog = _published_catalog(path, stat.st_mtime_ns, stat.st_size)
+    result = resolve_baseline(catalog, disease, None, dict(
+        baseline_source='seer', sex=sex, age=age, years=years, race=race))
+    if result['available']:
+        return result['p0']
+    return _sex_specific_risk(catalog, result, sex, race, age, years)
+
+
 def baseline_risk_for_disease(disease) -> float | None:
-    """Return disease-specific lifetime incidence from the respiratory CSV.
+    """Use 10-year SEER risk at age 60, retaining the existing fallback for gaps.
 
     Canonical cancer names and semicolon-delimited aliases are matched without
     regard to case or punctuation.  Unknown and colliding labels are rejected
@@ -249,8 +318,9 @@ def baseline_risk_for_disease(disease) -> float | None:
     """
     if is_new_disease(disease):
         return None
-    _canonical_name, lifetime_risk = _disease_record_for_name(disease)
-    return lifetime_risk
+    canonical, lifetime_risk = _disease_record_for_name(disease)
+    risk = published_risk(canonical)
+    return risk if risk is not None else lifetime_risk
 
 
 def convert_ratio_to_rr(value, effect_type, baseline_risk: float) -> float:

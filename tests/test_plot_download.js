@@ -34,10 +34,10 @@ const document = {readyState:'complete',getElementById:id=>nodes[id] || null,add
         return {};
     }};
 const window = {addEventListener(){},dispatchEvent(){}};
-const sandbox = {window,document,location:{pathname:'/'},localStorage:{getItem(){return null;},setItem(){}},
+const sandbox = {window,document,location:{pathname:'/',href:'https://example.test/'},localStorage:{getItem(){return null;},setItem(){}},
     fetch:async url=>({ok:true,json:async()=>url.includes('seer-baseline')?catalog:{}}),
     setTimeout(){},clearTimeout(){},CustomEvent:class{},Event:class{},
-    URL:{createObjectURL(){return 'blob:download';},revokeObjectURL(){}}};
+    URL:class extends URL {static createObjectURL(){return 'blob:download';} static revokeObjectURL(){}}};
 (async()=>{
     vm.createContext(sandbox);
     vm.runInContext(fs.readFileSync(path.join(root,'static/settings.js'),'utf8'),sandbox);

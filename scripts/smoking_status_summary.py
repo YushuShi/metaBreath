@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-import ast
+from functools import lru_cache
 import inspect
 import hashlib
 import json
@@ -17,16 +17,17 @@ from scripts import smoking_status_policy as smoking
 from scripts import study_ethnicity_policy as ethnicity_policy
 from scripts import study_gender_policy as gender_policy
 
-VERSION = 2
+VERSION = 5
+DEFAULTS_DIR = plots.REPO_ROOT / 'data/summary_defaults'
 LOCK = threading.RLock()
 NOTE = ('Only explicitly recorded matching smoking strata are included. '
         'Mixed or unreported smoking status is included only in All. '
         'One estimate per study is pooled unless independent populations are documented.')
-BASELINE_NOTE = ('Risk conversions retain the general-population reference risk. '
-                 'Missing case counts for a selected smoking, ethnicity, or gender subgroup are not estimated.')
-POPULATION_NOTE = ('Ethnicity uses reported ethnicity first, then the configured study-country proxy, '
-                   'with Unknown as fallback. Gender uses explicitly recorded matching labels only. '
-                   'All includes unknown and mixed populations. All selected filters apply together.')
+BASELINE_NOTE = ('Use the 10-year SEER risk starting at age 60 where available. '
+                 'Missing cases for smoking, ethnicity and sex subgroups are not estimated.')
+POPULATION_NOTE = ('For Male or Female, prioritize the requested sex, then a combined estimate, '
+                   'then an unspecified estimate. Both includes single-sex studies. '
+                   'Use a labeled country proxy when ethnicity is unavailable. Retain the latest eligible report per identified cohort.')
 FORESTS = {
     'forest-protective': ('combined', 'protective', False),
     'forest-harmful': ('combined', 'harmful', False),
@@ -36,10 +37,11 @@ FORESTS = {
 DIAGNOSTICS = {'effect-heterogeneity': 'effect', 'egger-heterogeneity': 'egger'}
 
 
-def _write_json(path, value):
+def _write_json(path, value, *, compact=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as handle:
-        json.dump(value, handle, ensure_ascii=False, indent=2, allow_nan=False)
+        options = {'separators': (',', ':')} if compact else {'indent': 2}
+        json.dump(value, handle, ensure_ascii=False, allow_nan=False, **options)
         handle.write('\n')
         temporary = Path(handle.name)
     os.replace(temporary, path)
@@ -49,6 +51,22 @@ def _hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+@lru_cache(maxsize=4)
+def _indexed_inventory(root, stamps):
+    """Reuse the disease index across requests for tables, plots and workbooks."""
+    return plots.inventory(root)
+
+
+def _inventory(root):
+    stamps = []
+    for path in sorted(root.glob('*/*_incidence_true_all.json')):
+        stat = path.stat()
+        stamps.append((path, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
+    # File stamps only index the in-process lookup. Every selected file is
+    # hashed by content again when validating the portable release.
+    return _indexed_inventory(root, tuple(stamps))
+
+
 def _translated(value, locale):
     if locale == 'en':
         return value
@@ -56,12 +74,13 @@ def _translated(value, locale):
     return catalog.get(value, {}).get(locale, value)
 
 
+_STATISTICS_FUNCTIONS = (plots._numeric, plots.analysis_cases, plots.eligible_effect_type,
+                         plots.summarize_cache, plots.exposure_category, plots.inventory)
+
+
 def _statistics_renderer_digest():
-    """Rendering/caption changes must not invalidate saved population statistics."""
-    functions = (plots._numeric, plots.analysis_cases, plots.eligible_effect_type,
-                 plots.summarize_cache, ensure_view)
-    sources = [ast.dump(ast.parse(inspect.getsource(function)), include_attributes=False)
-               for function in functions]
+    """Hash the source text, independent of Python's version-specific AST format."""
+    sources = [inspect.getsource(function) for function in (*_STATISTICS_FUNCTIONS, ensure_view)]
     return hashlib.sha256(json.dumps(sources).encode()).hexdigest()
 
 
@@ -80,7 +99,19 @@ LEGACY_PRESENTATION_RECIPE = {'scripts/build_summary_plots.py': '27fdf5370da2e4c
 def _numerical_dependency_hashes():
     return {name: _hash(plots.REPO_ROOT / name) for name in (
         'scripts/trend_ci_policy.py', 'scripts/p_value_guard.py',
-        'scripts/trend_ci_projection.py', 'scripts/dietary_only_policy.py')}
+        'scripts/trend_ci_projection.py', 'scripts/dietary_only_policy.py',
+        'scripts/analysis_evidence.py', 'scripts/estimate_priority.py',
+        'scripts/relaxed_poolability.py', 'scripts/sex_standardization.py',
+        'scripts/exposure_taxonomy.py', 'data/exposure_hierarchy.json',
+        'analysis_settings_backend.py', 'nonmalignant_disease_config.py', 'data/verifications.json',
+        'respiratory_cancers_lifetime_incidence_aliases.csv', 'data/synonyms_cache.json',
+        'data/dietary_only_exposures.json',
+        'cohort_identity.py', 'cohort_summary_support.py', 'static/seer-baseline.json',
+        'data/cohort_record_metadata.json', 'data/cohort_fulltext.json',
+        'incidenceRate/published_seer/sources/DOWNLOADS_MANIFEST.json',
+        'incidenceRate/published_seer/sources/risk_comparison_site_46.json',
+        'incidenceRate/published_seer/sources/risk_comparison_site_47.json')
+        if (plots.REPO_ROOT / name).is_file()}
 
 
 def _legacy_source_digest(cache_root, caches, disease, selection, mode, ethnicity, gender):
@@ -111,30 +142,72 @@ def _presentation_digest():
     return hashlib.sha256(json.dumps([_hash(path) for path in paths]).encode()).hexdigest()
 
 
-def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='all', gender='all', keep_latest_cohort=False):
-    """Read source caches only; default All continues using existing summaries."""
+def _default_path(disease, mode):
+    return DEFAULTS_DIR / mode / f'{plots.safe_component(disease)}.json'
+
+
+def _checksum(payload):
+    content = json.dumps(payload, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    return hashlib.sha256(content.encode()).hexdigest()
+
+
+def _load_default(disease, mode, digest, coverage_required):
+    """Discard missing, stale or corrupt release rows and pool locally instead."""
+    path = _default_path(disease, mode)
+    try:
+        payload = json.loads(path.read_text(encoding='utf-8'))
+        if not isinstance(payload, dict) or payload.pop('sha256', None) != _checksum(payload):
+            return None
+        if (payload.get('source_digest') != digest or payload.get('disease') != disease
+                or payload.get('include_subexposures') != mode):
+            return None
+        datasets = payload['datasets']
+        if not all(isinstance(datasets[key], list) for key in ('combined', 'dietary')):
+            return None
+        if coverage_required and not isinstance(payload.get('evidence_coverage'), dict):
+            return None
+        return payload
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='all', gender='all',
+                keep_latest_cohort=True, *, defaults='auto'):
+    """Derive all scopes, including Both, from the current pooling policy."""
+    if defaults not in {'auto', 'ignore', 'require'}:
+        raise ValueError('Invalid default summary policy')
+    keep_latest_cohort = True
     selection = smoking.normalize_selection(selection)
     ethnicity = ethnicity_policy.normalize_selection(ethnicity)
     gender = gender_policy.normalize_selection(gender)
-    if selection == ethnicity == gender == 'all':
-        raise ValueError('All population filters use the existing summary.')
     cache_root, output_root = Path(cache_root), Path(output_root)
-    caches = plots.inventory(cache_root).get(disease, [])
+    caches = _inventory(cache_root).get(disease, [])
+    # Only the original unfiltered nonmalignant releases declare a coverage
+    # chart. Recompute the counts from the current eligible reports in scope.
+    from nonmalignant_disease_config import is_new_disease
+    coverage_digest = None
+    from scripts.reviewed_release import coverage_source
+    declared = coverage_source(cache_root) / 'Plot' / 'summary_manifest.json'
+    if (is_new_disease(disease) and selection == ethnicity == gender == 'all'
+            and declared.is_file()):
+        saved = json.loads(declared.read_text()).get('scopes', {}).get(plots.safe_component(disease), {})
+        if saved.get('evidence_coverage') and saved.get('plots', {}).get('evidence-coverage', {}).get('available'):
+            coverage_digest = _hash(plots.REPO_ROOT / 'scripts/nonmalignant_summary.py')
     registry = plots.REPO_ROOT / 'data/cohort_registry.json'
     cohort_source = _hash(registry) if keep_latest_cohort and registry.is_file() else None
     digest = hashlib.sha256(json.dumps([
-        bool(keep_latest_cohort), cohort_source, VERSION, selection, ethnicity, gender, mode, disease, str(cache_root.resolve()),
+        bool(keep_latest_cohort), cohort_source, coverage_digest, VERSION, selection, ethnicity, gender, mode, disease,
         _statistics_renderer_digest(), _numerical_dependency_hashes(),
         [_hash(path) for path in [Path(smoking.__file__),
          Path(ethnicity_policy.__file__), Path(gender_policy.__file__),
          plots.REPO_ROOT / 'meta_analysis.py', plots.REPO_ROOT / 'effect_measure.py',
          plots.REPO_ROOT / 'scripts/subexposure_policy.py']],
-        [(str(path.relative_to(cache_root)), _hash(path)) for path, _ in caches],
+        [(path.relative_to(cache_root).as_posix(), exposure, _hash(path)) for path, exposure in caches],
     ], sort_keys=True).encode()).hexdigest()[:24]
     folder = output_root / mode / selection / plots.safe_component(disease) / digest
     manifest_path = folder / 'summary_manifest.json'
     with LOCK:
-        if manifest_path.is_file():
+        if defaults == 'auto' and manifest_path.is_file() and (folder / 'summary_rows.json').is_file():
             return folder, json.loads(manifest_path.read_text())
         legacy_digest = None if keep_latest_cohort else _legacy_source_digest(cache_root, caches, disease, selection, mode, ethnicity, gender)
         legacy_folder = folder.parent / legacy_digest if legacy_digest else None
@@ -143,13 +216,19 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
             if (legacy_manifest.get('source_digest') == legacy_digest
                     and (legacy_folder / 'summary_rows.json').is_file()):
                 return legacy_folder, legacy_manifest
-        datasets = {}
+        default = None
+        if defaults != 'ignore' and selection == ethnicity == gender == 'all' and mode in {'yes', 'no'}:
+            default = _load_default(disease, mode, digest, bool(coverage_digest))
+        if defaults == 'require' and default is None:
+            raise ValueError(f'Missing, stale or corrupt default summary: {mode}/{disease}')
+        datasets = default['datasets'] if default else {}
         workbooks = {}
         for dataset, dietary in [('combined', False), ('dietary', True)]:
-            rows = [plots.summarize_cache(path, disease, exposure, dietary, selection, ethnicity, gender, keep_latest_cohort=keep_latest_cohort)
-                    for path, exposure in caches]
-            rows = sorted((row for row in rows if row), key=lambda row: row['Pooled RR'])
-            datasets[dataset] = rows
+            if default is None:
+                rows = [plots.summarize_cache(path, disease, exposure, dietary, selection, ethnicity, gender, keep_latest_cohort=keep_latest_cohort)
+                        for path, exposure in caches]
+                datasets[dataset] = sorted((row for row in rows if row), key=lambda row: row['Pooled RR'])
+            rows = datasets[dataset]
             workbooks[dataset] = {
                 'filename': f'exposures_meta_analysis_{plots.safe_component(disease)}_{dataset}.xlsx',
                 'available': bool(rows), 'exposure_count': len(rows),
@@ -167,6 +246,15 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
             filename = f'plot_{prefix}_vs_heterogeneity_{plots.safe_component(disease)}.pdf'
             entries[name] = _plot_entry(filename, count, languages)
         scope = {'label': disease, 'cache_count': len(caches), 'workbooks': workbooks, 'plots': entries}
+        if coverage_digest:
+            if default is None:
+                from scripts.nonmalignant_summary import coverage
+                data = coverage(caches, disease, estimates=datasets['combined'])
+            else:
+                data = default['evidence_coverage']
+            scope['evidence_coverage'] = data
+            filename = f'evidence_coverage_{plots.safe_component(disease)}.pdf'
+            entries['evidence-coverage'] = dict(_plot_entry(filename, data['exposure_count'], languages), preview=True)
         manifest = {
             'keep_latest_cohort': bool(keep_latest_cohort), 'schema_version': 2, 'canonical_track': 'combined',
             'generated_at': datetime.now(timezone.utc).isoformat(),
@@ -177,7 +265,7 @@ def ensure_view(cache_root, output_root, disease, selection, mode, ethnicity='al
             'population_filter_note': POPULATION_NOTE,
             'include_subexposures': mode, 'source_digest': digest,
             'statistics_source_digest': digest,
-            'eligibility_note': ('Good or Moderate JBI, eligible ratio effect, and reported total sample size. '
+            'eligibility_note': ('Good or Moderate JBI with an eligible ratio and usable precision. Unknown N is allowed. Blank totals indicate incomplete counts. '
                                  + NOTE + ' ' + POPULATION_NOTE + ' ' + BASELINE_NOTE),
             'languages': list(languages), 'scopes': {plots.safe_component(disease): scope},
         }
@@ -200,7 +288,7 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
     entry = scope.get('plots', {}).get(plot_name, {})
     if not entry.get('available'):
         return None
-    locale = locale if locale in manifest['languages'] else 'en'
+    locale = locale if locale in manifest['languages'] and locale in entry['locales'] else 'en'
     filename = entry['locales'][locale]
     target = Path(folder) / filename
     with LOCK:
@@ -208,7 +296,8 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
         presentation_path = Path(folder) / 'plot_presentation.json'
         presentation = json.loads(presentation_path.read_text()) if presentation_path.is_file() else {}
         signature = _presentation_digest()
-        if target.is_file() and (plot_name not in FORESTS or presentation.get(filename) == signature):
+        preview_ready = not entry.get('preview') or target.with_suffix('.png').is_file()
+        if target.is_file() and preview_ready and (plot_name not in FORESTS or presentation.get(filename) == signature):
             return target
         data = json.loads((Path(folder) / 'summary_rows.json').read_text())
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -221,7 +310,13 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
         with tempfile.NamedTemporaryFile(dir=target.parent, suffix='.pdf', delete=False) as handle:
             temporary = Path(handle.name)
         try:
-            if plot_name in FORESTS:
+            if plot_name == 'evidence-coverage':
+                from scripts.nonmalignant_summary import coverage_plot
+                coverage_plot(temporary, scope['evidence_coverage'], scope['label'], manifest['include_subexposures'], locale)
+                count = len(scope['evidence_coverage']['exposures'])
+                if not temporary.with_suffix('.png').is_file():
+                    raise RuntimeError('Evidence coverage renderer did not create the preview.')
+            elif plot_name in FORESTS:
                 dataset, direction, dietary = FORESTS[plot_name]
                 count = plots.forest_plot(temporary, data[dataset], scope['label'], direction, dietary, locale,
                                          smoking_status_label=label, subexposure_mode=manifest['include_subexposures'])
@@ -233,7 +328,7 @@ def ensure_plot(folder, manifest, scope_key, plot_name, locale='en'):
             os.replace(temporary, target)
             presentation[filename] = signature
             _write_json(presentation_path, presentation)
-            if plot_name in DIAGNOSTICS and temporary.with_suffix('.png').exists():
+            if (entry.get('preview') or plot_name in DIAGNOSTICS) and temporary.with_suffix('.png').exists():
                 os.replace(temporary.with_suffix('.png'), target.with_suffix('.png'))
         finally:
             temporary.unlink(missing_ok=True)

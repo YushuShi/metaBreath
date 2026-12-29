@@ -95,14 +95,14 @@ class SmokingStatusPolicyTests(unittest.TestCase):
         self.assertEqual([r['Direct Exposure'] for r in self.selected(result)], ['green_tea'])
 
     def test_scientific_holds_are_never_promoted(self):
-        holds = [{'Primary Estimate': False}, {'display_only': True},
+        holds = [{'display_only': True},
                  {'manual_poolable': False}, {'manual_pooling_eligible': False},
                  {'policy_poolable': False}, {'Quality Score': 'Fair'},
                  {'final_status': 'ELIGIBLE_NOT_POOLABLE'},
                  {'included_in_parent_meta_analysis': False},
                  {'pool_in_parent_meta_analysis': False},
                  {'full_text_pooling_block': True}, {'exposure_classification_ambiguous': True},
-                 {'Sample Size': None}, {'Lower CI': 2.0}]
+                 {'Upper CI': None}, {'Lower CI': 2.0}]
         for hold in holds:
             with self.subTest(hold=hold):
                 row = self.row(**hold)

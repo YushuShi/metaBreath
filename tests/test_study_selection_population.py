@@ -66,15 +66,17 @@ def released_pool(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize('choices,pooled', [
-    ({}, 6),
-    ({'smoking_status': None, 'ethnicity': '', 'gender': None}, 6),
+    # PMID 4 reports incomparable male never-smokers and female current smokers.
+    ({}, 5),
+    ({'smoking_status': None, 'ethnicity': '', 'gender': None}, 5),
     ({'smoking_status': 'never', 'ethnicity': 'Asian', 'gender': 'female'}, 2),
     ({'smoking_status': 'never', 'ethnicity': 'White', 'gender': 'male'}, 1),
     ({'smoking_status': 'current', 'ethnicity': 'Asian', 'gender': 'female'}, 1),
     ({'smoking_status': 'never_past'}, 5),
     ({'smoking_status': 'past_current'}, 3),
     ({'ethnicity': 'Unknown'}, 1),
-    ({'gender': 'male'}, 3),
+    # The unspecified-sex report is eligible as a fallback for male analyses.
+    ({'gender': 'male'}, 4),
     ({'ethnicity': 'Black'}, 0),
     ({'smoking_status': 'never', 'ethnicity': 'Black', 'gender': 'female'}, 0),
 ])
@@ -173,10 +175,11 @@ def test_population_options_are_canonical_and_results_do_not_mutate_release(rele
     assert [item['key'] for item in flow['smoking_options']] == list(selection.smoking_policy.MAIN_SELECTIONS)
     assert [item['key'] for item in flow['ethnicity_options']] == list(selection.ethnicity_policy.SELECTIONS)
     assert [item['key'] for item in flow['gender_options']] == list(selection.gender_policy.SELECTIONS)
-    assert flow['smoking_status_label'] == flow['ethnicity_label'] == flow['gender_label'] == 'All'
+    assert flow['smoking_status_label'] == flow['ethnicity_label'] == 'All'
+    assert flow['gender_label'] == 'Both'
     flow['gender_options'][0]['label'] = 'Mutated by caller'
     narrowed = selection.build_selection_flow(DISEASE, EXPOSURE, ethnicity='Asian', gender='female')
-    assert narrowed['gender_options'][0]['label'] == 'All'
+    assert narrowed['gender_options'][0]['label'] == 'Both'
     assert packet == original
     assert checksums == {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in released_pool['paths']}
 
@@ -187,7 +190,7 @@ def test_current_release_pools_preserve_report_totals_and_provenance():
     checked_types = set()
     for key, packet in pools.items():
         counts = selection._population_report_counts(packet, selection._population_scope('all', 'all', 'all'))
-        assert counts == {'population_pooled_reports': len(packet['pool']), 'population_excluded_reports': 0}
+        assert counts['population_pooled_reports'] + counts['population_excluded_reports'] == len(packet['pool'])
         narrowed = selection._population_report_counts(packet, selection._population_scope('never', 'Asian', 'female'))
         assert sum(narrowed.values()) == len(packet['pool'])
         if packet['incomplete'] not in checked_types:
@@ -196,7 +199,7 @@ def test_current_release_pools_preserve_report_totals_and_provenance():
             assert default['available'] and filtered['available']
             assert default['provenance'] == filtered['provenance']
             assert default['poolable_reports'] == filtered['poolable_reports']
-            assert default['population_pooled_reports'] == default['poolable_reports']
+            assert default['population_pooled_reports'] == counts['population_pooled_reports']
             assert filtered['population_pooled_reports'] + filtered['population_excluded_reports'] == filtered['poolable_reports']
             checked_types.add(packet['incomplete'])
     assert checked_types == {False, True}
@@ -205,6 +208,61 @@ def test_current_release_pools_preserve_report_totals_and_provenance():
 def test_released_alcohol_never_smoker_count_uses_eligible_saved_alternatives():
     flow = selection.build_selection_flow(DISEASE, 'Alcohol', smoking_status='never')
     assert flow['available']
-    assert flow['poolable_reports'] == 41
-    assert flow['population_pooled_reports'] == 6
-    assert flow['population_excluded_reports'] == 35
+    assert flow['poolable_reports'] == 62
+    assert flow['population_pooled_reports'] == 9
+    assert flow['population_excluded_reports'] == 53
+
+
+@pytest.mark.parametrize('gender', ['all', 'male', 'female'])
+def test_released_alcohol_flow_agrees_with_direct_exposure_summary(gender):
+    from scripts.build_summary_plots import summarize_cache
+
+    packet = selection._pools()[(DISEASE, 'Alcohol', 'incidence')]
+    cache = selection.ROOT / packet['source']['path'].replace('_true_core.json', '_true_all.json')
+    flow = selection.build_selection_flow(DISEASE, 'Alcohol', gender=gender)
+    summary = summarize_cache(cache, DISEASE, 'alcohol', False, gender=gender)
+    assert flow['available'] and flow['poolable_reports'] == 62
+    # The flow counts publications. A few reports contribute more than one
+    # documented independent population to the analysis.
+    selected = selection._population_pool(packet, selection._population_scope('all', 'all', gender))
+    assert flow['population_pooled_reports'] == len({row['PMID'] for row in selected})
+    assert flow['population_pooled_reports'] == {'all': 54, 'male': 48, 'female': 37}[gender]
+    assert len(selected) == summary['number studies']
+    assert summary['cohort_selection']['excluded_rows'] > 0
+
+
+def test_population_pool_chooses_latest_eligible_after_sex_and_ci_checks(released_pool):
+    packet = deepcopy(selection._pool_packet(*selection._stamp(released_pool['cache'])))
+    cohort = {'Cohort Name': 'Example cohort'}
+    packet['candidate_rows'] = [
+        estimate(1, gender='Female', Year=2012, **cohort),
+        estimate(2, gender='Male', Year=2023, **cohort),
+        estimate(3, gender='Female', Year=2024, **cohort, **{'Lower CI': 1.4}),
+        estimate(4, gender='Female', Year=2025, **cohort, **{'Quality Score': 'Fair'}),
+        estimate(5, gender='Female', Year=2026, **cohort, **{'Upper CI': float('inf')}),
+        estimate(6, gender='Female', Year=2020, **cohort, **{'Sample Size': None}),
+    ]
+    for gender, pmid in [('all', '2'), ('male', '2'), ('female', '6')]:
+        scope = selection._population_scope('all', 'all', gender)
+        result = selection._population_pool(packet, scope)
+        assert [row['PMID'] for row in result] == [pmid]
+        assert selection._population_report_counts(packet, scope) == {
+            'population_pooled_reports': 1, 'population_excluded_reports': 5}
+
+
+def test_population_pool_respects_reported_overall_and_sex_specific_results(released_pool):
+    packet = deepcopy(selection._pool_packet(*selection._stamp(released_pool['cache'])))
+    packet['candidate_rows'] = [
+        estimate(1, gender='Male', **{'Effect Size': 1.11}),
+        estimate(1, gender='Female', **{'Effect Size': 1.29}),
+        estimate(1, gender='Both', **{'Effect Size': 1.23}),
+        estimate(1, gender=None, **{'Effect Size': 1.15}),
+    ]
+    for gender, expected in [('male', 1.11), ('female', 1.29), ('all', 1.23)]:
+        result = selection._population_pool(packet, selection._population_scope('all', 'all', gender))
+        assert [row['Effect Size'] for row in result] == [expected]
+    # When only comparable sex strata are available, their synthetic estimate
+    # must still count as one publication.
+    packet['candidate_rows'] = packet['candidate_rows'][:2]
+    result = selection._population_pool(packet, selection._population_scope('all', 'all', 'all'))
+    assert len(result) == 1 and result[0]['sex_standardization']['population_shares'] == [0.5, 0.5]

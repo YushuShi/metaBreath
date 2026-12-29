@@ -142,7 +142,8 @@ for(const [scope, baselineSource, expected] of [['all','seer',900],['past','seer
     assert(anchor.download.includes(`smoking-${scope}_`));
 }
 
-const reanalysis = source.slice(source.indexOf('    async function requestReanalysis('), source.indexOf('    // Run Analysis Function'));
+const measurement = source.slice(source.indexOf('    function selectedMeasurement() {'), source.indexOf('    function applyFilters() {'));
+const reanalysis = measurement + source.slice(source.indexOf('    async function requestReanalysis('), source.indexOf('    // Run Analysis Function'));
 const calls=[];
 Object.assign(context, {selectedQualityFilter:()=>'Moderate+',fairQualityRequested:()=>false,lastAnalysisContext:null,selectedDiseaseValue:()=>'',selectedExposureValue:()=>'',uiText:value=>value,
     fetch:async (url, options)=>{calls.push({url,body:JSON.parse(options.body)});return {ok:true,json:async()=>({headline:{n_studies:1}})}},

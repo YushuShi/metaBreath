@@ -841,7 +841,7 @@ class DualScreeningTests(unittest.TestCase):
         raw["ci_upper"] = None
         raw["evidence"]["confidence_interval"] = None
         raw["evidence"]["p_value"] = evidence_entry(
-            "The two-sided p value for the target estimate was 0.03."
+            "The two-sided Wald p value for the target estimate was 0.03."
         )
 
         normalized = screening._normalise_extraction(raw)
@@ -3616,7 +3616,8 @@ class DualScreeningTests(unittest.TestCase):
 
         no_cases = extraction(cases=None)
         no_cases_item = {**item, "extraction": screening._normalise_extraction(no_cases)}
-        self.assertEqual(monthly.study_row(no_cases_item)["Estimated Cases"], 52)
+        # Published 10-year SEER risk at age 60 is 1.4373% for this site.
+        self.assertEqual(monthly.study_row(no_cases_item)["Estimated Cases"], 14)
 
     def test_full_text_merge_aligns_and_preserves_all_distinct_strata(self):
         abstract_primary = extraction(cases=132)

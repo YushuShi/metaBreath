@@ -7,7 +7,7 @@
     <title>Evidence Summary | MetaBreath</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=nonmalignant-20260916">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=20260925-branding" defer></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=20261228-pooling" defer></script>
 <script src="/static/subexposures.js" defer></script>
 </head>
 
@@ -27,7 +27,7 @@
         <div class="summary-selector-row summary-selector-row--populations">
             <form class="summary-scope-form summary-row-disease" method="get" action="{{ url_for('summary') }}">
             <input type="hidden" name="include_preprints" value="{{ 'yes' if include_preprints else 'no' }}">
-                <input type="hidden" name="latest_cohort" value="{{ 'yes' if latest_cohort else 'no' }}">
+                <input type="hidden" name="latest_cohort" value="yes">
                 <input type="hidden" name="include_subexposures" value="{{ include_subexposures }}">
                 {% if summary_language %}<input type="hidden" name="lang" value="{{ summary_language }}">{% endif %}
                 <div class="summary-scope-field">
@@ -64,16 +64,10 @@
                 </div>
                 <noscript><button type="submit">Summary</button></noscript>
             </form>
-            <form class="summary-cohort-form summary-cohort-control summary-row-cohort" aria-label="Cohort record selection" action="{{ request.path }}" method="get">
-            <input type="hidden" name="include_preprints" value="{{ 'yes' if include_preprints else 'no' }}">
-                {% for key, value in request.args.items() if key not in ['latest_cohort', 'keep_latest_cohort', 'include_preprints'] %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
-                <label for="summary-latest-cohort">Records from the same cohort</label>
-                <select id="summary-latest-cohort" name="latest_cohort" onchange="this.form.submit()">
-                    <option value="no" {% if not latest_cohort %}selected{% endif %}>Include all records</option>
-                    <option value="yes" {% if latest_cohort %}selected{% endif %}>Latest eligible publication only</option>
-                </select>
-                <noscript><button type="submit">View summary</button></noscript>
-            </form>
+            <div class="summary-cohort-control summary-row-cohort">
+                <strong>Cohort selection</strong>
+                <span>Latest eligible publication only for each identified cohort.</span>
+            </div>
         </div>
 
         {% if summary_scope %}
@@ -85,7 +79,7 @@
                 </div>
                 <div class="summary-counts">
                     <span>{{ summary_scope.workbooks.combined.exposure_count }} combined exposure estimates</span>
-                    <span>{{ summary_scope.workbooks.dietary.exposure_count }} dietary-only estimates</span>
+                    <span>{{ summary_scope.workbooks.dietary.exposure_count }} dietary or supplement estimates</span>
                 </div>
             </div>
 
@@ -121,7 +115,7 @@
             <section class="summary-section" aria-labelledby="dietary-heading">
                 <div class="summary-section-heading">
                     <div>
-                        <h2 id="dietary-heading">Dietary-intake evidence</h2>
+                        <h2 id="dietary-heading">Dietary intake or supplement only</h2>
                     </div>
                     {% if summary_scope.workbooks.dietary.available %}
                     <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='dietary', include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}">Download workbook</a>
@@ -140,7 +134,7 @@
                         </object>
                         <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, include_subexposures=include_subexposures, smoking_status=smoking_status|default('all'), ethnicity=ethnicity|default('all'), gender=gender|default('all'), lang=summary_language|default(None)) }}" target="_blank" rel="noopener">Open full-size plot ↗</a>
                         {% else %}
-                        <p class="summary-plot-unavailable">Insufficient dietary-intake evidence is available for this panel.</p>
+                        <p class="summary-plot-unavailable">Insufficient dietary or supplement evidence is available for this panel.</p>
                         {% endif %}
                     </article>
                     {% endfor %}

@@ -102,7 +102,7 @@ def test_population_latest_cohort_recipe_does_not_reuse_legacy_statistics():
     assert population._statistics_renderer_digest()!=population.LEGACY_PRESENTATION_RECIPE['statistics_signature']
 
 
-def test_population_verified_legacy_rows_reused_without_repooling(tmp_path, monkeypatch):
+def test_population_legacy_rows_predate_required_cohort_filter(tmp_path, monkeypatch):
     import json
     from scripts import smoking_status_summary as population
     cache_root=tmp_path/'cache';cache_root.mkdir()
@@ -114,21 +114,8 @@ def test_population_verified_legacy_rows_reused_without_repooling(tmp_path, monk
     monkeypatch.setattr(population,'_numerical_dependency_hashes',
                         lambda:population.LEGACY_PRESENTATION_RECIPE['numerical_dependencies'])
     digest=population._legacy_source_digest(cache_root,caches,disease,'never','yes','all','all')
-    folder=tmp_path/'out'/'yes'/'never'/plots.safe_component(disease)/digest
-    folder.mkdir(parents=True)
-    manifest={'source_digest':digest,'scopes':{}}
-    (folder/'summary_manifest.json').write_text(json.dumps(manifest))
-    (folder/'summary_rows.json').write_text(json.dumps({'combined':[row()], 'dietary':[]}))
-    before=(folder/'summary_rows.json').read_bytes()
-    def numerical_call(*args,**kwargs):
-        raise AssertionError('Unexpected statistical recalculation')
-    monkeypatch.setattr(plots,'summarize_cache',numerical_call)
-    assert population.ensure_view(cache_root,tmp_path/'out',disease,'never','yes')==(folder,manifest)
-    assert (folder/'summary_rows.json').read_bytes()==before
-    # Different scientific input must not reuse the old rows.
-    source.write_text('{"studies":[],"changed":true}')
-    with pytest.raises(AssertionError,match='Unexpected statistical recalculation'):
-        population.ensure_view(cache_root,tmp_path/'out',disease,'never','yes')
+    # A matching old renderer does not make pre-cohort data eligible.
+    assert digest is None
 
 
 def test_population_legacy_recipe_rejects_changed_guard_dependencies(tmp_path, monkeypatch):

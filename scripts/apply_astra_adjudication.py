@@ -51,7 +51,7 @@ def validated(decision):
 
 def coherent(extraction):
     n,e,lo,hi=[policy.number(extraction.get(key)) for key in policy.KEY_FIELDS]
-    if n is None or n<=0 or n!=int(n) or any(v is None for v in (e,lo,hi)) or not lo<hi or not lo<=e<=hi:return False
+    if not valid_partial(extraction) or any(v is None for v in (e,lo,hi)):return False
     scale=policy.wald_scale(extraction)
     return scale is not None and (scale!='log_ratio' or lo>0)
 
@@ -154,7 +154,7 @@ def resolve_pair(candidates,entry):
         values=decision.get('numeric_values') or {}
         extraction={key:values.get('sample_size' if key=='total_n' else key) for key in policy.KEY_FIELDS}
         extraction['effect_type']=decision.get('effect_type')
-        if not coherent(extraction):return None,'NEITHER requires an explicit coherent N, effect, and CI bundle.'
+        if not coherent(extraction):return None,'NEITHER requires a coherent effect estimate and CI.'
         chosen=copy.deepcopy(by_source.get('claude_gemini') or by_source.get('chatgpt'))
         if not chosen:return None,'No existing candidate context can support a replacement.'
         old=copy.deepcopy(chosen['extraction'])
@@ -166,7 +166,9 @@ def resolve_pair(candidates,entry):
         new={key:copy.deepcopy(old[key]) for key in safe_fields if key in old}
         new.update(extraction)
         new['combined_replaced_extraction']=old
-        new['evidence']={field:{'excerpt':decision['evidence_quote'],'source':'abstract','url':entry['source_row'].get('PubMed URL')} for field in ('sample_size','effect_size','confidence_interval')}
+        supported=['effect_size','confidence_interval']
+        if not policy.missing(new.get('total_n')):supported.append('sample_size')
+        new['evidence']={field:{'excerpt':decision['evidence_quote'],'source':'abstract','url':entry['source_row'].get('PubMed URL')} for field in supported}
         # Corrected numeric fields must not silently inherit reverse direction.
         if old.get('needs_inversion') is True or old.get('inversion_applied') is True:return None,'Replacement direction needs explicit source review.'
         chosen['extraction']=new

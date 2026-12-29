@@ -142,6 +142,8 @@ def row_id(result, repo_root, mode, index, row):
     selected_root=result_view_root(result,repo_root)
     selected_generation=(hashlib.sha256((selected_root/'interim_manifest.json').read_bytes()).hexdigest()
                          if selected_root!=view_root(repo_root) else generation(repo_root))
+    if result.get('review_digest'):
+        selected_generation += ':' + result['review_digest']
     context = [selected_generation, mode, result.get('disease') or result.get('cancer'),
                result.get('exposure'), result.get('endpoint') or result.get('outcome'),
                index, row.get('Record ID') or row.get('Effect ID')]

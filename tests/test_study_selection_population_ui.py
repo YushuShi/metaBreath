@@ -56,7 +56,8 @@ def test_default_choices_include_unknown_and_show_a_zero_exclusion_branch(monkey
     for name in ('smoking_status', 'ethnicity', 'gender'):
         field = form.select_one(f'select[name="{name}"]')
         assert field.select_one('option[selected]')['value'] == 'all'
-        assert field.select_one('option[value="all"]').text == 'All'
+        expected = 'Both' if name == 'gender' else 'All'
+        assert field.select_one('option[value="all"]').text == expected
         assert form.select_one(f'label[for="{field["id"]}"]') is not None
     assert form.select_one('select[name="ethnicity"] option[value="Unknown"]')
     assert 'All includes mixed and unknown values.' not in form.get_text(' ', strip=True)
@@ -76,7 +77,10 @@ def test_combined_choices_are_submitted_and_preserved_in_print_caption_and_links
         assert calls[0][name] == query[name]
     caption = page.select_one('figcaption .selection-population-caption').get_text(' ', strip=True)
     assert caption == 'Smoking status: Never smoker or past smoker · Ethnicity: Asian · Gender: Female'
-    links = page.select('.site-header a[data-site-link]')
+    # The sample-size link receives its parameters from separate client-side code.
+    sample_link = page.select_one('.site-header a[data-sample-size-link]')
+    assert urlsplit(sample_link['href']).path == '/sample-size-summary'
+    links = page.select('.site-header a[data-site-link]:not([data-sample-size-link])')
     assert len(links) == 4
     for link in links:
         values = parse_qs(urlsplit(link['href']).query)
@@ -95,8 +99,8 @@ def test_population_branch_follows_the_saved_pool_without_changing_screening(mon
     parent = retained.find_next_sibling('section')
     assert 'flow-stage--pooled' in parent['class']
     boxes = parent.find_all('div', recursive=False)
-    assert boxes[0].h3.text == 'Reports in the current pooled result'
-    assert boxes[1].h3.text == 'Reports not matching the selected population'
+    assert boxes[0].h3.text == 'Reports in the saved direct-exposure pool'
+    assert boxes[1].h3.text == 'Reports omitted by current eligibility, population or cohort selection'
     assert boxes[0].find_next_sibling()['class'] == ['flow-branch']
     assert 'flow-next' in boxes[0]['class']
     population = parent.find_next_sibling('section')

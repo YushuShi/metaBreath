@@ -72,7 +72,10 @@ DEEPSEEK_VALIDATION_REASON = (
     "DeepSeek V4 validation is pending because Cornell has not enabled "
     "deepseek-v4-flash and deepseek-v4-pro on the gateway."
 )
-KEY_EVIDENCE_FIELDS = ("effect_size", "effect_type", "ci_lower", "ci_upper", "total_n")
+# Try to recover participant counts from full text even when a ratio and CI
+# already support inverse-variance pooling. Never infer N from the CI width.
+POOLING_FIELDS = ("effect_size", "effect_type", "ci_lower", "ci_upper")
+KEY_EVIDENCE_FIELDS = (*POOLING_FIELDS, "total_n")
 EXTRACTION_FIELDS = (
     "effect_size",
     "effect_type",
@@ -238,8 +241,10 @@ may be inferred from two adjacent sentences that separately report cases and
 controls. Report country and population only when stated.
 
 Record gender as Male, Female, Mixed, or NA. Normalize smoking status to exactly
-never smoker, previous smoker, current smoker, or NA. The primary extraction is the
-first distinct estimate. Put every additional distinct estimate in
+never smoker, previous smoker, current smoker, or NA. Prefer a reported overall
+estimate for the population. Within the selected population, prefer the highest
+versus lowest eligible categories and then the most fully adjusted model.
+Put every additional distinct estimate in
 additional_records. Generate separate records whenever an article reports
 different estimates by gender or smoking status. For dietary_intake only, also
 generate separate records for distinct exposure quantifications or comparisons;
@@ -256,8 +261,8 @@ reference group.
 
 Leave a missing CI or p value null; code applies the pre-specified two-sided
 Wald derivation after extraction. Report a p value only when it is the exact
-two-sided p value for the same target effect, comparison, model, outcome, and
-stratum. Do not put a trend, global, interaction, heterogeneity, one-sided, or
+two-sided Wald p value for the same target effect, comparison, model, outcome,
+and stratum. Do not put a trend, global, interaction, heterogeneity, one-sided, or
 inequality-bounded p value in the target p_value field.
 
 Appraise JBI with cohort q1-q11, case_control q1-q10, cross_sectional q1-q8, or
@@ -289,8 +294,9 @@ the same primary-plus-additional_records contract as the detailed screen.
 Smoking status is exclusively an R2 Sol extraction: return NA for smoking_status
 in every R3 record. Code restores an R2 value only for an exactly bound Sol
 stratum; R3 must never introduce or revise it.
-Prefer fully adjusted target-context estimates, but do not discard valid strata;
-never invent values. Written numbers, multi-sentence sample totals, range dashes,
+Prefer the highest versus lowest eligible exposure categories and the most
+fully adjusted model for that comparison. Retain valid strata. Never invent
+values. Written numbers, multi-sentence sample totals, range dashes,
 and temporarily unmatched excerpts follow the detailed-screen rules. Supply q1-q13, with
 non-applicable questions marked NA. Each reason must be one sentence. The code
 will determine poolability: complete key evidence plus Moderate or Good JBI is
@@ -351,10 +357,10 @@ def _wald_p_value_input(value: Any) -> float | None:
         text = str(value).strip().lower().replace("−", "-")
         if any(operator in text for operator in ("<", ">", "≤", "≥")):
             return None
-        match = re.search(r"(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?", text)
+        match = re.fullmatch(r"(?:p\s*[:=]?\s*)?((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", text)
         if not match:
             return None
-        p_value = float(match.group(0))
+        p_value = float(match.group(1))
     return p_value if math.isfinite(p_value) and 0 < p_value <= 1 else None
 
 
@@ -437,7 +443,11 @@ def wald_ratio_ci_from_effect_p(
     if not math.isfinite(standard_error) or standard_error <= 0:
         return None
     margin = WALD_95_Z * standard_error
-    return math.exp(log_effect - margin), math.exp(log_effect + margin)
+    try:
+        lower, upper = math.exp(log_effect - margin), math.exp(log_effect + margin)
+    except OverflowError:
+        return None
+    return (lower, upper) if 0 < lower < upper and math.isfinite(upper) else None
 
 
 def wald_p_value_from_ratio_ci(
@@ -496,6 +506,8 @@ def validate_wald_derivation_binding(extraction: dict[str, Any]) -> bool:
             or extraction.get("ci_source_p_value_role")
             != "exact_two_sided_target_effect"
             or extraction.get("p_value_relation") is not None
+            or extraction.get("ci_source_p_value") != extraction.get("p_value")
+            or not relaxed_policy._exact_target_wald(extraction)
         ):
             return False
         interval = wald_ratio_ci_from_effect_p(
@@ -559,14 +571,13 @@ def validate_wald_derivation_binding(extraction: dict[str, Any]) -> bool:
             abs_tol=1e-12,
         ):
             return False
-    elif any(
-        extraction.get(field) is not None
-        for field in (
-            "p_value_method",
-            "p_source_ci_role",
-            "p_value_wald_source_estimate_identity_digest",
-        )
-    ):
+    elif p_method is not None:
+        # A reported test label describes the source coefficient. It is not
+        # a claim that a p-value was derived from a reported CI.
+        if (p_binding != identity_digest or extraction.get("p_value_imputed")
+                or extraction.get("p_source_ci_role") is not None):
+            return False
+    elif p_binding is not None or extraction.get("p_source_ci_role") is not None:
         return False
     return True
 
@@ -2849,6 +2860,7 @@ def _normalise_extraction(
         "standard_error",
     }
     optional_fields = {
+        "total_n",
         "gender",
         "smoking_status",
         "exposure_quantification",
@@ -3018,6 +3030,7 @@ def _normalise_extraction(
         "ci_source_p_value",
         "ci_source_p_value_role",
         "p_value_method",
+        *relaxed_policy.P_VALUE_BINDING_FIELDS,
         "p_source_ci_role",
         "ci_wald_source_estimate_identity_digest",
         "p_value_wald_source_estimate_identity_digest",
@@ -3027,7 +3040,7 @@ def _normalise_extraction(
         "estimate_identity_digest",
         "estimate_bundle_digest",
     ):
-        if field in raw:
+        if field in raw and (field not in relaxed_policy.P_VALUE_BINDING_FIELDS or raw[field] is not None):
             extraction[field] = copy.deepcopy(raw[field])
     for field in ("ci_method", "ci_imputed", "ci_source_p_value",
                   "p_value_ci_retraction", "p_value_ci_ineligible_reason", "p_value_ci_guard_version"):
@@ -3238,12 +3251,20 @@ def invalid_key_fields(extraction: dict[str, Any] | None) -> list[str]:
     return sorted(invalid & (set(KEY_EVIDENCE_FIELDS) | {"comparison_type"}))
 
 
-def required_quantitative_issues(extraction: dict[str, Any] | None) -> list[str]:
+def required_quantitative_issues(
+    extraction: dict[str, Any] | None, *, for_pooling: bool = False
+) -> list[str]:
+    """Check each estimate independently. Missing N only affects retrieval."""
     apply_poolability_policy(extraction)
     records = extraction_records(extraction)
     if not records:
-        return list(KEY_EVIDENCE_FIELDS)
-    return min((sorted(set(missing_key_fields(r)) | set(invalid_key_fields(r))) for r in records), key=len)
+        return list(POOLING_FIELDS if for_pooling else KEY_EVIDENCE_FIELDS)
+    def issues(record):
+        missing = set(missing_key_fields(record))
+        if for_pooling:
+            missing.discard("total_n")
+        return sorted(missing | set(invalid_key_fields(record)))
+    return min(map(issues, records), key=len)
 
 
 def exposure_classification_ambiguous(extraction: dict[str, Any] | None) -> bool:
@@ -3267,7 +3288,7 @@ def is_poolable(extraction: dict[str, Any] | None, jbi: dict[str, Any] | None) -
     return bool(
         (jbi or {}).get("grade") in {"Moderate", "Good"}
         and records
-        and not required_quantitative_issues(extraction)
+        and not required_quantitative_issues(extraction, for_pooling=True)
     )
 
 
@@ -6019,7 +6040,7 @@ def finalize_track(
                         )
                         if final_status != final.get("final_status"):
                             final["reason"] = (
-                                "Wald-derived uncertainty completed the key evidence, "
+                                "The effect and uncertainty support pooling, "
                                 "and the JBI grade is Moderate or Good."
                                 if poolable
                                 else final.get("reason")

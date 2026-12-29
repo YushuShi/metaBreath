@@ -1,8 +1,8 @@
-"""Conservative, optional cohort selection without altering recorded evidence.
+"""One publication per identified cohort after comparison eligibility checks.
 
-The registry is additive metadata. Unknown identities/dates and overlapping date
-intervals are retained. Cohort rounds stay distinct; inseparable multi-cohort estimates remain whole.
-Definitely older reports overlapping an accepted newer cohort are excluded. Apply selection only after ordinary eligibility checks.
+Unknown cohort identities remain independent. Numbered cohorts stay distinct,
+and inseparable multi-cohort estimates remain whole. A stable tie break prevents
+duplicate pooling when reported publication dates cannot establish chronology.
 """
 from __future__ import annotations
 
@@ -18,8 +18,10 @@ from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
 
-_UNKNOWN = {'', 'na', 'n/a', 'none', 'null', 'unknown', 'not reported', 'not specified', 'nr', 'nan'}
-_NAME_FIELDS = ('cohort_names', 'Cohort Names', 'cohort_name', 'Cohort Name', 'Cohort name', 'Study Name', 'Study name', 'study_name', 'Cohort', 'cohort')
+_UNKNOWN = {'', 'na', 'n/a', 'n a', 'none', 'null', 'unknown', 'not reported', 'not specified', 'nr', 'nan',
+            'not available', 'unspecified', 'unidentified', 'unknown cohort', 'not applicable', 'unnamed'}
+_NAME_FIELDS = ('cohort_names', 'Cohort Names', 'cohort_name', 'Cohort Name', 'Cohort name', 'cohort_ids',
+                'cohort_id', 'Cohort ID', 'Study Name', 'Study name', 'study_name', 'Cohort', 'cohort')
 _DATE_FIELDS = ('Cohort Publication Date', 'publication_date', 'Publication Date', 'Publication date', 'pub_date', 'PubDate', 'Year', 'year', 'Publication Year')
 _STRATA = (('Exposure', 'exposure', 'exposure_name'), ('Disease', 'disease', 'disease_name', 'outcome'), ('Endpoint', 'endpoint', 'Outcome Type', 'outcome_type'))
 
@@ -73,7 +75,7 @@ def normalize_cohort_name(value):
         (r'\bwomens health initiative\b', 'whi'),
         (r'\bwomens health study\b', 'whs'),
         (r'\beuropean prospective investigation into cancer and nutrition\b', 'epic'),
-        (r'\buk biobank\b', 'ukb'),
+        (r'\b(?:uk|united kingdom) biobank(?: (?:study|cohort))?\b', 'ukb'),
         (r'\bnational institutes of health(?: nih)?\b', 'nih'),
         (r'\bamerican association of retired persons(?: aarp)?\b', 'aarp'),
         (r'\bnih aarp(?: diet and health)?(?: study|cohort)?\b', 'nih aarp'),
@@ -81,6 +83,16 @@ def normalize_cohort_name(value):
         (r'\bmulti ?ethnic study mesa\b', 'mesa'),
         (r'\bmulti ?ethnic cohort(?: study)?\b', 'mec'),
         (r'\bmulti ?ethnic study mec\b', 'mec'),
+        (r'\bnetherlands cohort study(?: on diet and cancer)?\b', 'nlcs'),
+        (r'\bprostate lung colorectal and ovarian(?: plco)? cancer screening trial\b', 'plco'),
+        (r'\bplco (?:cancer screening )?trial\b', 'plco'),
+        (r'\balpha tocopherol beta carotene(?: atbc)? cancer prevention study\b', 'atbc'),
+        (r'\batbc (?:cancer prevention )?study\b', 'atbc'),
+        (r'\b(?:beta )?carotene and retinol efficacy trial\b', 'caret'),
+        (r'\binternational head and neck cancer epidemiology(?: inhance)? consortium\b', 'inhance'),
+        (r'\binhance consortium\b', 'inhance'),
+        (r'\benvironment and genetics in lung cancer etiology(?: eagle)?(?: study)?\b', 'eagle'),
+        (r'\bvitamins and lifestyle(?: vital)? (?:study|cohort)\b', 'vitamins and lifestyle'),
     )
     for pattern, short in aliases:
         name = re.sub(pattern, short, name)
@@ -107,10 +119,24 @@ def _pmid(row):
 def load_registry(repo_root=None):
     root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parent
     path = root if root.name.endswith('.json') else root / 'data' / 'cohort_registry.json'
-    if not path.exists():
-        return {}
-    stat = path.stat()
-    return _cached_registry(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+    def stamp(file):
+        if not file.is_file():
+            return None
+        stat = file.stat()
+        return str(file.resolve()), stat.st_mtime_ns, stat.st_size
+    supplement = None if root == path else stamp(root / 'data' / 'cohort_fulltext.json')
+    return _merged_registry(stamp(path), supplement)
+
+
+@lru_cache(maxsize=24)
+def _merged_registry(base, supplement):
+    records = _cached_registry(*base).copy() if base else {}
+    if supplement:
+        for pmid, item in _cached_registry(*supplement).items():
+            prior = records.get(pmid, {})
+            if prior.get('status') != 'identified':
+                records[pmid] = {**prior, **item}
+    return records
 
 
 @lru_cache(maxsize=24)
@@ -209,18 +235,28 @@ def _stratum(row, group_fields):
     return tuple(next((_text(row.get(k)).casefold() for k in keys if _text(row.get(k))), '') for keys in groups)
 
 
+def _publication_order(row, interval):
+    # Never order papers by effect magnitude or significance. If reported
+    # dates overlap, use the latest documented lower bound, then precision,
+    # then a stable publication identifier. Undated records sort last.
+    start, end = interval or (date.min, date.max)
+    pmid = _pmid(row)
+    return (start, -(end - start).days, int(pmid) if pmid.isdigit() else 0, pmid,
+            _text(row.get('DOI')), _text(row.get('Title')), _text(row.get('Study')))
+
+
 def select_latest_cohort_records(rows, enabled=True, repo_root=None, group_fields=None):
     """Return retained rows and a complete selection audit, never mutate inputs.
 
-    Rows of one paper at the newest date are kept together. Tied/overlapping
-    dates of different papers and unknown identities or dates remain included.
+    Rows of one paper are kept together. Tied, overlapping and missing dates
+    receive an explicit tie-break audit entry whenever a shared cohort is found.
     ``group_fields=[]`` is appropriate when the caller already selected a
     single poolable stratum. The default protects exposure/outcome strata; pass explicit sex fields only when intentionally separating cohorts by sex.
     """
     rows = list(rows)
     audit = {'enabled': bool(enabled), 'input_rows': len(rows), 'retained_rows': len(rows), 'excluded_rows': 0,
              'unknown_cohort_rows': 0, 'unknown_date_rows': 0, 'multi_cohort_rows': 0, 'excluded': [],
-             'policy': 'newest_first_publication_per_overlapping_identified_cohort_and_poolable_stratum; combined_estimates_whole; unknowns_and_ties_retained'}
+             'policy': 'latest_eligible_per_identified_cohort; whole_multi_cohort_estimates; dated_first_then_latest_lower_bound_precision_and_publication_id'}
     if not enabled:
         return rows, audit
     registry = load_registry(repo_root)
@@ -229,9 +265,9 @@ def select_latest_cohort_records(rows, enabled=True, repo_root=None, group_field
     for i, (names, interval) in enumerate(identities):
         if not names:
             audit['unknown_cohort_rows'] += 1
-        elif interval is None:
-            audit['unknown_date_rows'] += 1
         else:
+            if interval is None:
+                audit['unknown_date_rows'] += 1
             groups.setdefault(_stratum(rows[i], group_fields), []).append(i)
         if len(names) > 1:
             audit['multi_cohort_rows'] += 1
@@ -242,21 +278,24 @@ def select_latest_cohort_records(rows, enabled=True, repo_root=None, group_field
         # estimate was itself superseded by a newer NHS estimate, an older
         # independent HPFS report may still contribute. Never split a coefficient.
         accepted = []
-        for i in sorted(indices, key=lambda j: identities[j][1][0], reverse=True):
+        for i in sorted(indices, key=lambda j: _publication_order(rows[j], identities[j][1]), reverse=True):
             names, interval = identities[i]
             pmid = _pmid(rows[i])
-            later = [j for j in accepted
-                     if pmid and _pmid(rows[j]) and _pmid(rows[j]) != pmid
-                     and set(names).intersection(identities[j][0])
-                     and identities[j][1][0] > interval[1]]
-            if later:
-                newest = max(later, key=lambda j: identities[j][1][0])
+            newest = next((j for j in accepted
+                           if not (pmid and _pmid(rows[j]) == pmid)
+                           and set(names).intersection(identities[j][0])), None)
+            if newest is not None:
+                retained_interval = identities[newest][1]
+                dated = bool(interval and retained_interval and retained_interval[0] > interval[1])
                 excluded.add(i)
                 audit['excluded'].append({'row_index': i, 'pmid': pmid, 'cohort_ids': list(names),
                     'overlapping_cohort_ids': sorted(set(names).intersection(identities[newest][0])),
                     'retained_cohort_ids': list(identities[newest][0]),
-                    'publication_date_interval': [str(x) for x in interval], 'retained_pmid': _pmid(rows[newest]),
-                    'reason': 'An accepted newer publication includes the same cohort; the entire earlier estimate is omitted from this view and all recorded evidence is preserved.'})
+                    'publication_date_interval': [str(x) for x in interval] if interval else None,
+                    'retained_publication_date_interval': [str(x) for x in retained_interval] if retained_interval else None,
+                    'retained_pmid': _pmid(rows[newest]), 'date_tie_break': not dated,
+                    'reason': ('A later eligible publication covers the same cohort.' if dated else
+                               'Publication dates overlap or are missing. The cohort was counted once using the date and identifier tie break.')})
             else:
                 accepted.append(i)
     selected = [row for i, row in enumerate(rows) if i not in excluded]

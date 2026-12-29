@@ -188,6 +188,19 @@ def claim(row, model, stage_name):
 def differences(left, right):
     # Reasons/model names differ naturally. Compare scientific claims, preserving
     # all original claims for review and treating missing numeric values honestly.
+    from scripts.key_comparison_policy import review_fields
+
+    def claims(value):
+        # An additional estimate can have its own evidence map and provenance.
+        if isinstance(value, list):
+            return [claims(item) for item in value]
+        if isinstance(value, dict):
+            return {k: claims(v) for k, v in value.items()
+                    if k not in {'evidence', 'extraction_evidence', 'saved_excerpts',
+                                 'reason', 'supporting_text', 'extraction_supporting_text'}
+                    and not k.endswith('_supporting_text')}
+        return value
+
     fields = []
     if left["eligibility"] != right["eligibility"]:
         fields.append("eligibility")
@@ -201,12 +214,12 @@ def differences(left, right):
             if isinstance(a, (int, float)) and isinstance(b, (int, float)):
                 equal = abs(a-b) <= 1e-10 * max(1, abs(a), abs(b))
             else:
-                equal = a == b
+                equal = claims(a) == claims(b)
             if not equal:
                 fields.append(section + "." + key)
-    if left["additional_extractions"] != right["additional_extractions"]:
+    if claims(left["additional_extractions"]) != claims(right["additional_extractions"]):
         fields.append("additional_extractions")
-    return fields
+    return review_fields(left, right, fields)
 
 
 def compare_current(run_dir, contexts, r2, r3, complete):

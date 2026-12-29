@@ -12,9 +12,9 @@ from meta_analysis import add_estimated_cases_to_row, perform_meta_analysis
 
 
 class EffectMeasureConversionTests(unittest.TestCase):
-    def test_respiratory_cancer_lifetime_risk_is_disease_specific(self):
-        self.assertEqual(baseline_risk_for_disease("Lung and bronchus cancer"), 0.052)
-        self.assertEqual(baseline_risk_for_disease("Pulmonary carcinoma"), 0.052)
+    def test_respiratory_cancer_default_risk_is_disease_specific(self):
+        self.assertEqual(baseline_risk_for_disease("Lung and bronchus cancer"), 0.014373)
+        self.assertEqual(baseline_risk_for_disease("Pulmonary carcinoma"), 0.014373)
         self.assertEqual(baseline_risk_for_disease("NSCLC"), 0.042)
         with self.assertRaises(ValueError):
             baseline_risk_for_disease("Prostate cancer")
@@ -60,14 +60,14 @@ class EffectMeasureConversionTests(unittest.TestCase):
         self.assertEqual(normalize_effect_type("relative risk ratio (RRR)"), "RR")
         self.assertEqual(normalize_effect_type("RRR"), "RR")
 
-    def test_missing_cases_are_estimated_from_respiratory_lifetime_risk(self):
+    def test_missing_cases_are_estimated_from_respiratory_interval_risk(self):
         row = add_estimated_cases_to_row(
             {"Cases": None, "Sample Size": 1000},
             "Lung cancer",
         )
-        self.assertEqual(row["Estimated Cases"], 52)
+        self.assertEqual(row["Estimated Cases"], 14)
 
-    def test_meta_analysis_uses_the_selected_disease_lifetime_risk(self):
+    def test_meta_analysis_uses_the_selected_disease_interval_risk(self):
         frame = pd.DataFrame([
             {"Study": "Study 1", "Effect Type": "RR", "Effect Size": 1.31, "Lower CI": 1.07, "Upper CI": 1.61},
             {"Study": "Study 2", "Effect Type": "OR", "Effect Size": 1.90, "Lower CI": 1.40, "Upper CI": 2.70},
@@ -87,8 +87,8 @@ class EffectMeasureConversionTests(unittest.TestCase):
         )
 
         self.assertNotIn("error", result)
-        self.assertEqual(result["headline"]["baseline_risk"], 0.052)
-        self.assertEqual(result["headline"]["baseline_risk_percent"], 5.2)
+        self.assertEqual(result["headline"]["baseline_risk"], 0.014373)
+        self.assertEqual(result["headline"]["baseline_risk_percent"], 1.4373)
         self.assertGreater(result["headline"]["pooled_es"], 1)
 
 

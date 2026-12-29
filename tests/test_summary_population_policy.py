@@ -52,7 +52,7 @@ def cache_scope(tmp_path):
     ('current', 'Asian', 'male', [1.6, 1.8]),
     ('all', 'Asian', 'male', [.6, .8, 1.6, 1.8]),
     ('all', 'Asian', 'all', [.6, .8, .9, 1.1, 1.6, 1.8]),
-    ('all', 'all', 'female', [.9, 1.1]),
+    ('all', 'all', 'female', [.9, 1.1, 2, 2.2]),
     ('all', 'Unknown', 'all', [2, 2.2]),
     ('all', 'all', 'all', [.6, .8, .9, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.2]),
 ])
@@ -91,18 +91,19 @@ def test_filtered_missing_cases_are_not_imputed(tmp_path, smoking, ethnicity, ge
     assert result['total Cases'] is None
     assert result['Pooled RR'] == pytest.approx(.7)
     unfiltered = summaries.summarize_cache(path, DISEASE, 'Tea', False)
-    assert unfiltered['total Cases'] == 999
+    assert unfiltered['total Cases'] == 14  # 1,000 × age-60 ten-year risk
 
 
 def test_unsupported_gender_is_not_inferred_from_population_or_country(tmp_path):
     path = tmp_path / 'saved.json'
     path.write_text(json.dumps({'studies': [study('201', .7, gender='Unknown', Population='Korean men')]}))
-    assert summaries.summarize_cache(path, DISEASE, 'Tea', False, 'all', 'Asian', 'male') is None
+    for requested in ('male', 'female'):
+        assert summaries.summarize_cache(path, DISEASE, 'Tea', False, 'all', 'Asian', requested)['number studies'] == 1
     assert summaries.summarize_cache(path, DISEASE, 'Tea', False, 'all', 'Asian', 'all')['number studies'] == 1
 
 
 @pytest.mark.parametrize('restriction', [
-    {'Primary Estimate': False}, {'Quality Score': 'Poor'}, {'Sample Size': None},
+    {'Quality Score': 'Poor'}, {'scientific_pooling_eligible': False},
     {'manual_poolable': False}, {'subexposure_pooling_selected': False},
     {'policy_poolable': False}, {'display_only': True}, {'manual_pooling_eligible': False},
     {'final_status': 'EXCLUDE'}, {'Lower CI': .8, 'Upper CI': .9},
@@ -173,8 +174,8 @@ def test_normalized_cache_identity_and_scope_metadata(cache_scope):
         other, _ = population_summary.ensure_view(cache_root, output, DISEASE, smoking, mode, ethnicity, gender)
         folders.add(other)
     assert len(folders) == 6
-    with pytest.raises(ValueError, match='existing summary'):
-        population_summary.ensure_view(cache_root, output, DISEASE, 'all', 'yes')
+    default, _ = population_summary.ensure_view(cache_root, output, DISEASE, 'all', 'yes')
+    assert default not in folders and (default / 'summary_rows.json').exists()
 
 
 @pytest.mark.parametrize('dependency', ['study_ethnicity_policy.py', 'study_gender_policy.py', 'effect_measure.py'])

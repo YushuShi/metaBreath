@@ -13,7 +13,7 @@ from pathlib import Path
 from scripts import smoking_status_policy as smoking_policy
 from scripts import study_ethnicity_policy as ethnicity_policy
 from scripts import study_gender_policy as gender_policy
-from scripts.subexposure_policy import pooling_rows
+from cohort_identity import select_latest_cohort_records
 
 ROOT = Path(__file__).resolve().parent
 SITE = 'metaBreath'
@@ -21,6 +21,9 @@ RETAINED = {'INCLUDE_META', 'ELIGIBLE_NOT_POOLABLE', 'ELIGIBLE_SUBTYPE_REVIEW'}
 AUDIT = Path('data/claude_gemini_screening/all_history_through_2026-08-29/r1_selected_decisions.json')
 R1_MANIFEST = AUDIT.with_name('r1_precedence_manifest.json')
 CAMPAIGN = 'nonmalignant_extension_2026-09-10'
+REVIEWED_RELEASE = Path('combined/reviewed_2026_12_28')
+REVIEW_STATUS = {'include': 'INCLUDE_META', 'display_only': 'ELIGIBLE_NOT_POOLABLE',
+                 'exclude': 'EXCLUDE', 'hold': 'UNRESOLVED_R3'}
 REASONS = {
     'S2-REVIEW': 'Publication is a review or meta-analysis',
     'S2-NONPRIMARY': 'Not an eligible primary study',
@@ -37,6 +40,7 @@ REASONS = {
     'S2-DIAGNOSTIC-MECHANISTIC': 'Diagnostic or mechanistic research',
     'S2-NO-TARGET-ESTIMATE': 'No separable target estimate',
     'S2-DUPLICATE': 'Duplicate or overlapping analysis',
+    'DECEMBER-EXCLUDE': 'Excluded on individual review in December 2026',
 }
 
 
@@ -75,6 +79,57 @@ def _audit_packet(path, modified, size):
     raw = Path(path).read_bytes()
     return _group_audit_rows(json.loads(raw)['results']), {
         'path': str(Path(path).relative_to(ROOT)), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+@lru_cache(maxsize=4)
+def _review_packet(path, modified, size):
+    """One decision per PMID, exposure and disease, independent of contrast count."""
+    raw = Path(path).read_bytes()
+    packet = json.loads(raw)
+    if (not isinstance(packet, dict) or packet.get('version') != 1
+            or not isinstance(packet.get('contexts'), dict)):
+        raise ValueError('Invalid December adjudication ledger.')
+    grouped = defaultdict(dict)
+    for context, item in packet['contexts'].items():
+        if not isinstance(item, dict):
+            raise ValueError('Invalid December adjudication context.')
+        pmid = _pmid(item)
+        key = _key(item)
+        status = item.get('status')
+        if (not key[0] or not key[1] or context != f'{pmid}|{key[1]}|{key[0]}'
+                or status not in REVIEW_STATUS):
+            raise ValueError('Invalid December adjudication context.')
+        grouped[key][context] = {
+            'context_id': context, 'pmid': pmid, 'final_status': REVIEW_STATUS[status],
+            'exclusion_code': 'DECEMBER-EXCLUDE' if status == 'exclude' else None,
+            'adjudicated_display_only': status == 'display_only',
+        }
+    return dict(grouped), {'path': str(Path(path).relative_to(ROOT)),
+                           'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def _review_decisions(selected):
+    """Apply the supplementary ledgers only to their published cache generation."""
+    overrides, sources = {}, []
+    if not Path(selected['source']['path']).is_relative_to(REVIEWED_RELEASE):
+        return overrides, sources
+    for name in ('manual.json', 'r3.json'):
+        path = ROOT / 'data/december_review' / name
+        if not path.is_file():
+            continue
+        groups, source = _review_packet(*_stamp(path))
+        decisions = groups.get(selected['key'], {})
+        if decisions:
+            if overrides.keys() & decisions.keys():
+                raise ValueError('Duplicate December adjudication context.')
+            overrides.update(decisions)
+            sources.append(source)
+    return overrides, sources
+
+
+def _revised_decisions(final, overrides):
+    """Supersede all earlier rows for a reviewed context and retain later additions."""
+    return [row for row in final if row.get('context_id') not in overrides] + list(overrides.values())
 
 
 @lru_cache(maxsize=2)
@@ -209,13 +264,15 @@ def _pool_packet(path, modified, size):
 
 
 def _pools():
+    from scripts.reviewed_release import cache_root
+
     roots = [(ROOT / 'combined/provisional_ui', False)]
     interim = _interim_root()
     if interim:
         roots.append((interim, True))
     pools = {}
     for root, incomplete in roots:
-        for path in sorted((root / 'subexposure_views/no/Cached_results').glob('*/*_true_core.json')):
+        for path in sorted(cache_root(root, 'no').glob('*/*_true_core.json')):
             packet = _pool_packet(*_stamp(path))
             if packet:
                 pools[packet['key']] = {**packet, 'incomplete': incomplete,
@@ -303,6 +360,8 @@ def _primary_nonpoolable_reason(evidence):
         label = 'Exposure classification requires clarification'
     elif any(row.get('final_status') == 'ELIGIBLE_SUBTYPE_REVIEW' for row in evidence):
         label = 'Disease subtype review pending'
+    elif any(row.get('adjudicated_display_only') for row in evidence):
+        label = 'Retained for display only after individual review'
     else:
         label = None
     return label
@@ -390,33 +449,61 @@ def _population_scope(smoking_status, ethnicity, gender):
     }
 
 
-def _population_report_counts(selected, scope):
-    """Partition the saved report universe using a conjunction on each estimate.
+def _population_pool(selected, scope):
+    """Re-elect a valid estimate per report before cohort deduplication.
 
-    Smoking scopes elect eligible matching estimates as on the analysis pages,
-    but may only retain reports already in the original saved pool. With All
-    smoking statuses, the saved estimate selection is preserved. Different
-    estimates cannot separately satisfy parts of the population conjunction.
+    Historical screening totals and the saved direct-exposure pool are fixed.
+    Current filters all apply to a single estimate. If the newest report has no
+    eligible estimate for this population, an earlier one can still qualify.
     """
-    smoking_status = scope['smoking_status']
-    rows = [row for row in selected['candidate_rows']
-            if ethnicity_policy.matches(row, scope['ethnicity'])
-            and gender_policy.matches(row, scope['gender'])
-            and row.get('disease_scope_pooling_selected') is not False
-            and row.get('disease_hierarchy_pooling_selected') is not False]
-    if smoking_status != 'all':
-        if rows:
-            # A scientifically excluded alternative must not win the smoking
-            # election and suppress another eligible estimate from that report.
-            import meta_analysis
-            import pandas as pd
-            frame = meta_analysis.filter_curated_meta_analysis_exclusions(pd.DataFrame(rows), *selected['key'])
-            rows = frame.to_dict('records')
-        rows = pooling_rows(smoking_policy.project_rows(rows, smoking_status, selected['key'][1]))
-        if rows:
-            rows = meta_analysis.human_pooling_rows(pd.DataFrame(rows)).to_dict('records')
+    import pandas as pd
+    import meta_analysis
+    from scripts.analysis_evidence import prepare_row, select_estimates
+
+    disease, exposure, outcome = selected['key']
     parent = set(selected['pool'])
-    matched = {_pmid(row) for row in rows if _saved_pool_row(row)} & parent
+    candidates = [prepare_row(row) for row in selected['candidate_rows']
+                  if _pmid(row) in parent
+                  and ethnicity_policy.matches(row, scope['ethnicity'])
+                  and gender_policy.matches(row, scope['gender'])
+                  and row.get('disease_scope_pooling_selected') is not False
+                  and row.get('disease_hierarchy_pooling_selected') is not False]
+    if not candidates:
+        return []
+    frame = meta_analysis.filter_curated_meta_analysis_exclusions(
+        pd.DataFrame(candidates), disease, exposure, outcome)
+    frame = meta_analysis.human_pooling_rows(frame)
+    if meta_analysis.is_new_disease(disease):
+        frame = meta_analysis.nonmalignant_evidence_rows(frame, for_pooling=True)
+        if meta_analysis.baseline_risk_for_disease(disease) is None and 'Effect Type' in frame:
+            frame = frame.loc[frame['Effect Type'].map(meta_analysis.normalize_effect_type).eq('RR')]
+    columns = ('Effect Size', 'Lower CI', 'Upper CI')
+    if frame.empty or not set(columns + ('Effect Type', 'Quality Score')).issubset(frame):
+        return []
+    for key in columns:
+        frame[key] = pd.to_numeric(frame[key], errors='coerce')
+    frame = frame.loc[
+        frame['Quality Score'].astype(str).str.strip().str.casefold().isin({'good', 'moderate'})
+        & frame['Effect Type'].map(meta_analysis.is_eligible_effect_type)
+        & frame['Lower CI'].gt(0)
+        & frame['Upper CI'].gt(frame['Lower CI'])
+        & frame['Upper CI'].lt(float('inf'))
+        & frame['Lower CI'].le(frame['Effect Size'])
+        & frame['Effect Size'].le(frame['Upper CI'])]
+    if scope['smoking_status'] != 'all':
+        frame = pd.DataFrame(smoking_policy.project_rows(
+            frame.to_dict('records'), scope['smoking_status'], exposure))
+    if frame.empty:
+        return []
+    estimates = select_estimates(frame, exposure, scope['gender'], disease=disease)
+    retained, _ = select_latest_cohort_records(
+        estimates.to_dict('records'), repo_root=ROOT, group_fields=[])
+    return retained
+
+
+def _population_report_counts(selected, scope):
+    parent = set(selected['pool'])
+    matched = {_pmid(row) for row in _population_pool(selected, scope)}
     return {'population_pooled_reports': len(matched),
             'population_excluded_reports': len(parent - matched)}
 
@@ -445,6 +532,7 @@ def build_selection_flow(disease=None, exposure=None, outcome=None,
         first_groups, sources = _initial_audit(selected['incomplete'])
         first = first_groups.get(key, [])
         flow['provenance'][0:0] = sources
+        overrides, review_sources = _review_decisions(selected)
         if selected['incomplete']:
             # Released interim caches do not contain the complete detailed-screen
             # cohort. Absence from a cache is never an exclusion decision.
@@ -465,12 +553,21 @@ def build_selection_flow(disease=None, exposure=None, outcome=None,
         else:
             final_groups, source = _audit_packet(*_stamp(ROOT / 'combined/provisional_ui/effective_results.json'))
             flow['provenance'].append(source)
-            flow.update(_report_counts(first, final_groups.get(key, []), selected['pool'],
+            final = _revised_decisions(final_groups.get(key, []), overrides)
+            flow.update(_report_counts(first, final, selected['pool'],
                                        selected['nonpooling_evidence']))
             if flow['additional_reports']:
                 flow['notes'].append('Additional reports entered detailed assessment through later review or manual additions; they were not present in the selected initial-screen cohort.')
             if flow['pending_reports']:
                 flow['notes'].append('Reports without a terminal detailed-screen decision remain awaiting assessment and are not counted as exclusions.')
+        if overrides:
+            flow['provenance'].extend(review_sources)
+            flow['notes'].append('The December 2026 review supersedes earlier decisions for matching reports in this disease and exposure.')
+        for name in ('data/cohort_registry.json', 'data/cohort_fulltext.json', 'cohort_identity.py'):
+            path = ROOT / name
+            if path.is_file():
+                flow['provenance'].append({'path': name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
+        flow['notes'].append('The saved pool counts published reports. The final population count applies current eligibility and keeps only the latest eligible publication per identified cohort.')
         if selected['review_pending']:
             flow['notes'].append('The current saved evidence includes provisional estimates awaiting human review.')
     except (OSError, ValueError, KeyError) as exc:

@@ -23,17 +23,17 @@ class DietaryOnlyPolicyTests(unittest.TestCase):
         original=copy.deepcopy(source);result=policy.apply_record(source)
         self.assertEqual(source,original);self.assertEqual(result,policy.apply_record(result))
         self.assertEqual(result['final_status'],'ELIGIBLE_NOT_POOLABLE');self.assertFalse(result['manual_poolable'])
-        e=result['extraction'];self.assertEqual(e['exposure_measurement_type'],'dietary_intake')
+        e=result['extraction'];self.assertEqual(e['exposure_measurement_type'],'human_biospecimen')
         self.assertEqual(e['exposure_measurement_type_original'],'human_biospecimen')
         self.assertEqual(e['evidence'],original['extraction']['evidence']);self.assertEqual(e['effect_size'],.8)
-        self.assertEqual(e['additional_records'][0]['exposure_measurement_type'],'dietary_intake')
+        self.assertEqual(e['additional_records'][0]['exposure_measurement_type'],'unclear')
 
     def test_inherited_botanical_view_does_not_relabel_nutrient_source(self):
         source={'PMID':'1','exposure_measurement_type':'human_biospecimen','Quality Score':'Fair','Sample Size':100}
         rows=hierarchy.project_rows({'Quercetin':[source]},'Garlic',{'Quercetin':['Garlic']},True)
         parent=[policy.apply_row(row,'Garlic') for row in rows]
         child=[policy.apply_row(row,'Quercetin') for row in hierarchy.project_rows({'Quercetin':[source]},'Quercetin',{},False)]
-        self.assertEqual(parent[0]['exposure_measurement_type'],'dietary_intake')
+        self.assertEqual(parent[0]['exposure_measurement_type'],'human_biospecimen')
         self.assertEqual(child[0]['exposure_measurement_type'],'human_biospecimen')
         self.assertEqual(source['exposure_measurement_type'],'human_biospecimen')
         self.assertFalse(parent[0]['subexposure_pooling_selected'])
@@ -44,7 +44,7 @@ class DietaryOnlyPolicyTests(unittest.TestCase):
         original_row=monthly.study_row(item)
         row=monthly.study_row(policy.apply_record(item))
         self.assertEqual(row['Record ID'], original_row['Record ID'])
-        self.assertEqual(row['exposure_measurement_type'],'dietary_intake')
+        self.assertEqual(row['exposure_measurement_type'],'human_biospecimen')
         self.assertEqual(row['exposure_measurement_type_original'],'human_biospecimen')
         self.assertEqual(row['Quality Score'],'Fair');self.assertFalse(row['policy_poolable'])
         self.assertIn('PROJECT EXPOSURE-MEASUREMENT RULE',dual_screening.SECOND_INSTRUCTIONS)
@@ -63,27 +63,14 @@ class DietaryOnlyPolicyTests(unittest.TestCase):
         report=json.loads((ROOT/'outputs/dietary_only_2026-09-05/application_report.json').read_text())
         self.assertTrue(report['raw_sources_verified_unchanged']);self.assertTrue(report['non_measurement_fields_unchanged'])
 
-    def test_saved_analysis_and_reanalysis_enforce_approved_classification(self):
-        for path in (ROOT/'Subexposure_results/yes').glob('*/*_true_all.json'):
-            data=json.loads(path.read_text())
-            if policy.is_dietary_only_exposure(data.get('exposure')) and data.get('headline') and data.get('studies'):break
-        else:self.fail('No dietary analysis scope available')
-        client=app.app.test_client();args={'disease':data.get('disease') or data.get('cancer'),'exposure':data['exposure'],
-                'outcome':data.get('endpoint') or data.get('outcome'),'endpoint':data.get('endpoint') or data.get('outcome'),
-                'exclude_meta':True,'include_subexposures':'yes'}
-        response=client.post('/analyze',json=args);self.assertEqual(response.status_code,200,response.get_json())
-        self.assertTrue(all(row['exposure_measurement_type']=='dietary_intake' for row in response.get_json()['studies']))
-        rows=[copy.deepcopy(row) for row in response.get_json()['studies'] if row.get('subexposure_pooling_selected') and row.get('Quality Score') in ['Good','Moderate']]
-        for row in rows:row['exposure_measurement_type']='human_biospecimen'
-        args.update(studies=rows,quality_filter='Moderate+')
-        captured=[]
-        def analysis(frame,*a,**kw):
-            captured.extend(frame.to_dict('records'));return {'studies':frame.to_dict('records'),'success':True}
-        with patch.object(app.meta_analysis,'perform_meta_analysis',side_effect=analysis):
-            response=client.post('/reanalyze',json=args)
-        self.assertEqual(response.status_code,200,response.get_json());self.assertTrue(captured)
-        self.assertTrue(all(row['exposure_measurement_type']=='dietary_intake' for row in captured))
-        js=(ROOT/'static/script.js').read_text();self.assertIn('Dietary intake only</option>',js)
-        self.assertIn('User-approved exposure classification',js)
+    def test_measurement_overrides_old_display_names_only_when_supported(self):
+        raw = {'exposure_measurement_type':'dietary_intake',
+               'exposure_measurement_overridden':True,
+               'exposure_measurement_type_original':'human_biospecimen',
+               'exposure_measurement_original_fields':{'exposure_measurement_type':'human_biospecimen'}}
+        result=policy.apply_row(raw,'Garlic')
+        self.assertEqual(result['exposure_measurement_type'],'human_biospecimen')
+        self.assertEqual(policy.apply_row(result,'Garlic'),result)
+        self.assertEqual(raw['exposure_measurement_type'],'dietary_intake')
 
 if __name__=='__main__':unittest.main()

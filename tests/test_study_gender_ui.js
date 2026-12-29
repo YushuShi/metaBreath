@@ -15,7 +15,8 @@ function between(start, end) {
 const smokingSelection = between('    function selectedSmokingStatus() {', '    function syncSmokingScopeLinks()');
 const filters = between('    function applyFilters() {', '    function selectedDiseaseOption()');
 const selectedRows = between('    function selectedStudiesFromTable() {', '    async function requestReanalysis(');
-const reanalysis = between('    async function requestReanalysis(', '    // Run Analysis Function');
+const measurement = source.slice(source.indexOf('    function selectedMeasurement() {'), source.indexOf('    function applyFilters() {'));
+const reanalysis = measurement + between('    async function requestReanalysis(', '    // Run Analysis Function');
 const csvExport = between('    function csvCell(value) {', '    // Select All / Export');
 const genderChange = between('    if (elements.filterGender) {', '    if (elements.filterTiming)');
 const analysis = between('    async function runAnalysis() {', '    // Update (Re-analyze) Logic');
@@ -55,9 +56,9 @@ function filteredIds(gender, ethnicity = 'all', status = 'all', timing = 'All') 
 for (const gender of ['all', '', undefined]) {
     assert.deepStrictEqual(filteredIds(gender), rows.map(row => row['Record ID']), 'All or an absent gender selection must retain mixed, unknown, and missing groups.');
 }
-assert.deepStrictEqual(filteredIds('male'), ['male-asian-past', 'male-asian-current', 'male-white-trial']);
-assert.deepStrictEqual(filteredIds('female'), ['female-white-past', 'female-asian-past']);
-assert.deepStrictEqual(filteredIds('male', 'Asian', 'past', 'Prospective'), ['male-asian-past']);
+assert.deepStrictEqual(filteredIds('male'), ['male-asian-past', 'male-asian-current', 'male-white-trial', 'mixed', 'unknown', 'missing', 'raw-male']);
+assert.deepStrictEqual(filteredIds('female'), ['female-white-past', 'female-asian-past', 'mixed', 'unknown', 'missing']);
+assert.deepStrictEqual(filteredIds('male', 'Asian', 'past', 'Prospective'), ['male-asian-past', 'raw-male']);
 assert.deepStrictEqual(filteredIds('female', 'Asian', 'past', 'Prospective'), ['female-asian-past']);
 assert.deepStrictEqual(filteredIds('male', 'White', 'never_past', 'Clinical Trials'), ['male-white-trial']);
 assert.deepStrictEqual(filteredIds('female', 'White', 'current'), []);
@@ -204,7 +205,7 @@ async function testAnalysisRaces() {
     assert.equal(calls[2].url, '/reanalyze');
     assert.equal(calls[2].body.gender, 'female');
     assert.equal(calls[2].body.ethnicity, 'White');
-    assert.deepStrictEqual(calls[2].body.studies.map(row => row['Record ID']), ['female-white-past'], 'Only checked eligible rows in both gender and ethnicity scopes are reanalyzed.');
+    assert.deepStrictEqual(calls[2].body.studies.map(row => row['Record ID']), ['female-white-past', 'unknown'], 'Only checked matching or unspecified women’s analysis rows in the selected ethnicity are reanalyzed.');
     fixture.elements.filterGender.value = 'all';
     fixture.elements.filterEthnicity.value = 'all';
     const third = vm.runInContext('runAnalysis();', fixture);

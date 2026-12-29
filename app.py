@@ -71,7 +71,7 @@ except Exception as e:
     # Fallback if abspath fails (rare)
     app = Flask(__name__)
 
-from scripts import provisional_ui_runtime
+from scripts import provisional_ui_runtime, reviewed_release
 PROVISIONAL_UI_DIR = os.path.join(BASE_DIR, 'combined', 'provisional_ui')
 CACHE_DIR = PROVISIONAL_UI_DIR
 NONMALIGNANT_UI_DIR = os.path.join(BASE_DIR, 'combined', CAMPAIGN_DIRECTORY)
@@ -139,19 +139,23 @@ def subexposure_mode():
 
 
 def active_cache_dir():
-    mode_root = os.path.join(PROVISIONAL_UI_DIR, 'subexposure_views', subexposure_mode(), 'Cached_results')
+    mode_root = str(reviewed_release.cache_root(PROVISIONAL_UI_DIR, subexposure_mode()))
     return mode_root if os.path.abspath(CACHE_DIR) == os.path.abspath(PROVISIONAL_UI_DIR) else CACHE_DIR
 
 
+def active_nonmalignant_cache_dir():
+    return str(reviewed_release.cache_root(active_nonmalignant_dir(), subexposure_mode()))
+
+
 def latest_cohort_mode():
-    """Default to the latest poolable publication; explicit no includes earlier records."""
+    """Accept bookmarked options but always count an identified cohort once."""
     if not has_request_context():
-        return False
+        return True
     value = request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'yes'))
     normalized = str(value).strip().casefold()
     if normalized not in {'yes', 'true', '1', 'no', 'false', '0'}:
         raise ValueError('latest_cohort must be yes or no.')
-    return normalized in {'yes', 'true', '1'}
+    return True
 
 
 def active_plot_dir():
@@ -225,6 +229,19 @@ def gender_selection():
     return gender_policy.normalize_selection(payload.get('gender', request.args.get('gender')))
 
 
+def measurement_rows(rows, data, exposure):
+    """Apply the selected measured source before choosing among correlated estimates."""
+    from scripts.analysis_evidence import prepare_row
+    selected = data.get('exposure_measurement_type', 'all')
+    if selected in ('Dietary intake or supplement only', 'Dietary intake only'):
+        selected = 'dietary_intake'
+    elif selected == 'Human biospecimen only':
+        selected = 'human_biospecimen'
+    candidates = [prepare_row(row) for row in rows]
+    return [row for row in candidates if selected in ('all', 'Anything', None) or
+            row.get('exposure_measurement_type') == selected]
+
+
 def population_summary_filtered():
     return (smoking_selection() != 'all' or ethnicity_selection() != 'all'
             or gender_selection() != 'all')
@@ -241,24 +258,15 @@ def validate_study_population_selection():
 
 
 def smoking_summary_bundle(disease):
-    """Reuse the unfiltered release; derive each joint population selection."""
-    selection = smoking_selection()
-    ethnicity, gender = ethnicity_selection(), gender_selection()
-    unfiltered = selection == ethnicity == gender == 'all'
-    if is_new_disease(disease):
-        mode_root = os.path.join(active_nonmalignant_dir(), 'subexposure_views', subexposure_mode())
-        plot_root = _cohort_summary_root(os.path.join(mode_root, 'Plot'))
-        if unfiltered:
-            return plot_root, load_json(os.path.join(plot_root, 'summary_manifest.json'), {})
-        from scripts.smoking_status_summary import ensure_view
-        return ensure_view(os.path.join(mode_root, 'Cached_results'),
-                           os.path.join(active_nonmalignant_dir(), 'Plot', 'smoking_status'),
-                           disease, selection, subexposure_mode(), ethnicity=ethnicity, gender=gender, keep_latest_cohort=latest_cohort_mode())
-    if unfiltered:
-        return active_plot_dir(), load_summary_manifest()
+    """Build a reproducible view without changing the saved release or source articles."""
     from scripts.smoking_status_summary import ensure_view
-    return ensure_view(active_cache_dir(), os.path.join(BASE_DIR, 'Plot', 'smoking_status'),
-                       disease, selection, subexposure_mode(), ethnicity=ethnicity, gender=gender, keep_latest_cohort=latest_cohort_mode())
+    cache_root = active_cache_dir()
+    if is_new_disease(disease):
+        cache_root = active_nonmalignant_cache_dir()
+    return ensure_view(cache_root, os.path.join(BASE_DIR, 'tmp', 'analysis_summaries'),
+                       disease, smoking_selection(), subexposure_mode(),
+                       ethnicity=ethnicity_selection(), gender=gender_selection(),
+                       keep_latest_cohort=True)
 
 
 @app.before_request
@@ -650,12 +658,12 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
     cache_root = active_cache_dir()
     if is_new_disease(disease):
         # The additive campaign never shares or regenerates the old manifests.
-        cache_root = os.path.join(active_nonmalignant_dir(), 'subexposure_views',
-                                  subexposure_mode(), 'Cached_results')
+        cache_root = active_nonmalignant_cache_dir()
         scoped = os.path.join(cache_root, safe_exposure, f"{safe_analysis}.json")
         fallback = os.path.join(active_nonmalignant_dir(), 'Cached_results',
                                  safe_exposure, f"{safe_analysis}.json")
-        if not os.path.isfile(scoped) and os.path.isfile(fallback):
+        if (reviewed_release.VERSION not in cache_root and not os.path.isfile(scoped)
+                and os.path.isfile(fallback)):
             return fallback
     exposure_dir = os.path.join(cache_root, safe_exposure)
     return os.path.join(exposure_dir, f"{safe_analysis}.json")
@@ -952,7 +960,7 @@ def summary_plot(scope_key, plot_name):
     if not plot.get('available') or not english_filename:
         return jsonify({"error": "Summary plot is not available yet."}), 404
     language = request.args.get('lang', '').strip()
-    if population_summary_filtered():
+    if manifest.get("source_digest"):
         from scripts.smoking_status_summary import ensure_plot
         ensure_plot(plot_root, manifest, scope_key, plot_name, language or 'en')
     localized_filename = _localized_summary_plot_path(english_filename, language)
@@ -989,7 +997,7 @@ def summary_workbook(scope_key, dataset):
         return jsonify({'error': 'Summary workbook not found.'}), 404
     plot_root, manifest = smoking_summary_bundle(scopes[major_key]['disease'])
     scope = manifest.get('scopes', {}).get(scope_key, {})
-    if population_summary_filtered():
+    if manifest.get("source_digest"):
         from scripts.smoking_status_summary import ensure_workbook
         ensure_workbook(plot_root, manifest, scope_key, dataset)
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
@@ -1131,6 +1139,8 @@ def analyze():
                 or not study.get('JBI')
                 or not study.get('Quality Score')
             ):
+                if study.get('review_release'):
+                    saved_quality_by_pmid[pmid] = {}
                 if pmid not in saved_quality_by_pmid:
                     saved_quality_by_pmid[pmid] = ({} if is_new_disease(disease)
                                                   else find_saved_study(pmid, exposure))
@@ -1185,6 +1195,7 @@ def analyze():
     if isinstance(result, dict) and isinstance(result.get("studies"), list):
         result["studies"] = [dietary_policy.apply_row(row, exposure) for row in result["studies"]]
     result = provisional_ui_runtime.identify_rows(result, BASE_DIR, subexposure_mode())
+    result['studies'] = measurement_rows(result.get('studies', []), data, exposure)
     ethnicity = ethnicity_selection()
     result['studies'] = [row for row in ethnicity_policy.annotate_rows(result.get('studies', []))
                          if ethnicity_policy.matches(row, ethnicity)]
@@ -1199,7 +1210,7 @@ def analyze():
         study['smoking_status_group'] = smoking_policy.status_for_row(study)
     result['smoking_status'] = selection
     result['smoking_status_label'] = smoking_policy.SELECTION_LABELS[selection]
-    if selection != 'all' or ethnicity != 'all' or gender != 'all':
+    if selection != 'all' or ethnicity != 'all' or gender != 'all' or data.get('exposure_measurement_type', 'all') != 'all':
         result.update(headline=None, plot_url=None, funnel_plot_url=None, baujat_plot_url=None,
                       summary_html='<p>No matching studies meet the selected pooling criteria.</p>')
     result = provisional_ui_runtime.ensure_plots(result, BASE_DIR, subexposure_mode(), data, meta_analysis)
@@ -1492,7 +1503,7 @@ def reanalyze():
         return jsonify({"error": "No studies meet the selected analysis criteria."}), 400
 
     # Convert list of dicts to DataFrame
-    studies = [dietary_policy.apply_row(row, exposure) for row in studies]
+    studies = measurement_rows(studies, data, exposure)
     studies = quality_request_rows(studies, data, exposure)
     if not studies:
         return jsonify({"error": "No studies meet the selected analysis criteria."}), 400
@@ -1559,8 +1570,9 @@ def saved_results_inventory():
     exposure_entries = []
     for cache_root, new_scope in (
         (active_cache_dir(), False),
-        (os.path.join(active_nonmalignant_dir(), 'subexposure_views', subexposure_mode(), 'Cached_results'), True),
-        (os.path.join(active_nonmalignant_dir(), 'Cached_results'), True),
+        (active_nonmalignant_cache_dir(), True),
+        *([] if reviewed_release.VERSION in active_nonmalignant_cache_dir() else
+          [(os.path.join(active_nonmalignant_dir(), 'Cached_results'), True)]),
     ):
         try:
             exposure_entries.extend((entry, new_scope) for entry in
@@ -1678,7 +1690,7 @@ def latest_cohort_template_context():
 @app.url_defaults
 def latest_cohort_summary_urls(endpoint, values):
     if has_request_context() and 'summary' in endpoint:
-        values.setdefault('latest_cohort', 'yes' if latest_cohort_mode() else 'no')
+        values['latest_cohort'] = 'yes'
 
 def _cohort_summary_root(root):
     return os.path.join(root, 'cohort_latest') if latest_cohort_mode() and os.path.basename(root) != 'cohort_latest' else root

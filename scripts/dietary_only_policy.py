@@ -1,4 +1,4 @@
-"""User-approved exposure measurement classification, separate from source facts."""
+"""Classify the measured exposure for each contrast, independently of the display hierarchy."""
 from __future__ import annotations
 from copy import deepcopy
 from functools import lru_cache
@@ -42,32 +42,83 @@ def exposure_for(record):
             or record.get('direct_exposure'))
 
 
-def apply_row(record, exposure=None, repo_root=None, *, inplace=False):
-    """Annotate one row/extraction, using an explicit displayed exposure first.
+_SPECIMEN = re.compile(
+    r'\b(?:human biospecimen|biospecimens?|biomarkers?|serum|plasma|circulating|urinary|urine|'
+    r'toenails?|erythrocytes?|red blood cells?|adipose tissue|blood (?:level|sample|concentration)s?)\b')
+_INTAKE = re.compile(r'\b(?:dietary|diet|intake|consumption|food frequency|foods?|beverages?|'
+                     r'supplements?|supplemental|supplementation|ffq|drinkers?|eating|servings?|recall)\b')
 
-    Never call this on an immutable source packet. The default returns a copy.
-    Only exposure-measurement fields change; eligibility and effect values do not.
-    """
+
+def _measurement(value):
+    if not isinstance(value, str):
+        return None
+    label = re.sub(r'[_-]+', ' ', value.lower())
+    specimen = _SPECIMEN.search(label) or label.strip() in {'blood', 'human biomarker'}
+    intake = _INTAKE.search(label) or label.strip() in {'total', 'questionnaire', 'self report'}
+    if specimen and intake:
+        return None
+    if specimen:
+        return 'human_biospecimen'
+    if intake:
+        return 'dietary_intake'
+    return None
+
+
+def classify(row):
+    """Resolve the estimate's method. The article title and exposure name are not evidence."""
+    original = row.get('exposure_measurement_original_fields')
+    if not isinstance(original, dict):
+        original = row
+    # Read the specific contrast before broader study-level descriptions.
+    for field in ('comparison_group', 'reference_group', 'exposure_quantification',
+                  'Exposure Quantification', 'measurement_method', 'comparison_type'):
+        method = _measurement(row.get(field))
+        if method:
+            return method, field
+    for evidence_key in ('evidence','extraction_evidence','extraction_supporting_text'):
+        evidence = row.get(evidence_key)
+        if isinstance(evidence, dict):
+            measurement = evidence.get('exposure_measurement')
+            if isinstance(measurement, dict):
+                measurement = measurement.get('excerpt')
+            method = _measurement(measurement)
+            if method:
+                return method, evidence_key
+    method = _measurement(row.get('exposure_measurement_supporting_text'))
+    if method:
+        return method, 'exposure_measurement_supporting_text'
+    method = _measurement(row.get('exposure_measurement_type_original'))
+    if method:
+        return method, 'exposure_measurement_type_original'
+    for field in ALIASES:
+        if original is row and row.get('exposure_measurement_overridden') and 'exposure_measurement_type_original' in row:
+            break
+        method = _measurement(original.get(field))
+        if method:
+            return method, field
+    method = _measurement(row.get('exposure_subtype'))
+    if method:
+        return method, 'exposure_subtype'
+    return 'unclear', 'method_unreported_or_ambiguous'
+
+
+def apply_row(record, exposure=None, repo_root=None, *, inplace=False):
     if not isinstance(record, dict):
         return deepcopy(record) if not inplace else record
     row = record if inplace else deepcopy(record)
-    target = exposure if exposure is not None else exposure_for(row)
-    if not target or not is_dietary_only_exposure(target, repo_root):
+    if not any(k in row for k in (*ALIASES, 'comparison_group', 'reference_group', 'measurement_method',
+            'exposure_quantification', 'Exposure Quantification', 'exposure_subtype',
+            'exposure_measurement_supporting_text', 'extraction_evidence', 'extraction_supporting_text', 'evidence', 'Effect Size', 'effect_size')):
         return row
-    policy = config(repo_root)
+    method, source = classify(row)
     if not isinstance(row.get('exposure_measurement_original_fields'), dict):
-        row['exposure_measurement_original_fields'] = {field: deepcopy(row[field]) for field in ALIASES if field in row}
-        row['exposure_measurement_type_original'] = deepcopy(row.get('exposure_measurement_type'))
-    row['exposure_measurement_type'] = 'dietary_intake'
-    for field in ALIASES[1:]:
-        if field in row:
-            row[field] = 'Dietary intake only' if field[0].isupper() else 'dietary_intake'
-    row['exposure_measurement_overridden'] = True
+        row['exposure_measurement_original_fields'] = {k:deepcopy(row[k]) for k in ALIASES if k in row}
+    row.setdefault('exposure_measurement_type_original', row.get('exposure_measurement_type'))
+    row['exposure_measurement_type'] = method
+    row['exposure_measurement_overridden'] = False
     row['exposure_measurement_policy'] = {
-        'id': policy['policy_id'], 'version': policy['version'],
-        'source': policy['source'], 'exposure': str(target),
-        'label': 'Dietary intake only',
-        'reason': 'User-approved classification for this exposure; original source classification is retained.',
+        'id': 'reported_measurement', 'version': 2,
+        'source': source if source != 'exposure_measurement_type_original' else 'exposure_measurement_type',
     }
     return row
 
@@ -92,15 +143,11 @@ def apply_record(record, exposure=None, repo_root=None, *, inplace=False):
 
 
 def prompt_note(exposure=None, repo_root=None):
-    if exposure is not None:
-        if not is_dietary_only_exposure(exposure, repo_root):
-            return ''
-        return ('PROJECT EXPOSURE-MEASUREMENT RULE: For '+str(exposure)+', the saved exposure_measurement_type is dietary_intake (Dietary intake only). '
-                'Record the actual measurement method in the evidence notes; the project classification override retains original-source provenance. '
-                'This rule does not change eligibility, quality, effect values, study design, or route-of-administration facts.')
-    return ('PROJECT EXPOSURE-MEASUREMENT RULE: Approved food/intake/diet and botanical/fruit/vegetable exposure names are classified as dietary_intake '
-            '(Dietary intake only) by the saved-results policy. Keep the actual reported measurement method and administration route in evidence notes. '
-            'The override does not change eligibility, quality, effect values, or study design.')
+    return ('PROJECT EXPOSURE-MEASUREMENT RULE: Use the actual exposure measurement for each estimate. '
+            'Record food, beverage, supplement and total intake distinctly in the exposure description. '
+            'Classify serum, plasma, urine, tissue and other measured biomarkers as human biospecimens. '
+            'Do not classify from the exposure name, parent category, or unrelated blood samples. '
+            'When the method cannot be established, mark it unclear.')
 
 
 # Descriptive aliases for adapters in the individual repositories.

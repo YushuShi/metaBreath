@@ -109,16 +109,29 @@ def _complete(row):
         ('Effect Size', 'effect_size', 'rr'),
         ('Lower CI', 'ci_lower', 'ci_low', 'lower_ci'),
         ('Upper CI', 'ci_upper', 'ci_high', 'ci_upp', 'upper_ci'))]
-    if any(value is None for value in values):
-        return False
     n, effect, low, high = values
-    return n > 0 and n == int(n) and low <= effect <= high and low < high and (not ratio or low > 0)
+    if any(value is None for value in (effect, low, high)):
+        return False
+    raw_n = _get(row, 'Sample Size', 'sample_size', 'total_n')
+    valid_n = (n > 0 and n == int(n)) if n is not None else (not isinstance(raw_n, bool) and not _text(raw_n))
+    return valid_n and low <= effect <= high and low < high and (not ratio or low > 0)
 
 
 def is_fair_opt_in(data):
     """Both an explicit flag and a Fair-inclusive request mode are required."""
     return (isinstance(data, dict) and data.get('allow_fair_quality') is True
             and data.get('quality_filter') in {'Fair+', 'All', 'Fair'})
+
+
+def _missing_required(record):
+    for field in ('missing_key_fields', 'missing_quantitative_fields',
+                  'missing_quantities', 'missing_required_fields'):
+        value = record.get(field)
+        if value:
+            fields = value if isinstance(value, (list, tuple, set)) else [value]
+            if any(_key(item) not in {'total_n', 'sample_size'} for item in fields):
+                return True
+    return False
 
 
 def _quality_releases(row):
@@ -148,8 +161,8 @@ def eligible_for_user_selection(row, target_exposure=None):
         return False
     if any(row.get(field) is False and field not in releases for field in FALSE_HOLDS):
         return False
-    if any(row.get(field) for field in ('manual_review', 'human_adjudication',
-                                       'manual_adjudication', 'missing_quantities', 'missing_required_fields')):
+    if _missing_required(row) or any(row.get(field) for field in (
+            'manual_review', 'human_adjudication', 'manual_adjudication', 'invalid_key_fields')):
         return False
     for field in ('final_status', 'full_text_status', 'screening_status', 'meta_analysis_status'):
         status = _text(row.get(field))
@@ -350,17 +363,16 @@ def _independent_source_hold(record):
     for field in (*FALSE_HOLDS, 'manual_poolable', 'policy_poolable', 'ratio_poolable'):
         if record.get(field) is False:
             return True
-    for field in ('manual_review', 'manual_adjudication', 'human_adjudication',
-                  'missing_key_fields', 'invalid_key_fields', 'missing_quantitative_fields',
-                  'missing_quantities', 'missing_required_fields'):
-        if record.get(field):
-            return True
+    if _missing_required(record) or any(record.get(field) for field in (
+            'manual_review', 'manual_adjudication', 'human_adjudication', 'invalid_key_fields')):
+        return True
     if _text(record.get('exposure_classification')) == 'mismatch':
         return True
     if any(_key(reason) not in {'fair_jbi', 'fair_quality', 'jbi_fair'}
            for reason in record.get('third_round_reasons') or []):
         return True
-    if any(_text(reason) != 'jbi remains fair after claude r2'
+    if any(_text(reason) not in {'jbi remains fair after claude r2',
+                                  'important quantitative evidence remains missing or invalid: total_n'}
            for reason in record.get('parallel_r3_gate_reasons') or []):
         return True
     return False

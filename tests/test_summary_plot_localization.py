@@ -71,7 +71,9 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
         self.assertIn("exposure_label", source)
         self.assertIn('color=label["color"]', source)
         self.assertIn('textcoords="offset points"', source)
-        self.assertIn("_place_close_labels", source)
+        self.assertIn("finish_diagnostic(fig, ax, labels)", source)
+        from scripts.diagnostic_style import finish_diagnostic
+        self.assertIn("place_exposure_labels", inspect.getsource(finish_diagnostic))
         self.assertNotIn("arrowprops", source)
         self.assertNotIn('textcoords="axes fraction"', source)
         self.assertNotIn('label=f"{number}.', source)
@@ -205,14 +207,18 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
         self.assertNotEqual(english.data, chinese.data)
         self.assertIn("no-store", chinese.headers["Cache-Control"])
 
-        manifest_without_chinese = json.loads(json.dumps(self.manifest))
+        with web_app.app.test_request_context(f"/summary?scope={scope_key}"):
+            folder, active_manifest = web_app.smoking_summary_bundle(
+                web_app.get_scope_config()[scope_key]["disease"]
+            )
+        manifest_without_chinese = json.loads(json.dumps(active_manifest))
         manifest_without_chinese["scopes"][scope_key]["plots"][
             "forest-protective"
         ]["locales"].pop("zh-CN")
         with patch.object(
             web_app,
-            "load_summary_manifest",
-            return_value=manifest_without_chinese,
+            "smoking_summary_bundle",
+            return_value=(folder, manifest_without_chinese),
         ):
             stale_locale = client.get(
                 f"/summary/plots/{scope_key}/forest-protective?lang=zh-CN"
@@ -244,36 +250,15 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
                 "exposure_measurement_type": "dietary_intake",
             })
 
-        observed = {}
-
-        def fake_meta(frame, *_args, **_kwargs):
-            observed["rows"] = len(frame)
-            return {
-                "headline": {
-                    "pooled_es": 1.1,
-                    "ci_low": 1.0,
-                    "ci_upp": 1.2,
-                    "pi_low": None,
-                    "pi_upp": None,
-                    "i2": 0,
-                    "eggers_p": None,
-                }
-            }
-
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "cache.json"
             path.write_text(json.dumps({"studies": studies}), encoding="utf-8")
-            with patch.object(
-                build_summary_plots.meta_analysis,
-                "perform_meta_analysis",
-                side_effect=fake_meta,
-            ):
-                result = build_summary_plots.summarize_cache(
-                    path, "Lung and bronchus cancer", "Sesame", dietary=False
-                )
+            result = build_summary_plots.summarize_cache(
+                path, "Lung and bronchus cancer", "Sesame", dietary=False
+            )
 
         self.assertIsNotNone(result)
-        self.assertEqual(observed["rows"], 1)
+        self.assertEqual(result["Pooled RR"], 1.1)
         self.assertEqual(result["number studies"], 1)
 
     def test_historical_backfill_rebuilds_summary_after_validation(self):

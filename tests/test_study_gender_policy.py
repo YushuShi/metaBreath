@@ -6,10 +6,10 @@ from scripts import study_gender_policy as policy
 
 class StudyGenderPolicyTests(unittest.TestCase):
     def test_selection_defaults_to_all_and_rejects_unsupported_scopes(self):
-        for value in (None, '', 'all', 'All (including unknown)', 'All genders'):
+        for value in (None, '', 'all', 'Both', 'All (including unknown)', 'All genders'):
             with self.subTest(value=value):
                 self.assertEqual(policy.normalize_selection(value), 'all')
-        for value in ('Mixed', 'Both', 'NA', 'Unknown', 'not a category', {}, []):
+        for value in ('Mixed', 'NA', 'Unknown', 'not a category', {}, []):
             with self.subTest(value=value):
                 with self.assertRaisesRegex(ValueError, 'Choose a supported gender.'):
                     policy.normalize_selection(value)
@@ -35,8 +35,8 @@ class StudyGenderPolicyTests(unittest.TestCase):
                 row = {'Gender': value}
                 self.assertEqual(policy.status_for_row(row), 'mixed')
                 self.assertTrue(policy.matches(row, 'all'))
-                self.assertFalse(policy.matches(row, 'male'))
-                self.assertFalse(policy.matches(row, 'female'))
+                self.assertTrue(policy.matches(row, 'male'))
+                self.assertTrue(policy.matches(row, 'female'))
 
     def test_missing_unreported_and_ambiguous_fields_stay_unknown(self):
         for value in (None, '', 'NA', 'N/A', 'NR', 'Unknown', 'Not reported',
@@ -64,15 +64,15 @@ class StudyGenderPolicyTests(unittest.TestCase):
         self.assertEqual(policy.status_for_row(row), 'unknown')
         self.assertEqual(policy.annotate_row(row)['gender_group'], 'unknown')
 
-    def test_all_preserves_unknown_while_specific_selection_matches_only_label(self):
+    def test_all_preserves_unknown_while_specific_selection_permits_ranked_fallbacks(self):
         rows = [{'Gender': 'Male'}, {'Gender': 'Female'}, {'Gender': 'Mixed'},
                 {'Gender': 'NA'}, {}]
         self.assertTrue(all(policy.matches(row) for row in rows))
         self.assertTrue(all(policy.matches(row, None) for row in rows))
         self.assertEqual([policy.matches(row, 'male') for row in rows],
-                         [True, False, False, False, False])
+                         [True, False, True, True, True])
         self.assertEqual([policy.matches(row, 'female') for row in rows],
-                         [False, True, False, False, False])
+                         [False, True, True, True, True])
 
     def test_annotations_are_idempotent_deep_copies_and_preserve_recorded_fields(self):
         rows = [{'Gender': 'NA', 'sex': None, 'Effect Size': 0.8, 'Sample Size': 1000,

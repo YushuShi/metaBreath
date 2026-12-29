@@ -9,7 +9,7 @@
         href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.4">
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=20260925-branding" defer></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=20261228-pooling" defer></script>
     <style>
         .about-container {
             max-width: 800px;
@@ -100,6 +100,12 @@
             </p>
         </div>
 
+        <h2>Evidence update</h2>
+        <p><time datetime="2026-12-28">28 December 2026</time>. The full-text review covered
+            556 exposure and disease combinations in 289 articles. Forty-two additional articles
+            lacked eligible full text. The study tables distinguish evidence available for review
+            from estimates eligible for pooling. Screening for COPD and IPF remains incomplete.</p>
+
         <h2>How It Works</h2>
         <p>
             MetaBreath uses large language models to facilitate rapid synthesis of evidence regarding food supplements
@@ -142,13 +148,19 @@
             If a pooled effect is statistically significant but has substantial or very high heterogeneity (I² &ge; 50%), the results are flagged to be interpreted with caution due to the high variability between the included studies.
         </p>
 
+        <h3>How estimates are selected</h3>
+        <p>For each exposure and outcome, the analysis uses the latest eligible publication from each identified cohort. It prioritizes the highest versus lowest eligible categories and the most fully adjusted model. A missing sample size is left blank. An effect estimate with suitable precision can still contribute.</p>
+        <p>Male and Female analyses prefer the matching estimate, followed by a combined estimate and then an estimate with sex unspecified. Opposite-sex estimates are excluded. Both retains single-sex studies. When a paper reports both an overall estimate and results by sex, the overall estimate is used once.</p>
+        <p>When only comparable estimates for men and women are available, the analysis gives men and women equal population shares and weights each relative risk by its sex-specific baseline risk. The default SEER interval starts at age 60 and lasts 10 years where available. If a pair of baseline risks is unavailable, the analysis uses the arithmetic mean. The approximate confidence interval uses the delta method for independent sex strata and treats baseline risks as fixed.</p>
+        <p>Reported confidence intervals take precedence. A missing interval can be reconstructed on the log scale from an exact two-sided Wald p-value for the same estimate and model. Trend and interaction tests and p-value bounds cannot supply that interval.</p>
+
         <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; margin-top: 1.5rem; color: var(--text-primary);">Exposure Quantification</h3>
         <p>
             To facilitate accurate comparison of findings, MetaBreath categorizes how exposure to food supplements or nutritional factors was measured in each study:
         </p>
         <ul style="margin-bottom: 16px; padding-left: 20px;">
             <li style="margin-bottom: 8px;">
-                <strong>Dietary Intake:</strong> The exposure is measured based on self-reported or observed consumption of foods, beverages, or supplements. Common assessment methods include food frequency questionnaires (FFQs), 24-hour dietary recalls, and diet diaries.
+                <strong>Dietary intake or supplement only</strong> includes food, beverage, supplement and total intake. Each estimate is classified by the measurement reported for that comparison. Common assessment methods include food frequency questionnaires (FFQs), 24-hour dietary recalls, and diet diaries.
             </li>
             <li style="margin-bottom: 8px;">
                 <strong>Human Biospecimen:</strong> The exposure is quantified objectively using biological samples collected from study participants. This involves measuring levels of the nutrient, compound, or its metabolites in biospecimens like blood (serum/plasma), urine, adipose tissue, or other body fluids.
@@ -157,6 +169,10 @@
                 <strong>Unclear:</strong> If the study abstract does not specify how the exposure was measured or if there is insufficient detail to categorize it, the exposure quantification type is marked as unclear.
             </li>
         </ul>
+
+        <p>For <a href="https://pubmed.ncbi.nlm.nih.gov/3366489/">PMID 3366489</a>, reviewers classified
+            recent iron use in women as nutritional supplementation. The study’s plasma total iron-binding
+            capacity measurement remains in the human biospecimen category.</p>
 
         <h2>JBI Quality Appraisal</h2>
         <p>

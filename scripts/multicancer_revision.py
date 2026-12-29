@@ -35,10 +35,11 @@ def _packet(path, mtime, size):
             if not estimate or estimate.get('manual_poolable') is False:
                 continue
             vals = [estimate.get(k) for k in ('total_n','effect_size','ci_lower','ci_upper')]
-            if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in vals):
+            required = vals if vals[0] is not None else vals[1:]
+            if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in required):
                 raise ValueError('Poolable revision has incomplete numbers')
             n,e,lo,hi=vals
-            if n<=0 or int(n)!=n or not 0<lo<=e<=hi or lo>=hi:
+            if (n is not None and (n<=0 or int(n)!=n)) or not 0<lo<=e<=hi or lo>=hi:
                 raise ValueError('Poolable revision has incoherent numbers')
             if str((record.get('jbi') or {}).get('grade')).lower() not in {'good','moderate'}:
                 raise ValueError('Revision cannot override the quality gate')

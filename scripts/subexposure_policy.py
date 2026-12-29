@@ -1,5 +1,6 @@
 """Read-only hierarchy projection. Screening/measurement decisions remain unchanged."""
 import copy
+from scripts.estimate_priority import estimate_rank
 import hashlib
 import json
 import math
@@ -58,11 +59,11 @@ def eligible_for_selection(row):
     if str(row.get('Quality Score') or '').strip().casefold() not in {'good','moderate'}:return False
     if row.get('display_only') is True:return False
     try:
-        n,e,lo,hi=(float(str(row.get(k)).replace(',','')) for k in ['Sample Size','Effect Size','Lower CI','Upper CI'])
-        if not all(math.isfinite(x) for x in [n,e,lo,hi]) or n<=0 or n!=int(n) or not lo<=e<=hi or lo>=hi:return False
+        e,lo,hi=(float(str(row.get(k)).replace(',','')) for k in ['Effect Size','Lower CI','Upper CI'])
+        if not all(math.isfinite(x) for x in [e,lo,hi]) or not lo<=e<=hi or lo>=hi:return False
         if str(row.get('Effect Type') or '').upper() in {'RR','IRR','OR','HR'} and lo<=0:return False
     except (TypeError,ValueError):return False
-    if any(row.get(k) is False for k in ['policy_poolable','manual_poolable','manual_pooling_eligible','Primary Estimate']):return False
+    if any(row.get(k) is False for k in ['policy_poolable','manual_poolable','manual_pooling_eligible']):return False
     if row.get('final_status') in {'EXCLUDE','ELIGIBLE_NOT_POOLABLE','ELIGIBLE_SUBTYPE_REVIEW'}:return False
     return True
 
@@ -106,7 +107,7 @@ def project_rows(sources,target,hierarchy,include=True,eligible=eligible_for_sel
         disjoint_sexes=bool(sexes) and sexes.issubset({'male','female','men','women'})
         all_populations_explicit = all(r.get('independent_population_id') or r.get('Independent Population ID') for r in candidates)
         strata={}
-        for row in sorted(candidates,key=lambda r:(not (r.get('effect_is_adjusted') is True or r.get('effect_adjusted') is True or r.get('Effect Is Adjusted') is True),r.get('Primary Estimate') is not True)):
+        for row in sorted(candidates, key=estimate_rank, reverse=True):
             population_id=(row.get('independent_population_id') or row.get('Independent Population ID')) if all_populations_explicit else None
             sex=str(row.get('Gender') or '').strip().casefold()
             stratum=('population',str(population_id)) if population_id else ('sex', {'men':'male','women':'female'}.get(sex,sex)) if disjoint_sexes else ('study','all')

@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const effect = Number(study['Effect Size']);
         const lower = Number(study['Lower CI']);
         const upper = Number(study['Upper CI']);
-        return eligibleType && effect > 0 && lower > 0 && upper > 0 && lower <= effect && effect <= upper;
+        return eligibleType && effect > 0 && lower > 0 && upper > lower && lower <= effect && effect <= upper;
     }
 
     function itemizedJbiEntries(study) {
@@ -1133,10 +1133,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (elements.filterMeasure) elements.filterMeasure.addEventListener('change', applyFilters);
     if (elements.filterExposureType) {
         elements.filterExposureType.addEventListener('change', () => {
-            applyFilters();
-            if (elements.updateBtn) {
-                elements.updateBtn.click();
-            }
+            if (lastAnalysisContext || allStudies.length) runAnalysis();
+            else applyFilters();
         });
     }
 
@@ -1162,8 +1160,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         return grade === 'good' || grade === 'moderate';
     }
 
+    function selectedMeasurement() {
+        const selected = elements.filterExposureType?.value;
+        if (selected === 'Dietary intake or supplement only') return 'dietary_intake';
+        if (selected === 'Human biospecimen only') return 'human_biospecimen';
+        return 'all';
+    }
+
     function applyFilters() {
-        resetCohortSelectionForFilters();
         const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
         const stage = elements.filterStage ? elements.filterStage.value : 'All';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
@@ -1201,14 +1205,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentStudies = allStudies.filter(study => {
             if (!window.MetaBreathSmoking.matches(study, selectedSmokingStatus())) return false;
             if (ethnicity !== 'all' && (study.Ethnicity || 'Unknown') !== ethnicity) return false;
-            if (gender !== 'all' && (study.gender_group || 'unknown') !== gender) return false;
+            if (gender !== 'all') {
+                const raw = String(study.Gender || study.gender || study.Sex || study.sex || '').trim().toLowerCase();
+                const fallback = /^(men|males?)( only)?$/.test(raw) ? 'male' :
+                    /^(women|females?)( only)?$/.test(raw) ? 'female' : 'unknown';
+                if (![gender, 'mixed', 'unknown'].includes(study.gender_group || fallback)) return false;
+            }
             if (!matchesStudyDesign(study, timing)) return false;
             if (stage !== 'All' && study.Stage !== stage) return false;
             // Quality affects selection, not whether an extracted row is visible.
             if (measure !== 'All' && canonicalEffectMeasure(study['Effect Type']) !== measure) return false;
 
             const studyExpType = study.exposure_measurement_type || 'unclear';
-            if (exposureType === 'Dietary intake only') {
+            if (exposureType === 'Dietary intake or supplement only') {
                 if (studyExpType !== 'dietary_intake') return false;
             } else if (exposureType === 'Human biospecimen only') {
                 if (studyExpType !== 'human_biospecimen') return false;
@@ -1272,6 +1281,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             body: JSON.stringify({
                 analysis_settings: window.AnalysisSettings.get(),
                 min_cases: window.CaseCounts.minimum(elements.filterMinCases?.value),
+                exposure_measurement_type: selectedMeasurement(),
                 studies: selectedStudies,
                 disease: context.disease,
                 exposure: context.exposure,
@@ -1325,6 +1335,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     disease,
                     exposure,
                     outcome,
+                    exposure_measurement_type: selectedMeasurement(),
                     smoking_status: smokingStatus,
                     ethnicity,
                     gender,
@@ -1444,7 +1455,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Render Table
     function resetCohortSelectionForFilters() {
-        if (!window.AnalysisSettings.get().keep_latest_cohort) return;
         for (const row of [...allStudies, ...currentStudies]) {
             row.cohort_latest_excluded = false;
             delete row.cohort_selection_reason;
@@ -1474,12 +1484,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 0;
             const qualityScore = String(study['Quality Score'] || 'Fair');
             const qualityIsEligible = matchesQualitySelection(study);
-            const sampleSizeValue = Number(String(study['Sample Size'] ?? '').replace(/,/g, ''));
-            const hasRequiredSampleSize = Number.isInteger(sampleSizeValue) && sampleSizeValue > 0;
-            const primaryEstimate = isPrimaryPoolingEstimate(study);
+            const primaryEstimate = study['Settings Pooling Selected'] === true || isPrimaryPoolingEstimate(study);
             const finalNonpoolable = study.scientific_pooling_eligible === false;
             const jbiEntries = itemizedJbiEntries(study);
-            const isChecked = (study.cohort_latest_excluded !== true && !finalNonpoolable && study.smoking_pooling_selected !== false && study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && hasRequiredSampleSize && eligibleEffectMeasurement && passesMinimum) ? 'checked' : '';
+            const isChecked = ((study['Settings Pooling Selected'] !== false || study.fair_quality_opted_in === true) && study.cohort_latest_excluded !== true && !finalNonpoolable && study.smoking_pooling_selected !== false && study.subexposure_pooling_selected !== false && primaryEstimate && qualityIsEligible && eligibleEffectMeasurement && passesMinimum) ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
@@ -1489,10 +1497,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 else if (finalNonpoolable) unselectedReason = 'Eligible but not poolable: displayed as evidence; excluded from pooled estimates.';
                 else if ((study.smoking_pooling_selected === false || study.subexposure_pooling_selected === false) && projectionReason && !['-', 'na', 'n/a', 'none'].includes(projectionReason.toLowerCase())) unselectedReason = projectionReason;
                 else if (!primaryEstimate) unselectedReason = uiText('Additional estimate from this article; one estimate is pooled by default to avoid counting the same participants twice.');
-                else if (!hasRequiredSampleSize) unselectedReason = 'Total sample size is required';
                 else if (!qualityIsEligible) unselectedReason = uiText('Excluded by default: JBI rating is below Moderate');
                 else if (!eligibleEffectMeasurement) unselectedReason = uiText('Excluded from meta-analysis: effect measurement must be RR, IRR, OR, or HR');
-                else if (isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
+                else if (minCases > 0 && isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
                 else if (finalCasesVal < minCases) {
                     const isEst = isNaN(casesVal);
                     unselectedReason = uiText('Excluded: Cases < {minimum}{estimated}', {
@@ -1627,7 +1634,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         })()
                     }">
                         <option value="unclear" ${(!study.exposure_measurement_type || study.exposure_measurement_type === 'unclear') ? 'selected' : ''}>Unclear</option>
-                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>Dietary intake only</option>
+                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>Dietary intake or supplement only</option>
                         <option value="human_biospecimen" ${study.exposure_measurement_type === 'human_biospecimen' ? 'selected' : ''}>Biospecimen</option>
                     </select>
                 </td>
@@ -1676,7 +1683,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Get supporting text dictionary safely
             const policyMarkers = [
-                study.exposure_measurement_overridden === true ? 'Dietary intake only: user-approved exposure classification (original: ' + (study.exposure_measurement_type_original || 'not recorded') + ')' : '',
+                study.exposure_measurement_policy?.id === 'reported_measurement' ? 'Measurement from ' + study.exposure_measurement_policy.source.replaceAll('_', ' ') : '',
                 directionIsImputed(study) ? 'Direction imputed: ' + directionImputationReason(study) : '',
                 study.effect_size_imputed === true ? 'Point estimate computed from CI assuming log symmetry' : '',
                 study.effect_is_adjusted === true ? 'Adjusted ratio estimate' : ''
@@ -1748,6 +1755,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             appendDirectionImputationNotice(detailsTr.querySelector('[data-direction-imputation]'), study, true);
 
             if(study.preprint_derived===true){tr.classList.add('preprint-derived');const article=tr.querySelector('a[href]');if(article){article.append(document.createTextNode(' · Preprint'));article.title='Preprint-derived statistics; this source has not been peer reviewed.';}}
+            if (study.population_estimate) {
+                const pair = study.population_estimate;
+                const notice = document.createElement('p');
+                const method = pair.method === 'arithmetic_mean' ? 'equal weights' : 'equal population shares with ' + pair.risk_source + ' baseline risks';
+                notice.textContent = 'Combined once with the other sex using ' + method + '. RR ' + pair.rr.toFixed(3) + ' (95% CI ' + pair.lower.toFixed(3) + '–' + pair.upper.toFixed(3) + ').';
+                detailsTr.querySelector('.snippets-container')?.prepend(notice);
+            }
             const cohortDetails = document.createElement('div');
             cohortDetails.className = 'snippet-item cohort-details';
             const cohortHeading = document.createElement('strong');
@@ -1961,7 +1975,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function mergeCohortSelectionUpdates(data) {
-        if (window.AnalysisSettings.get().keep_latest_cohort && Array.isArray(data.studies)) {
+        if (Array.isArray(data.studies)) {
             const cohortRowKey = row => row.cohort_selection_record_id || row.cohort_record_metadata_id || JSON.stringify(['PMID','Study','Effect Size','Lower CI','Upper CI'].map(key=>String(row[key] ?? '')));
             const selection = new Map(data.studies.map(row=>[cohortRowKey(row),row]));
             for (const row of [...allStudies, ...currentStudies]) {
@@ -1970,6 +1984,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     for (const field of ['Cohort Name','Cohort Publication Date','cohort_provenance','cohort_ids','cohort_selection_record_id','cohort_record_metadata_id','cohort_record_metadata','cohort_record_metadata_source']) {
                         if (field in update) row[field] = update[field];
                     }
+                    row['Settings Pooling Selected'] = update['Settings Pooling Selected'];
+                    row.population_estimate = update.population_estimate;
                     if (update.cohort_selection_evaluated === true) {
                         row.cohort_latest_excluded = update.cohort_latest_excluded === true;
                         row.cohort_selection_reason = update.cohort_selection_reason;
@@ -2014,7 +2030,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
             const gender = data.gender || lastAnalysisContext?.gender || elements.filterGender?.value || 'all';
             smokingScopeNotice.textContent += ' · ' + uiText('Study gender: {gender}', {
-                gender: uiText({all: 'All', male: 'Male', female: 'Female'}[gender] || 'All')
+                gender: uiText({all: 'Both', male: 'Male', female: 'Female'}[gender] || 'Both')
             });
             const caseNote = data.effect_size_conversion?.case_estimation_note;
             if (caseNote) smokingScopeNotice.textContent += ' · ' + uiText(caseNote);

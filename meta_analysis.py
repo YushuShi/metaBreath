@@ -468,9 +468,11 @@ def nonmalignant_evidence_rows(frame, *, for_pooling=False):
         blocked |= result['display_only'].eq(True)
     if for_pooling:
         return result.loc[~(excluded | blocked)].copy()
-    result.loc[blocked, 'display_only'] = True
-    result.loc[blocked, 'policy_poolable'] = False
-    result.loc[blocked, 'scientific_pooling_eligible'] = False
+    if blocked.any():
+        for key, value in (('display_only', True), ('policy_poolable', False), ('scientific_pooling_eligible', False)):
+            if key in result:
+                result[key] = result[key].astype(object)
+            result.loc[blocked, key] = value
     return result.loc[~excluded].copy()
 
 
@@ -488,9 +490,22 @@ def perform_meta_analysis(
     """
     Performs random-effects meta-analysis on the provided DataFrame.
     """
-    from scripts.trend_ci_policy import guard_frame, AUDIT_FIELDS as TREND_AUDIT_FIELDS
-    df_all = guard_frame(df_clean if df_all is None else df_all)
-    df_clean = guard_frame(df_clean)
+    from scripts.trend_ci_policy import AUDIT_FIELDS as TREND_AUDIT_FIELDS
+    from scripts.analysis_evidence import prepare_row, select_estimates
+    from analysis_settings_backend import analysis_gender, current_settings
+
+    def prepare(frame):
+        if frame.empty:
+            return frame.copy()
+        rows = [prepare_row(row) for row in frame.to_dict(orient='records')]
+        result = pd.DataFrame(rows, index=frame.index)
+        for col in ('Sample Size', 'Cases', 'SE'):
+            if col not in result:
+                result[col] = None
+        return result
+
+    df_all = prepare(df_clean if df_all is None else df_all)
+    df_clean = prepare(df_clean)
     new_scope = is_new_disease(disease)
     if new_scope:
         df_all = nonmalignant_evidence_rows(df_clean if df_all is None else df_all)
@@ -503,21 +518,15 @@ def perform_meta_analysis(
                 df_clean = df_clean.loc[df_clean['Effect Type'].map(normalize_effect_type).eq('RR')].copy()
             if 'Effect Type' in df_all:
                 needs_baseline = df_all['Effect Type'].map(normalize_effect_type).isin({'OR', 'HR', 'IRR'})
-                df_all.loc[needs_baseline, 'display_only'] = True
-                df_all.loc[needs_baseline, 'policy_poolable'] = False
-                df_all.loc[needs_baseline, 'display_only_reason'] = (
-                    'A disease-specific baseline risk is unavailable for ratio conversion.'
-                )
-    # The protocol requires total N, while exact cases are optional.
-    if 'Sample Size' in df_clean.columns:
-        sample_n = pd.to_numeric(df_clean['Sample Size'].astype(str).str.replace(',', '', regex=False), errors='coerce')
-        df_clean = df_clean.loc[sample_n.gt(0) & sample_n.mod(1).eq(0)].copy()
-    else:
-        df_clean = df_clean.iloc[0:0].copy()
-    if df_all is None:
-        df_all = df_clean
-    if 'subexposure_pooling_selected' in df_clean.columns:
-        df_clean = df_clean.loc[~df_clean['subexposure_pooling_selected'].eq(False)].copy()
+                if needs_baseline.any():
+                    for key, value in {
+                        'display_only': True, 'policy_poolable': False,
+                        'display_only_reason': 'A disease-specific baseline risk is unavailable for ratio conversion.',
+                    }.items():
+                        if key in df_all:
+                            df_all[key] = df_all[key].astype(object)
+                        df_all.loc[needs_baseline, key] = value
+    # Precision comes from the estimate and CI. An unreported N remains missing.
     # Display-only eligible Fair records remain in tables, never in pooled input.
     if 'display_only' in df_clean.columns:
         df_clean = df_clean.loc[~df_clean['display_only'].eq(True)].copy()
@@ -549,11 +558,15 @@ def perform_meta_analysis(
         df_clean = df_clean.loc[
             df_clean['Effect Size'].gt(0)
             & df_clean['Lower CI'].gt(0)
-            & df_clean['Upper CI'].gt(0)
+            & df_clean['Upper CI'].gt(df_clean['Lower CI'])
+            & np.isfinite(df_clean['Upper CI'])
             & df_clean['Lower CI'].le(df_clean['Effect Size'])
             & df_clean['Effect Size'].le(df_clean['Upper CI'])
         ].copy()
 
+    else:
+        df_clean = df_clean.iloc[0:0].copy()
+    df_clean = select_estimates(df_clean, exposure, analysis_gender(), disease, current_settings())
     df_clean = select_cohort_pooling_frame(df_clean)
 
     if df_clean.empty and 'display_only' in df_all.columns and df_all['display_only'].eq(True).any():
@@ -685,13 +698,12 @@ def perform_meta_analysis(
             cols_to_drop = ['w_fe', 'w_re']
             summary_df = summary_df.drop(columns=cols_to_drop, errors='ignore')
 
-            # Add Cases and Sample Size from analysis_df
-            summary_df['Cases'] = analysis_df['Cases']
-            summary_df['Sample Size'] = analysis_df['Sample Size']
-
-            # Fill NaN for the pooled rows (since they aren't in analysis_df)
-            summary_df['Cases'] = summary_df['Cases'].fillna('-')
-            summary_df['Sample Size'] = summary_df['Sample Size'].fillna('-')
+            # Two independent populations can share a publication label.
+            # The model preserves row order. Joining on that label would
+            # fail for duplicates or attach N to the wrong population.
+            for field in ('Cases', 'Sample Size'):
+                values = analysis_df[field].astype(object).where(analysis_df[field].notna(), '-')
+                summary_df[field] = values.tolist() + ['-'] * (len(summary_df) - n_studies)
 
             # Rename columns
             summary_df = summary_df.rename(columns={
@@ -1003,7 +1015,9 @@ def perform_meta_analysis(
             'decision_origin', 'reported_outcome', 'sample_size_scope',
             'shared_outcome_estimate_id', 'broader_outcome_projection',
         ]
-        cols_to_keep.extend(field for field in TREND_AUDIT_FIELDS if field in df_all)
+        cols_to_keep.extend(field for field in (*TREND_AUDIT_FIELDS, 'Cache Row ID', 'Effect ID',
+            'ci_method', 'ci_imputed', 'ci_source_p_value', 'ci_source_p_value_role',
+            'cohort_selection_record_id') if field in df_all)
         if new_scope:
             cols_to_keep.extend(field for field in (
                 'final_status', 'final_classification', 'final_decision_source',

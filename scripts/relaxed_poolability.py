@@ -1,4 +1,4 @@
-"""Offline, auditable quantitative completion under the 2026-09-05 protocol.
+"""Offline, auditable quantitative completion for ratio estimates.
 
 No source excerpts are invented and no eligibility/JBI decisions are changed.
 The saved raw extraction remains the source; these are effective assumptions.
@@ -10,26 +10,34 @@ import re
 from statistics import NormalDist
 from scripts import p_value_guard
 
-VERSION = 'relaxed-poolability-2026-09-05-v2'
+VERSION = 'relaxed-poolability-2026-12-28-v3'
 Z95 = NormalDist().inv_cdf(.975)
 POLICY_INSTRUCTIONS = '''
-QUANTITATIVE POOLABILITY POLICY (2026-09-05, takes precedence over older field requirements):
-Total sample size is required; exact cases are optional and must not be invented.
+QUANTITATIVE POOLABILITY POLICY (2026-12-28, takes precedence over older field requirements):
+Record total sample size and cases when supported by the selected analysis.
+Leave unavailable counts null. Neither count is required for pooling. Never add
+cases and a subcohort unless they are known to be disjoint.
 Exposure unit and scale, adjustment model, subgroup/stratum and direct exposure
 measurement may be null/NA. Missing optional fields never alone require R3.
-For RR/OR/HR/IRR, a CI OR an exact two-sided p-value for the selected estimate
-suffices. Preserve inequalities; never turn a bound, trend, interaction or
-one-sided p into an exact coefficient p. Code completes Wald uncertainty.
+For RR/OR/HR/IRR, report the CI when available. A missing CI may be derived
+only from an exact two-sided Wald p-value for that coefficient, contrast,
+model, endpoint and stratum. Leave the target p-value null for a bound,
+trend, interaction, omnibus test, one-sided test or another model.
 Assume an unstated CI level is 95%. When only CI bounds are available code uses
 the geometric midpoint on the ratio scale. For a CI reported on the log-ratio
 scale, return exponentiated bounds (and exponentiated midpoint if no estimate).
 Leave absent direction null; code assumes higher versus lower or yes versus no
 and marks it imputed in the UI. Preserve explicit direction, including inversion.
-aRR/ARR, aOR/AOR and aHR/AHR are adjusted RR, OR and HR. Prefer the adjusted
-estimate over the raw estimate only for the same outcome, exposure, comparison,
-time and stratum; do not mix numerical fields from different estimates.
-R3 runs only when quantitative fields are still inadequate after these
-assumptions or the existing JBI quality rule requires full-text review.
+aRR/ARR, aOR/AOR and aHR/AHR are adjusted RR, OR and HR. Within a target
+population prefer the highest versus lowest eligible exposure categories,
+then the most fully adjusted eligible model for the same contrast. Never
+rank by effect magnitude or significance. Preserve other eligible strata and
+keep all numerical fields bound to their source model and comparison.
+Classify each estimate by the exposure actually measured. Food, beverage,
+supplement and total intake use dietary_intake. Concentrations measured in
+human specimens use human_biospecimen. An article can report both.
+Record a reported overall estimate separately from any sex-specific estimates.
+R3 may recover a missing sample size independently of pooling eligibility.
 All relevance, study design, endpoint and JBI rules remain in force.
 '''
 
@@ -57,7 +65,15 @@ def is_adjusted(record):
 def prefer_adjusted(records):
     """Choose adjusted only within identical available non-model identities."""
     if len(records)<2: return records
-    fields=('effect_type','pmid','cancer','endpoint','outcome','reported_outcome','exposure','comparison_type','comparison_direction','comparison_group','reference_group','unit','scale','timing','follow_up','gender','smoking_status','stratum','subgroup','exposure_subtype','exposure_measurement_type','exposure_quantification','total_n')
+    from scripts.estimate_priority import adjustment_rank
+    # Adjusted models may lose participants to missing covariates. Use the
+    # reported population and contrast to identify comparable models.
+    fields=('effect_type','pmid','cancer','endpoint','outcome','reported_outcome',
+            'exposure','comparison_type','comparison_direction','comparison_group',
+            'reference_group','unit','scale','timing','follow_up','gender',
+            'smoking_status','stratum','subgroup','exposure_subtype',
+            'exposure_measurement_type','exposure_quantification',
+            'independent_population_id','cohort','population')
     buckets={}
     for i,r in enumerate(records):
         key=tuple(str(r.get(k) or '').strip().casefold() for k in fields)
@@ -65,15 +81,128 @@ def prefer_adjusted(records):
     selected=[]
     for indices in buckets.values():
         adjusted=[i for i in indices if is_adjusted(records[i])]
-        chosen=adjusted[0] if adjusted else indices[0]
+        best=max((adjustment_rank(records[i]) for i in adjusted),default=None)
         for i in indices:
             r=records[i]
-            if adjusted and not is_adjusted(r):
+            if adjusted and (not is_adjusted(r) or adjustment_rank(r)<best):
                 r['superseded_by_adjusted']=True
-                r['adjusted_preference_reason']='Adjusted estimate is available for the same recorded exposure/outcome/contrast/time/stratum.'
+                r['adjusted_preference_reason']='A more fully adjusted estimate is available for the same exposure, outcome, contrast, time and stratum.'
             else:
                 selected.append((i,r))
     return [r for _,r in sorted(selected)]
+
+
+# Keep both positive and negative bindings when normalizing/replaying an
+# extraction. Dropping a rejected test designation can falsely create a CI.
+P_VALUE_BINDING_FIELDS = (
+    'p_value_is_exact', 'p_value_is_bound', 'p_value_is_wald',
+    'p_value_two_sided', 'p_value_is_two_sided', 'p_value_targets_selected_estimate',
+    'wald_inputs_same_estimate', 'p_value_same_model', 'p_value_same_stratum',
+    'p_value_same_contrast', 'p_value_test', 'p_value_kind', 'p_value_type',
+    'p_value_reported_as', 'p_value_provenance', 'p_value_supporting_text',
+)
+
+_NON_TARGET_P = re.compile(
+    r'[<>≤≥≈~]|\b(?:trend|interaction|heterogeneity|homogeneity|global|omnibus|'
+    r'nonlinearity|curvature|likelihood|log[- ]rank|joint[- ]test|ANOVA|'
+    r'chi[- ]square|LRT|score test|fisher.s exact|non[- ]wald|under|over|approximately|'
+    r'about|less than|greater than|at (?:most|least)|not exceeding|did not exceed|'
+    r'does not exceed|not significant|one[- ](?:sided|tailed)|1[- ](?:sided|tailed))\b',
+    re.I,
+)
+
+
+def _exact_target_wald(e, *, require_binding=False):
+    """Screening p_value has a target-coefficient contract. Legacy UI rows do not."""
+    p = number(e.get('p_value'))
+    if p is None or not 0 < p < 1:
+        return False
+    if str(e.get('p_value_relation') or '').strip().lower() not in {'', '=', 'eq', 'equal', 'exact'}:
+        return False
+    if any(e.get(k) is False for k in (
+        'p_value_is_exact', 'p_value_two_sided', 'p_value_is_two_sided', 'p_value_is_wald',
+        'p_value_targets_selected_estimate', 'wald_inputs_same_estimate',
+        'p_value_same_model', 'p_value_same_stratum', 'p_value_same_contrast',
+    )) or e.get('p_value_imputed') is True or e.get('p_value_is_bound') is True:
+        return False
+    if isinstance(e.get('p_value_ci_retraction'), dict) or (
+        isinstance(e.get('p_value_ci_ineligible_reason'), str) and e['p_value_ci_ineligible_reason'].strip()
+    ):
+        return False
+    provenance = e.get('p_value_provenance')
+    meta = provenance if isinstance(provenance, dict) else {}
+    if any(meta.get(key) is False for key in ('exact', 'same_estimate', 'same_model', 'same_stratum',
+                                               'same_contrast', 'two_sided', 'wald')):
+        return False
+    methods = [e.get(k) for k in ('p_value_method', 'p_value_test', 'p_value_kind',
+                                  'p_value_type', 'p_value_reported_as', 'p_value_supporting_text')]
+    methods.extend([meta.get('method'), meta.get('test'), meta.get('excerpt')])
+    for key in ('evidence', 'extraction_evidence', 'supporting_text', 'extraction_supporting_text'):
+        support = e.get(key)
+        if isinstance(support, dict):
+            value = support.get('p_value')
+            methods.append(value.get('excerpt') if isinstance(value, dict) else value)
+    text = ' '.join(str(value) for value in methods if value is not None).replace('_', ' ')
+    if _NON_TARGET_P.search(text) or p_value_guard.trend_evidence(e):
+        return False
+    # A numeric p_value on its own does not identify the test. Screening
+    # quotes are attached to a specific coefficient. UI and replayable
+    # study rows additionally need a positive estimate binding.
+    quoted = any(isinstance(e.get(key),dict) and e[key].get('p_value')
+                 for key in ('evidence', 'extraction_evidence'))
+    quoted = quoted or bool(e.get('p_value_supporting_text'))
+    target = (e.get('p_value_targets_selected_estimate') is True
+              or e.get('wald_inputs_same_estimate') is True or meta.get('same_estimate') is True
+              or (not require_binding and quoted))
+    wald = e.get('p_value_is_wald') is True or meta.get('wald') is True or re.search(r'\bwald\b', text, re.I)
+    two_sided = (e.get('p_value_two_sided') is True or e.get('p_value_is_two_sided') is True
+                 or meta.get('two_sided') is True or re.search(r'\b(?:two|2)[- ](?:sided|tailed)\b', text, re.I))
+    return bool(target and wald and two_sided)
+
+
+def complete_study_ci(study):
+    """Return a UI row copy. Never change a supplied CI, source, or eligibility flag."""
+    row = dict(study)
+    def absent(value):
+        return value is None or str(value).strip().lower() in {'', '-', 'nan', 'na', 'n/a', 'none', 'null'}
+
+    if not all(absent(row.get(k)) for k in ('Lower CI', 'Upper CI', 'ci_lower', 'ci_upper')):
+        return row
+    if not absent(row.get('P Value Relation')) and str(row['P Value Relation']).lower().strip() not in {'=', 'eq', 'equal', 'exact'}:
+        return row
+    effect = number(row.get('Effect Size'))
+    kind = canonical_ratio(row.get('Effect Type'))
+    p = number(row.get('P Value'))
+    if kind is None or effect is None or effect <= 0 or effect == 1 or p is None:
+        return row
+    source = row.get('combined_source_extraction')
+    if not isinstance(source, dict):
+        source = {}
+    if source:
+        # A changed row cannot inherit the original coefficient's test.
+        if (number(source.get('effect_size')) != effect or number(source.get('p_value')) != p
+                or canonical_ratio(source.get('effect_type')) != kind
+                or any(not absent(source.get(k)) for k in ('ci_lower', 'ci_upper'))
+                or not _exact_target_wald({**row, **source}, require_binding=True)):
+            return row
+        for key, column in (('gender', 'Gender'), ('smoking_status', 'Smoking Status'),
+                            ('adjusted_model', 'adjusted_model'), ('stratum', 'stratum'),
+                            ('comparison_group', 'comparison_group'), ('reference_group', 'reference_group')):
+            if not absent(source.get(key)) and not absent(row.get(column)) and source[key] != row[column]:
+                return row
+    e = {**source, **{k: v for k, v in row.items() if not absent(v)},
+         'effect_size': effect, 'effect_type': kind, 'p_value': p, 'ci_lower': None, 'ci_upper': None}
+    if not absent(row.get('P Value Method')):
+        e['p_value_method'] = row['P Value Method']
+    if not _exact_target_wald(e, require_binding=True):
+        return row
+    complete(e, direction=False)
+    if e.get('ci_lower') is None or e.get('ci_upper') is None:
+        return row
+    row.update({'Lower CI': e['ci_lower'], 'Upper CI': e['ci_upper'], 'SE': e['standard_error']})
+    for key in ('ci_confidence_level', 'ci_method', 'ci_source_p_value', 'ci_source_p_value_role', 'ci_imputed'):
+        row[key] = e[key]
+    return row
 
 
 def complete(extraction, *, direction=True):
@@ -135,12 +264,8 @@ def complete(extraction, *, direction=True):
             e['ci_confidence_level']=level=95.
             e['ci_level_conversion']='Two-sided Wald conversion of reported confidence level to 95% on log scale'
     p=number(e.get('p_value'))
-    pe=((e.get('evidence') or {}).get('p_value') or {})
-    ptext=' '.join(str(v or '') for v in (e.get('p_value'),e.get('p_value_relation'),e.get('p_value_reported_as'),pe.get('excerpt')))
-    exact=bool(p is not None and 0<p<1 and not re.search(r'[<>≤≥≈~]|\b(?:trend|interaction|heterogeneity|homogeneity|global|nonlinearity|curvature|likelihood[- ]ratio|log[- ]rank|joint[- ]test|ANOVA|chi[- ]square|LRT|under|over|approximately|about|not exceeding|did not exceed|does not exceed|not significant|one[- ](?:sided|tailed))\b',ptext,re.I) and str(e.get('p_value_relation') or '').strip().lower() in {'', '=', 'eq', 'equal', 'exact'} and e.get('p_value_is_exact') is not False and e.get('p_value_targets_selected_estimate') is not False and e.get('wald_inputs_same_estimate') is not False)
-    exact = exact and not p_value_guard.trend_evidence(e)
     coherent=e.get('wald_inputs_same_estimate') is not False and e.get('ci_targets_selected_estimate') is not False
-    if not frozen and not valid_ci and e.get('ci_lower') is None and e.get('ci_upper') is None and effect is not None and effect>0 and effect!=1 and exact:
+    if not frozen and not valid_ci and e.get('ci_lower') is None and e.get('ci_upper') is None and effect is not None and effect>0 and effect!=1 and _exact_target_wald(e):
         z=-NormalDist().inv_cdf(max(p/2,5e-324))
         se=abs(math.log(effect))/z
         try: lower,upper=math.exp(math.log(effect)-Z95*se),math.exp(math.log(effect)+Z95*se)

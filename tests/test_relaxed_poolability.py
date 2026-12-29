@@ -17,7 +17,7 @@ class RelaxedPoolabilityTests(unittest.TestCase):
         self.assertTrue(ds.is_poolable(row,{'grade':'Moderate'}))
         self.assertFalse(ds.needs_full_text(row,{'grade':'Moderate'}))
         self.assertTrue(ds.needs_full_text(row,{'grade':'Fair'}))
-        self.assertFalse(ds.is_poolable(self.base(total_n=None),{'grade':'Good'}))
+        self.assertTrue(ds.is_poolable(self.base(total_n=None),{'grade':'Good'}))
 
     def test_ci_only_ratio_is_geometric_midpoint_and_assumed_level(self):
         r=self.base(effect_size=None,ci_lower=.25,ci_upper=4.)
@@ -37,6 +37,8 @@ class RelaxedPoolabilityTests(unittest.TestCase):
     def test_exact_p_wald_ci_matches_known_standard_error(self):
         z=NormalDist().inv_cdf(.975);effect=math.exp(z*.2)
         r=self.base(effect_size=effect,ci_lower=None,ci_upper=None,p_value=.05)
+        self.assertIsNone(policy.complete(dict(r))['ci_lower'])
+        r.update(p_value_method='two-sided Wald', p_value_targets_selected_estimate=True)
         policy.complete(r)
         self.assertAlmostEqual(r['ci_lower'],1.,places=12)
         self.assertAlmostEqual(r['ci_upper'],math.exp(2*z*.2),places=12)
@@ -80,6 +82,8 @@ class RelaxedPoolabilityTests(unittest.TestCase):
         for updates in [dict(effect_size=1.,ci_lower=None,ci_upper=None,p_value=1.),dict(effect_size=2.,ci_lower=None,ci_upper=None,p_value=0.),dict(effect_size=None,ci_lower=0.,ci_upper=2.),dict(effect_size=None,ci_lower=2.,ci_upper=1.)]:
             r=self.base(**updates);policy.complete(r)
             self.assertTrue(r.get('effect_size') is None or r.get('ci_lower') is None or not (0<r.get('ci_lower',0)<r.get('ci_upper',0)))
-        r=self.base(effect_size=2.,ci_lower=None,ci_upper=None,p_value=1e-250);policy.complete(r)
+        r=self.base(effect_size=2.,ci_lower=None,ci_upper=None,p_value=1e-250,
+                    p_value_method="two-sided Wald",p_value_targets_selected_estimate=True)
+        policy.complete(r)
         self.assertTrue(math.isfinite(r['ci_lower']));self.assertLess(r['ci_lower'],2.);self.assertGreater(r['ci_upper'],2.)
 if __name__=='__main__':unittest.main()

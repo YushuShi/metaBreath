@@ -93,7 +93,7 @@ context is selected for automated pooling by default; reviewers can explicitly
 select a different record.
 
 For ratio effects, deterministic post-processing imputes a missing 95% CI from
-an effect and an exact, invertible two-sided p-value (not a reported inequality), or a missing two-sided p-value from
+an effect and an exact two-sided Wald p-value matched to that coefficient and model, or a missing two-sided p-value from
 an effect and coherent 95% CI, using Wald's method on the log scale. Reported
 values are never overwritten. After that imputation, Luna reads usable PMC
 text, or an explicitly authorized run-local copy for a non-PMC article, when
@@ -233,13 +233,45 @@ Each meta-analysis repository uses a distinct default local port so multiple app
 can run together. Use the address printed at startup. Setting `PORT` overrides
 this default; choose an unused port.
 
-The app reads the saved combined UI view in `combined/provisional_ui/`, including
-both subexposure modes and their summary figures. `Cached_results/` and
-`ClaudeGemini_results/` retain the individual pipelines, while `combined/` retains
-the adjudicated evidence. Pending human reviews are listed in
-`combined/human_review/`. The provisional view uses ChatGPT when both pipelines
-have complete quantitative values, the eligible complete pipeline when only one
-does, and the higher saved JBI assessment while human review is pending.
+## Reviewed website evidence, 28 December 2026
+
+The active analysis views are under `combined/reviewed_2026_12_28/`.
+Their manifest binds the cancer and interim respiratory releases to the reviewed
+decisions in `data/december_review/`. The original screening and human-review
+files remain historical records. The December review covered 556 pairs for
+289 papers with eligible local full text. Another 42 papers had no eligible
+text. The manual evidence file covers 142 additional review questions, with
+the other nine questions already covered by R3. No decisions remain pending
+in this review set. COPD and IPF screening remains incomplete.
+
+The website retains the latest eligible publication for each identified
+cohort. Reports can contribute separate estimates for explicitly disjoint
+populations. For Both, the analysis prefers a reported overall effect.
+Otherwise it combines comparable sex estimates using equal population shares
+and sex-specific baseline risks, or their arithmetic mean when either risk
+is unavailable. Single-sex studies remain eligible. Sex-specific analyses
+prefer the matching sex, then combined, then unspecified. Each comparison
+uses its actual measurement. Dietary intake or supplement only includes food,
+beverage, supplement and total intake. In PMID 3366489, recent iron use is
+supplementation and plasma iron-binding capacity is a biospecimen measure.
+
+Rebuild in a release checkout with the tracked decision files. The full text
+and private model transcripts stay outside Git. These commands regenerate
+the evidence views and the combined and intake-only summary data. The
+website uses the same data for plots and workbook downloads.
+
+```sh
+python -m scripts.build_reviewed_release
+python scripts/build_default_summaries.py
+python -m scripts.build_reviewed_release --check
+python scripts/build_default_summaries.py --check
+```
+
+Follow [the sample size release steps](docs/sample-size-defaults.md) after
+committing the release inputs locally and before pushing the release.
+The application uses a reviewed view only while the original campaign
+manifest matches. A new campaign requires rebuilding and validating its
+corresponding decision set.
 
 ## Configuration
 

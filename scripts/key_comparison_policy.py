@@ -7,8 +7,9 @@ import math
 import re
 from statistics import NormalDist
 
-VERSION = 'key-comparison-2026-10-01-review-poolability-v4'
-KEY_FIELDS = ('total_n', 'effect_size', 'ci_lower', 'ci_upper')
+VERSION = 'key-comparison-2026-12-28-review-poolability-v5'
+POOLING_FIELDS = ('effect_size', 'ci_lower', 'ci_upper')
+KEY_FIELDS = ('total_n', *POOLING_FIELDS)
 ALIASES = {
     'total_n': ('total_n', 'sample_size', 'Sample Size', 'Participants'),
     'effect_size': ('effect_size', 'Effect Size', 'point_estimate'),
@@ -39,6 +40,43 @@ def missing(value):
     if isinstance(value, float) and not math.isfinite(value): return True
     if isinstance(value, str): return value.strip().casefold() in MISSING
     return isinstance(value, (list, dict, tuple)) and not value
+
+
+def jbi_threshold_disagreement(left, right):
+    """A checklist or grade change matters only across the pooling threshold."""
+    def grade(row):
+        rating = row.get('jbi') or {}
+        return str(rating.get('grade') or row.get('jbi_grade') or row.get('jbi_quality') or '').strip().casefold()
+    grades = {grade(left), grade(right)}
+    return 'fair' in grades and bool(grades & {'good', 'moderate'})
+
+
+def review_fields(left, right, fields):
+    """Filter audit-only differences before creating a human review task.
+
+    Compare claims from two independent reviewers. Preserve source packets,
+    explicit manual holds, and scientific disagreements in all cases.
+    """
+    selected = []
+    jbi_change = jbi_threshold_disagreement(left, right)
+    for field in fields:
+        name = str(field).casefold().removeprefix('extraction.')
+        if name.startswith('jbi') or name in {'quality_grade', 'quality_percent'}:
+            if jbi_change and 'jbi.grade' not in selected:
+                selected.append('jbi.grade')
+            continue
+        if name in {'total_n', 'sample_size', 'sample size'}:
+            if any(missing(normalise_estimate(row.get('extraction') or row)['total_n'])
+                   for row in (left, right)):
+                continue
+        if name == 'missing_key_fields':
+            if (set(left.get(name) or []) - {'total_n'}) == (set(right.get(name) or []) - {'total_n'}):
+                continue
+        if name in {'reason', 'screen_layer', 'pmc_source_status', 'ethnicity_basis',
+                    'saved_excerpts', 'evidence', 'extraction_evidence'} or 'supporting_text' in name:
+            continue
+        selected.append(field)
+    return selected
 
 
 def number(value):
@@ -132,7 +170,11 @@ def key_differences(a, b):
     if a is None and b is None: return []
     if a is None or b is None: return ['total_n', 'effect_type', 'effect_size', 'ci']
     result = []
-    if not numeric_equal(a.get('total_n'), b.get('total_n'), 'count'): result.append('total_n')
+    # Unknown counts do not conflict. Keep contradictory reported counts
+    # visible for audit and never copy a count across two estimate bundles.
+    if (not missing(a.get('total_n')) and not missing(b.get('total_n'))
+            and not numeric_equal(a.get('total_n'), b.get('total_n'), 'count')):
+        result.append('total_n')
     if canonical_effect_type(a.get('effect_type')) != canonical_effect_type(b.get('effect_type')): result.append('effect_type')
     if not numeric_equal(a.get('effect_size'), b.get('effect_size')): result.append('effect_size')
     if any(not numeric_equal(a.get(k), b.get(k)) for k in ('ci_lower', 'ci_upper')): result.append('ci')
